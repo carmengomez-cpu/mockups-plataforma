@@ -304,3 +304,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cobalto)}
   .side.abierto .nav-it.aparte{display:block;width:100%;padding:10px 12px}
   .side.abierto .area-sel{order:-1}
 }
+
+/* Móvil: los pop-ups pequeños (historial, confirmaciones) siguen siendo pop-ups, no páginas nuevas */
+@media (max-width:900px){
+  .modal.sm{left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);height:auto;max-height:calc(100vh - 48px);border-radius:24px}
+  .modal.sm .m-pie{border-radius:0 0 24px 24px}
+}
