@@ -37,8 +37,10 @@
   .acc-c .go{display:inline-flex;align-items:center;gap:6px;font:500 13px var(--display);padding:7px 14px;border-radius:999px;background:var(--cobalto);color:#fff}
   .acc-c .go:hover{background:var(--hover)}
   .acc-c .go.off{background:none;color:var(--gris2);box-shadow:inset 0 0 0 1px var(--linea2);cursor:default}
-  .acc-c .mas{width:34px;height:34px;border-radius:50%;margin-left:6px;box-shadow:inset 0 0 0 1px var(--linea2);background:var(--blanco);font-size:16px;line-height:1}
-  .acc-c .mas:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
+  .acc-c .mas{width:30px;height:34px;border-radius:8px;background:none;font-size:22px;line-height:1;color:var(--gris);box-shadow:none}
+  .acc-c .mas:hover,.acc-c .mas[aria-expanded=true]{background:var(--papel2);color:var(--tinta)}
+  .menu-a .sig{background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;justify-content:center;margin-bottom:4px}
+  .menu-a .sig:hover:not([disabled]){background:var(--hover)}
   .menu-a{position:absolute;right:12px;top:calc(100% - 8px);z-index:30;width:270px;text-align:left;white-space:normal;background:var(--blanco);border-radius:16px;box-shadow:0 12px 34px rgba(22,22,22,.16),0 0 0 1px var(--linea);padding:6px}
   .menu-a button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px}
   .menu-a button:hover:not([disabled]){background:var(--papel)}
@@ -156,15 +158,14 @@
     });
     var k = ord === 'alta' ? 2 : ord === 'cod' ? 0 : 8;
     rows.sort(function (a, b) { return (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0) * dir; });
-    var h = '<thead><tr><th>Código</th><th>Test</th><th>Usuario</th><th>Clínica · sede</th><th>Estado</th><th class="r">Acciones</th></tr></thead><tbody>';
+    var h = '<thead><tr><th>Código</th><th>Test</th><th>Usuario</th><th>Clínica · sede</th><th>Estado</th><th class="r"></th></tr></thead><tbody>';
     rows.forEach(function (d) {
       var n = next(d[7]);
       h += '<tr class="click" data-h="' + d[0] + '"><td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>' +
         '<td><span class="tg">' + d[3] + '</span></td><td>' + (d[4] || '<span style="color:var(--gris2)">—</span>') + '</td>' +
         '<td>' + d[5] + (d[6] && d[6] !== d[5] ? '<span class="sub">' + d[6] + '</span>' : '') + '</td>' +
         '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b><small>' + fmt(d[8]) + ' · por ' + d[9] + '</small></td>' +
-        '<td class="acc-c">' + (n ? '<button type="button" class="go" data-a="' + d[0] + '" title="Pasar a «' + n + '»">Avanzar →</button>' : '<span class="go off">' + (d[7] === 'Informe listo' ? 'Completado' : 'Sin acciones') + '</span>') +
-        '<button type="button" class="mas" data-m="' + d[0] + '" aria-label="Más acciones" aria-haspopup="menu">⋯</button></td></tr>';
+        '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" aria-label="Acciones del tubo ' + d[0] + '" aria-haspopup="menu">⋮</button></td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="6" class="vacio">Ningún tubo coincide con los filtros.</td></tr>';
     $('list').innerHTML = h + '</tbody>';
@@ -178,13 +179,14 @@
       e.stopPropagation(); var abierto = openMenu === t.dataset.m; cerrarMenu(); if (abierto) return;
       var d2 = D.filter(function (x) { return x[0] === t.dataset.m; })[0], puede = !d2[4] ? false : ST.indexOf(d2[7]) <= 2;
       var m = document.createElement('div'); m.className = 'menu-a'; m.setAttribute('role', 'menu');
-      m.innerHTML = '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
+      var sig = next(d2[7]);
+      m.innerHTML = (sig ? '<button type="button" class="sig" data-x="sig">Pasar a «' + sig + '»</button>' : '') + '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
         '<button type="button" data-x="quitar"' + (puede ? '' : ' disabled') + '>✕ Quitar usuario del tubo</button>' +
         (!d2[4] ? '<p class="nota">Este tubo no tiene usuario.</p>' : puede ? '' : '<p class="nota">El usuario ya no se puede quitar: el tubo pasó del estado «Tubo asignado».</p>');
       t.closest('td').appendChild(m); openMenu = t.dataset.m; m.dataset.c = t.dataset.m; return;
     }
     var x = e.target.closest('[data-x]');
-    if (x) { var c = x.closest('.menu-a').dataset.c; cerrarMenu(); if (x.dataset.x === 'hist') hist(c); else if (x.dataset.x === 'etq') Tema.toast('Etiqueta del tubo ' + c + ' enviada a imprimir'); else { quitarU = c; var d3 = D.filter(function (y) { return y[0] === c; })[0]; $('qP').innerHTML = 'El tubo <b>' + c + '</b> vuelve a «Stock (clínicas)» y <b>' + d3[4] + '</b> deja de tenerlo asignado.'; $('velo').hidden = false; $('mQ').hidden = false; } return; }
+    if (x) { var c = x.closest('.menu-a').dataset.c; cerrarMenu(); if (x.dataset.x === 'sig') avanzar(c); else if (x.dataset.x === 'hist') hist(c); else if (x.dataset.x === 'etq') Tema.toast('Etiqueta del tubo ' + c + ' enviada a imprimir'); else { quitarU = c; var d3 = D.filter(function (y) { return y[0] === c; })[0]; $('qP').innerHTML = 'El tubo <b>' + c + '</b> vuelve a «Stock (clínicas)» y <b>' + d3[4] + '</b> deja de tenerlo asignado.'; $('velo').hidden = false; $('mQ').hidden = false; } return; }
     if (tr && !e.target.closest('.acc-c')) hist(tr.dataset.h);
   });
   // Un clic avanza el estado; para evitar errores se dice a dónde ha pasado y se puede deshacer unos segundos
