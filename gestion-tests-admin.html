@@ -59,6 +59,30 @@
   .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
   .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
   .lnk-del:hover{text-decoration:underline}
+  /* Móvil: cada tubo es una tarjeta, sin scroll horizontal */
+  @media (max-width:700px){
+    .tabla-wrap{overflow:visible}
+    .tabla-min{min-width:0}
+    .tabla-min thead{display:none}
+    .tabla-min,.tabla-min tbody{display:block}
+    .tabla-min tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cod acc" "est acc" "usu usu" "cli cli" "tst tst";gap:6px 10px;padding:14px 2px;border-bottom:1px solid var(--linea);position:relative}
+    .tabla-min tbody td{display:block;padding:0;border:0;min-width:0;width:auto}
+    .tabla-min tbody tr:hover td{background:none}
+    .tabla-min td:nth-child(1){grid-area:cod;font-size:15px}
+    .tabla-min td:nth-child(2){grid-area:tst}
+    .tabla-min td:nth-child(3){grid-area:usu}
+    .tabla-min td:nth-child(4){grid-area:cli}
+    .tabla-min td:nth-child(5){grid-area:est}
+    .tabla-min td.acc-c{grid-area:acc;align-self:start;width:auto}
+    .tabla-min td:nth-child(3)::before{content:"Usuario · ";color:var(--gris);font-size:12.5px}
+    .tabla-min td:nth-child(4)::before{content:"Clínica · ";color:var(--gris);font-size:12.5px}
+    .tabla-min td:nth-child(4) .sub{display:inline;margin-left:6px}
+    .barra{padding-bottom:6px}
+    .barra .ord{flex-wrap:wrap}
+    .menu-a{right:0;width:min(270px,calc(100vw - 48px))}
+    .flt-r .flt-sel,.flt-r .flt-q{flex:1 1 100%;width:100%}
+    .undo{width:calc(100% - 32px);justify-content:space-between;border-radius:18px}
+  }
 </style>
 </head>
 <body>
