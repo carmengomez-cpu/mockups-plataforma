@@ -14,10 +14,13 @@
   .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
   #vList>*{position:relative;z-index:1}
   /* Acciones rápidas */
-  .acciones-st.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+  .acciones-st.tres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .acciones-st.tres .acc-st{width:auto;padding:7px 16px 7px 10px;gap:10px;border-radius:999px}
+  .acciones-st.tres .acc-st .ico{width:28px;height:28px;font-size:13px}
+  .acciones-st.tres .acc-st b{font-size:13.5px}
+  .acciones-st.tres .acc-st small{font-size:11.5px}
   .acciones-st .acc-st{padding:12px 16px;gap:12px;border-radius:16px;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font:inherit}
-  .acciones-st .acc-st .ico{width:34px;height:34px;font-size:15px}
-  .acciones-st .acc-st b{font-size:14.5px}
+    .acciones-st .acc-st b{font-size:14.5px}
   .acciones-st .acc-st small{font-size:12px;display:block}
   .acc-st.girando .ico{animation:gira .8s linear infinite}
   @keyframes gira{to{transform:rotate(360deg)}}
@@ -30,7 +33,16 @@
   .f-c .flt-q{flex:none;width:100%}
   .f-c select,.f-c input[type=date]{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:0;width:150px}
   .f-c input[type=date]{min-width:0;width:150px;padding:0 14px}
-  .f-c select:disabled{opacity:.5}
+  .flt-sel:disabled{opacity:.5}
+  .flt-r .chip{height:40px;padding:0 14px}
+  .flt-r #fClear{padding:0 6px;font-size:14px}
+  .flt-r .flt-sel{flex:0 0 148px;width:148px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
+  .flt-r .flt-q{flex:1 1 200px;min-width:180px;height:40px;box-sizing:border-box}
+  .flt-r .flt-q input{padding:0}
+  .f-sep{width:1px;height:22px;background:var(--linea2);margin:0 6px}
+  .flt-est input[type=date]{font:inherit;font-size:13px;border:0;border-radius:999px;padding:5px 10px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);width:122px}
+  .flt-est .flt-seg button{padding:5px 12px;font-size:13px}
+  .flt-est #fClear{padding:0 6px;font-size:14px}
   .f-fin{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:8px}
   .f-fin label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tinta);cursor:pointer}
   .f-guion{padding-bottom:10px;color:var(--gris)}
@@ -83,33 +95,29 @@
       </div>
 
       <div class="acciones-st tres">
-        <button type="button" class="acc-st" id="aComprobar"><span class="ico az">↻</span><span><b>Comprobar pagos ahora</b><small id="aComprobarT">Última comprobación: hace 12 min</small></span></button>
-        <button type="button" class="acc-st" id="aTarifa"><span class="ico os">€</span><span><b>Tarifa</b><small>349,00 € por test · ver precios por centro</small></span></button>
-        <button type="button" class="acc-st" id="aFact"><span class="ico ve">▤</span><span><b>Facturas emitidas</b><small>Descarga las facturas de los pedidos pagados</small></span></button>
+        <button type="button" class="acc-st" id="aComprobar"><span class="ico az">↻</span><span><b>Comprobar pagos ahora</b><small id="aComprobarT">Hace 12 min</small></span></button>
+        <button type="button" class="acc-st" id="aTarifa"><span class="ico os">€</span><span><b>Tarifa</b><small>349,00 € por test</small></span></button>
+        <button type="button" class="acc-st" id="aFact"><span class="ico ve">▤</span><span><b>Facturas emitidas</b><small>De los pedidos pagados</small></span></button>
       </div>
 
       <div class="card">
         <div class="flt filtros">
-          <div class="f-niv">
-            <div class="f-c grande"><span>Buscar</span><label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="N.º de pedido (PED-00231) o clínica" autocomplete="off"></label></div>
-            <div class="f-c"><span>Estado</span><select id="fEst"><option value="">Todos</option><option value="pend">Pendiente de pago</option><option value="paid">Pagado</option><option value="ent">Entregado</option><option value="cx">Cancelado</option></select></div>
-            <div class="f-c"><span>Origen</span><select id="fOri" style="width:190px"><option value="">Todos</option></select></div>
-            <div class="f-c"><span>Centro</span><select id="fCen" style="width:190px"><option value="">Todos</option></select></div>
-            <div class="f-c"><span>Sede</span><select id="fSed" disabled><option value="">Todas</option></select></div>
+          <div class="flt-r">
+            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca por n.º de pedido o clínica" aria-label="Buscar" autocomplete="off"></label>
+            <select class="flt-sel" id="fOri" aria-label="Origen"><option value="">Origen</option></select>
+            <select class="flt-sel" id="fCen" aria-label="Centro"><option value="">Centro</option></select>
+            <select class="flt-sel" id="fSed" aria-label="Sede" disabled><option value="">Sede</option></select>
+            <select class="flt-sel" id="fPag" aria-label="Forma de pago"><option value="">Pago</option><option>Tarjeta</option><option>Transferencia</option></select>
+            <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
+            <button type="button" class="lnk" id="fClear" title="Limpiar filtros" aria-label="Limpiar filtros">✕</button>
           </div>
-          <div class="f-niv">
-            <div class="f-c"><span>Forma de pago</span><select id="fPag"><option value="">Todas</option><option>Tarjeta</option><option>Transferencia</option></select></div>
-            <div class="f-c"><span>Filtrar fechas por</span><span class="flt-seg" id="fTipo" role="group" aria-label="Filtrar por"><button type="button" data-t="req" class="on">Fecha de solicitud</button><button type="button" data-t="pay">Fecha de pago</button></span></div>
-            <div class="f-c"><span>Desde</span><input type="date" id="fDesde" aria-label="Desde"></div>
-            <span class="f-guion" aria-hidden="true">–</span>
-            <div class="f-c"><span>Hasta</span><input type="date" id="fHasta" aria-label="Hasta"></div>
-            <div class="f-fin">
-              <label><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
-              <button type="button" class="lnk" id="fClear">Limpiar filtros</button>
-            </div>
+          <div class="flt-est" id="fEstado" role="group" aria-label="Estado">
+            <button type="button" data-e="" class="on">Todos</button><button type="button" data-e="pend">Pendiente de pago</button><button type="button" data-e="paid">Pagado</button><button type="button" data-e="ent">Entregado</button><button type="button" data-e="cx">Cancelado</button>
+            <span class="f-sep" aria-hidden="true"></span>
+            <span class="flt-seg" id="fTipo" role="group" aria-label="Filtrar fechas por"><button type="button" data-t="req" class="on">Fecha de solicitud</button><button type="button" data-t="pay">Fecha de pago</button></span>
+            <input type="date" id="fDesde" aria-label="Desde" title="Desde"><span aria-hidden="true" style="color:var(--gris)">–</span><input type="date" id="fHasta" aria-label="Hasta" title="Hasta">
           </div>
         </div>
-
         <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
       </div>
       <p class="res-n" id="resN"></p>
@@ -142,13 +150,15 @@
   var ORI = []; D.forEach(function (d) { if (ORI.indexOf(d[5]) < 0) ORI.push(d[5]); });
   CEN.forEach(function (c) { $('fCen').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
   ORI.forEach(function (o) { $('fOri').insertAdjacentHTML('beforeend', '<option>' + o + '</option>'); });
-  var tipo = 'req';
+  var tipo = 'req', EST = '';
+  document.querySelectorAll('#fEstado [data-e]').forEach(function (b) { b.addEventListener('click', function () { EST = b.dataset.e; document.querySelectorAll('#fEstado [data-e]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+  $('fPrueba').addEventListener('click', function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); this.setAttribute('aria-pressed', on); render(); });
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
 
   function fechaTxt(d) { return d[4] === 'pend' || d[4] === 'cx' || !d[8] ? 'Solicitado el ' + fmt(d[7]) : 'Pagado el ' + fmt(d[8]); }
   function render() {
-    var q = $('fQ').value.trim().toLowerCase(), e = $('fEst').value, o = $('fOri').value, c = $('fCen').value, s = $('fSed').value, p = $('fPag').value,
-        ds = $('fDesde').value, hs = $('fHasta').value, ocultar = $('fPrueba').checked;
+    var q = $('fQ').value.trim().toLowerCase(), e = EST, o = $('fOri').value, c = $('fCen').value, s = $('fSed').value, p = $('fPag').value,
+        ds = $('fDesde').value, hs = $('fHasta').value, ocultar = $('fPrueba').classList.contains('on');
     var rows = D.filter(function (d) {
       if (q && (d[0] + ' ' + d[1]).toLowerCase().indexOf(q) < 0) return false;
       if (e && d[4] !== e) return false; if (o && d[5] !== o) return false; if (c && d[1] !== c) return false;
@@ -170,17 +180,18 @@
     $('resN').textContent = rows.length + ' de ' + D.length + ' pedidos';
   }
   ['fQ'].forEach(function (i) { $(i).addEventListener('input', render); });
-  ['fEst', 'fOri', 'fPag', 'fDesde', 'fHasta', 'fPrueba'].forEach(function (i) { $(i).addEventListener('change', render); });
+  ['fOri', 'fPag', 'fDesde', 'fHasta'].forEach(function (i) { $(i).addEventListener('change', render); });
   $('fCen').addEventListener('change', function () {
     var hib = $('fCen').value.indexOf('Híbrida') >= 0;
-    $('fSed').disabled = !hib; $('fSed').innerHTML = '<option value="">Todas</option>' + (hib ? '<option>Sede Barcelona</option><option>Sede Valencia</option>' : '');
+    $('fSed').disabled = !hib; $('fSed').innerHTML = '<option value="">Sede</option>' + (hib ? '<option>Sede Barcelona</option><option>Sede Valencia</option>' : '');
     render();
   });
   $('fSed').addEventListener('change', render);
   document.querySelectorAll('#fTipo button').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.t; document.querySelectorAll('#fTipo button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
   $('fClear').addEventListener('click', function () {
-    ['fQ', 'fEst', 'fOri', 'fCen', 'fPag', 'fDesde', 'fHasta'].forEach(function (i) { $(i).value = ''; });
-    $('fPrueba').checked = false; $('fSed').disabled = true; $('fSed').innerHTML = '<option value="">Todas</option>'; render();
+    ['fQ', 'fOri', 'fCen', 'fPag', 'fDesde', 'fHasta'].forEach(function (i) { $(i).value = ''; });
+    EST = ''; document.querySelectorAll('#fEstado [data-e]').forEach(function (x) { x.classList.toggle('on', x.dataset.e === ''); });
+    $('fPrueba').classList.remove('on'); $('fSed').disabled = true; $('fSed').innerHTML = '<option value="">Sede</option>'; render();
   });
   // Tabla: ver, copiar, eliminar
   var delN = null;
@@ -195,8 +206,8 @@
   $('dSi').addEventListener('click', function () { D = D.filter(function (d) { return d[0] !== delN; }); cerrarDel(); render(); Tema.toast('Pedido ' + delN + ' eliminado'); });
   // Acciones rápidas
   $('aComprobar').addEventListener('click', function () {
-    var b = $('aComprobar'); b.classList.add('girando'); $('aComprobarT').textContent = 'Comprobando en Stripe…';
-    setTimeout(function () { b.classList.remove('girando'); $('aComprobarT').textContent = 'Última comprobación: ahora mismo'; Tema.toast('Pagos comprobados: sin cambios'); }, 1200);
+    var b = $('aComprobar'); b.classList.add('girando'); $('aComprobarT').textContent = 'Comprobando…';
+    setTimeout(function () { b.classList.remove('girando'); $('aComprobarT').textContent = 'Ahora mismo'; Tema.toast('Pagos comprobados: sin cambios'); }, 1200);
   });
   $('aTarifa').addEventListener('click', function () { Tema.toast('La tarifa no está en este mockup.'); });
   $('aFact').addEventListener('click', function () { Tema.toast('Las facturas emitidas no están en este mockup.'); });
