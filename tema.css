@@ -302,7 +302,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cobalto)}
   .side.abierto .centro-wrap{display:block}
   .side.abierto .sep{display:block;width:100%}
   .side.abierto .nav-it.aparte{display:block;width:100%;padding:10px 12px}
-  .side.abierto .area-sel{order:-1}
 }
 
 /* Móvil: los pop-ups pequeños (historial, confirmaciones) siguen siendo pop-ups, no páginas nuevas */
