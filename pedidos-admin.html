@@ -78,7 +78,7 @@
     <a class="nav-it" href="#">Usuarios</a>
     <a class="nav-it" href="#">Profesionales</a>
     <a class="nav-it on" href="#">Pedidos</a>
-    <a class="nav-it" href="#">Gestión de tests</a>
+    <a class="nav-it" href="gestion-tests-admin.html">Gestión de tests</a>
     <a class="nav-it" href="#">Métricas</a>
     <a class="nav-it" href="#">Formularios sin tubo</a>
     <a class="nav-it" href="#">Automatizaciones</a>
@@ -215,7 +215,7 @@
   $('aFact').addEventListener('click', function () { Tema.toast('Las facturas emitidas no están en este mockup.'); });
   $('bNueva').addEventListener('click', function () { Tema.toast('La nueva solicitud no está en este mockup.'); });
   document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
-  document.querySelectorAll('#side .nav-it:not(.on)').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
+  document.querySelectorAll('#side .nav-it').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); if (!a.classList.contains('on')) Tema.toast('Esta sección no está en este mockup.'); }); });
   render();
 </script>
 </body>
