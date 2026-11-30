@@ -83,7 +83,8 @@
   .f-una .f-fila .flt-k,.f-una .f-fila label{white-space:nowrap}
   .f-una{gap:8px 6px}.f-una .flt-est button{padding:5px 8px;font-size:12px}.f-una .flt-seg button{padding:5px 7px;font-size:12px}
   .f-una .f-fila input[type=date]{width:100px;font-size:12px;padding:6px 4px 6px 6px}
-  .f-una #fClear{padding:6px 10px;font-size:12px}
+  .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
+  .lnk-del:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@
           <div class="f-fila">
             <span class="flt-seg" id="fTipo" role="group" aria-label="Filtrar por"><button type="button" data-t="req" class="on" >Fecha de solicitud</button><button type="button" data-t="pay">Fecha de pago</button></span>
             <input type="date" id="fDesde" title="Desde" aria-label="Desde"><span aria-hidden="true" style="color:var(--gris)">–</span><input type="date" id="fHasta" title="Hasta" aria-label="Hasta">
-            <button type="button" class="btn borde chico" id="fClear">Eliminar filtros</button>
+            <button type="button" class="lnk-del" id="fClear">Eliminar filtros</button>
           </div>
           <a class="btn negro chico" href="pedir-tests.html?desde=pedidos" style="margin-left:auto">Nuevo pedido</a>
         </div>

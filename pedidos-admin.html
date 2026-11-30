@@ -62,6 +62,8 @@
   .res-n{font-size:12.5px;color:var(--gris);margin:12px 6px 4px}
   .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
   @media (max-width:900px){.acciones-st.tres{grid-template-columns:minmax(0,1fr)}.f-fin{margin-left:0}}
+  .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
+  .lnk-del:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -107,7 +109,7 @@
             <select class="flt-sel" id="fSed" aria-label="Sede" disabled><option value="">Sede</option></select>
             <select class="flt-sel" id="fPag" aria-label="Forma de pago"><option value="">Pago</option><option>Tarjeta</option><option>Transferencia</option></select>
             <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
-            <button type="button" class="btn borde chico" id="fClear">Eliminar filtros</button>
+            <button type="button" class="lnk-del" id="fClear">Eliminar filtros</button>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado">
             <button type="button" data-e="" class="on">Todos</button><button type="button" data-e="pend">Pendiente de pago</button><button type="button" data-e="paid">Pagado</button><button type="button" data-e="ent">Entregado</button><button type="button" data-e="cx">Cancelado</button>

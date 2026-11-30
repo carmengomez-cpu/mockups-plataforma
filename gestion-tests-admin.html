@@ -52,6 +52,8 @@
   .undo[hidden]{display:none}
   .undo button{font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
   .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
+  .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
+  .lnk-del:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -88,7 +90,7 @@
             <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
             <select class="flt-sel" id="fTest" aria-label="Test"><option value="">Test</option><option>Intestinal</option><option>Vaginal</option></select>
             <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
-            <button type="button" class="btn borde chico" id="fClear">Eliminar filtros</button>
+            <button type="button" class="lnk-del" id="fClear">Eliminar filtros</button>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
         </div>
