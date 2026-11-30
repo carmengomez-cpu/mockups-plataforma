@@ -14,8 +14,8 @@
   .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
   #vList>*{position:relative;z-index:1}
   /* Acciones rápidas */
-  .acciones-st.tres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-  .acciones-st.tres .acc-st{width:auto;padding:7px 16px 7px 10px;gap:10px;border-radius:999px}
+  .acciones-st.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .acciones-st.tres .acc-st{width:100%;padding:8px 16px;gap:12px;border-radius:16px}
   .acciones-st.tres .acc-st .ico{width:28px;height:28px;font-size:13px}
   .acciones-st.tres .acc-st b{font-size:13.5px}
   .acciones-st.tres .acc-st small{font-size:11.5px}
@@ -95,9 +95,9 @@
       </div>
 
       <div class="acciones-st tres">
-        <button type="button" class="acc-st" id="aComprobar"><span class="ico az">↻</span><span><b>Comprobar pagos ahora</b><small id="aComprobarT">Hace 12 min</small></span></button>
-        <button type="button" class="acc-st" id="aTarifa"><span class="ico os">€</span><span><b>Tarifa</b><small>349,00 € por test</small></span></button>
-        <button type="button" class="acc-st" id="aFact"><span class="ico ve">▤</span><span><b>Facturas emitidas</b><small>De los pedidos pagados</small></span></button>
+        <button type="button" class="acc-st" id="aComprobar"><span class="ico az">↻</span><span><b>Comprobar pagos ahora</b><small id="aComprobarT">Última comprobación: hace 12 min</small></span></button>
+        <button type="button" class="acc-st" id="aTarifa"><span class="ico os">€</span><span><b>Tarifa</b><small>349,00 € por test · ver precios por centro</small></span></button>
+        <button type="button" class="acc-st" id="aFact"><span class="ico ve">▤</span><span><b>Facturas emitidas</b><small>Descarga las facturas de los pedidos pagados</small></span></button>
       </div>
 
       <div class="card">
@@ -206,8 +206,8 @@
   $('dSi').addEventListener('click', function () { D = D.filter(function (d) { return d[0] !== delN; }); cerrarDel(); render(); Tema.toast('Pedido ' + delN + ' eliminado'); });
   // Acciones rápidas
   $('aComprobar').addEventListener('click', function () {
-    var b = $('aComprobar'); b.classList.add('girando'); $('aComprobarT').textContent = 'Comprobando…';
-    setTimeout(function () { b.classList.remove('girando'); $('aComprobarT').textContent = 'Ahora mismo'; Tema.toast('Pagos comprobados: sin cambios'); }, 1200);
+    var b = $('aComprobar'); b.classList.add('girando'); $('aComprobarT').textContent = 'Comprobando en Stripe…';
+    setTimeout(function () { b.classList.remove('girando'); $('aComprobarT').textContent = 'Última comprobación: ahora mismo'; Tema.toast('Pagos comprobados: sin cambios'); }, 1200);
   });
   $('aTarifa').addEventListener('click', function () { Tema.toast('La tarifa no está en este mockup.'); });
   $('aFact').addEventListener('click', function () { Tema.toast('Las facturas emitidas no están en este mockup.'); });
