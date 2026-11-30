@@ -15,7 +15,6 @@
   #vList>*{position:relative;z-index:1}
   .filtros{margin-bottom:10px}
   .flt-r .chip{height:40px;padding:0 14px}
-  .flt-r #fClear{padding:0 6px;font-size:14px}
   .flt-r .flt-sel{flex:0 0 148px;width:148px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
   .flt-r .flt-q{flex:1 1 240px;min-width:200px;height:40px;box-sizing:border-box}
   .flt-r .flt-q input{padding:0}
@@ -89,7 +88,7 @@
             <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
             <select class="flt-sel" id="fTest" aria-label="Test"><option value="">Test</option><option>Intestinal</option><option>Vaginal</option></select>
             <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
-            <button type="button" class="lnk" id="fClear" title="Limpiar filtros" aria-label="Limpiar filtros">✕</button>
+            <button type="button" class="btn borde chico" id="fClear">Eliminar filtros</button>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
         </div>

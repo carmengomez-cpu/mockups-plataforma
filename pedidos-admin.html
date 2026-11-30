@@ -35,14 +35,12 @@
   .f-c input[type=date]{min-width:0;width:150px;padding:0 14px}
   .flt-sel:disabled{opacity:.5}
   .flt-r .chip{height:40px;padding:0 14px}
-  .flt-r #fClear{padding:0 6px;font-size:14px}
   .flt-r .flt-sel{flex:0 0 148px;width:148px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
   .flt-r .flt-q{flex:1 1 200px;min-width:180px;height:40px;box-sizing:border-box}
   .flt-r .flt-q input{padding:0}
   .f-sep{width:1px;height:22px;background:var(--linea2);margin:0 6px}
   .flt-est input[type=date]{font:inherit;font-size:13px;border:0;border-radius:999px;padding:5px 10px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);width:122px}
   .flt-est .flt-seg button{padding:5px 12px;font-size:13px}
-  .flt-est #fClear{padding:0 6px;font-size:14px}
   .f-fin{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:8px}
   .f-fin label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tinta);cursor:pointer}
   .f-guion{padding-bottom:10px;color:var(--gris)}
@@ -103,13 +101,13 @@
       <div class="card">
         <div class="flt filtros">
           <div class="flt-r">
-            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca por n.º de pedido o clínica" aria-label="Buscar" autocomplete="off"></label>
+            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca pedido o clínica" aria-label="Buscar" autocomplete="off"></label>
             <select class="flt-sel" id="fOri" aria-label="Origen"><option value="">Origen</option></select>
             <select class="flt-sel" id="fCen" aria-label="Centro"><option value="">Centro</option></select>
             <select class="flt-sel" id="fSed" aria-label="Sede" disabled><option value="">Sede</option></select>
             <select class="flt-sel" id="fPag" aria-label="Forma de pago"><option value="">Pago</option><option>Tarjeta</option><option>Transferencia</option></select>
             <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
-            <button type="button" class="lnk" id="fClear" title="Limpiar filtros" aria-label="Limpiar filtros">✕</button>
+            <button type="button" class="btn borde chico" id="fClear">Eliminar filtros</button>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado">
             <button type="button" data-e="" class="on">Todos</button><button type="button" data-e="pend">Pendiente de pago</button><button type="button" data-e="paid">Pagado</button><button type="button" data-e="ent">Entregado</button><button type="button" data-e="cx">Cancelado</button>
