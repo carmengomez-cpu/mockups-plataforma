@@ -19,7 +19,7 @@
   .flt-r .flt-q{flex:1 1 240px;min-width:200px;height:40px;box-sizing:border-box}
   .flt-r .flt-q input{padding:0}
   .flt-est{row-gap:8px}
-  .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 4px 12px;font-size:13px;color:var(--gris)}
+  .barra{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 4px 12px;font-size:13px;color:var(--gris)}
   .barra .ord{display:flex;align-items:center;gap:8px}
   .barra select{font:inherit;font-size:13px;border:0;border-radius:999px;padding:6px 28px 6px 12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
   .tabla-wrap{overflow-x:auto}
@@ -52,8 +52,9 @@
   .undo[hidden]{display:none}
   .undo button{font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
   .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
-  .flt-pie{margin-top:8px;text-align:right}
-  .flt-pie .lnk-del{padding:4px 2px}
+  .flt{position:relative}
+  .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
+  .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
   .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
   .lnk-del:hover{text-decoration:underline}
 </style>
@@ -81,7 +82,7 @@
         <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
       </div>
       <div class="cabecera">
-        <div><h1>Gestión de tests</h1><p class="meta">Todos los tubos, de la lanzadera y de las clínicas, en cualquier estado.</p></div>
+        <div><h1>Gestión de tests</h1><p class="meta">Todos los tubos, de la lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial.</p></div>
         <div class="acciones"><button type="button" class="btn borde" id="bQR">▦ Etiquetas QR</button><button type="button" class="btn negro" id="bStock">＋ Añadir stock</button></div>
       </div>
 
@@ -98,7 +99,6 @@
         </div>
 
         <div class="barra">
-          <span id="resN"></span>
           <span class="ord">Ordenar por <select id="fOrd"><option value="cambio">Último cambio de estado</option><option value="alta">Fecha de alta</option><option value="cod">Código</option></select><button type="button" class="chip" id="fDir">↓ Más reciente primero</button></span>
         </div>
         <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
@@ -169,7 +169,6 @@
     });
     if (!rows.length) h += '<tr><td colspan="6" class="vacio">Ningún tubo coincide con los filtros.</td></tr>';
     $('list').innerHTML = h + '</tbody>';
-    $('resN').textContent = rows.length + ' de ' + D.length + ' tubos · pulsa una fila para ver su historial';
     chips();
   }
   function cerrarMenu() { var m = document.querySelector('.menu-a'); if (m) m.remove(); openMenu = null; }
