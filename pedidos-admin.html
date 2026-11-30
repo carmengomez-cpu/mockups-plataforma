@@ -22,13 +22,13 @@
   .acc-st.girando .ico{animation:gira .8s linear infinite}
   @keyframes gira{to{transform:rotate(360deg)}}
   /* Filtros sobre el fondo gris, a dos niveles */
-  .filtros{margin-bottom:14px}
-  .f-niv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+  .filtros{margin-bottom:10px}
+  .f-niv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
   .f-niv+.f-niv{margin-top:10px}
   .f-c{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris);min-width:0}
-  .f-c.grande{flex:1 1 280px}
+  .f-c.grande{flex:1 1 180px}
   .f-c .flt-q{flex:none;width:100%}
-  .f-c select,.f-c input[type=date]{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:150px}
+  .f-c select,.f-c input[type=date]{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:0;width:150px}
   .f-c input[type=date]{min-width:0;width:150px;padding:0 14px}
   .f-c select:disabled{opacity:.5}
   .f-fin{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:8px}
@@ -88,28 +88,28 @@
         <button type="button" class="acc-st" id="aFact"><span class="ico ve">▤</span><span><b>Facturas emitidas</b><small>Descarga las facturas de los pedidos pagados</small></span></button>
       </div>
 
-      <div class="filtros">
-        <div class="f-niv">
-          <div class="f-c grande"><span>Buscar</span><label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="N.º de pedido (PED-00231) o clínica" autocomplete="off"></label></div>
-          <div class="f-c"><span>Estado</span><select id="fEst"><option value="">Todos</option><option value="pend">Pendiente de pago</option><option value="paid">Pagado</option><option value="ent">Entregado</option><option value="cx">Cancelado</option></select></div>
-          <div class="f-c"><span>Origen</span><select id="fOri"><option value="">Todos</option></select></div>
-          <div class="f-c"><span>Centro</span><select id="fCen"><option value="">Todos</option></select></div>
-          <div class="f-c"><span>Sede</span><select id="fSed" disabled><option value="">Todas</option></select></div>
-        </div>
-        <div class="f-niv">
-          <div class="f-c"><span>Forma de pago</span><select id="fPag"><option value="">Todas</option><option>Tarjeta</option><option>Transferencia</option></select></div>
-          <div class="f-c"><span>Filtrar fechas por</span><span class="flt-seg" id="fTipo" role="group" aria-label="Filtrar por"><button type="button" data-t="req" class="on">Fecha de solicitud</button><button type="button" data-t="pay">Fecha de pago</button></span></div>
-          <div class="f-c"><span>Desde</span><input type="date" id="fDesde" aria-label="Desde"></div>
-          <span class="f-guion" aria-hidden="true">–</span>
-          <div class="f-c"><span>Hasta</span><input type="date" id="fHasta" aria-label="Hasta"></div>
-          <div class="f-fin">
-            <label><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
-            <button type="button" class="lnk" id="fClear">Limpiar filtros</button>
+      <div class="card">
+        <div class="flt filtros">
+          <div class="f-niv">
+            <div class="f-c grande"><span>Buscar</span><label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="N.º de pedido (PED-00231) o clínica" autocomplete="off"></label></div>
+            <div class="f-c"><span>Estado</span><select id="fEst"><option value="">Todos</option><option value="pend">Pendiente de pago</option><option value="paid">Pagado</option><option value="ent">Entregado</option><option value="cx">Cancelado</option></select></div>
+            <div class="f-c"><span>Origen</span><select id="fOri" style="width:190px"><option value="">Todos</option></select></div>
+            <div class="f-c"><span>Centro</span><select id="fCen" style="width:190px"><option value="">Todos</option></select></div>
+            <div class="f-c"><span>Sede</span><select id="fSed" disabled><option value="">Todas</option></select></div>
+          </div>
+          <div class="f-niv">
+            <div class="f-c"><span>Forma de pago</span><select id="fPag"><option value="">Todas</option><option>Tarjeta</option><option>Transferencia</option></select></div>
+            <div class="f-c"><span>Filtrar fechas por</span><span class="flt-seg" id="fTipo" role="group" aria-label="Filtrar por"><button type="button" data-t="req" class="on">Fecha de solicitud</button><button type="button" data-t="pay">Fecha de pago</button></span></div>
+            <div class="f-c"><span>Desde</span><input type="date" id="fDesde" aria-label="Desde"></div>
+            <span class="f-guion" aria-hidden="true">–</span>
+            <div class="f-c"><span>Hasta</span><input type="date" id="fHasta" aria-label="Hasta"></div>
+            <div class="f-fin">
+              <label><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
+              <button type="button" class="lnk" id="fClear">Limpiar filtros</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="card">
         <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
       </div>
       <p class="res-n" id="resN"></p>
