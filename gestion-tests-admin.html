@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Gestión de tests (administración)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .adm-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:10px;position:relative;z-index:1;font-size:13px;color:var(--gris)}
+  .adm-top .yo{display:flex;align-items:center;gap:10px;text-align:right;line-height:1.25}
+  .adm-top .yo b{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:13.5px}
+  .adm-top .av{width:34px;height:34px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12.5px var(--display)}
+  .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
+  #vList>*{position:relative;z-index:1}
+  .filtros{margin-bottom:10px}
+  .flt-r .chip{height:40px;padding:0 14px}
+  .flt-r #fClear{padding:0 6px;font-size:14px}
+  .flt-r .flt-sel{flex:0 0 148px;width:148px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
+  .flt-r .flt-q{flex:1 1 240px;min-width:200px;height:40px;box-sizing:border-box}
+  .flt-r .flt-q input{padding:0}
+  .flt-est{row-gap:8px}
+  .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 4px 12px;font-size:13px;color:var(--gris)}
+  .barra .ord{display:flex;align-items:center;gap:8px}
+  .barra select{font:inherit;font-size:13px;border:0;border-radius:999px;padding:6px 28px 6px 12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
+  .tabla-wrap{overflow-x:auto}
+  .tabla-min{min-width:900px}
+  .tabla-min td{vertical-align:middle}
+  .tabla-min tr.click{cursor:pointer}
+  .pr{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
+  .tg{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--papel2);white-space:nowrap}
+  .est-c b{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:500;font-size:14px}
+  .est-c b i{width:9px;height:9px;border-radius:50%;background:var(--cobalto);flex:none}
+  .est-c b i.v{background:var(--verde)}.est-c b i.a{background:#E0A93B}.est-c b i.g{background:var(--gris2)}.est-c b i.r{background:var(--rojo)}
+  .est-c small{display:block;font-size:12px;color:var(--gris);margin:2px 0 0 17px}
+  /* Columna de acciones: un botón claro + menú */
+  .acc-c{text-align:right;white-space:nowrap;position:relative;width:1%}
+  .acc-c .go{display:inline-flex;align-items:center;gap:6px;font:500 13px var(--display);padding:7px 14px;border-radius:999px;background:var(--cobalto);color:#fff}
+  .acc-c .go:hover{background:var(--hover)}
+  .acc-c .go.off{background:none;color:var(--gris2);box-shadow:inset 0 0 0 1px var(--linea2);cursor:default}
+  .acc-c .mas{width:34px;height:34px;border-radius:50%;margin-left:6px;box-shadow:inset 0 0 0 1px var(--linea2);background:var(--blanco);font-size:16px;line-height:1}
+  .acc-c .mas:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
+  .menu-a{position:absolute;right:12px;top:calc(100% - 8px);z-index:30;width:270px;text-align:left;white-space:normal;background:var(--blanco);border-radius:16px;box-shadow:0 12px 34px rgba(22,22,22,.16),0 0 0 1px var(--linea);padding:6px}
+  .menu-a button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px}
+  .menu-a button:hover:not([disabled]){background:var(--papel)}
+  .menu-a button[disabled]{color:var(--gris2);cursor:not-allowed}
+  .menu-a hr{border:0;border-top:1px solid var(--linea);margin:4px 6px}
+  .menu-a .nota{font-size:12px;color:var(--gris);padding:2px 12px 8px;line-height:1.45}
+  .hist{list-style:none;margin:0;padding:0}
+  .hist li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:14px}
+  .hist li small{margin-left:auto;color:var(--gris);white-space:nowrap}
+  .undo{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:18px;background:var(--tinta);color:#fff;padding:12px 14px 12px 20px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px rgba(22,22,22,.28)}
+  .undo[hidden]{display:none}
+  .undo button{font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
+  .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+    <div class="adm-org">biotasmart · operaciones</div>
+    <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
+    <a class="nav-it" href="#">Inicio</a>
+    <a class="nav-it" href="#">Usuarios</a>
+    <a class="nav-it" href="#">Profesionales</a>
+    <a class="nav-it" href="pedidos-admin.html">Pedidos</a>
+    <a class="nav-it on" href="#">Gestión de tests</a>
+    <a class="nav-it" href="#">Métricas</a>
+    <a class="nav-it" href="#">Formularios sin tubo</a>
+    <a class="nav-it" href="#">Automatizaciones</a>
+  </aside>
+  <main class="main">
+    <section id="vList">
+      <span class="cel cel-doble" aria-hidden="true"></span>
+      <div class="adm-top">
+        <span>Español</span>
+        <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
+      </div>
+      <div class="cabecera">
+        <div><h1>Gestión de tests</h1><p class="meta">Todos los tubos, de la lanzadera y de las clínicas, en cualquier estado.</p></div>
+        <div class="acciones"><button type="button" class="btn borde" id="bQR">▦ Etiquetas QR</button><button type="button" class="btn negro" id="bStock">＋ Añadir stock</button></div>
+      </div>
+
+      <div class="card">
+        <div class="flt filtros">
+          <div class="flt-r">
+            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Código, usuario, clínica, sede o pedido online…" aria-label="Buscar" autocomplete="off"></label>
+            <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
+            <select class="flt-sel" id="fTest" aria-label="Test"><option value="">Test</option><option>Intestinal</option><option>Vaginal</option></select>
+            <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
+            <button type="button" class="lnk" id="fClear" title="Limpiar filtros" aria-label="Limpiar filtros">✕</button>
+          </div>
+          <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
+        </div>
+
+        <div class="barra">
+          <span id="resN"></span>
+          <span class="ord">Ordenar por <select id="fOrd"><option value="cambio">Último cambio de estado</option><option value="alta">Fecha de alta</option><option value="cod">Código</option></select><button type="button" class="chip" id="fDir">↓ Más reciente primero</button></span>
+        </div>
+        <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="velo" id="velo" hidden></div>
+<div class="undo" id="undo" hidden role="status"></div>
+<div class="modal sm" id="mQ" hidden role="alertdialog" aria-modal="true" aria-labelledby="qT">
+  <div class="m-cab"><span class="ico os">!</span><div><h2 id="qT">¿Quitar el usuario de este tubo?</h2><p id="qP"></p></div></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="qNo">No</button><button type="button" class="btn negro" id="qSi">Sí, quitar usuario</button></div></div>
+</div>
+<div class="modal sm" id="mHist" hidden role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="m-cab"><span class="ico os">↺</span><div><h2 id="hT">Historial de estados</h2><p id="hP"></p></div><button type="button" class="cerrar" id="hX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo"><ul class="hist" id="hL"></ul></div>
+</div>
+
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  // Ciclo de vida de un tubo (el último paso no avanza; «Código inválido» queda aparte)
+  var ST = ['Stock (lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Enviado', 'Cuestionario recibido', 'Recogida solicitada', 'De camino al laboratorio', 'Recibida en el laboratorio', 'Analizando', 'Informe listo', 'Código inválido'];
+  var DOT = { 'Informe listo': 'v', 'Código inválido': 'r', 'Stock (lanzadera)': 'g', 'Stock (clínicas)': 'g', 'Recogida solicitada': 'a' };
+  // [código, prueba, alta, test, usuario, clínica, sede, estado, fecha cambio, quién]
+  var D = [
+    ['999926112501', 1, '2026-11-25', 'Intestinal · Nutrición', 'Guía Pro 1020 Estado tubo', 'ZZ Prueba · Híbrida (2 sedes)', 'Sede Barcelona', 'Enviado', '2026-11-30', 'Carmen Gómez'],
+    ['273156000533', 0, '2026-11-30', 'Intestinal · Nutrición', 'María Gómez', 'BS Clinic', 'BS Clinic', 'Tubo asignado', '2026-11-30', 'Olga'],
+    ['273156001135', 0, '2026-10-19', 'Intestinal · Nutrición', '', 'Saúl Sánchez', 'Saúl Sánchez', 'Stock (clínicas)', '2026-11-30', 'Olga'],
+    ['268929002163', 0, '2026-11-22', 'Vaginal', 'Mireia Francisco', 'Angel Lopez', 'Angel', 'Recogida solicitada', '2026-11-30', 'Sistema'],
+    ['268929002170', 0, '2026-11-20', 'Vaginal', 'Lucía Martín', 'Clínica Aurora', 'Clínica Aurora', 'Cuestionario recibido', '2026-11-29', 'Sistema'],
+    ['273156000991', 0, '2026-11-12', 'Intestinal · Nutrición', 'Pablo Ortega', 'Centro Mediterráneo', 'Centro Mediterráneo', 'De camino al laboratorio', '2026-11-28', 'Sistema'],
+    ['273156000874', 0, '2026-11-08', 'Intestinal · Nutrición', 'Irene Vidal', 'Clínica Aurora', 'Clínica Aurora', 'Recibida en el laboratorio', '2026-11-27', 'Laboratorio'],
+    ['273156000650', 0, '2026-11-05', 'Intestinal · Nutrición', 'Marta Roca', 'BS Clinic', 'BS Clinic', 'Analizando', '2026-11-26', 'Laboratorio'],
+    ['268929001988', 0, '2026-10-28', 'Vaginal', 'Ana Beltrán', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Informe listo', '2026-11-24', 'Laboratorio'],
+    ['100000000012', 0, '2026-11-01', 'Intestinal · Nutrición', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
+    ['273156000111', 0, '2026-10-02', 'Intestinal · Nutrición', 'Raúl Gil', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
+  ];
+  var EST = '', dir = -1, openMenu = null;
+  var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+  var CLI = []; D.forEach(function (d) { if (CLI.indexOf(d[5]) < 0) CLI.push(d[5]); });
+  CLI.forEach(function (c) { $('fCli').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
+  function next(e) { var i = ST.indexOf(e); return i < 0 || i >= ST.indexOf('Informe listo') ? null : ST[i + 1]; }
+
+  function chips() {
+    var h = '<button type="button" data-e="" class="' + (EST === '' ? 'on' : '') + '">Todos (' + D.length + ')</button>';
+    ST.forEach(function (s) { var n = D.filter(function (d) { return d[7] === s; }).length; if (n) h += '<button type="button" data-e="' + s + '" class="' + (EST === s ? 'on' : '') + '">' + s + ' (' + n + ')</button>'; });
+    $('fEstado').innerHTML = h;
+  }
+  function render() {
+    var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = $('fTest').value, oc = $('fPrueba').classList.contains('on'), ord = $('fOrd').value;
+    var rows = D.filter(function (d) {
+      if (q && (d[0] + ' ' + d[4] + ' ' + d[5] + ' ' + d[6]).toLowerCase().indexOf(q) < 0) return false;
+      if (c && d[5] !== c) return false; if (t && d[3].indexOf(t) !== 0) return false; if (oc && d[1]) return false; if (EST && d[7] !== EST) return false; return true;
+    });
+    var k = ord === 'alta' ? 2 : ord === 'cod' ? 0 : 8;
+    rows.sort(function (a, b) { return (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0) * dir; });
+    var h = '<thead><tr><th>Código</th><th>Test</th><th>Usuario</th><th>Clínica · sede</th><th>Estado</th><th class="r">Acciones</th></tr></thead><tbody>';
+    rows.forEach(function (d) {
+      var n = next(d[7]);
+      h += '<tr class="click" data-h="' + d[0] + '"><td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>' +
+        '<td><span class="tg">' + d[3] + '</span></td><td>' + (d[4] || '<span style="color:var(--gris2)">—</span>') + '</td>' +
+        '<td>' + d[5] + (d[6] && d[6] !== d[5] ? '<span class="sub">' + d[6] + '</span>' : '') + '</td>' +
+        '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b><small>' + fmt(d[8]) + ' · por ' + d[9] + '</small></td>' +
+        '<td class="acc-c">' + (n ? '<button type="button" class="go" data-a="' + d[0] + '" title="Pasar a «' + n + '»">Avanzar →</button>' : '<span class="go off">' + (d[7] === 'Informe listo' ? 'Completado' : 'Sin acciones') + '</span>') +
+        '<button type="button" class="mas" data-m="' + d[0] + '" aria-label="Más acciones" aria-haspopup="menu">⋯</button></td></tr>';
+    });
+    if (!rows.length) h += '<tr><td colspan="6" class="vacio">Ningún tubo coincide con los filtros.</td></tr>';
+    $('list').innerHTML = h + '</tbody>';
+    $('resN').textContent = rows.length + ' de ' + D.length + ' tubos · pulsa una fila para ver su historial';
+    chips();
+  }
+  function cerrarMenu() { var m = document.querySelector('.menu-a'); if (m) m.remove(); openMenu = null; }
+  $('list').addEventListener('click', function (e) {
+    var t = e.target.closest('button'), tr = e.target.closest('tr[data-h]');
+    if (t && t.dataset.a) { e.stopPropagation(); cerrarMenu(); avanzar(t.dataset.a); return; }
+    if (t && t.dataset.m) {
+      e.stopPropagation(); var abierto = openMenu === t.dataset.m; cerrarMenu(); if (abierto) return;
+      var d2 = D.filter(function (x) { return x[0] === t.dataset.m; })[0], puede = !d2[4] ? false : ST.indexOf(d2[7]) <= 2;
+      var m = document.createElement('div'); m.className = 'menu-a'; m.setAttribute('role', 'menu');
+      m.innerHTML = '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
+        '<button type="button" data-x="quitar"' + (puede ? '' : ' disabled') + '>✕ Quitar usuario del tubo</button>' +
+        (!d2[4] ? '<p class="nota">Este tubo no tiene usuario.</p>' : puede ? '' : '<p class="nota">El usuario ya no se puede quitar: el tubo pasó del estado «Tubo asignado».</p>');
+      t.closest('td').appendChild(m); openMenu = t.dataset.m; m.dataset.c = t.dataset.m; return;
+    }
+    var x = e.target.closest('[data-x]');
+    if (x) { var c = x.closest('.menu-a').dataset.c; cerrarMenu(); if (x.dataset.x === 'hist') hist(c); else if (x.dataset.x === 'etq') Tema.toast('Etiqueta del tubo ' + c + ' enviada a imprimir'); else { quitarU = c; var d3 = D.filter(function (y) { return y[0] === c; })[0]; $('qP').innerHTML = 'El tubo <b>' + c + '</b> vuelve a «Stock (clínicas)» y <b>' + d3[4] + '</b> deja de tenerlo asignado.'; $('velo').hidden = false; $('mQ').hidden = false; } return; }
+    if (tr && !e.target.closest('.acc-c')) hist(tr.dataset.h);
+  });
+  // Un clic avanza el estado; para evitar errores se dice a dónde ha pasado y se puede deshacer unos segundos
+  var undoT;
+  function avanzar(cod) {
+    var d = D.filter(function (x) { return x[0] === cod; })[0], antes = d.slice(), n = next(d[7]);
+    d[7] = n; d[8] = '2026-11-30'; d[9] = 'Carmen Gómez'; render();
+    var tt = $('undo'); tt.innerHTML = '<span>Tubo <b>' + cod + '</b> → <b>' + n + '</b></span><button type="button" id="undoB">Deshacer</button>'; tt.hidden = false;
+    $('undoB').addEventListener('click', function () { for (var i = 0; i < antes.length; i++) d[i] = antes[i]; tt.hidden = true; render(); Tema.toast('Cambio deshecho'); });
+    clearTimeout(undoT); undoT = setTimeout(function () { tt.hidden = true; }, 8000);
+  }
+  function hist(c) {
+    var d = D.filter(function (x) { return x[0] === c; })[0], i = ST.indexOf(d[7]), h = '';
+    var fin = i === 10 ? ['Stock (clínicas)', 'Tubo asignado', 'Código inválido'] : ST.slice(0, i + 1);
+    fin.forEach(function (s, k) { var dia = new Date(d[8] + 'T12:00:00'); dia.setDate(dia.getDate() - (fin.length - 1 - k) * 2); h += '<li><b style="font-weight:500">' + s + '</b><small>' + fmt(dia.toISOString().slice(0, 10)) + '</small></li>'; });
+    $('hT').textContent = 'Historial del tubo ' + c; $('hP').textContent = d[4] ? 'Usuario: ' + d[4] : 'Sin usuario asignado'; $('hL').innerHTML = h; $('velo').hidden = false; $('mHist').hidden = false;
+  }
+  var quitarU = null;
+  function cerrar() { $('velo').hidden = true; $('mQ').hidden = true; $('mHist').hidden = true; }
+  $('qNo').addEventListener('click', cerrar);
+  $('qSi').addEventListener('click', function () { var d = D.filter(function (y) { return y[0] === quitarU; })[0]; d[4] = ''; d[7] = 'Stock (clínicas)'; cerrar(); render(); Tema.toast('Usuario quitado del tubo ' + quitarU); });
+  $('velo').addEventListener('click', cerrar); $('hX').addEventListener('click', cerrar);
+  document.addEventListener('click', cerrarMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrarMenu(); cerrar(); } });
+  $('fEstado').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; EST = b.dataset.e; render(); });
+  $('fQ').addEventListener('input', render); ['fCli', 'fTest', 'fOrd'].forEach(function (i) { $(i).addEventListener('change', render); });
+  $('fPrueba').addEventListener('click', function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); this.setAttribute('aria-pressed', on); render(); });
+  $('fDir').addEventListener('click', function () { dir = -dir; this.textContent = dir < 0 ? '↓ Más reciente primero' : '↑ Más antiguo primero'; render(); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fCli', 'fTest'].forEach(function (i) { $(i).value = ''; }); EST = ''; $('fPrueba').classList.remove('on'); render(); });
+  $('bQR').addEventListener('click', function () { Tema.toast('Las etiquetas QR no están en este mockup.'); });
+  $('bStock').addEventListener('click', function () { Tema.toast('Añadir stock no está en este mockup.'); });
+  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  document.querySelectorAll('#side .nav-it:not(.on)').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
+  render();
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ Abre cualquier mockup desde la tabla. Todos comparten `tema.css`, `tema.js` y la
 | Stock | [stock-tests.html](stock-tests.html) | — | 27/11/2026 |
 | Pedidos, factura y cancelar solicitud (F16) | [pagos.html](pagos.html) | [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) | 26/11/2026 |
 | Pedidos (vista de administración): filtros a dos niveles y acciones rápidas | [pedidos-admin.html](pedidos-admin.html) | — | 30/11/2026 |
+| Gestión de tests (vista de administración): avanzar el estado de un clic con deshacer | [gestion-tests-admin.html](gestion-tests-admin.html) | — | 30/11/2026 |
 | Pedir más tests y revisar la solicitud (F17 / F18) | [pedir-tests.html](pedir-tests.html) | [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) | 27/11/2026 |
 | Vincular test, con pedir tests si no hay stock | [activar-test.html](activar-test.html) | [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) | 27/11/2026 |
 | Editar cuenta: datos personales y direcciones de entrega (desde el desplegable del centro) | [cuenta.html](cuenta.html) | — | 27/11/2026 |
