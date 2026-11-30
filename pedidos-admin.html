@@ -156,6 +156,7 @@
 </div>
 
 <script src="tema.js"></script>
+<script src="cols.js"></script>
 <script>
   var $ = function (id) { return document.getElementById(id); };
   var LBL = { pend: 'Pendiente de pago', paid: 'Pagado', ent: 'Entregado', cx: 'Cancelado' }, CLS = { pend: 'ambar', paid: 'azul', ent: 'verde', cx: 'gris' };
@@ -170,6 +171,15 @@
     ['PED-00020', 'Clínica Aurora', 0, '', 'paid', 'Autoservicio', 1047, '2026-11-22', '2026-11-23', 'En camino', 'Transferencia'],
     ['PED-00019', 'Centro Mediterráneo', 0, '', 'ent', 'Creada por el equipo', 698, '2026-11-19', '2026-11-20', 'Entregado', 'Tarjeta']
   ];
+  Cols.init({ data: function () { return D; }, onChange: function () { render(); }, extra: '<th></th>', cols: [
+    { id: 'num', label: 'N.º de pedido', val: function (r) { return r[0]; } },
+    { id: 'cen', label: 'Centro', val: function (r) { return r[1]; }, filter: true },
+    { id: 'est', label: 'Estado', val: function (r) { return LBL[r[4]]; }, filter: true },
+    { id: 'ori', label: 'Origen', val: function (r) { return r[5]; }, filter: true },
+    { id: 'tot', label: 'Total', val: function (r) { return r[6]; }, type: 'num', right: true },
+    { id: 'fec', label: 'Fecha', val: function (r) { return fechaTxt(r); }, sort: function (r) { return r[4] === 'pend' || r[4] === 'cx' || !r[8] ? r[7] : r[8]; }, type: 'date' },
+    { id: 'env', label: 'Envío', val: function (r) { return r[9]; }, filter: true }
+  ] });
   var CEN = []; D.forEach(function (d) { if (CEN.indexOf(d[1]) < 0) CEN.push(d[1]); });
   var ORI = []; D.forEach(function (d) { if (ORI.indexOf(d[5]) < 0) ORI.push(d[5]); });
   CEN.forEach(function (c) { $('fCen').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
@@ -191,7 +201,8 @@
       if ((ds || hs) && !f) return false; if (ds && f < ds) return false; if (hs && f > hs) return false;
       return true;
     });
-    var h = '<thead><tr><th>N.º de pedido</th><th>Centro</th><th>Estado</th><th>Origen</th><th class="r">Total</th><th>Fecha</th><th>Envío</th><th></th></tr></thead><tbody>';
+    rows = Cols.apply(rows);
+    var h = Cols.head() + '<tbody>';
     rows.forEach(function (d) {
       h += '<tr><td class="cod">' + d[0] + '<span class="cpy" title="Copiar" data-c="' + d[0] + '">⧉</span></td>' +
         '<td><b style="font-weight:500">' + d[1] + '</b>' + (d[2] ? '<span class="pr">Prueba</span>' : '') + (d[3] ? '<span class="sub">' + d[3] + '</span>' : '') + '</td>' +
@@ -214,7 +225,7 @@
   document.querySelectorAll('#fTipo button').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.t; document.querySelectorAll('#fTipo button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
   $('fClear').addEventListener('click', function () {
     ['fQ', 'fOri', 'fCen', 'fPag', 'fDesde', 'fHasta'].forEach(function (i) { $(i).value = ''; });
-    EST = ''; document.querySelectorAll('#fEstado [data-e]').forEach(function (x) { x.classList.toggle('on', x.dataset.e === ''); });
+    EST = ''; Cols.clearAll(); document.querySelectorAll('#fEstado [data-e]').forEach(function (x) { x.classList.toggle('on', x.dataset.e === ''); });
     $('fPrueba').classList.remove('on'); $('fSed').disabled = true; $('fSed').innerHTML = '<option value="">Sede</option>'; render();
   });
   // Tabla: ver, copiar, eliminar
