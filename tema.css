@@ -283,3 +283,24 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cobalto)}
 .acc-fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .acc-fila .pie-a{margin-left:auto;font-size:13.5px;color:var(--gris)}
 .acc-fila .pie-a b{color:var(--ambar-tinta);font-weight:500}
+
+/* ===== Móvil: el menú lateral es un botón que se abre ===== */
+.side .menu-btn{display:none}
+@media (max-width:900px){
+  .side{flex-flow:row wrap;gap:0}
+  .side .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;margin-left:auto;width:42px;height:42px;padding:0 11px;border-radius:12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)}
+  .side .menu-btn i{display:block;height:2px;border-radius:2px;background:var(--tinta);transition:transform .15s,opacity .15s}
+  .side.abierto .menu-btn i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .side.abierto .menu-btn i:nth-child(2){opacity:0}
+  .side.abierto .menu-btn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .side .adm-org{display:none}
+  .side .nav-it{display:none}
+  .side.abierto .nav-it:not(.aparte){display:block;width:100%;padding:11px 12px;font-size:15px}
+  .side.abierto{padding-bottom:18px}
+  .side.abierto .logo{margin-bottom:14px}
+  .side.abierto .centro-wrap,.side.abierto .area-sel{display:flex;width:100%;margin:6px 0 10px}
+  .side.abierto .centro-wrap{display:block}
+  .side.abierto .sep{display:block;width:100%}
+  .side.abierto .nav-it.aparte{display:block;width:100%;padding:10px 12px}
+  .side.abierto .area-sel{order:-1}
+}

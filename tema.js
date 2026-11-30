@@ -19,6 +19,12 @@
     if (vo) vo.hidden = modo === 'presencial';    // solo presencial: no vende online
   }
 
+  // Móvil: el botón abre y cierra el menú lateral
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.side .menu-btn'); if (!b) return;
+    var s = b.closest('.side'); s.classList.toggle('abierto'); b.setAttribute('aria-expanded', s.classList.contains('abierto'));
+  });
+
   function toast(msg) {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
     toastEl.textContent = msg; toastEl.hidden = false;
@@ -29,6 +35,7 @@
     var el = document.getElementById('side'); if (!el) return;
     var badges = o.badges || {};
     var html = '<img class="logo" src="' + base + 'assets/logo.svg" alt="Biotasmart">' +
+      '<button type="button" class="menu-btn" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>' +
       '<div class="centro-wrap"><button class="centro-sel" type="button" aria-haspopup="menu" aria-expanded="false"><b>Centro Demo · Valencia</b><small>Grupo Demo · cambiar de centro</small></button>' +
       '<div class="centro-menu" role="menu" hidden><button type="button" role="menuitem" data-m="cuenta">Editar cuenta</button><button type="button" role="menuitem" data-m="ajustes">Ajustes</button></div></div>' +
       '<div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="' + (area === 'todo' ? 'on' : '') + '">Todo</button>' +
