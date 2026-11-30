@@ -9,6 +9,7 @@ const ROWS = [
   ['Ficha del usuario (con test y sin test, con aviso de recogida al cambiar de sede · F19)', 'ficha-con-test.html', T('BTV-42')],
   ['Stock', 'stock-tests.html', ''],
   ['Pedidos, factura y cancelar solicitud (F16)', 'pagos.html', T('BTV-39')],
+  ['Pedidos (vista de administración): filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
   ['Pedir más tests y revisar la solicitud (F17 / F18)', 'pedir-tests.html', T('BTV-40') + ' · ' + T('BTV-41')],
   ['Vincular test, con pedir tests si no hay stock', 'activar-test.html', T('BTV-40')],
   ['Editar cuenta: datos personales y direcciones de entrega (desde el desplegable del centro)', 'cuenta.html', ''],

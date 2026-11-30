@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Pedidos (administración)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .adm-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:10px;position:relative;z-index:1;font-size:13px;color:var(--gris)}
+  .adm-top .yo{display:flex;align-items:center;gap:10px;text-align:right;line-height:1.25}
+  .adm-top .yo b{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:13.5px}
+  .adm-top .av{width:34px;height:34px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12.5px var(--display)}
+  .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
+  #vList>*{position:relative;z-index:1}
+  /* Acciones rápidas */
+  .acciones-st.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+  .acciones-st .acc-st{padding:12px 16px;gap:12px;border-radius:16px;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font:inherit}
+  .acciones-st .acc-st .ico{width:34px;height:34px;font-size:15px}
+  .acciones-st .acc-st b{font-size:14.5px}
+  .acciones-st .acc-st small{font-size:12px;display:block}
+  .acc-st.girando .ico{animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  /* Filtros sobre el fondo gris, a dos niveles */
+  .filtros{margin-bottom:14px}
+  .f-niv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+  .f-niv+.f-niv{margin-top:10px}
+  .f-c{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris);min-width:0}
+  .f-c.grande{flex:1 1 280px}
+  .f-c .flt-q{flex:none;width:100%}
+  .f-c select,.f-c input[type=date]{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:150px}
+  .f-c input[type=date]{min-width:0;width:150px;padding:0 14px}
+  .f-c select:disabled{opacity:.5}
+  .f-fin{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:8px}
+  .f-fin label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tinta);cursor:pointer}
+  .f-guion{padding-bottom:10px;color:var(--gris)}
+  /* Tabla */
+  .tabla-wrap{overflow-x:auto}
+  .tabla-min td .pr{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
+  .cpy{color:var(--gris2);font-size:13px;margin-left:6px;cursor:pointer}
+  .cpy:hover{color:var(--cobalto)}
+  .acc-c{text-align:right;white-space:nowrap}
+  .acc-c .lnk{margin-left:14px}
+  .acc-c .lnk.peli{color:var(--rojo);font-size:13px}
+  .tabla-min td.cod,.tabla-min td.r,.tabla-min td.gr.nw{white-space:nowrap}
+  .tabla-min td.gr{min-width:96px}
+  .f-c select,.f-c input[type=date],.f-c .flt-q,.f-c .flt-seg{height:40px;box-sizing:border-box}
+  .f-c .flt-seg{align-items:center}
+  .f-c .flt-q input{padding:0}
+  .f-c select{padding-right:34px}
+  .f-fin{padding-bottom:10px}
+  .res-n{font-size:12.5px;color:var(--gris);margin:12px 6px 4px}
+  .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
+  @media (max-width:900px){.acciones-st.tres{grid-template-columns:minmax(0,1fr)}.f-fin{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+    <div class="adm-org">biotasmart · operaciones</div>
+    <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
+    <a class="nav-it" href="#">Inicio</a>
+    <a class="nav-it" href="#">Usuarios</a>
+    <a class="nav-it" href="#">Profesionales</a>
+    <a class="nav-it on" href="#">Pedidos</a>
+    <a class="nav-it" href="#">Gestión de tests</a>
+    <a class="nav-it" href="#">Métricas</a>
+    <a class="nav-it" href="#">Formularios sin tubo</a>
+    <a class="nav-it" href="#">Automatizaciones</a>
+  </aside>
+  <main class="main">
+    <section id="vList">
+      <span class="cel cel-doble" aria-hidden="true"></span>
+      <div class="adm-top">
+        <span>Español</span>
+        <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
+      </div>
+
+      <div class="cabecera">
+        <div><h1>Pedidos</h1><p class="meta">Solicitudes de pago de los centros.</p></div>
+        <div class="acciones"><button type="button" class="btn negro" id="bNueva">＋ Nueva solicitud</button></div>
+      </div>
+
+      <div class="acciones-st tres">
+        <button type="button" class="acc-st" id="aComprobar"><span class="ico az">↻</span><span><b>Comprobar pagos ahora</b><small id="aComprobarT">Última comprobación: hace 12 min</small></span></button>
+        <button type="button" class="acc-st" id="aTarifa"><span class="ico os">€</span><span><b>Tarifa</b><small>349,00 € por test · ver precios por centro</small></span></button>
+        <button type="button" class="acc-st" id="aFact"><span class="ico ve">▤</span><span><b>Facturas emitidas</b><small>Descarga las facturas de los pedidos pagados</small></span></button>
+      </div>
+
+      <div class="filtros">
+        <div class="f-niv">
+          <div class="f-c grande"><span>Buscar</span><label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="N.º de pedido (PED-00231) o clínica" autocomplete="off"></label></div>
+          <div class="f-c"><span>Estado</span><select id="fEst"><option value="">Todos</option><option value="pend">Pendiente de pago</option><option value="paid">Pagado</option><option value="ent">Entregado</option><option value="cx">Cancelado</option></select></div>
+          <div class="f-c"><span>Origen</span><select id="fOri"><option value="">Todos</option></select></div>
+          <div class="f-c"><span>Centro</span><select id="fCen"><option value="">Todos</option></select></div>
+          <div class="f-c"><span>Sede</span><select id="fSed" disabled><option value="">Todas</option></select></div>
+        </div>
+        <div class="f-niv">
+          <div class="f-c"><span>Forma de pago</span><select id="fPag"><option value="">Todas</option><option>Tarjeta</option><option>Transferencia</option></select></div>
+          <div class="f-c"><span>Filtrar fechas por</span><span class="flt-seg" id="fTipo" role="group" aria-label="Filtrar por"><button type="button" data-t="req" class="on">Fecha de solicitud</button><button type="button" data-t="pay">Fecha de pago</button></span></div>
+          <div class="f-c"><span>Desde</span><input type="date" id="fDesde" aria-label="Desde"></div>
+          <span class="f-guion" aria-hidden="true">–</span>
+          <div class="f-c"><span>Hasta</span><input type="date" id="fHasta" aria-label="Hasta"></div>
+          <div class="f-fin">
+            <label><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
+            <button type="button" class="lnk" id="fClear">Limpiar filtros</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
+      </div>
+      <p class="res-n" id="resN"></p>
+    </section>
+  </main>
+</div>
+
+<div class="velo" id="velo" hidden></div>
+<div class="modal sm" id="mDel" hidden role="alertdialog" aria-modal="true" aria-labelledby="dT">
+  <div class="m-cab"><span class="ico os">!</span><div><h2 id="dT">¿Eliminar este pedido?</h2><p id="dP"></p></div></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="dNo">No</button><button type="button" class="btn negro" id="dSi">Sí, eliminar</button></div></div>
+</div>
+
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var LBL = { pend: 'Pendiente de pago', paid: 'Pagado', ent: 'Entregado', cx: 'Cancelado' }, CLS = { pend: 'ambar', paid: 'azul', ent: 'verde', cx: 'gris' };
+  var eur = function (n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1] + ' €'; };
+  // [n.º, centro, prueba, sede, estado, origen, total, solicitud, pago, envío, forma de pago]
+  var D = [
+    ['PED-00025', 'Saúl Sánchez', 0, '', 'pend', 'Enlace de pago a usuario', 349, '2026-11-30', '', '—', 'Tarjeta'],
+    ['PED-00024', '99 Exit', 1, '', 'ent', 'Enlace de pago a usuario', 349, '2026-11-24', '2026-11-26', 'Entregado', 'Tarjeta'],
+    ['PED-00023', 'ZZ Prueba · Híbrida (2 sedes)', 1, 'Sede Barcelona', 'ent', 'Autoservicio', 698, '2026-11-25', '2026-11-25', 'Entregado', 'Tarjeta'],
+    ['PED-00022', 'ZZ Prueba · Destino traspaso', 1, '', 'pend', 'Autoservicio', 349, '2026-11-25', '', '—', 'Transferencia'],
+    ['PED-00021', 'ZZ Prueba · Presencial', 1, '', 'cx', 'Creada por el equipo', 1, '2026-11-25', '', '—', 'Tarjeta'],
+    ['PED-00020', 'Clínica Aurora', 0, '', 'paid', 'Autoservicio', 1047, '2026-11-22', '2026-11-23', 'En camino', 'Transferencia'],
+    ['PED-00019', 'Centro Mediterráneo', 0, '', 'ent', 'Creada por el equipo', 698, '2026-11-19', '2026-11-20', 'Entregado', 'Tarjeta']
+  ];
+  var CEN = []; D.forEach(function (d) { if (CEN.indexOf(d[1]) < 0) CEN.push(d[1]); });
+  var ORI = []; D.forEach(function (d) { if (ORI.indexOf(d[5]) < 0) ORI.push(d[5]); });
+  CEN.forEach(function (c) { $('fCen').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
+  ORI.forEach(function (o) { $('fOri').insertAdjacentHTML('beforeend', '<option>' + o + '</option>'); });
+  var tipo = 'req';
+  var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+
+  function fechaTxt(d) { return d[4] === 'pend' || d[4] === 'cx' || !d[8] ? 'Solicitado el ' + fmt(d[7]) : 'Pagado el ' + fmt(d[8]); }
+  function render() {
+    var q = $('fQ').value.trim().toLowerCase(), e = $('fEst').value, o = $('fOri').value, c = $('fCen').value, s = $('fSed').value, p = $('fPag').value,
+        ds = $('fDesde').value, hs = $('fHasta').value, ocultar = $('fPrueba').checked;
+    var rows = D.filter(function (d) {
+      if (q && (d[0] + ' ' + d[1]).toLowerCase().indexOf(q) < 0) return false;
+      if (e && d[4] !== e) return false; if (o && d[5] !== o) return false; if (c && d[1] !== c) return false;
+      if (s && d[3] !== s) return false; if (p && d[10] !== p) return false; if (ocultar && d[2]) return false;
+      var f = tipo === 'req' ? d[7] : d[8];
+      if ((ds || hs) && !f) return false; if (ds && f < ds) return false; if (hs && f > hs) return false;
+      return true;
+    });
+    var h = '<thead><tr><th>N.º de pedido</th><th>Centro</th><th>Estado</th><th>Origen</th><th class="r">Total</th><th>Fecha</th><th>Envío</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (d) {
+      h += '<tr><td class="cod">' + d[0] + '<span class="cpy" title="Copiar" data-c="' + d[0] + '">⧉</span></td>' +
+        '<td><b style="font-weight:500">' + d[1] + '</b>' + (d[2] ? '<span class="pr">Prueba</span>' : '') + (d[3] ? '<span class="sub">' + d[3] + '</span>' : '') + '</td>' +
+        '<td><span class="est ' + CLS[d[4]] + '">' + LBL[d[4]] + '</span></td>' +
+        '<td>' + d[5] + '</td><td class="r">' + eur(d[6]) + '</td><td class="gr">' + fechaTxt(d) + '</td><td class="gr nw">' + d[9] + '</td>' +
+        '<td class="acc-c"><button type="button" class="lnk" data-v="' + d[0] + '">Ver</button>' + (d[4] === 'cx' ? '<button type="button" class="lnk peli" data-x="' + d[0] + '">Eliminar</button>' : '') + '</td></tr>';
+    });
+    if (!rows.length) h += '<tr><td colspan="8" class="vacio">Ningún pedido coincide con los filtros.</td></tr>';
+    $('list').innerHTML = h + '</tbody>';
+    $('resN').textContent = rows.length + ' de ' + D.length + ' pedidos';
+  }
+  ['fQ'].forEach(function (i) { $(i).addEventListener('input', render); });
+  ['fEst', 'fOri', 'fPag', 'fDesde', 'fHasta', 'fPrueba'].forEach(function (i) { $(i).addEventListener('change', render); });
+  $('fCen').addEventListener('change', function () {
+    var hib = $('fCen').value.indexOf('Híbrida') >= 0;
+    $('fSed').disabled = !hib; $('fSed').innerHTML = '<option value="">Todas</option>' + (hib ? '<option>Sede Barcelona</option><option>Sede Valencia</option>' : '');
+    render();
+  });
+  $('fSed').addEventListener('change', render);
+  document.querySelectorAll('#fTipo button').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.t; document.querySelectorAll('#fTipo button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+  $('fClear').addEventListener('click', function () {
+    ['fQ', 'fEst', 'fOri', 'fCen', 'fPag', 'fDesde', 'fHasta'].forEach(function (i) { $(i).value = ''; });
+    $('fPrueba').checked = false; $('fSed').disabled = true; $('fSed').innerHTML = '<option value="">Todas</option>'; render();
+  });
+  // Tabla: ver, copiar, eliminar
+  var delN = null;
+  $('list').addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.dataset.v) Tema.toast('El detalle del pedido ' + t.dataset.v + ' no está en este mockup.');
+    if (t.dataset.c) Tema.toast('Copiado: ' + t.dataset.c);
+    if (t.dataset.x) { delN = t.dataset.x; $('dP').textContent = 'Se borra el pedido ' + delN + '. No se puede deshacer.'; $('velo').hidden = false; $('mDel').hidden = false; }
+  });
+  function cerrarDel() { $('velo').hidden = true; $('mDel').hidden = true; }
+  $('dNo').addEventListener('click', cerrarDel); $('velo').addEventListener('click', cerrarDel);
+  $('dSi').addEventListener('click', function () { D = D.filter(function (d) { return d[0] !== delN; }); cerrarDel(); render(); Tema.toast('Pedido ' + delN + ' eliminado'); });
+  // Acciones rápidas
+  $('aComprobar').addEventListener('click', function () {
+    var b = $('aComprobar'); b.classList.add('girando'); $('aComprobarT').textContent = 'Comprobando en Stripe…';
+    setTimeout(function () { b.classList.remove('girando'); $('aComprobarT').textContent = 'Última comprobación: ahora mismo'; Tema.toast('Pagos comprobados: sin cambios'); }, 1200);
+  });
+  $('aTarifa').addEventListener('click', function () { Tema.toast('La tarifa no está en este mockup.'); });
+  $('aFact').addEventListener('click', function () { Tema.toast('Las facturas emitidas no están en este mockup.'); });
+  $('bNueva').addEventListener('click', function () { Tema.toast('La nueva solicitud no está en este mockup.'); });
+  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  document.querySelectorAll('#side .nav-it:not(.on)').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
+  render();
+</script>
+</body>
+</html>

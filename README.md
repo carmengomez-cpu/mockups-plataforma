@@ -3,16 +3,17 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Abre cualquier mockup desde la tabla. Todos comparten `tema.css`, `tema.js` y la carpeta `assets/` (fuentes, logo e imágenes).
 
-**Última actualización de la página:** 27/11/2026
+**Última actualización de la página:** 30/11/2026
 
 | Módulo / flujo | Mockup | Ticket | Actualizado |
 |---|---|---|---|
-| Inicio | [inicio.html](inicio.html) | [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) | 26/11/2026 |
+| Inicio | [inicio.html](inicio.html) | [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) | 27/11/2026 |
 | Usuarios (listado) | [listado-pacientes.html](listado-pacientes.html) | — | 27/11/2026 |
 | Nuevo usuario | [alta-paciente.html](alta-paciente.html) | — | 26/11/2026 |
 | Ficha del usuario (con test y sin test, con aviso de recogida al cambiar de sede · F19) | [ficha-con-test.html](ficha-con-test.html) | [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) | 27/11/2026 |
 | Stock | [stock-tests.html](stock-tests.html) | — | 27/11/2026 |
 | Pedidos, factura y cancelar solicitud (F16) | [pagos.html](pagos.html) | [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) | 26/11/2026 |
+| Pedidos (vista de administración): filtros a dos niveles y acciones rápidas | [pedidos-admin.html](pedidos-admin.html) | — | 30/11/2026 |
 | Pedir más tests y revisar la solicitud (F17 / F18) | [pedir-tests.html](pedir-tests.html) | [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) | 27/11/2026 |
 | Vincular test, con pedir tests si no hay stock | [activar-test.html](activar-test.html) | [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) | 27/11/2026 |
 | Editar cuenta: datos personales y direcciones de entrega (desde el desplegable del centro) | [cuenta.html](cuenta.html) | — | 27/11/2026 |
