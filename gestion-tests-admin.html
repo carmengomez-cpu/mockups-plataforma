@@ -91,7 +91,6 @@
           <div class="flt-r">
             <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Código, usuario, clínica, sede o pedido online…" aria-label="Buscar" autocomplete="off"></label>
             <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
-            <select class="flt-sel" id="fTest" aria-label="Test"><option value="">Test</option><option>Intestinal</option><option>Vaginal</option></select>
             <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
@@ -138,7 +137,7 @@
     ['100000000012', 0, '2026-11-01', 'Intestinal · Nutrición', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
     ['273156000111', 0, '2026-10-02', 'Intestinal · Nutrición', 'Raúl Gil', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
   ];
-  var EST = '', dir = -1, openMenu = null;
+  var EST = '', dir = -1, openMenu = null, AREA = '';   // el tipo de test se filtra desde el menú de la izquierda (Todo / Intestinal / Vaginal)
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   var CLI = []; D.forEach(function (d) { if (CLI.indexOf(d[5]) < 0) CLI.push(d[5]); });
   CLI.forEach(function (c) { $('fCli').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
@@ -150,7 +149,7 @@
     $('fEstado').innerHTML = h;
   }
   function render() {
-    var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = $('fTest').value, oc = $('fPrueba').classList.contains('on'), ord = $('fOrd').value;
+    var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = AREA, oc = $('fPrueba').classList.contains('on'), ord = $('fOrd').value;
     var rows = D.filter(function (d) {
       if (q && (d[0] + ' ' + d[4] + ' ' + d[5] + ' ' + d[6]).toLowerCase().indexOf(q) < 0) return false;
       if (c && d[5] !== c) return false; if (t && d[3].indexOf(t) !== 0) return false; if (oc && d[1]) return false; if (EST && d[7] !== EST) return false; return true;
@@ -211,13 +210,13 @@
   document.addEventListener('click', cerrarMenu);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrarMenu(); cerrar(); } });
   $('fEstado').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; EST = b.dataset.e; render(); });
-  $('fQ').addEventListener('input', render); ['fCli', 'fTest', 'fOrd'].forEach(function (i) { $(i).addEventListener('change', render); });
+  $('fQ').addEventListener('input', render); ['fCli', 'fOrd'].forEach(function (i) { $(i).addEventListener('change', render); });
   $('fPrueba').addEventListener('click', function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); this.setAttribute('aria-pressed', on); render(); });
   $('fDir').addEventListener('click', function () { dir = -dir; this.textContent = dir < 0 ? '↓ Más reciente primero' : '↑ Más antiguo primero'; render(); });
-  $('fClear').addEventListener('click', function () { ['fQ', 'fCli', 'fTest'].forEach(function (i) { $(i).value = ''; }); EST = ''; $('fPrueba').classList.remove('on'); render(); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fCli'].forEach(function (i) { $(i).value = ''; }); EST = ''; $('fPrueba').classList.remove('on'); render(); });
   $('bQR').addEventListener('click', function () { Tema.toast('Las etiquetas QR no están en este mockup.'); });
   $('bStock').addEventListener('click', function () { Tema.toast('Añadir stock no está en este mockup.'); });
-  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); AREA = b.dataset.a === 'int' ? 'Intestinal' : b.dataset.a === 'vag' ? 'Vaginal' : ''; render(); }); });
   document.querySelectorAll('#side .nav-it:not(.on)').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
   render();
 </script>
