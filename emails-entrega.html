@@ -56,6 +56,7 @@
   .em-alerta a{color:var(--cobalto);font-weight:500;text-decoration:underline}
   .em-sec .em-btn.mini{white-space:nowrap;flex:none;margin:0 0 0 auto;padding:7px 16px;font-size:13px;line-height:1.2}
   .em-sec .em-btn.mini+small{margin-left:0}
+  .em-grp{font:500 11.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--cobalto);margin:22px 0 -4px;padding-top:14px;border-top:2px solid var(--cobalto2)}
   .em-chip{display:inline-block;font-size:12px;font-family:var(--display);font-weight:500;padding:3px 10px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);white-space:nowrap}
   .em-btn{display:inline-block;background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:13px 26px;border-radius:999px;margin-top:6px}
   .em-btn.sec{background:none;color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto);margin-left:8px}
@@ -110,19 +111,24 @@
   }
   var COLS = ['Test', 'Usuario', 'Estado', 'Desde'];
   function sec(t, n, btn) { return '<div class="em-sec">' + t + (btn ? '<a class="em-btn mini">' + btn + '</a>' : '') + '<small>' + n + '</small></div>'; }
+  function grp(t) { return '<div class="em-grp">' + t + '</div>'; }
   function diario() {
-    var pres = tipo !== 'online', onl = tipo !== 'presencial', n = 0, h = '', boton2 = '';
+    var pres = tipo !== 'online', onl = tipo !== 'presencial', hib = tipo === 'hibrida', n = 0, h = '';
     h += '<p>Buenos días. Estos son los tests de <b>' + P.clinica + '</b> que necesitan algo de ti. Entra en la plataforma para gestionarlos.</p>';
     if (pres) {
+      if (hib) h += grp('En tu consulta');
       h += '<div class="em-alerta"><b>Te queda poco stock:</b> 3 tests disponibles. <a>Pedir más tests</a></div>';
       h += sec('Tests pendientes de entrega en la clínica', 2) + tabla(COLS, [['276569003085', 'Lucía Martín', 'Pendiente de entrega', '01/12/2026', '11:00'], ['273156005852', 'Carlos Vega', 'Pendiente de entrega', '26/11/2026', '13:57']]);
       h += sec('Tests en la clínica pendientes de recoger', 2, 'Solicitar recogida') + tabla(COLS, [['273156000505', 'Sara Pons', 'Muestra en la clínica', '30/11/2026', '16:20'], ['234440005927', 'Iván Ríos', 'Muestra en la clínica', '01/12/2026', '09:05']]);
       n += 4;
     }
     if (onl) {
+      if (hib) h += grp('Venta online');
       h += sec('Enlaces de pago sin pagar', 2) + tabla(COLS, [['298114002271', 'Ana Ruiz', 'Pendiente de pago', '28/11/2026', '10:12'], ['298114002305', 'Marta Gil', 'Pendiente de pago', '30/11/2026', '18:40']]);
-      n += 2;
+      h += sec('Cuestionarios enviados sin rellenar', 2) + tabla(['Test', 'Usuario', 'Estado', 'Enviado'], [['298114001977', 'Nuria Lara', 'Cuestionario sin rellenar', '27/11/2026', '09:30'], ['298114002040', 'Sergio Mora', 'Cuestionario sin rellenar', '29/11/2026', '17:05']]);
+      n += 4;
     }
+    if (hib) h += grp('Informes');
     h += sec('Informes listos sin ver', 2) + tabla(['Test', 'Usuario', 'Estado', 'Listo desde'], [['271004008810', 'Elena Soto', 'Informe listo', '29/11/2026', '12:30'], ['271004008944', 'Pablo Cano', 'Informe listo', '30/11/2026', '09:50']]);
     n += 2;
     return correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes ' + n + ' tests por gestionar: entra y resuélvelos hoy', quien: P.clinica, icono: '!', color: 'az',
@@ -141,8 +147,8 @@
       h += bloque(++n, 'Al recibir el cuestionario con recogida a domicilio',
         correo({ de: DE_BIO, para: A_CLI, asunto: P.nombre + ' ' + P.ape + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
           titulo: P.nombre + ' ' + P.ape + ' ha completado el cuestionario',
-          texto: '<p>Ha elegido que recojamos su muestra en su domicilio. Solo falta que pidas el mensajero.</p>',
-          filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Recogida', 'En su domicilio · ' + fecha(3)]], boton: 'Solicitar recogida', pie: PIE_CLI }));
+          texto: '<p>Te avisamos de que ' + P.nombre + ' ha rellenado el cuestionario y ha elegido que recojamos su muestra en su domicilio.</p>',
+          filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Recogida', 'En su domicilio · ' + fecha(3)]], pie: PIE_CLI }));
     }
     return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
   }
@@ -163,9 +169,9 @@
         filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU }));
   }
   var TEXTO_TIPO = {
-    presencial: '<br><b>Clínica presencial:</b> el aviso diario lleva entrega, recogida, informes listos sin ver y la alerta de stock bajo. No lleva enlaces de pago.',
-    online: '<br><b>Clínica online:</b> el aviso diario lleva enlaces de pago sin pagar e informes listos sin ver. No lleva stock ni entregas, porque no tiene tests en stock.',
-    hibrida: '<br><b>Clínica híbrida:</b> el aviso diario lleva todos los bloques: entrega, recogida, enlaces de pago, informes listos sin ver y la alerta de stock bajo.'
+    presencial: '<br><b>Clínica presencial:</b> todo gira en torno al stock y a la consulta: alerta de stock bajo, tests pendientes de entrega, tests en la clínica por recoger e informes sin ver. No lleva pagos ni cuestionarios online.',
+    online: '<br><b>Clínica online:</b> solo el proceso online, para que el profesional dé el empujón al usuario: enlaces de pago sin pagar, cuestionarios enviados sin rellenar e informes sin ver. Nada de stock, entregas ni recogidas.',
+    hibrida: '<br><b>Clínica híbrida:</b> un poco de todo, ordenado en tres grupos: «En tu consulta» (stock, entregas, recogidas), «Venta online» (pagos, cuestionarios sin rellenar) e «Informes».'
   };
   function render() {
     document.getElementById('cols').innerHTML =
