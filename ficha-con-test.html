@@ -85,6 +85,35 @@
   .a-nota{padding:4px 24px 16px;font-size:12.5px;color:var(--gris)}
   .opc-big input{display:none}
   .tag-rec{font-size:11px;background:var(--cobalto);color:#fff;padding:1px 8px;border-radius:999px;margin-left:6px;font-family:var(--display);font-weight:500}
+  /* Cuestionario en consulta (11 pasos) */
+  .fprog{height:4px;background:var(--papel2);border-radius:4px;margin:0 24px}
+  .fprog i{display:block;height:100%;background:var(--cobalto);border-radius:4px;transition:width .2s}
+  .fstep-n{font-size:12px;color:var(--gris);padding:6px 24px 0}
+  #fBody h3{font-size:18px;margin:0 0 14px}
+  .fq{margin-bottom:18px}
+  .fq>b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px}
+  .fq>b .req{color:var(--rojo)}
+  .fq>small{display:block;color:var(--gris);font-size:12.5px;margin:2px 0 8px}
+  .fo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--papel);margin-bottom:6px;font-size:14px;box-shadow:inset 0 0 0 1.5px transparent}
+  .fo i{font-style:normal;font-size:11px;width:20px;height:20px;border-radius:6px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);display:flex;align-items:center;justify-content:center;color:var(--gris);flex:none}
+  .fo.on{background:var(--cobalto2);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
+  .fo.on i{background:var(--cobalto);color:#fff;box-shadow:none}
+  .fi{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:12px;padding:11px 14px;background:var(--papel)}
+  .fi:focus{outline:2px solid var(--cobalto);background:var(--blanco)}
+  .fi[readonly]{color:var(--gris)}
+  .fesc{display:flex;gap:6px;flex-wrap:wrap}
+  .fesc button{width:34px;height:34px;border-radius:50%;background:var(--papel);font-size:13px;text-align:center}
+  .fesc button.on{background:var(--cobalto);color:#fff}
+  .ferr{color:var(--rojo);font-size:12.5px;margin-top:4px}
+  .nota-f{padding:10px 12px;border-radius:12px;background:var(--cobalto2);font-size:13px;margin-top:6px}
+  .lnk-demo{font-size:12.5px;color:var(--cobalto)}
+  /* Entrega de la muestra en la clínica */
+  .entrega{margin-top:16px}
+  .entrega .aviso{align-items:flex-start}
+  .entrega .aviso .bots{display:flex;gap:8px;flex-wrap:wrap}
+  .entrega .recs{font-size:12.5px;color:var(--gris);margin:8px 4px 0;line-height:1.5}
+  .rec-it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--papel);margin-bottom:6px;font-size:14px;cursor:pointer}
+  .rec-it small{color:var(--gris);margin-left:auto}
 </style>
 </head>
 <body>
@@ -183,19 +212,27 @@
 </div>
 
 <script>var FICHA = 'con';</script>
-<!-- Rellenar el formulario en la clínica (solo presencial e híbrido) -->
+<!-- Cuestionario en consulta: lo rellena el profesional con el usuario delante (solo presencial e híbrido) -->
 <div class="modal" id="mForm" hidden role="dialog" aria-modal="true" aria-labelledby="fmT">
-  <div class="m-cab"><span class="ico az">✎</span><div><h2 id="fmT">Formulario de Lucía Martín</h2><p>Se rellena aquí, en consulta, con el usuario delante.</p></div></div>
+  <div class="m-cab"><span class="ico az">✎</span><div><h2 id="fmT">Cuestionario en consulta</h2><p id="fmP"></p></div></div>
+  <div class="fprog"><i id="fBar"></i></div><div class="fstep-n" id="fN"></div>
+  <div class="m-cuerpo" id="fBody"></div>
+  <div class="m-pie"><span class="res"><button type="button" class="lnk-demo" id="fDemo">Rellenar con datos de ejemplo</button></span><div class="bots"><button type="button" class="btn borde" id="formCancel">Cancelar</button><button type="button" class="btn borde" id="fAtras" hidden>Atrás</button><button type="button" class="btn negro" id="fSig">Siguiente</button></div></div>
+</div>
+
+<!-- Solicitar la recogida (varias muestras juntas) -->
+<div class="modal sm" id="ovRec" hidden role="dialog" aria-modal="true" aria-labelledby="rcT">
+  <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="rcT">Solicitar la recogida</h2><p>Elige las muestras que están en la clínica y listas para recoger.</p></div><button type="button" class="cerrar" id="rcX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
-    <div class="m-paso"><span class="m-num">1</span><div><h4>Datos generales</h4><div class="campos">
-      <label class="campo"><span>Fecha de nacimiento</span><input placeholder="dd/mm/aaaa"></label>
-      <label class="campo"><span>Sexo</span><select><option>Mujer</option><option>Hombre</option><option>Otro</option></select></label></div></div></div>
-    <div class="m-paso"><span class="m-num">2</span><div><h4>Salud y hábitos</h4><div class="campos">
-      <label class="campo"><span>¿Toma medicación?</span><select><option>No</option><option>Sí</option></select></label>
-      <label class="campo"><span>Alimentación</span><select><option>Omnívora</option><option>Vegetariana</option><option>Vegana</option></select></label>
-      <label class="campo"><span>Observaciones</span><input placeholder="Opcional"></label></div></div></div>
+    <div id="rcList"></div>
+    <div class="m-paso" style="margin-top:12px"><div style="width:100%"><h4>Cómo la pedimos</h4>
+      <label class="rec-it"><input type="radio" name="rcM" value="junt" checked> Juntar las de la misma dirección</label>
+      <label class="rec-it"><input type="radio" name="rcM" value="una"> Una recogida por muestra</label></div></div>
+    <div class="m-paso"><div style="width:100%"><h4>Fecha de recogida</h4>
+      <select class="fi" id="rcFecha" aria-label="Fecha de recogida"></select>
+      <p class="nota" style="margin-top:6px">Desde mañana, de lunes a viernes y hasta 15 días.</p></div></div>
   </div>
-  <div class="m-pie"><span class="res">Al guardar se solicita la recogida de la muestra.</span><div class="bots"><button type="button" class="btn borde" id="formCancel">Cancelar</button><button type="button" class="btn negro" id="formOk">Guardar formulario</button></div></div>
+  <div class="m-pie"><span class="res" id="rcRes"></span><div class="bots"><button type="button" class="btn borde" id="rcNo">Cancelar</button><button type="button" class="btn negro" id="rcSi">Solicitar recogida</button></div></div>
 </div>
 
 <!-- Paso 2: aviso de la recogida (F19) -->
@@ -221,7 +258,7 @@
     nav: 'usuarios', badges: { usuarios: 2 },
     demo: { title: CON ? 'Ficha con test' : 'Ficha sin test', label: 'Simular cuenta:', current: 'stock', steps: [['stock', 'Con stock'], ['nostock', 'Sin stock']],
       onStep: function (s) { hasStock = s === 'stock'; Tema.setStep(s); renderPago(); },
-      extra: [{ text: true, label: 'Usuario:' }, { id: 'u-con', label: 'Con test' }, { id: 'u-sin', label: 'Sin test' }, { text: true, label: 'Tipo de consulta:' }, { id: 'm-presencial', label: 'Presencial' }, { id: 'm-online', label: 'Online' }, { id: 'm-hibrido', label: 'Híbrido' }, { text: true, label: 'Recogida en Packlink:' }, { id: 'pl-draft', label: 'Borrador' }, { id: 'pl-acc', label: 'Ya aceptada' }, { text: true, label: 'Vincular con un test en curso:' }, { id: 'bq-perm', label: 'Permitido' }, { id: 'bq-bloq', label: 'Bloqueado' }, { text: true, label: 'Formulario del test:' }, { id: 'fm-sin', label: 'Sin enviar' }, { id: 'fm-env', label: 'Enviado' }, { id: 'fm-rel', label: 'Rellenado' }] }
+      extra: [{ text: true, label: 'Usuario:' }, { id: 'u-con', label: 'Con test' }, { id: 'u-sin', label: 'Sin test' }, { text: true, label: 'Tipo de consulta:' }, { id: 'm-presencial', label: 'Presencial' }, { id: 'm-online', label: 'Online' }, { id: 'm-hibrido', label: 'Híbrido' }, { text: true, label: 'Recogida en Packlink:' }, { id: 'pl-draft', label: 'Borrador' }, { id: 'pl-acc', label: 'Ya aceptada' }, { text: true, label: 'Vincular con un test en curso:' }, { id: 'bq-perm', label: 'Permitido' }, { id: 'bq-bloq', label: 'Bloqueado' }, { text: true, label: 'Formulario del test:' }, { id: 'fm-sin', label: 'Sin enviar' }, { id: 'fm-env', label: 'Enviado' }, { id: 'fm-rel', label: 'Recogida solicitada' }, { id: 'fm-pend', label: 'Pendiente de entrega' }, { id: 'fm-cli', label: 'Muestra en la clínica' }, { text: true, label: 'Plazo de entrega (48 h):' }, { id: 'pz-ok', label: 'Con margen' }, { id: 'pz-3', label: 'Quedan 6 h' }, { id: 'pz-0', label: 'Cumplido' }, { text: true, label: 'Respuesta del usuario al correo:' }, { id: 'ur-no', label: 'Sin respuesta' }, { id: 'ur-si', label: 'Dice que sí' }, { id: 'ur-nop', label: 'Dice que no' }] }
   });
   function pintarModo() { ['presencial', 'online', 'hibrido'].forEach(function (m) { $('m-' + m).classList.toggle('on', Tema.modo() === m); }); }
   ['presencial', 'online', 'hibrido'].forEach(function (m) { $('m-' + m).addEventListener('click', function () { Tema.setModo(m); pintarModo(); renderAll(); }); });
@@ -238,7 +275,7 @@
   $('bq-perm').addEventListener('click', function () { bloqueo = false; pintarBq(); renderAll(); });
   $('bq-bloq').addEventListener('click', function () { bloqueo = true; pintarBq(); renderAll(); });
   pintarBq();
-  ['sin', 'env', 'rel'].forEach(function (e) { $('fm-' + e).addEventListener('click', function () { estadoFormulario(e); }); });
+  ['sin', 'env', 'rel', 'pend', 'cli'].forEach(function (e) { $('fm-' + e).addEventListener('click', function () { estadoFormulario(e); }); });
   pintarModo();
 
   // ===== Estados del test (F12) =====
@@ -251,8 +288,8 @@
       dates: { 'Sin tubo': '01/11/2026', 'Pendiente de pago': '01/11/2026', 'Envío del test': '03/11/2026', 'Cuestionario enviado': '05/11/2026' } },
     { code: '#999001009001', type: 'Microbiota intestinal (nuevo)', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Sin tubo', cues: 'Sin enviar',
       dates: { 'Sin tubo': '26/11/2026' } },
-    { code: '#999001008850', type: 'Microbiota intestinal (recogida pedida)', modo: 'stock', recogida: 'En la sede de Madrid', pickupAt: 'Madrid', done: false, state: 'Recogida solicitada', cues: 'Enviado el 12 nov',
-      dates: { 'Sin tubo': '12/11/2026', 'Cuestionario enviado': '12/11/2026', 'Recogida solicitada': '20/11/2026' } },
+    { code: '#999001008850', type: 'Microbiota intestinal (recogida pedida)', modo: 'stock', recogida: 'En la sede de Madrid', pickupAt: 'Madrid', enClinica: true, rellenado: true, done: false, state: 'Recogida solicitada', cues: 'Rellenado en consulta el 12 nov',
+      dates: { 'Sin tubo': '12/11/2026', 'Cuestionario enviado': '12/11/2026', 'Muestra en la clínica': '18/11/2026', 'Recogida solicitada': '20/11/2026' } },
     { code: '#999001004477', type: 'Microbiota intestinal', modo: 'online', recogida: 'En el domicilio del usuario', done: true, state: 'Informe listo · sin ver', cues: 'Enviado el 2 oct',
       dates: { 'Sin tubo': '29/09/2026', 'Pendiente de pago': '29/09/2026', 'Envío del test': '01/10/2026', 'Cuestionario enviado': '02/10/2026', 'Recogida solicitada': '05/10/2026', 'Procesando': '12/10/2026', 'Informe listo': '27/10/2026' } },
     { code: '#999001009002', type: 'Microbiota intestinal (nuevo)', modo: 'online', recogida: 'En el domicilio del usuario', done: false, state: 'Pendiente de pago', cues: 'Sin enviar',
@@ -294,6 +331,7 @@
       $('recRow').hidden = true; $('formSt').className = 'sub-st nn'; $('formSt').textContent = 'Sin enviar';
     }
   }
+  function flowOf(t) { if (t.modo !== 'stock') return FLOW_ONLINE; var f = ['Sin tubo', 'Cuestionario enviado']; if (t.enClinica) f.push('Muestra en la clínica'); return f.concat(['Recogida solicitada', 'Procesando', 'Informe listo']); }
   function renderProceso() {
     var el = $('proceso');
     if (!CON) {
@@ -301,13 +339,13 @@
         ['Tubo asignado', 'Cuestionario', 'Recogida', 'Laboratorio', 'Informe'].map(function (s, i) { return '<li>' + (i + 1) + '. ' + s + '<small>—</small></li>'; }).join('') + '</ol>';
       return;
     }
-    var t = TESTS[curTest], flow = t.modo === 'stock' ? FLOW_STOCK : FLOW_ONLINE;
+    var t = TESTS[curTest], flow = flowOf(t);
     var last = flow.map(function (s) { return !!t.dates[s]; }).lastIndexOf(true);
     el.innerHTML = '<div class="ph-t"><h2>' + t.type + ' · ' + t.code + '</h2><span class="est ' + (t.done ? 'listo' : 'ambar') + '">' + t.state + '</span></div><p class="modo-t">' + MODO_TXT[t.modo] + '</p>' +
       '<ol class="track" style="grid-template-columns:repeat(' + flow.length + ',minmax(0,1fr))">' + flow.map(function (s, k) {
         var d = t.dates[s], extra = (s === 'Recogida solicitada' && d) ? '<small style="color:var(--cobalto)">' + t.recogida.replace('En el ', '').replace('En la ', '') + '</small>' : '';
         return '<li class="' + (d ? (k === last && !t.done ? 'ya' : 'ok') : '') + '">' + s + '<small>' + (d || 'Pendiente') + '</small>' + extra + '</li>';
-      }).join('') + '</ol>';
+      }).join('') + '</ol>' + bannerEntrega(t);
   }
   function renderPanel() {
     var p = $('panel'); document.querySelectorAll('.solo-informe').forEach(function (b) { b.hidden = true; });
@@ -323,12 +361,11 @@
   function bindToast() { document.querySelectorAll('[data-toast]').forEach(function (b) { if (b._t) return; b._t = 1; b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); }); }
   function renderPago() { $('paySede').hidden = !conStock(); $('payOnline').hidden = conStock(); $('paySedeT').textContent = CON ? 'Cobra el test en el centro.' : 'Vincula uno y cóbralo en el centro.'; }
   function hoy() { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); }
-  function formRelleno() { return CON && !!TESTS[curTest].dates['Recogida solicitada']; }   // al responder el cuestionario se solicita la recogida
-  function abrirForm() { $('velo').hidden = false; $('mForm').hidden = false; }
+  function formRelleno() { return CON && (!!TESTS[curTest].rellenado || !!TESTS[curTest].dates['Recogida solicitada']); }   // en consulta presencial el formulario NO solicita la recogida: eso pasa cuando entregan la muestra
   function panelForm(t) {
     var m = Tema.modo(), ok = formRelleno();
     var h = '<div class="card vacio-c"><div class="e">' + (ok ? '✓' : '✎') + '</div><h2>' + (ok ? 'Formulario rellenado' : 'Formulario pendiente') + '</h2>';
-    if (ok) h += '<p>' + t.cues + '. Ya se ha solicitado la recogida de la muestra.</p>';
+    if (ok) h += '<p>' + t.cues + '. ' + (t.dates['Recogida solicitada'] ? 'Ya se ha solicitado la recogida de la muestra.' : t.state === 'Muestra en la clínica' ? 'La muestra ya está en la clínica; falta pedir la recogida.' : 'La recogida aún no está solicitada: falta que el usuario entregue la muestra.') + (t.consent ? ' Consentimiento: ' + t.consent.toLowerCase() + '.' : '') + '</p>';
     else if (t.dates['Cuestionario enviado']) h = '<div class="card vacio-c"><div class="e">✉</div><h2>Formulario enviado el ' + t.dates['Cuestionario enviado'] + '</h2><p>El usuario lo tiene en su correo. Si necesita que se lo reenvíen, usa «Enviar» en la columna de la izquierda.</p></div>';
     else if (m === 'online') h += '<p>El usuario lo rellena desde el enlace del correo.</p>';
     else h += '<p>Puedes enviárselo por correo o rellenarlo aquí mismo, con el usuario delante.</p>';
@@ -343,32 +380,165 @@
     tab.innerHTML = 'Formulario' + (pend ? '<span class="alerta" title="Formulario pendiente" aria-label="Formulario pendiente">!</span>' : '');
     if (curTab === 'formulario') renderPanel();
   }
+  // ===== Cuestionario en consulta (mismas preguntas que la plataforma) =====
+  var NIVEL = ['Nunca o casi nunca', 'Algunas veces al mes', 'Varias veces a la semana', 'A diario'];
+  var QSTEPS = [
+    { t: 'Datos del usuario', qs: [
+      { k: 'nom', t: 'Nombre', f: 'text', req: 1, ro: 1, v: 'Lucía' }, { k: 'ape', t: 'Apellidos', f: 'text', req: 1, ro: 1, v: 'Martín' },
+      { k: 'nac', t: 'Fecha de nacimiento', f: 'text', ph: 'dd/mm/aaaa', req: 1 }, { k: 'mail', t: 'Correo electrónico', f: 'text', req: 1, v: 'lucia.martin@ejemplo.com' },
+      { k: 'gen', t: '¿Cuál es tu género?', f: 'one', o: ['Mujer', 'Hombre'], req: 1 },
+      { k: 'emb', t: '¿Estás embarazada o en periodo de lactancia?', f: 'one', o: ['No', 'Sí, estoy embarazada', 'Sí, estoy en periodo de lactancia'], req: 1, show: function (a) { return a.gen === 'Mujer'; } }] },
+    { t: 'Hábitos', qs: [{ k: 'fum', t: '¿Fumas?', f: 'one', o: ['Sí', 'No'], req: 1 }, { k: 'alc', t: '¿Consumes alcohol?', f: 'one', o: NIVEL, req: 1 }] },
+    { t: 'Ubicación', qs: [{ k: 'pn', t: 'País de nacimiento', f: 'text', req: 1 }, { k: 'pr', t: 'País de residencia', f: 'text', req: 1 }] },
+    { t: 'Descanso', qs: [{ k: 'sue', t: '¿Cuántas horas duermes en promedio?', f: 'one', o: ['Menos de 5 h', '5-6 h', '6-7 h', '7-8 h', 'Más de 8 h'], req: 1 }] },
+    { t: 'Actividad física', qs: [{ k: 'eje', t: '¿Haces ejercicio?', f: 'one', o: ['Sí', 'No'], req: 1 },
+      { k: 'tej', t: '¿Qué tipo de ejercicio practicas?', h: 'puedes seleccionar varias', f: 'multi', o: ['Fuerza', 'Cardio', 'Otros'], show: function (a) { return a.eje === 'Sí'; } },
+      { k: 'dej', t: '¿Cuántos días a la semana practicas ejercicio?', f: 'text', req: 1, show: function (a) { return a.eje === 'Sí'; } }] },
+    { t: 'Alimentación', qs: [{ k: 'obj', t: '¿Qué objetivo tienes con tu alimentación?', h: 'puedes seleccionar varios', f: 'multi', o: ['Perder peso', 'Mejorar mi rendimiento deportivo', 'Mejorar mi bienestar intestinal', 'Comer de forma más variada', 'Otro', 'No tengo un objetivo concreto'], req: 1 },
+      { k: 'die', t: '¿Sigues alguna dieta?', f: 'one', o: ['Omnívora', 'Vegetariana', 'Vegana', 'Otra'], req: 1 }] },
+    { t: 'Qué comes habitualmente', qs: [{ k: 'fru', t: '¿Cuántas piezas de fruta y verdura comes al día?', h: 'una pieza o ración pequeña cuenta como una', f: 'one', o: ['0-1', '2-3', '4-5', 'Más de 5'], req: 1 },
+      { k: 'leg', t: '¿Cuántas veces a la semana comes legumbres?', h: 'garbanzos, lentejas, judías…', f: 'one', o: ['Nunca o casi nunca', '1 vez', '2-3 veces', '4 o más veces'], req: 1 },
+      { k: 'fer', t: '¿Con qué frecuencia tomas alimentos fermentados?', h: 'yogur, kéfir, chucrut…', f: 'one', o: NIVEL, req: 1 }] },
+    { t: 'A tener en cuenta', qs: [{ k: 'int', t: '¿Tienes intolerancia a algún alimento?', h: 'por ejemplo, a la lactosa de la leche, al gluten del trigo o a la histamina', f: 'text' },
+      { k: 'sen', t: '¿Tienes sensibilidad a algún alimento?', h: 'por ejemplo, a los huevos, al picante, al café, a las legumbres o a la cebolla', f: 'text' },
+      { k: 'con', t: '¿Hay alguna condición que el profesional deba saber?', f: 'text' }, { k: 'mol', t: '¿Hay alguna molestia que el profesional deba saber?', f: 'text' },
+      { k: 'med', t: '¿Has tomado algún medicamento en los últimos 6 meses que el profesional deba saber?', f: 'text' }, { k: 'otr', t: '¿Hay alguna otra cosa que nos quieras contar?', f: 'text' },
+      { k: 'vid', t: 'En general, ¿cómo calificarías tu calidad de vida?', f: 'esc', req: 1 }] },
+    { t: 'Recogida de la muestra', intro: 'Pasamos a recoger el tubo ya sellado. Necesitamos saber dónde.', qs: [
+      { k: 'donde', t: '¿Dónde recogemos tu muestra?', f: 'one', o: ['En mi domicilio', 'En la consulta de Centro Demo · Valencia'], req: 1 },
+      { k: 'dir', t: 'Dirección (calle y número)', f: 'text', req: 1, v: 'C/ Ejemplo 8, 2ºB', show: function (a) { return a.donde === 'En mi domicilio'; } },
+      { k: 'cp', t: 'Código postal', f: 'text', req: 1, v: '28010', show: function (a) { return a.donde === 'En mi domicilio'; } },
+      { k: 'ciu', t: 'Ciudad', f: 'text', req: 1, v: 'Madrid', show: function (a) { return a.donde === 'En mi domicilio'; } },
+      { k: 'tel', t: 'Teléfono', f: 'text', req: 1, v: '+34 600 123 456', show: function (a) { return a.donde === 'En mi domicilio'; } }] },
+    { t: 'Fecha de recogida', intro: 'El mensajero pasará a recoger la muestra el día que elijas. Ese día la muestra ya tiene que estar tomada y el tubo cerrado.', cond: function (a) { return a.donde === 'En mi domicilio'; }, qs: [{ k: 'fecha', t: '¿Qué día quieres que recojamos la muestra?', h: 'desde mañana, de lunes a viernes y hasta 15 días', f: 'fecha', req: 1 }] },
+    { t: 'Consentimiento del usuario', intro: 'El consentimiento lo da el usuario, no la plataforma. Declara cómo lo has obtenido: se guardará con tu nombre y la hora.', qs: [{ k: 'cons', t: '', f: 'one', o: ['Verbal, en consulta', 'Firmado en papel', 'Firmado en pantalla'], req: 1 }] }
+  ];
+  var QA = {}, QI = 0, QERR = false;
+  function qpasos() { return QSTEPS.filter(function (s) { return !s.cond || s.cond(QA); }); }
+  function diasLab(n) { var out = [], d = new Date(); d.setDate(d.getDate() + 1); for (var i = 0; i < n; i++) { var w = d.getDay(); if (w > 0 && w < 6) out.push(['lun', 'mar', 'mié', 'jue', 'vie'][w - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1)); d.setDate(d.getDate() + 1); } return out; }
+  function qOK(q) { var v = QA[q.k]; return !q.req || q.show && !q.show(QA) || (Array.isArray(v) ? v.length : !!v); }
+  function pintarForm() {
+    var ps = qpasos(), s = ps[QI], h = '<h3>' + s.t + '</h3>' + (s.intro ? '<p class="nota" style="margin:-6px 0 14px">' + s.intro + '</p>' : '');
+    s.qs.forEach(function (q) {
+      if (q.show && !q.show(QA)) return;
+      var v = QA[q.k], bad = QERR && !qOK(q);
+      h += '<div class="fq">' + (q.t ? '<b>' + q.t + (q.req ? ' <span class="req">*</span>' : '') + '</b>' : '') + (q.h ? '<small>(' + q.h + ')</small>' : '');
+      if (q.f === 'one' || q.f === 'multi') q.o.forEach(function (o, i) { var on = q.f === 'multi' ? (v || []).indexOf(o) >= 0 : v === o; h += '<button type="button" class="fo' + (on ? ' on' : '') + '" data-k="' + q.k + '" data-o="' + o + '" data-m="' + (q.f === 'multi' ? 1 : 0) + '"><i>' + 'ABCDEFGH'[i] + '</i>' + o + '</button>'; });
+      else if (q.f === 'esc') { h += '<div class="fesc">'; for (var n = 0; n <= 10; n++) h += '<button type="button" data-k="' + q.k + '" data-o="' + n + '" class="' + (String(v) === String(n) ? 'on' : '') + '">' + n + '</button>'; h += '</div>'; }
+      else if (q.f === 'fecha') h += '<select class="fi" data-k="' + q.k + '"><option value="">Elige un día</option>' + diasLab(21).slice(0, 11).map(function (d, i) { return '<option value="' + d + '"' + (v === d ? ' selected' : '') + '>' + d + (i === 2 ? ' (propuesto: hoy + 3 días laborables)' : '') + '</option>'; }).join('') + '</select>';
+      else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
+      if (q.k === 'donde' && v && v.indexOf('consulta') >= 0) h += '<div class="nota-f">Lleva el tubo con la muestra ya tomada a Centro Demo · Valencia antes de que pasemos a recogerla.</div>';
+      h += (bad ? '<div class="ferr">Este campo es obligatorio.</div>' : '') + '</div>';
+    });
+    $('fBody').innerHTML = h;
+    $('fN').textContent = 'Paso ' + (QI + 1) + ' de ' + ps.length; $('fBar').style.width = ((QI + 1) / ps.length * 100) + '%';
+    $('fAtras').hidden = QI === 0; $('fSig').textContent = QI === ps.length - 1 ? 'Guardar cuestionario' : 'Siguiente';
+  }
+  $('fBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    var k = b.dataset.k, o = b.dataset.o;
+    if (b.dataset.m === '1') { var a = QA[k] || []; var i = a.indexOf(o); if (i >= 0) a.splice(i, 1); else a.push(o); QA[k] = a; } else QA[k] = o;
+    QERR = false; pintarForm();
+  });
+  $('fBody').addEventListener('input', function (e) { var i = e.target.closest('[data-k]'); if (i && i.tagName === 'INPUT') QA[i.dataset.k] = i.value; });
+  $('fBody').addEventListener('change', function (e) { var i = e.target.closest('select[data-k]'); if (i) QA[i.dataset.k] = i.value; });
+  function abrirForm() { QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com' }; QI = 0; QERR = false; $('fmP').textContent = 'Muestra ' + TESTS[curTest].code + '. Quedará registrado que lo has rellenado tú en nombre del usuario.'; pintarForm(); $('velo').hidden = false; $('mForm').hidden = false; }
   function cerrarForm() { $('mForm').hidden = true; $('velo').hidden = true; }
   $('formCancel').addEventListener('click', cerrarForm);
-  $('formOk').addEventListener('click', function () {
-    var t = TESTS[curTest]; if (!t.dates['Cuestionario enviado']) t.dates['Cuestionario enviado'] = hoy(); t.dates['Recogida solicitada'] = hoy(); if (t.modo === 'stock') { t.pickupAt = current; t.recogida = 'En la sede de ' + current; } t.state = 'Recogida solicitada'; t.cues = 'Rellenado en consulta el ' + hoy();
-    cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Se ha solicitado la recogida.');
+  $('fAtras').addEventListener('click', function () { QI = Math.max(0, QI - 1); QERR = false; pintarForm(); });
+  $('fSig').addEventListener('click', function () {
+    var ps = qpasos(), s = ps[QI];
+    if (!s.qs.every(qOK)) { QERR = true; pintarForm(); return; }
+    QERR = false;
+    if (QI < ps.length - 1) { QI++; pintarForm(); document.getElementById('mForm').scrollTop = 0; return; }
+    guardarForm();
+  });
+  $('fDemo').addEventListener('click', function () {   // atajo para probar: rellena lo obligatorio y salta a la recogida
+    var f = diasLab(21)[2];
+    QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', fecha: f };
+    QI = qpasos().indexOf(QSTEPS[8]); QERR = false; pintarForm();
+  });
+  function guardarForm() {
+    var t = TESTS[curTest], d = hoy(), enCons = QA.donde.indexOf('consulta') >= 0;
+    t.rellenado = true; t.consent = QA.cons; t.dates['Cuestionario enviado'] = t.dates['Cuestionario enviado'] || d; t.cues = 'Rellenado en consulta el ' + d;
+    delete t.dates['Recogida solicitada']; delete t.pickupAt;
+    if (enCons && t.modo === 'stock') {
+      // La muestra aún no se ha tomado ni entregado: NO se solicita la recogida. Empieza el plazo de 15 días.
+      t.enClinica = true; t.horas = PLAZO_H; t.aviso = ''; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega';
+      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. La recogida no se pide hasta que la muestra esté en la clínica.');
+    } else {
+      t.enClinica = false; t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.recogida = 'En el domicilio del usuario · ' + (QA.fecha || 'fecha por confirmar');
+      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Recogida solicitada a domicilio.');
+    }
+  }
+
+  // ===== Muestra entregada en la clínica y recogida en lote =====
+  var PLAZO_H = 48;   // plazo para entregar la muestra: 24 h o 48 h; lo confirma el laboratorio y debe poder cambiarse
+  function bannerEntrega(t) {
+    if (!t.enClinica || t.done || t.dates['Recogida solicitada']) return '';
+    if (t.state === 'Muestra en la clínica') return '<div class="entrega"><div class="aviso verde"><span><b>Muestra en la clínica</b> · entregada el ' + t.dates['Muestra en la clínica'] + (t.marcada ? ' · marcada por ' + t.marcada : '') + '. Ya puedes pedir el mensajero; si tienes varias, pídelas todas en una sola recogida.</span><span class="bots"><button type="button" class="btn negro chico" data-pedir="1">Solicitar recogida</button></span></div></div>';
+    var h = t.horas === undefined ? PLAZO_H : t.horas, venc = h <= 0, cls = h <= 12 ? 'rojo' : 'amb';
+    var tit = venc ? 'Plazo cumplido · la muestra sigue sin entregar' : 'Muestra sin entregar · quedan ' + h + ' h para entregarla';
+    var txt = 'Formulario rellenado en consulta; el tubo aún no ha llegado a la clínica. Hasta que marques «Muestra entregada» no se puede pedir el mensajero.';
+    if (t.aviso === 'si') txt = '<b>El usuario dice que ya la ha entregado</b> (botón del correo). Confírmalo cuando tengas el tubo en la mano.';
+    else if (t.aviso === 'no') txt = '<b>El usuario dice que todavía no la ha entregado</b> (respuesta al correo 2).';
+    var recs = '<b>Correos al usuario</b> (a nombre de la clínica, al correo del cuestionario): <b>correo 1</b>, al recibir el cuestionario, con el nombre y la dirección de la sede para que lleve el tubo; <b>correo 2</b>, al acabar el plazo de ' + PLAZO_H + ' h, «¿Has podido entregar tu muestra?» con los botones Sí / No' + (venc ? ' <b>(ya enviado)</b>' : '') + '. Al marcar la entrega dejan de salir.';
+    return '<div class="entrega"><div class="aviso ' + cls + '"><span><b>' + tit + '</b><br>' + txt + '</span><span class="bots"><button type="button" class="btn negro chico" data-entregada="1">' + (t.aviso === 'si' ? 'Confirmar muestra entregada' : 'Muestra entregada') + '</button></span></div><p class="recs">' + recs + '</p></div>';
+  }
+  $('proceso').addEventListener('click', function (e) {
+    var t = CON ? TESTS[curTest] : null; if (!t) return;
+    if (e.target.closest('[data-entregada]')) { t.dates['Muestra en la clínica'] = hoy(); t.state = 'Muestra en la clínica'; t.marcada = 'Carmen Gómez'; t.recogida = 'En la clínica · lista para recoger'; renderAll(); Tema.toast('Muestra entregada en la clínica.'); }
+    else if (e.target.closest('[data-pedir]')) abrirRec();
+  });
+  var OTROS = [['#999001011201', 'María Gómez'], ['#999001011202', 'Pablo Ortega']];
+  function abrirRec() {
+    var t = TESTS[curTest];
+    $('rcList').innerHTML = '<label class="rec-it"><input type="checkbox" data-r="0" checked> <b>' + t.code + '</b> · Lucía Martín<small>entregada ' + t.dates['Muestra en la clínica'] + '</small></label>' + OTROS.map(function (o, i) { return '<label class="rec-it"><input type="checkbox" data-r="' + (i + 1) + '" checked> <b>' + o[0] + '</b> · ' + o[1] + '<small>en la clínica</small></label>'; }).join('');
+    $('rcFecha').innerHTML = diasLab(21).slice(0, 11).map(function (d, i) { return '<option value="' + d + '"' + (i === 2 ? ' selected' : '') + '>' + d + (i === 2 ? ' (propuesto: hoy + 3 días laborables)' : '') + '</option>'; }).join('');
+    cuentaRec(); $('velo').hidden = false; $('ovRec').hidden = false;
+  }
+  function cuentaRec() { var n = $('rcList').querySelectorAll('input:checked').length; $('rcRes').textContent = n + (n === 1 ? ' muestra' : ' muestras'); $('rcSi').disabled = !n; }
+  $('rcList').addEventListener('change', cuentaRec);
+  function cerrarRec() { $('ovRec').hidden = true; $('velo').hidden = true; }
+  $('rcNo').addEventListener('click', cerrarRec); $('rcX').addEventListener('click', cerrarRec);
+  $('rcSi').addEventListener('click', function () {
+    var t = TESTS[curTest], d = hoy(), fecha = $('rcFecha').value, n = $('rcList').querySelectorAll('input:checked').length, mia = $('rcList').querySelector('[data-r="0"]').checked;
+    if (mia) { t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.pickupAt = current; t.recogida = 'En la sede de ' + current + ' · ' + fecha; }
+    cerrarRec(); renderAll(); Tema.toast('Recogida solicitada para ' + n + (n === 1 ? ' muestra' : ' muestras') + ' · ' + fecha);
   });
   function ultimo() { var v = visibles(); return CON && v.length ? TESTS[v[0]] : null; }
   var FLUJOS = { online: ['Sin tubo', 'Pendiente de pago', 'Envío del test'], stock: ['Sin tubo'] };
-  function estadoFormulario(e) {   // solo para la demo: coloca el formulario del test actual en uno de los tres casos
+  function estadoFormulario(e) {   // solo para la demo: coloca el formulario del test actual en uno de los casos
     var t = CON ? TESTS[curTest] : null;
     if (!t) { Tema.toast('Este usuario aún no tiene ningún test.'); return; }
     if (t.done) { Tema.toast('Este test ya tiene informe. Elige otro en el desplegable.'); return; }
-    delete t.dates['Cuestionario enviado']; delete t.dates['Recogida solicitada']; delete t.pickupAt;
+    if ((e === 'pend' || e === 'cli') && t.modo !== 'stock') { Tema.toast('Solo ocurre en tests presenciales (los online se recogen en el domicilio).'); return; }
+    ['Cuestionario enviado', 'Recogida solicitada', 'Muestra en la clínica'].forEach(function (k) { delete t.dates[k]; });
+    delete t.pickupAt; delete t.horas; delete t.aviso; delete t.marcada; t.rellenado = false; t.enClinica = false;
     var d = hoy();
     if (e === 'sin') {
       var previos = FLUJOS[t.modo].filter(function (x) { return t.dates[x]; });
       t.state = previos.length ? previos[previos.length - 1] : 'Sin tubo'; t.cues = 'Sin enviar';
       if (t.modo === 'stock') t.recogida = 'En el domicilio del usuario';
     } else if (e === 'env') { t.dates['Cuestionario enviado'] = d; t.state = 'Cuestionario enviado'; t.cues = 'Enviado el ' + d; }
-    else { t.dates['Cuestionario enviado'] = d; t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.cues = 'Rellenado en consulta el ' + d;
-      if (t.modo === 'stock') { t.pickupAt = current; t.recogida = 'En la sede de ' + current; } }
+    else {
+      t.rellenado = true; t.dates['Cuestionario enviado'] = d; t.cues = 'Rellenado en consulta el ' + d;
+      if (e === 'pend') { t.enClinica = true; t.horas = PLAZO_H; t.aviso = ''; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega'; }
+      else if (e === 'cli') { t.enClinica = true; t.dates['Muestra en la clínica'] = d; t.state = 'Muestra en la clínica'; t.recogida = 'En la clínica · lista para recoger'; }
+      else { t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada';
+        if (t.modo === 'stock') { t.enClinica = true; t.dates['Muestra en la clínica'] = d; t.pickupAt = current; t.recogida = 'En la sede de ' + current; } else t.recogida = 'En el domicilio del usuario'; }
+    }
     renderAll();
   }
+  [['pz-ok', 48, null], ['pz-3', 6, null], ['pz-0', 0, null], ['ur-no', null, ''], ['ur-si', null, 'si'], ['ur-nop', null, 'no']].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { var t = CON ? TESTS[curTest] : null; if (!t || t.state !== 'Pendiente de entrega') { Tema.toast('Primero pon el formulario en «Pendiente de entrega».'); return; } if (p[1] !== null) t.horas = p[1]; if (p[2] !== null) t.aviso = p[2]; renderAll(); });
+  });
   function renderLink() {
-    var tt = CON ? TESTS[curTest] : null, fs_ = !tt ? '' : (tt.dates['Recogida solicitada'] ? 'rel' : (tt.dates['Cuestionario enviado'] ? 'env' : 'sin'));
-    ['sin', 'env', 'rel'].forEach(function (e) { $('fm-' + e).classList.toggle('on', fs_ === e); });
+    var tt = CON ? TESTS[curTest] : null, fs_ = !tt ? '' : (tt.dates['Recogida solicitada'] ? 'rel' : tt.state === 'Muestra en la clínica' ? 'cli' : tt.state === 'Pendiente de entrega' ? 'pend' : (tt.dates['Cuestionario enviado'] ? 'env' : 'sin'));
+    ['sin', 'env', 'rel', 'pend', 'cli'].forEach(function (e) { $('fm-' + e).classList.toggle('on', fs_ === e); });
+    var dz = tt && tt.state === 'Pendiente de entrega' ? (tt.horas === undefined ? PLAZO_H : tt.horas) : -1, av = tt && tt.state === 'Pendiente de entrega' ? (tt.aviso || '') : null;
+    $('pz-ok').classList.toggle('on', dz > 12); $('pz-3').classList.toggle('on', dz > 0 && dz <= 12); $('pz-0').classList.toggle('on', dz === 0);
+    $('ur-no').classList.toggle('on', av === ''); $('ur-si').classList.toggle('on', av === 'si'); $('ur-nop').classList.toggle('on', av === 'no');
     var u = ultimo(), b = $('bLink'), enCurso = !!u && !u.done;
     b.disabled = bloqueo && enCurso;
     $('linkHint').hidden = !(bloqueo && enCurso);
@@ -392,7 +562,7 @@
   var sel = $('sede');
   $('dirTxt').innerHTML = CON ? 'C/ Ejemplo 8, 2ºB · 28010 Madrid' : '<span class="vacio">Sin dirección</span>';
   function openM(id) { $('velo').hidden = false; $(id).hidden = false; }
-  function closeM() { $('velo').hidden = true; ['mSede', 'mStock', 'mNo', 'mForm', 'ovPick'].forEach(function (i) { $(i).hidden = true; }); }
+  function closeM() { $('velo').hidden = true; ['mSede', 'mStock', 'mNo', 'mForm', 'ovPick', 'ovRec'].forEach(function (i) { $(i).hidden = true; }); }
   var pendingTo = null;
   sel.addEventListener('change', function () { pendingTo = sel.value; $('from').textContent = current; $('to').textContent = sel.value; openM('mSede'); });
   $('cancel').addEventListener('click', function () { sel.value = current; closeM(); });
