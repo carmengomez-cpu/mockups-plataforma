@@ -27,7 +27,10 @@
   .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
   .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
   /* Acciones: tarjetas sueltas como en Stock */
-  .acciones-st{margin:6px 0 0;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+  .acciones-st{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+  .acciones-st .acc-st{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:22px 22px 24px;min-height:128px;box-sizing:border-box}
+  .acciones-st .acc-st b{font-size:17px}
+  .acciones-st .acc-st small{display:block;margin-top:3px;font-size:13px}
   .acciones-st .acc-st[hidden]{display:none}
   .acciones-st .acc-st b .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 8px;font:500 12px/20px var(--display);margin-left:6px;vertical-align:1px}
   /* (estilo anterior de las acciones rápidas, ya sin uso) */
