@@ -85,6 +85,35 @@
     .barra>span:first-child{flex-basis:96px}
     .det-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  .kpi{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;width:100%;box-sizing:border-box}
+  .kpi:hover{box-shadow:var(--blk-sombra),inset 0 0 0 1.5px var(--cobalto2)}
+  .kpi i{display:block;font-style:normal;margin-top:8px;font-size:12px;color:var(--cobalto);font-weight:500}
+  .pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .pro{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+  .pro .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .pro h3{margin:0;font:500 17px var(--display)}
+  .pro .cen{font-size:12.5px;color:var(--gris);margin-top:1px}
+  .pro .tgs{margin-top:2px}
+  .pro .mt{display:flex;flex-wrap:wrap;gap:6px}
+  .mc{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--papel);color:var(--tinta);white-space:nowrap}
+  .mc b{font-weight:500}
+  .mc.al{background:var(--ambar2);color:var(--ambar-tinta)}
+  .pro .bt{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+  .pro .bt .btn{flex:1;padding:9px 14px;font-size:13.5px;justify-content:center}
+  .des-f{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--linea);cursor:pointer;border-radius:10px}
+  .des-f:hover{background:var(--papel)}
+  .des-f b{font-weight:500;display:block;font-size:14px}
+  .des-f small{display:block;font-size:12px;color:var(--gris)}
+  .des-f .b{height:8px;border-radius:99px;background:var(--papel);overflow:hidden}
+  .des-f:hover .b{background:var(--blanco)}
+  .des-f .b i{display:block;height:100%;background:var(--cobalto);border-radius:99px}
+  .des-f em{font-style:normal;text-align:right;font:500 15px var(--display)}
+  .ed-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+  .ed-g label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris)}
+  .ed-g input,.ed-g select{font:inherit;font-size:14px;border:0;border-radius:12px;padding:10px 12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:0}
+  .ed-etq{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .ed-etq label{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--tinta);background:var(--papel);padding:6px 12px;border-radius:999px;cursor:pointer}
+  @media (max-width:700px){.ed-g{grid-template-columns:1fr}.des-f{grid-template-columns:minmax(0,1fr) 44px}.des-f .b{display:none}}
 </style>
 </head>
 <body>
@@ -123,10 +152,7 @@
 
       <div class="kpis" id="kpis"></div>
 
-      <h2 class="sec">Etiquetas<small>Pulsa una para filtrar la lista</small></h2>
-      <div class="etqs" id="etqs"></div>
-
-      <h2 class="sec">Profesionales<small id="subT"></small></h2>
+      <h2 class="sec">Profesionales<small>Pulsa una métrica de arriba para ver el desglose por profesional</small></h2>
       <div class="card">
         <div class="flt filtros">
           <div class="flt-r">
@@ -137,8 +163,8 @@
           </div>
           <div class="flt-pie"><button type="button" class="lnk-del" id="fClear">Eliminar filtros</button></div>
         </div>
-        <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
       </div>
+      <div class="pros" id="pros" style="margin-top:12px"></div>
       <p class="res-n" id="resN"></p>
     </section>
   </main>
@@ -151,73 +177,63 @@
   <div class="m-pie"><span class="res" id="dRes"></span><div class="bots"><button type="button" class="btn borde" id="dCerrar">Cerrar</button></div></div>
 </div>
 
+<div class="modal" id="mDes" hidden role="dialog" aria-modal="true" aria-labelledby="gT">
+  <div class="m-cab"><span class="ico az">▤</span><div><h2 id="gT"></h2><p id="gP"></p></div><button type="button" class="cerrar" id="gX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo" id="gB"></div>
+  <div class="m-pie"><span class="res">Pulsa un profesional para ver cómo usa la plataforma.</span><div class="bots"><button type="button" class="btn borde" id="gCerrar">Cerrar</button></div></div>
+</div>
+<div class="modal" id="mEd" hidden role="dialog" aria-modal="true" aria-labelledby="eT">
+  <div class="m-cab"><span class="ico os">✎</span><div><h2 id="eT"></h2><p>Configuración del profesional</p></div><button type="button" class="cerrar" id="eX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo" id="eB"></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="eNo">Cancelar</button><button type="button" class="btn negro" id="eSi">Guardar cambios</button></div></div>
+</div>
+
 <script src="tema.js"></script>
-<script src="cols.js"></script>
 <script>
   var $ = function (id) { return document.getElementById(id); };
-  // Etiquetas: nombre, color, descripción
-  var ETQ = [
-    ['Nutrición', '#396a7f', 'Dietistas y nutricionistas'],
-    ['Mujer', '#D49A8E', 'Ginecología y salud de la mujer'],
-    ['Piloto', '#8A6FB0', 'Centros del programa piloto'],
-    ['Presencial', '#5BAA8F', 'Entregan el test en consulta'],
-    ['Online', '#C9A24A', 'Venden con enlace de pago']
-  ];
-  var DIAS = ['hoy', 'ayer'];
-  // [nombre, centro, etiquetas, tests, informes, sin ver, último acceso (días), sesiones, minutos/sesión, uso por sección, acciones]
-  // uso: Inicio, Usuarios, Informes, Stock, Pedidos, Notificaciones (% del tiempo) · acciones: altas, tests vinculados, recogidas, enlaces de pago
-  var D = [
-    ['Marina Soler', 'Centro Demo · Valencia', ['Nutrición', 'Presencial', 'Piloto'], 42, 31, 3, 0, 26, 9, [22, 34, 28, 6, 4, 6], [14, 18, 6, 0]],
-    ['Dr. Pablo Ferrer', 'Clínica Aurora', ['Mujer', 'Presencial'], 58, 49, 0, 1, 21, 12, [14, 30, 40, 8, 3, 5], [11, 15, 5, 0]],
-    ['Laura Vidal', 'Nutri Mediterráneo', ['Nutrición', 'Online'], 36, 30, 6, 2, 17, 7, [26, 18, 30, 0, 14, 12], [9, 0, 0, 22]],
-    ['Irene Campos', 'Centro Alba', ['Mujer', 'Online', 'Piloto'], 24, 17, 5, 4, 12, 8, [24, 22, 24, 0, 16, 14], [6, 0, 0, 14]],
-    ['Daniel Ortega', 'Biosalud Barcelona', ['Nutrición', 'Presencial', 'Online'], 51, 40, 2, 1, 19, 10, [18, 26, 26, 8, 12, 10], [10, 12, 4, 9]],
-    ['Elena Prieto', 'Clínica del Sur', ['Mujer', 'Presencial'], 19, 11, 8, 16, 4, 5, [40, 20, 18, 12, 0, 10], [2, 3, 1, 0]],
-    ['Javier Rubio', 'Vital Centro', ['Nutrición', 'Presencial'], 12, 9, 1, 47, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0]],
-    ['Carla Mena', 'Gineclínica Norte', ['Mujer', 'Online', 'Piloto'], 31, 24, 4, 3, 14, 9, [20, 24, 32, 0, 12, 12], [8, 0, 0, 18]]
-  ];
+  var ETQ = ['Nutrición', 'Mujer', 'Piloto', 'Presencial', 'Online'];
+  // nombre, centro, etiquetas, tests, informes, sin ver, último acceso (días), sesiones/30d, min/sesión, uso por sección (%), acciones, tests en stock
+  var R = [
+    ['Marina Soler', 'Centro Demo · Valencia', ['Nutrición', 'Presencial', 'Piloto'], 42, 31, 3, 0, 26, 9, [22, 34, 28, 6, 4, 6], [14, 18, 6, 0], 8],
+    ['Dr. Pablo Ferrer', 'Clínica Aurora', ['Mujer', 'Presencial'], 58, 49, 0, 1, 21, 12, [14, 30, 40, 8, 3, 5], [11, 15, 5, 0], 12],
+    ['Laura Vidal', 'Nutri Mediterráneo', ['Nutrición', 'Online'], 36, 30, 6, 2, 17, 7, [26, 18, 30, 0, 14, 12], [9, 0, 0, 22], 0],
+    ['Irene Campos', 'Centro Alba', ['Mujer', 'Online', 'Piloto'], 24, 17, 5, 4, 12, 8, [24, 22, 24, 0, 16, 14], [6, 0, 0, 14], 0],
+    ['Daniel Ortega', 'Biosalud Barcelona', ['Nutrición', 'Presencial', 'Online'], 51, 40, 2, 1, 19, 10, [18, 26, 26, 8, 12, 10], [10, 12, 4, 9], 5],
+    ['Elena Prieto', 'Clínica del Sur', ['Mujer', 'Presencial'], 19, 11, 8, 16, 4, 5, [40, 20, 18, 12, 0, 10], [2, 3, 1, 0], 2],
+    ['Javier Rubio', 'Vital Centro', ['Nutrición', 'Presencial'], 12, 9, 1, 47, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], 3],
+    ['Carla Mena', 'Gineclínica Norte', ['Mujer', 'Online', 'Piloto'], 31, 24, 4, 3, 14, 9, [20, 24, 32, 0, 12, 12], [8, 0, 0, 18], 0]
+  ].map(function (d) { return { n: d[0], c: d[1], e: d[2], t: d[3], i: d[4], v: d[5], dias: d[6], ses: d[7], min: d[8], uso: d[9], ac: d[10], st: d[11] }; });
   var SEC = ['Inicio', 'Usuarios', 'Informes', 'Stock', 'Pedidos', 'Notificaciones'], ACC = ['Altas de usuarios', 'Tests vinculados', 'Recogidas solicitadas', 'Enlaces de pago enviados'];
-  var factor = 1, ETIQ = '';   // factor según periodo
   function ult(d) { return d === 0 ? 'Hoy' : d === 1 ? 'Ayer' : 'Hace ' + d + ' días'; }
-  function act(d) { return d.ses === 0 ? 'ina' : (d.dias <= 7 && d.ses >= 8 * factor / factor ? 'act' : (d.dias <= 7 ? 'act' : 'baj')); }
-  var R = D.map(function (d) { return { n: d[0], c: d[1], e: d[2], t: d[3], i: d[4], v: d[5], dias: d[6], ses: d[7], min: d[8], uso: d[9], ac: d[10] }; });
   function per() { return +document.querySelector('#fPer .on').dataset.p; }
   function sesP(r) { return Math.round(r.ses * per() / 30); }
   function estAct(r) { return r.ses === 0 ? 'ina' : (r.dias <= 7 && r.ses >= 12 ? 'act' : 'baj'); }
-  var TXT = { act: 'Activo', baj: 'Poco activo', ina: 'Sin actividad' }, CLS = { act: 'verde', baj: 'ambar', ina: 'gris' };
+  function conStock(r) { return r.e.indexOf('Presencial') >= 0; }
 
+  // Métricas generales: cada una abre el desglose por profesional
+  var KP = {
+    pro: { t: 'Profesionales', f: function (r) { return r.dias <= 7 ? 1 : 0; }, v: function () { return R.length; }, sub: function () { return R.filter(function (r) { return r.dias <= 7; }).length + ' han entrado esta semana'; }, titulo: 'Profesionales y último acceso', desg: function (r) { return { n: ult(r.dias), x: 100 - Math.min(r.dias, 50) * 2 }; } },
+    tes: { t: 'Tests en total', v: function () { return sum('t'); }, sub: function () { return sum('i') + ' con informe'; }, titulo: 'Tests en total por profesional', desg: function (r) { return { n: r.t, x: r.t / 58 * 100 }; } },
+    ver: { t: 'Informes sin ver', v: function () { return sum('v'); }, sub: function () { return R.filter(function (r) { return r.v > 0; }).length + ' profesionales los tienen pendientes'; }, titulo: 'Informes sin ver por profesional', mal: 1, desg: function (r) { return { n: r.v, x: r.v / 8 * 100 }; } },
+    ses: { t: 'Sesiones', v: function () { return R.reduce(function (a, r) { return a + sesP(r); }, 0); }, sub: function () { return 'en ' + per() + ' días'; }, titulo: 'Sesiones por profesional', desg: function (r) { return { n: sesP(r), x: sesP(r) / (26 * per() / 30) * 100 }; } }
+  };
+  function sum(k) { return R.reduce(function (a, r) { return a + r[k]; }, 0); }
   function kpis() {
-    var tot = R.length, activos = R.filter(function (r) { return r.dias <= 7; }).length, sv = R.reduce(function (a, r) { return a + r.v; }, 0), inf = R.reduce(function (a, r) { return a + r.i; }, 0), ts = R.reduce(function (a, r) { return a + r.t; }, 0),
-        ses = R.reduce(function (a, r) { return a + sesP(r); }, 0);
-    $('kpis').innerHTML =
-      '<div class="kpi"><b>' + tot + '</b><span>Profesionales</span><small>' + activos + ' han entrado esta semana</small></div>' +
-      '<div class="kpi"><b>' + ts + '</b><span>Tests en total</span><small>' + inf + ' con informe</small></div>' +
-      '<div class="kpi"><b>' + sv + '</b><span>Informes sin ver</span><small class="mal">' + R.filter(function (r) { return r.v > 0; }).length + ' profesionales los tienen pendientes</small></div>' +
-      '<div class="kpi"><b>' + ses + '</b><span>Sesiones (' + per() + ' días)</span><small>' + Math.round(ses / tot) + ' por profesional de media</small></div>';
+    $('kpis').innerHTML = Object.keys(KP).map(function (k) { var m = KP[k];
+      return '<button type="button" class="kpi" data-k="' + k + '"><b>' + m.v() + '</b><span>' + m.t + (k === 'ses' ? ' (' + per() + ' días)' : '') + '</span><small class="' + (m.mal ? 'mal' : '') + '">' + m.sub() + '</small><i>Ver desglose →</i></button>'; }).join('');
+    document.querySelectorAll('.kpi').forEach(function (b) { b.onclick = function () { desglose(b.dataset.k); }; });
   }
-  function etqs() {
-    $('etqs').innerHTML = ETQ.map(function (e) {
-      var rs = R.filter(function (r) { return r.e.indexOf(e[0]) >= 0; }), n = rs.length, t = 0, i = 0, v = 0, s = 0, m = 0;
-      rs.forEach(function (r) { t += r.t; i += r.i; v += r.v; s += sesP(r); m += r.min; });
-      var act7 = rs.filter(function (r) { return r.dias <= 7; }).length;
-      return '<button type="button" class="etq' + (ETIQ === e[0] ? ' on' : '') + '" data-e="' + e[0] + '"><h3><i style="background:' + e[1] + '"></i>' + e[0] + '</h3><div class="sub2">' + e[2] + ' · ' + n + ' profesionales</div>' +
-        '<div class="m"><div><b>' + t + '</b><span>tests en total</span></div><div><b>' + i + '</b><span>informes</span></div><div class="' + (v ? 'al' : '') + '"><b>' + v + '</b><span>sin ver</span></div></div>' +
-        '<div class="uso"><span><b>' + act7 + '</b> de ' + n + ' activos esta semana</span><span><b>' + s + '</b> sesiones</span></div></button>';
-    }).join('');
-    document.querySelectorAll('.etq').forEach(function (b) { b.onclick = function () { ETIQ = ETIQ === b.dataset.e ? '' : b.dataset.e; $('fEtq').value = ETIQ; etqs(); render(); }; });
+  function desglose(k) {
+    var m = KP[k], rows = R.map(function (r) { return { r: r, d: m.desg(r) }; });
+    if (k === 'pro') rows.sort(function (a, b) { return a.r.dias - b.r.dias; }); else rows.sort(function (a, b) { return b.d.x - a.d.x; });
+    $('gT').textContent = m.titulo; $('gP').textContent = k === 'ses' || k === 'pro' ? 'Periodo: ' + per() + ' días' : 'Todos los profesionales';
+    $('gB').innerHTML = rows.map(function (x) { return '<div class="des-f" data-v="' + x.r.n + '"><span><b>' + x.r.n + '</b><small>' + x.r.c + '</small></span><span class="b"><i style="width:' + Math.max(2, Math.min(100, x.d.x)) + '%"></i></span><em>' + (k === 'pro' ? '' : x.d.n) + (k === 'pro' ? '<small style="font:400 12px var(--text);color:var(--gris);white-space:nowrap">' + x.d.n + '</small>' : '') + '</em></div>'; }).join('');
+    abrir('mDes');
+    document.querySelectorAll('#gB .des-f').forEach(function (f) { f.onclick = function () { cerrar(); uso(f.dataset.v); }; });
   }
-  ETQ.forEach(function (e) { $('fEtq').insertAdjacentHTML('beforeend', '<option>' + e[0] + '</option>'); });
 
-  Cols.init({ data: function () { return R.map(function (r) { return [r]; }); }, onChange: function () { render(); }, extra: '<th></th>', cols: [
-    { id: 'nom', label: 'Profesional', val: function (r) { return r[0].n; } },
-    { id: 'etq', label: 'Etiquetas', val: function (r) { return r[0].e.join(', '); } },
-    { id: 'tes', label: 'Tests', val: function (r) { return r[0].t; }, type: 'num', right: true },
-    { id: 'inf', label: 'Informes', val: function (r) { return r[0].i; }, type: 'num', right: true },
-    { id: 'ver', label: 'Sin ver', val: function (r) { return r[0].v; }, type: 'num', right: true },
-    { id: 'ult', label: 'Último acceso', val: function (r) { return ult(r[0].dias); }, sort: function (r) { return r[0].dias; }, type: 'num' },
-    { id: 'ses', label: 'Sesiones', val: function (r) { return sesP(r[0]); }, type: 'num', right: true }
-  ] });
-
+  // Tarjetas por profesional
+  ETQ.forEach(function (e) { $('fEtq').insertAdjacentHTML('beforeend', '<option>' + e + '</option>'); });
   function render() {
     kpis();
     var q = $('fQ').value.trim().toLowerCase(), e = $('fEtq').value, a = $('fAct').value, v = $('fVer').value;
@@ -227,53 +243,60 @@
       if (a && estAct(r) !== a) return false;
       if (v && !r.v) return false;
       return true;
-    }).map(function (r) { return [r]; });
-    rows = Cols.apply(rows);
-    var h = Cols.head() + '<tbody>';
-    rows.forEach(function (x) {
-      var r = x[0];
-      h += '<tr><td><b style="font-weight:500">' + r.n + '</b><span class="sub">' + r.c + '</span></td>' +
-        '<td>' + r.e.map(function (t) { return '<span class="tg">' + t + '</span>'; }).join('') + '</td>' +
-        '<td class="r">' + r.t + '</td><td class="r">' + r.i + '</td>' +
-        '<td class="r"><span class="sinver' + (r.v ? '' : ' cero') + '">' + r.v + '</span></td>' +
-        '<td class="nw"><span class="est ' + CLS[estAct(r)] + '">' + ult(r.dias) + '</span></td>' +
-        '<td class="r">' + sesP(r) + '</td>' +
-        '<td class="acc-c"><button type="button" class="lnk" data-v="' + r.n + '">Ver uso</button></td></tr>';
     });
-    if (!rows.length) h += '<tr><td colspan="8" class="vacio">Ningún profesional coincide con los filtros.</td></tr>';
-    $('list').innerHTML = h + '</tbody>';
+    $('pros').innerHTML = rows.map(function (r) {
+      return '<div class="pro"><div><h3>' + r.n + '</h3><div class="cen">' + r.c + ' · ' + (r.dias <= 7 ? 'entró ' + ult(r.dias).toLowerCase() : 'último acceso ' + ult(r.dias).toLowerCase()) + '</div>' +
+        '<div class="tgs">' + r.e.map(function (t) { return '<span class="tg">' + t + '</span>'; }).join('') + '</div></div>' +
+        '<div class="mt"><span class="mc' + (r.v ? ' al' : '') + '"><b>' + r.v + '</b> ' + (r.v === 1 ? 'informe sin ver' : 'informes sin ver') + '</span><span class="mc"><b>' + r.i + '</b> ' + (r.i === 1 ? 'informe' : 'informes') + '</span>' +
+        '<span class="mc"><b>' + r.t + '</b> ' + (r.t === 1 ? 'test' : 'tests') + '</span>' + (conStock(r) ? '<span class="mc' + (r.st <= 2 ? ' al' : '') + '"><b>' + r.st + '</b> ' + (r.st === 1 ? 'test en stock' : 'tests en stock') + '</span>' : '') + '</div>' +
+        '<div class="bt"><button type="button" class="btn borde" data-ent="' + r.n + '">Entrar como</button><button type="button" class="btn borde" data-ed="' + r.n + '">Editar</button></div></div>';
+    }).join('') || '<p class="vacio">Ningún profesional coincide con los filtros.</p>';
     $('resN').textContent = rows.length + ' de ' + R.length + ' profesionales';
-    $('subT').textContent = ETIQ ? 'Etiqueta: ' + ETIQ : 'Todas las etiquetas';
-    etqsMarca();
   }
-  function etqsMarca() { document.querySelectorAll('.etq').forEach(function (b) { b.classList.toggle('on', b.dataset.e === ETIQ); }); }
-  ['fQ'].forEach(function (i) { $(i).addEventListener('input', render); });
-  ['fAct', 'fVer'].forEach(function (i) { $(i).addEventListener('change', render); });
-  $('fEtq').addEventListener('change', function () { ETIQ = $('fEtq').value; render(); });
-  document.querySelectorAll('#fPer button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('#fPer button').forEach(function (x) { x.classList.toggle('on', x === b); }); etqs(); render(); }); });
-  $('fClear').addEventListener('click', function () { ['fQ', 'fEtq', 'fAct', 'fVer'].forEach(function (i) { $(i).value = ''; }); ETIQ = ''; Cols.clearAll(); render(); });
+  ['fQ'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['fEtq', 'fAct', 'fVer'].forEach(function (id) { $(id).addEventListener('change', render); });
+  document.querySelectorAll('#fPer button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('#fPer button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fEtq', 'fAct', 'fVer'].forEach(function (id) { $(id).value = ''; }); render(); });
 
-  // Detalle de uso de un profesional
-  $('list').addEventListener('click', function (e) {
-    var n = e.target.dataset.v; if (!n) return;
+  // Entrar como / Editar
+  $('pros').addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.dataset.ent) Tema.toast('Entrarías en la plataforma como ' + t.dataset.ent + '. No está en este mockup.');
+    if (t.dataset.ed) editar(t.dataset.ed);
+  });
+  var edN = null;
+  function editar(n) {
+    var r = R.filter(function (x) { return x.n === n; })[0]; edN = n;
+    $('eT').textContent = r.n;
+    $('eB').innerHTML = '<div class="ed-g"><label>Nombre<input value="' + r.n + '"></label><label>Correo<input value="' + r.n.toLowerCase().replace(/[^a-z ]/g, '').replace(/ /g, '.') + '@ejemplo.com"></label>' +
+      '<label>Centro<input value="' + r.c + '"></label><label>Tipo de consulta<select><option' + (r.e.indexOf('Presencial') >= 0 && r.e.indexOf('Online') < 0 ? ' selected' : '') + '>Presencial</option><option' + (r.e.indexOf('Online') >= 0 && r.e.indexOf('Presencial') < 0 ? ' selected' : '') + '>Online</option><option' + (r.e.indexOf('Online') >= 0 && r.e.indexOf('Presencial') >= 0 ? ' selected' : '') + '>Híbrida</option></select></label></div>' +
+      '<b style="font:500 14px var(--display)">Etiquetas</b><div class="ed-etq">' + ETQ.map(function (e) { return '<label><input type="checkbox"' + (r.e.indexOf(e) >= 0 ? ' checked' : '') + '>' + e + '</label>'; }).join('') + '</div>';
+    abrir('mEd');
+  }
+  $('eSi').addEventListener('click', function () { cerrar(); Tema.toast('Cambios de ' + edN + ' guardados (demo).'); });
+  ['eX', 'eNo'].forEach(function (id) { $(id).addEventListener('click', cerrar); });
+
+  // Uso de la plataforma de un profesional
+  function uso(n) {
     var r = R.filter(function (x) { return x.n === n; })[0], p = per(), f = p / 30;
     $('dT').textContent = r.n; $('dP').textContent = r.c + ' · ' + r.e.join(', ');
     var h = '<div class="det-g"><div><b>' + r.t + '</b><span>tests en total</span></div><div><b>' + r.i + '</b><span>informes</span></div><div><b>' + r.v + '</b><span>informes sin ver</span></div>' +
       '<div><b>' + sesP(r) + '</b><span>sesiones en ' + p + ' días</span></div><div><b>' + r.min + ' min</b><span>por sesión de media</span></div><div><b>' + ult(r.dias) + '</b><span>último acceso</span></div></div>';
     h += '<h4>A dónde entra</h4><p class="nota" style="margin:0 0 4px">Porcentaje del tiempo en cada sección.</p>';
-    SEC.forEach(function (s, i) { h += '<div class="barra"><span>' + s + '</span><span class="b"><i style="width:' + r.uso[i] + '%"></i></span><em>' + r.uso[i] + '%</em></div>'; });
+    SEC.forEach(function (s, k) { h += '<div class="barra"><span>' + s + '</span><span class="b"><i style="width:' + r.uso[k] + '%"></i></span><em>' + r.uso[k] + '%</em></div>'; });
     h += '<h4>Qué hace</h4>';
-    ACC.forEach(function (s, i) { var v = Math.round(r.ac[i] * f); h += '<div class="barra"><span style="flex:1">' + s + '</span><em style="flex-basis:50px;color:var(--tinta);font-weight:500">' + v + '</em></div>'; });
+    ACC.forEach(function (s, k) { h += '<div class="barra"><span style="flex:1">' + s + '</span><em style="flex-basis:50px;color:var(--tinta);font-weight:500">' + Math.round(r.ac[k] * f) + '</em></div>'; });
     $('dB').innerHTML = h; $('dRes').textContent = r.ses === 0 ? 'No ha entrado en los últimos 30 días.' : '';
-    $('velo').hidden = false; $('mDet').hidden = false;
-  });
-  function cerrar() { $('velo').hidden = true; $('mDet').hidden = true; }
-  ['dX', 'dCerrar', 'velo'].forEach(function (i) { $(i).addEventListener('click', cerrar); });
+    abrir('mDet');
+  }
+  function abrir(id) { cerrar(); $('velo').hidden = false; $(id).hidden = false; }
+  function cerrar() { $('velo').hidden = true; ['mDet', 'mDes', 'mEd'].forEach(function (id) { $(id).hidden = true; }); }
+  ['dX', 'dCerrar', 'gX', 'gCerrar', 'velo'].forEach(function (id) { $(id).addEventListener('click', cerrar); });
   $('bExp').addEventListener('click', function () { Tema.toast('La exportación no está en este mockup.'); });
   $('bNuevo').addEventListener('click', function () { Tema.toast('El alta de profesionales no está en este mockup.'); });
   document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
   document.querySelectorAll('#side .nav-it').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); if (!a.classList.contains('on')) Tema.toast('Esta sección no está en este mockup.'); }); });
-  etqs(); render();
+  render();
 </script>
 </body>
 </html>
