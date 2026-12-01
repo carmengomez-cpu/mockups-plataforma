@@ -304,16 +304,16 @@
 
   // ===== Estados del test (F12) =====
   var FLOW_ONLINE = ['Sin tubo', 'Pendiente de pago', 'Envío del test', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
-  var FLOW_STOCK = ['Sin tubo', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
+  var FLOW_STOCK = ['Con tubo', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
   var TESTS = CON ? [
     { code: '#999001002824', type: 'Microbiota intestinal', modo: 'stock', recogida: 'En el domicilio del usuario', done: true, state: 'Informe listo · sin ver', cues: 'Enviado el 17 sept',
-      dates: { 'Sin tubo': '15/09/2026', 'Cuestionario enviado': '17/09/2026', 'Recogida solicitada': '25/09/2026', 'Procesando': '07/10/2026', 'Informe listo': '20/10/2026' } },
+      dates: { 'Con tubo': '15/09/2026', 'Cuestionario enviado': '17/09/2026', 'Recogida solicitada': '25/09/2026', 'Procesando': '07/10/2026', 'Informe listo': '20/10/2026' } },
     { code: '#999001007140', type: 'Microbiota intestinal (repetición)', modo: 'online', recogida: 'En el domicilio del usuario', done: false, state: 'Cuestionario enviado', cues: 'Enviado el 5 nov',
       dates: { 'Sin tubo': '01/11/2026', 'Pendiente de pago': '01/11/2026', 'Envío del test': '03/11/2026', 'Cuestionario enviado': '05/11/2026' } },
-    { code: '#999001009001', type: 'Microbiota intestinal (nuevo)', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Sin tubo', cues: 'Sin enviar',
-      dates: { 'Sin tubo': '26/11/2026' } },
+    { code: '#999001009001', type: 'Microbiota intestinal (nuevo)', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Con tubo', cues: 'Sin enviar',
+      dates: { 'Con tubo': '26/11/2026' } },
     { code: '#999001008850', type: 'Microbiota intestinal (recogida pedida)', modo: 'stock', recogida: 'En la sede de Madrid', pickupAt: 'Madrid', enClinica: true, rellenado: true, done: false, state: 'Recogida solicitada', cues: 'Rellenado en consulta el 12 nov',
-      dates: { 'Sin tubo': '12/11/2026', 'Cuestionario enviado': '12/11/2026', 'Muestra en la clínica': '18/11/2026', 'Recogida solicitada': '20/11/2026' } },
+      dates: { 'Con tubo': '12/11/2026', 'Cuestionario enviado': '12/11/2026', 'Muestra en la clínica': '18/11/2026', 'Recogida solicitada': '20/11/2026' } },
     { code: '#999001004477', type: 'Microbiota intestinal', modo: 'online', recogida: 'En el domicilio del usuario', done: true, state: 'Informe listo · sin ver', cues: 'Enviado el 2 oct',
       dates: { 'Sin tubo': '29/09/2026', 'Pendiente de pago': '29/09/2026', 'Envío del test': '01/10/2026', 'Cuestionario enviado': '02/10/2026', 'Recogida solicitada': '05/10/2026', 'Procesando': '12/10/2026', 'Informe listo': '27/10/2026' } },
     { code: '#999001009002', type: 'Microbiota intestinal (nuevo)', modo: 'online', recogida: 'En el domicilio del usuario', done: false, state: 'Pendiente de pago', cues: 'Sin enviar',
@@ -355,7 +355,7 @@
       $('recRow').hidden = true; $('formSt').className = 'sub-st nn'; $('formSt').textContent = 'Sin enviar';
     }
   }
-  function flowOf(t) { if (t.modo !== 'stock') return FLOW_ONLINE; var f = ['Sin tubo', 'Cuestionario enviado']; if (t.enClinica) f.push('Muestra en la clínica'); return f.concat(['Recogida solicitada', 'Procesando', 'Informe listo']); }
+  function flowOf(t) { if (t.modo !== 'stock') return FLOW_ONLINE; var f = ['Con tubo', 'Cuestionario enviado']; if (t.enClinica) f.push('Muestra en la clínica'); return f.concat(['Recogida solicitada', 'Procesando', 'Informe listo']); }
   function renderProceso() {
     var el = $('proceso');
     if (!CON) {
@@ -584,7 +584,7 @@
     cerrarRec(); renderAll(); Tema.toast('Recogida solicitada para ' + n + (n === 1 ? ' muestra' : ' muestras') + ' · ' + fecha);
   });
   function ultimo() { var v = visibles(); return CON && v.length ? TESTS[v[0]] : null; }
-  var FLUJOS = { online: ['Sin tubo', 'Pendiente de pago', 'Envío del test'], stock: ['Sin tubo'] };
+  var FLUJOS = { online: ['Sin tubo', 'Pendiente de pago', 'Envío del test'], stock: ['Con tubo'] };
   function estadoFormulario(e) {   // solo para la demo: coloca el formulario del test actual en uno de los casos
     var t = CON ? TESTS[curTest] : null;
     if (!t) { Tema.toast('Este usuario aún no tiene ningún test.'); return; }
@@ -595,7 +595,7 @@
     var d = hoy();
     if (e === 'sin') {
       var previos = FLUJOS[t.modo].filter(function (x) { return t.dates[x]; });
-      t.state = previos.length ? previos[previos.length - 1] : 'Sin tubo'; t.cues = 'Sin enviar';
+      t.state = previos.length ? previos[previos.length - 1] : (t.modo === 'stock' ? 'Con tubo' : 'Sin tubo'); t.cues = 'Sin enviar';
       if (t.modo === 'stock') t.recogida = 'En el domicilio del usuario';
     } else if (e === 'env') { t.dates['Cuestionario enviado'] = d; t.state = 'Cuestionario enviado'; t.cues = 'Enviado el ' + d; }
     else {
@@ -625,9 +625,9 @@
   function nuevoTest(code, tipoTxt, online) {
     var d = hoy(), t = online
       ? { code: code, type: 'Microbiota ' + tipoTxt, modo: 'online', recogida: 'En el domicilio del usuario', done: false, state: 'Pendiente de pago', cues: 'Sin enviar', dates: { 'Sin tubo': d, 'Pendiente de pago': d } }
-      : { code: code, type: 'Microbiota ' + tipoTxt, modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Sin tubo', cues: 'Sin enviar', dates: { 'Sin tubo': d } };
-    TESTS.push(t); curTest = TESTS.length - 1; CON = true; curTab = 'informe';
-    document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === 'informe'); });
+      : { code: code, type: 'Microbiota ' + tipoTxt, modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Con tubo', cues: 'Sin enviar', dates: { 'Con tubo': d } };
+    TESTS.push(t); curTest = TESTS.length - 1; CON = true; curTab = online ? 'informe' : 'formulario';
+    document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === curTab); });
     renderAll();
   }
   function renderAll() { if (CON && PRIMERO) { PRIMERO = false; curTest = elegirInicial(); } if (CON && visibles().indexOf(curTest) < 0) curTest = elegirInicial(); aplicarModoFicha(); renderPerfil(); renderProceso(); renderPanel(); renderPago(); renderForm(); renderLink(); bindToast(); $('bLink').onclick = openLink; }

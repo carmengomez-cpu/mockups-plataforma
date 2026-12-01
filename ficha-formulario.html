@@ -307,10 +307,10 @@
   pintarModo();
 
   // ===== Estados del test (F12) =====
-  var FLOW_ONLINE = ['Tubo asignado', 'Pendiente de pago', 'Envío del test', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
-  var FLOW_STOCK = ['Tubo asignado', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
+  var FLOW_ONLINE = ['Sin tubo', 'Pendiente de pago', 'Envío del test', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
+  var FLOW_STOCK = ['Con tubo', 'Cuestionario enviado', 'Recogida solicitada', 'Procesando', 'Informe listo'];
   var TESTS = [
-    { code: '#999001009001', type: 'Microbiota intestinal', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Tubo asignado', cues: 'Sin enviar', dates: { 'Tubo asignado': '26/11/2026' } }
+    { code: '#999001009001', type: 'Microbiota intestinal', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Con tubo', cues: 'Sin enviar', dates: { 'Con tubo': '26/11/2026' } }
   ];
   var MODO_TXT = { stock: 'Presencial · test del stock del centro: se entrega y se cobra en el centro, sin «Pendiente de pago» ni «Envío del test».',
     online: 'Online · el usuario paga con el enlace y le enviamos el test a casa.' };
@@ -348,7 +348,7 @@
       $('recRow').hidden = true; $('formSt').className = 'sub-st nn'; $('formSt').textContent = 'Sin enviar';
     }
   }
-  function flowOf(t) { if (t.modo !== 'stock') return FLOW_ONLINE; var f = ['Tubo asignado', 'Cuestionario enviado']; if (t.enClinica) f.push('Muestra en la clínica'); return f.concat(['Recogida solicitada', 'Procesando', 'Informe listo']); }
+  function flowOf(t) { if (t.modo !== 'stock') return FLOW_ONLINE; var f = ['Con tubo', 'Cuestionario enviado']; if (t.enClinica) f.push('Muestra en la clínica'); return f.concat(['Recogida solicitada', 'Procesando', 'Informe listo']); }
   function renderProceso() {
     var el = $('proceso');
     if (!CON) {
@@ -577,7 +577,7 @@
     cerrarRec(); renderAll(); Tema.toast('Recogida solicitada para ' + n + (n === 1 ? ' muestra' : ' muestras') + ' · ' + fecha);
   });
   function ultimo() { var v = visibles(); return CON && v.length ? TESTS[v[0]] : null; }
-  var FLUJOS = { online: ['Tubo asignado', 'Pendiente de pago', 'Envío del test'], stock: ['Tubo asignado'] };
+  var FLUJOS = { online: ['Sin tubo', 'Pendiente de pago', 'Envío del test'], stock: ['Con tubo'] };
   function estadoFormulario(e) {   // solo para la demo: coloca el formulario del test actual en uno de los casos
     var t = CON ? TESTS[curTest] : null;
     if (!t) { Tema.toast('Este usuario aún no tiene ningún test.'); return; }
@@ -588,7 +588,7 @@
     var d = hoy();
     if (e === 'sin') {
       var previos = FLUJOS[t.modo].filter(function (x) { return t.dates[x]; });
-      t.state = previos.length ? previos[previos.length - 1] : 'Tubo asignado'; t.cues = 'Sin enviar';
+      t.state = previos.length ? previos[previos.length - 1] : (t.modo === 'stock' ? 'Con tubo' : 'Sin tubo'); t.cues = 'Sin enviar';
       if (t.modo === 'stock') t.recogida = 'En el domicilio del usuario';
     } else if (e === 'env') { t.dates['Cuestionario enviado'] = d; t.state = 'Cuestionario enviado'; t.cues = 'Enviado el ' + d; }
     else {
@@ -617,10 +617,10 @@
   // Crea el test nuevo y lo deja como el actual: empieza desde el principio del proceso
   function nuevoTest(code, tipoTxt, online) {
     var d = hoy(), t = online
-      ? { code: code, type: 'Microbiota ' + tipoTxt, modo: 'online', recogida: 'En el domicilio del usuario', done: false, state: 'Pendiente de pago', cues: 'Sin enviar', dates: { 'Tubo asignado': d, 'Pendiente de pago': d } }
-      : { code: code, type: 'Microbiota ' + tipoTxt, modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Tubo asignado', cues: 'Sin enviar', dates: { 'Tubo asignado': d } };
-    TESTS.push(t); curTest = TESTS.length - 1; CON = true; curTab = 'informe';
-    document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === 'informe'); });
+      ? { code: code, type: 'Microbiota ' + tipoTxt, modo: 'online', recogida: 'En el domicilio del usuario', done: false, state: 'Pendiente de pago', cues: 'Sin enviar', dates: { 'Sin tubo': d, 'Pendiente de pago': d } }
+      : { code: code, type: 'Microbiota ' + tipoTxt, modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Con tubo', cues: 'Sin enviar', dates: { 'Con tubo': d } };
+    TESTS.push(t); curTest = TESTS.length - 1; CON = true; curTab = online ? 'informe' : 'formulario';
+    document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === curTab); });
     renderAll();
   }
   function renderAll() { if (CON && PRIMERO) { PRIMERO = false; curTest = elegirInicial(); } if (CON && visibles().indexOf(curTest) < 0) curTest = elegirInicial(); aplicarModoFicha(); renderPerfil(); renderProceso(); renderPanel(); renderPago(); renderForm(); renderLink(); bindToast(); $('bLink').onclick = openLink; }

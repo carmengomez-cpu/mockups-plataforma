@@ -21,7 +21,7 @@ s = s.slice(0, a) + `    demo: { title: 'Cuestionario y entrega de la muestra', 
 const t0 = s.indexOf('  var TESTS = CON ? ['), t1 = s.indexOf('  ] : [];', t0);
 if (t0 < 0 || t1 < 0) throw new Error('tests');
 s = s.slice(0, t0) + `  var TESTS = [
-    { code: '#999001009001', type: 'Microbiota intestinal', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Sin tubo', cues: 'Sin enviar', dates: { 'Sin tubo': '26/11/2026' } }
+    { code: '#999001009001', type: 'Microbiota intestinal', modo: 'stock', recogida: 'En el domicilio del usuario', done: false, state: 'Con tubo', cues: 'Sin enviar', dates: { 'Con tubo': '26/11/2026' } }
   ];` + s.slice(t1 + '  ] : [];'.length);
 
 // Clínica presencial fija
@@ -29,8 +29,6 @@ rep('<script src="tema.js"></script>', '<script src="tema.js"></script>\n<script
 // Los controles de la ficha completa que aquí no existen (la lógica los busca por id)
 rep('<div class="velo" id="velo" hidden></div>', '<div hidden id="stubs"><button id="m-presencial"></button><button id="m-online"></button><button id="m-hibrido"></button><button id="u-con"></button><button id="u-sin"></button><button id="pl-draft"></button><button id="pl-acc"></button><button id="bq-perm"></button><button id="bq-bloq"></button><button id="fm-env"></button></div>\n<div class="velo" id="velo" hidden></div>');
 rep('</style>', '  #bLink,#linkHint{display:none}\n</style>');
-// El estado del tubo es «Tubo asignado», como en la plataforma
-s = s.split("'Sin tubo'").join("'Tubo asignado'");
 // El estado del test se recuerda en la sesión: así Usuarios lo muestra y se puede volver a la ficha tal como estaba
 const z0 = s.lastIndexOf('</script>');
 s = s.slice(0, z0) + "  try { var _g = JSON.parse(localStorage.getItem('ficha-form-test') || 'null'); if (_g) TESTS[0] = _g; } catch (e) {}\n  var _ra = renderAll; renderAll = function () { _ra(); try { localStorage.setItem('ficha-form-test', JSON.stringify(TESTS[0])); } catch (e) {} };\n  renderAll();\n" + s.slice(z0);
