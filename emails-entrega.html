@@ -106,13 +106,12 @@
         bloque(2, 'Cada día, mientras haya algo pendiente (aviso diario)',
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes 4 cosas pendientes en tu consulta', quien: P.clinica, icono: '!', color: 'az',
           titulo: 'Esto es lo que tienes pendiente hoy',
-          texto: '<p>Buenos días. Este es el resumen de tus tests en <b>' + P.clinica + '</b>. Entra en la plataforma para gestionarlos.</p>' +
-            '<div class="em-res"><div class="am"><b>2</b><span>pendientes de gestión</span></div><div class="ve"><b>2</b><span>listos para pedir la recogida</span></div></div>' +
-            '<div class="em-sec">Tests pendientes de gestión<small>2</small></div>' +
+          texto: '<p>Buenos días. Estos son los tests de <b>' + P.clinica + '</b> que necesitan algo de ti. Entra en la plataforma para gestionarlos.</p>' +
+            '<div class="em-sec">Tests pendientes de entrega en la clínica<small>2</small></div>' +
             '<table class="em-tabla chica"><thead><tr><th>Test</th><th>Usuario</th><th>Estado</th><th>Desde</th></tr></thead><tbody>' +
             '<tr><td>276569003085</td><td><b>Lucía Martín</b></td><td><span class="em-chip">Pendiente de entrega</span></td><td>01/12/2026<small>11:00</small></td></tr>' +
             '<tr><td>273156005852</td><td><b>Carlos Vega</b></td><td><span class="em-chip">Pendiente de entrega</span></td><td>26/11/2026<small>13:57</small></td></tr></tbody></table>' +
-            '<div class="em-sec">Formularios pendientes de recogida<small>2</small></div>' +
+            '<div class="em-sec">Tests en la clínica pendientes de recoger<small>2</small></div>' +
             '<table class="em-tabla chica"><thead><tr><th>Test</th><th>Usuario</th><th>Muestra en la clínica desde</th></tr></thead><tbody>' +
             '<tr><td>273156000505</td><td><b>Sara Pons</b></td><td>30/11/2026<small>16:20</small></td></tr>' +
             '<tr><td>234440005927</td><td><b>Iván Ríos</b></td><td>01/12/2026<small>09:05</small></td></tr></tbody></table>',
@@ -147,7 +146,7 @@
       '<section class="lado" ' + (punto === 'clinica' ? 'style="grid-column:1/-1;max-width:640px"' : '') + '><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
       (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
     document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de gestión y los listos para pedir la recogida (con acceso directo a la plataforma). No hay fecha de entrega ni mensajes al usuario. Cuando la clínica marca «Muestra entregada», dejan de salir.'
+      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). No hay fecha de entrega ni mensajes al usuario. Cuando la clínica marca «Muestra entregada», dejan de salir.'
       : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera; la etiqueta llega cuando Packlink la crea, como hoy.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
