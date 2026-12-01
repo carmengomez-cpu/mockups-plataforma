@@ -42,8 +42,25 @@
   .cal-d.on{background:var(--cobalto);color:#fff}
   .cal-d.prop:not(.on)::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cobalto)}
   .cal-n{font-size:12.5px;color:var(--gris);margin:6px 2px 0}
-  .btn.dest{background:var(--verde2);color:var(--verde-tinta);box-shadow:none}
-  .btn.dest:hover{background:#d5eadb}
+  .fila-2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+  .fila-2.solo{grid-template-columns:minmax(0,1fr)}
+  .fila-2>.card{margin:0}
+  @media (max-width:1100px){.fila-2{grid-template-columns:minmax(0,1fr)}}
+  /* Acciones rápidas: verde corporativo, bien señalizadas */
+  .acc-fila .btn.ac{background:var(--verde);color:#0E3B2E;box-shadow:none;font-size:15px;padding:12px 22px;gap:9px}
+  .acc-fila .btn.ac:hover{background:#3f9a81;color:#fff}
+  .acc-fila .btn.ac i{font-style:normal;font-size:16px;line-height:1}
+  .acc-fila .btn.ac .cuenta{background:#0E3B2E;color:#fff;border-radius:999px;padding:0 8px;font:500 12px/20px var(--display)}
+  /* Enlace de pago: tarjeta estrecha, a una columna */
+  .quick{box-shadow:var(--blk-sombra)}
+  .quick .card-h{margin-bottom:8px}
+  .quick .card-h h2{font-size:17px}
+  .quick #quickNota{font-size:12.5px;padding:8px 12px;margin-bottom:10px!important}
+  .q-row{flex-direction:column;align-items:stretch;gap:8px}
+  .q-row input{flex:none;min-height:42px;font-size:14.5px}
+  .q-row .btn.grande{padding:11px 20px;font-size:14.5px}
+  .chip-e{min-height:36px;padding:0 12px;font-size:13px}
+  .q-who{margin-top:8px;font-size:12.5px;min-height:0}
 </style>
 </head>
 <body>
@@ -58,14 +75,20 @@
     <div class="card">
       <div class="acc-fila">
         <h2 style="margin-right:6px">Acciones rápidas</h2>
-        <a class="btn borde" href="alta-paciente.html">Nuevo usuario</a>
-        <a class="btn borde" id="accVincular" href="activar-test.html?abrir=vincular">Vincular test</a>
-        <a class="btn borde" id="accPedir" href="pedir-tests.html?desde=inicio">Pedir más tests</a>
-        <button type="button" class="btn borde" id="accRecoger">Solicitar recogida <span class="cuenta" id="nAccRec">0</span></button>
+        <a class="btn ac" href="alta-paciente.html"><i aria-hidden="true">＋</i>Nuevo usuario</a>
+        <a class="btn ac" id="accVincular" href="activar-test.html?abrir=vincular"><i aria-hidden="true">⇢</i>Vincular test</a>
+        <a class="btn ac" id="accPedir" href="pedir-tests.html?desde=inicio"><i aria-hidden="true">▣</i>Pedir más tests</a>
+        <button type="button" class="btn ac" id="accRecoger"><i aria-hidden="true">↗</i>Solicitar recogida <span class="cuenta" id="nAccRec">0</span></button>
       </div>
     </div>
 
-    <div class="card quick" id="quickCard">
+    <div class="fila-2" id="fila2">
+      <div class="card" id="cardHoy">
+        <div class="card-h"><h2>Para hoy</h2><small>0 de 2 hechas</small></div>
+        <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Alba D. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 5 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Alba D.">Enviar recordatorio</button></div>
+        <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Hugo S.">Enviar recordatorio</button></div>
+      </div>
+      <div class="card quick" id="quickCard">
       <div class="card-h"><h2>Nuevo enlace de pago</h2><small>1 enlace = 1 test para 1 usuario</small></div>
       <p class="aviso amb" id="quickNota" hidden style="display:block;margin-bottom:12px"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
       <div class="q-row">
@@ -81,8 +104,9 @@
       <div class="q-who" id="qWho"></div>
       <div class="aviso verde" id="qOk" hidden style="margin-top:12px"></div>
     </div>
+    </div>
 
-        <div class="card" style="margin-top:16px">
+    <div class="card" style="margin-top:16px">
       <div class="card-h"><h2>Dónde están tus test</h2><small>Toca una etapa para ver quién está en ella</small></div>
       <div class="etapas">
         <a class="etapa" id="etapaStock" href="stock-tests.html"><b>8</b><strong>En tu centro</strong><span>Listos para dar</span></a>
@@ -94,19 +118,14 @@
       </div>
     </div>
 
-    <div class="dos-col" style="margin-top:16px">
+    <div style="margin-top:16px">
       <div class="card">
         <div class="card-h"><h2>Informes nuevos <span class="cuenta" style="background:var(--cobalto);color:#fff;border-radius:999px;padding:0 8px;font:500 12px var(--display);vertical-align:3px">3</span></h2><small>Revísalos y decide qué compartes</small></div>
         <div class="fila-av"><span class="av">LM</span><div><b>Lucía M.</b><small><span class="ba int">Intestinal</span> Test Avanzado · listo ayer</small></div><a class="btn borde chico" href="ficha-informe.html">Abrir</a></div>
         <div class="fila-av"><span class="av">PR</span><div><b>Pablo R.</b><small><span class="ba int">Intestinal</span> Test Avanzado · listo hoy</small></div><a class="btn borde chico" href="ficha-informe.html">Abrir</a></div>
         <div class="fila-av"><span class="av vag">ET</span><div><b>Elena T.</b><small><span class="ba vag">Vaginal</span> Test Avanzado · listo ayer</small></div><a class="btn borde chico" href="ficha-informe.html">Abrir</a></div>
       </div>
-      <div class="card">
-        <div class="card-h"><h2>Para hoy</h2><small>0 de 2 hechas</small></div>
-        <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Alba D. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 5 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Alba D.">Enviar recordatorio</button></div>
-        <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Hugo S.">Enviar recordatorio</button></div>
-      </div>
-    </div>
+          </div>
   </main>
 </div>
 <div class="velo" id="velo" hidden></div>
@@ -124,7 +143,8 @@
   // Tipo de consulta del profesional: cambia qué se ve en Inicio y en el menú
   function aplicarModoInicio(m) {
     var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
-    document.getElementById('quickCard').hidden = presencial;     // solo presencial: no hay enlace de pago
+    document.getElementById('quickCard').hidden = presencial;
+    document.getElementById('fila2').classList.toggle('solo', presencial);     // solo presencial: no hay enlace de pago
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accVincular').hidden = online;        // online: sin stock físico
     document.getElementById('accPedir').hidden = online;
@@ -152,7 +172,6 @@
     var n = listos().length, p = pendientes(), online = Tema.modo() === 'online';
     document.getElementById('nCli').textContent = n; document.getElementById('nEnt').textContent = p; document.getElementById('nAccRec').textContent = n;
     document.getElementById('nAccRec').hidden = !n;
-    document.getElementById('accRecoger').classList.toggle('dest', n > 0 && !online);
   }
   var RC = { sel: '', cm: 0, n: 0 };
   function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6 && !esF(d)) out.push(i); } return out; }
