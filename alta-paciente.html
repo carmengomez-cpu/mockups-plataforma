@@ -19,6 +19,13 @@
   .dir p{font-size:13.5px;color:var(--gris);margin:2px 0 8px}
   .conf{display:flex;gap:8px;align-items:center;font-size:13.5px}
   .pie-f{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--linea)}
+  .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--gris2);color:var(--gris);font:600 11px/1 var(--display);margin-left:8px;position:relative;cursor:help;flex:none}
+  .info:hover,.info:focus-visible{color:var(--cobalto);box-shadow:inset 0 0 0 1.4px var(--cobalto)}
+  .info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:230px;background:var(--tinta);color:#fff;font-family:inherit;font-weight:400;font-size:12.5px;line-height:1.4;padding:8px 11px;border-radius:10px;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20}
+  .info:hover::after,.info:focus-visible::after{opacity:1}
+  .opc-big b{display:flex;align-items:center}
+  .opc-grid.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .campo-err{font-size:12.5px;color:var(--rojo);margin-top:6px}
   @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr);gap:26px}}
 </style>
 </head>
@@ -43,6 +50,29 @@
             <label class="campo"><span>Email <span class="req">*</span></span><input type="email" name="e" required></label>
             <label class="campo"><span>Teléfono <span class="req">*</span></span><input type="tel" name="t" required placeholder="+34 600 000 000"></label>
           </div>
+          <div id="secTipo" hidden>
+            <h2 class="sec-t mt">Tipo de usuario <span class="req">*</span></h2>
+            <div class="opc-grid dos" id="gTipo" role="radiogroup" aria-label="Tipo de usuario">
+              <button type="button" class="opc-big" data-tipo="online" role="radio" aria-checked="false"><span><b>Online<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Este usuario solo tiene sesiones online.">i</span></b><small>Sesiones por videollamada</small></span><span class="chk"></span></button>
+              <button type="button" class="opc-big" data-tipo="presencial" role="radio" aria-checked="false"><span><b>Presencial<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Este usuario tiene sesiones presenciales en el centro.">i</span></b><small>Sesiones en el centro</small></span><span class="chk"></span></button>
+            </div>
+            <p class="campo-err" id="eTipo" hidden>Elige si el usuario es online o presencial.</p>
+          </div>
+
+          <h2 class="sec-t mt">Test</h2>
+          <div class="opc-grid dos" id="gTest" role="radiogroup" aria-label="Tipo de test">
+            <button type="button" class="opc-big on" data-test="int" role="radio" aria-checked="true"><span><b>Intestinal</b><small>Microbiota intestinal</small></span><span class="chk"></span></button>
+            <button type="button" class="opc-big" data-test="vag" role="radio" aria-checked="false"><span><b>Vaginal</b><small>Microbiota vaginal</small></span><span class="chk"></span></button>
+          </div>
+          <div id="secEnf" style="margin-top:14px">
+            <div class="campo" style="margin-bottom:8px"><span>Enfoque del informe <span class="req">*</span></span></div>
+            <div class="opc-grid dos" id="gEnf" role="radiogroup" aria-label="Enfoque del informe">
+              <button type="button" class="opc-big" data-enf="nutricion" role="radio" aria-checked="false"><span><b>Nutrición</b><small>Informe con enfoque nutricional</small></span><span class="chk"></span></button>
+              <button type="button" class="opc-big" data-enf="mujer" role="radio" aria-checked="false"><span><b>Mujer</b><small>Informe con enfoque en la salud de la mujer</small></span><span class="chk"></span></button>
+            </div>
+            <p class="campo-err" id="eEnf" hidden>Elige el enfoque del informe.</p>
+          </div>
+
           <h2 class="sec-t mt">Notificaciones</h2>
           <div class="notif"><span aria-hidden="true">✉️</span><div><b>Por email</b><small>Le enviaremos el código QR y los avisos del test al email indicado.</small></div></div>
         </section>
@@ -84,7 +114,20 @@
 </div>
 <script src="tema.js"></script>
 <script>
-  Tema.shell({ nav: 'usuarios', badges: { usuarios: 2 } });
+  Tema.shell({ nav: 'usuarios', badges: { usuarios: 2 },
+    demo: { title: 'Nuevo usuario', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],
+      onStep: function (m) { Tema.setModo(m); Tema.setStep(m); aplicarModo(); } } });
+  var tipo = '', test = Tema.area() === 'vag' ? 'vag' : 'int', enf = '';
+  function marca(grupo, attr, val) {
+    document.querySelectorAll('#' + grupo + ' [data-' + attr + ']').forEach(function (b) { var on = b.dataset[attr] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  }
+  // Solo una clínica híbrida distingue entre usuarios online y presenciales
+  function aplicarModo() { document.getElementById('secTipo').hidden = Tema.modo() !== 'hibrido'; if (Tema.modo() !== 'hibrido') { tipo = ''; marca('gTipo', 'tipo', ''); document.getElementById('eTipo').hidden = true; } }
+  function aplicarTest() { document.getElementById('secEnf').hidden = test === 'vag'; marca('gTest', 'test', test); }   // el enfoque solo existe en el test intestinal
+  document.querySelectorAll('[data-tipo]').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.tipo; marca('gTipo', 'tipo', tipo); document.getElementById('eTipo').hidden = true; }); });
+  document.querySelectorAll('[data-test]').forEach(function (b) { b.addEventListener('click', function () { test = b.dataset.test; aplicarTest(); }); });
+  document.querySelectorAll('[data-enf]').forEach(function (b) { b.addEventListener('click', function () { enf = b.dataset.enf; marca('gEnf', 'enf', enf); document.getElementById('eEnf').hidden = true; }); });
+  aplicarModo(); aplicarTest();
   var btns = document.querySelectorAll('[data-addr]'), home = false;
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -103,6 +146,8 @@
     need.forEach(function (i) {
       if (!i.value.trim()) { ok = false; var c = i.closest('.campo'); c.classList.add('err'); c.insertAdjacentHTML('beforeend', '<span class="error">Este campo es obligatorio.</span>'); }
     });
+    if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
+    if (test === 'int' && !enf) { ok = false; document.getElementById('eEnf').hidden = false; }
     if (!home && !document.getElementById('ok').checked) { ok = false; Tema.toast('Confirma que la dirección es correcta.'); }
     if (ok) { Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-sin-test.html'; }, 1100); }
   });
