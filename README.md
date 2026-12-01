@@ -21,5 +21,6 @@ Abre cualquier mockup desde la tabla. Todos comparten `tema.css`, `tema.js` y la
 | Ajustes: cobros con Stripe, avisos y acceso (mismo desplegable) | [ajustes.html](ajustes.html) | — | 27/11/2026 |
 | Estados vacíos | [vacios/index.html](vacios/index.html) | — | 26/11/2026 |
 | Emails de entrega de la muestra (F13) | [emails-recordatorio.html](emails-recordatorio.html) | [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) | 25/11/2026 |
+| Emails de la entrega de la muestra: lo que recibe el usuario y la clínica (consulta o domicilio) | [emails-entrega.html](emails-entrega.html) | [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) | 01/12/2026 |
 
 Los nombres de archivo no cambian, para no romper los enlaces de Jira. Si ves una versión antigua, pulsa Ctrl+F5: GitHub guarda la copia anterior hasta 10 minutos.

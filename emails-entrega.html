@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup emails de entrega de la muestra</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="tema.css">
+<style>
+  body{min-height:100vh}
+  main{max-width:1180px;margin:0 auto;padding:26px 16px 56px}
+  .logo{height:18px;width:130px;display:block;margin-bottom:22px}
+  h1{font-size:34px;line-height:1.05;margin:0 0 8px}
+  .sub{color:var(--gris);margin:0 0 20px;max-width:780px;line-height:1.55;font-size:14.5px}
+  .ctrls{display:flex;gap:26px;flex-wrap:wrap;align-items:center;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:12px 18px;margin-bottom:22px;position:sticky;top:8px;z-index:5}
+  .ctrls label{font-size:12px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase}
+  .seg{margin-left:8px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .lado h2{font-size:18px;margin:0 0 4px}
+  .lado>p{margin:0 0 14px;color:var(--gris);font-size:13px}
+  .cuando{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase;margin:18px 0 8px}
+  .cuando i{font-style:normal;background:var(--cobalto);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:0}
+  .mail{background:var(--blanco);border-radius:18px;overflow:hidden;box-shadow:var(--blk-sombra)}
+  .mh{padding:12px 18px;border-bottom:1px solid var(--linea);background:var(--papel);font-size:12.5px;color:var(--gris);line-height:1.65}
+  .mh b{color:var(--tinta);font-weight:500}
+  .mh .asu{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:15px;margin-top:4px}
+  .mb{padding:20px 22px;line-height:1.6;font-size:14.5px}
+  .mb p{margin:0 0 11px}
+  .punto{background:var(--cobalto2);border-radius:12px;padding:11px 14px;margin:12px 0}
+  .punto small{display:block;color:var(--gris);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .punto b{display:block;font-family:var(--display);font-weight:500}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .btns button{border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:500;font-size:13.5px}
+  .btns .yes{background:var(--cobalto);color:#fff}
+  .btns .no{background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)}
+  .btns .yes:hover{background:var(--hover)}
+  .sig{color:var(--gris);font-size:12.5px;margin-top:14px}
+  ol{margin:4px 0 10px;padding-left:20px}
+  .res{margin:12px 0 0;border-radius:14px;padding:12px 14px;background:var(--verde2);color:var(--verde-tinta);font-size:13.5px}
+  .res small{display:block;color:var(--gris);margin-bottom:4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+  .res[hidden]{display:none}
+  .nota-m{margin-top:8px;font-size:12.5px;color:var(--gris);line-height:1.5}
+  .foot{margin-top:26px;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:14px 20px;font-size:13px;line-height:1.6}
+  .foot b{color:var(--cobalto);font-weight:500}
+  @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.ctrls{position:static}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <h1>Emails de entrega de la muestra</h1>
+  <p class="sub">Lo que recibe el usuario (a nombre de la clínica) y lo que recibe la clínica cuando se rellena el cuestionario en consulta. Cambia el lugar de recogida para ver cada caso. Todos los datos son de ejemplo.</p>
+
+  <div class="ctrls">
+    <div><label>La muestra se recoge</label>
+      <span class="seg"><button class="on" data-punto="clinica">En la consulta</button><button data-punto="domicilio">En el domicilio</button></span></div>
+    <div><label>Plazo para entregarla</label>
+      <span class="seg"><button data-plazo="24">24 h</button><button class="on" data-plazo="48">48 h</button></span></div>
+  </div>
+
+  <div class="cols" id="cols"></div>
+
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+  var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirClinica: 'Calle de Ejemplo, 12 · 46004 Valencia', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid', dia: 'viernes 4 de diciembre' };
+  var punto = 'clinica', plazo = 48;
+  var head = function (de, para, asunto) { return '<div class="mh">De: <b>' + de + '</b><br>Para: ' + para + '<span class="asu">' + asunto + '</span></div>'; };
+  var DE = function () { return P.clinica + ' &lt;' + P.mail + '&gt;'; };
+  var PARA = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;';
+  var sig = '<div class="sig">Un saludo,<br>' + P.clinica + '</div>';
+  var sede = function () { return '<div class="punto"><small>Dónde entregarla</small><b>' + P.clinica + '</b>' + P.dirClinica + '</div>'; };
+  var casa = function () { return '<div class="punto"><small>Dónde la recogemos</small><b>En tu domicilio</b>' + P.dirCasa + '<br>El mensajero pasará el <b>' + P.dia + '</b></div>'; };
+
+  function mail(id, cuando, n, html, extra) {
+    return '<div class="cuando"><i>' + n + '</i>' + cuando + '</div><div class="mail">' + html + '</div>' + (extra || '');
+  }
+  function resp(id, si, no) {
+    return '<div class="btns"><button type="button" class="yes" data-r="' + id + '-si">Sí, ya la he entregado</button><button type="button" class="no" data-r="' + id + '-no">Todavía no</button></div>' +
+      '<div class="res" id="' + id + '-si" hidden><small>Al pulsar «Sí», el usuario ve esta página</small>' + si + '</div><div class="res" id="' + id + '-no" hidden style="background:var(--ambar2);color:#5A3A10"><small>Al pulsar «Todavía no», el usuario ve esta página</small>' + no + '</div>';
+  }
+
+  function usuario() {
+    if (punto === 'clinica') {
+      return mail('u1', 'Al recibir el cuestionario (correo 1)', 1,
+        head(DE(), PARA, 'Lleva tu muestra a ' + P.clinica) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario, ¡gracias! Para terminar, tienes <b>' + plazo + ' horas</b> para tomar la muestra y llevarla a la clínica.</p>' + sede() +
+        '<p>Antes de traerla:</p><ol><li>Cierra bien el tubo.</li><li>Guárdalo en el sobre del test.</li><li>No hace falta que respondas a este correo.</li></ol>' + sig + '</div>') +
+        mail('u2', 'Al acabar el plazo (' + plazo + ' h) si la clínica no ha marcado la muestra (correo 2)', 2,
+        head(DE(), PARA, '¿Has podido entregar tu muestra?') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Han pasado ' + plazo + ' horas desde que completaste el cuestionario. ¿Has podido entregar tu muestra en ' + P.clinica + '?</p>' + sede() +
+        resp('c2', '<b>Gracias, ' + P.nombre + '.</b><br>Hemos avisado a ' + P.clinica + ' de que ya la has entregado. Ellos lo confirmarán cuando tengan el tubo.', '<b>Gracias por avisarnos.</b><br>Recuerda llevar la muestra a ' + P.clinica + ' (' + P.dirClinica + ') cuanto antes. Si tienes algún problema, escribe a ' + P.mail + '.') + sig + '</div>',
+        '<p class="nota-m">Cuando la clínica marca «Muestra entregada», este correo deja de enviarse. «Sí» no habilita la recogida: solo avisa a la clínica, que lo confirma con un clic.</p>');
+    }
+    return mail('u1', 'Al recibir el cuestionario, con el día elegido', 1,
+      head(DE(), PARA, 'Recogida de tu muestra el ' + P.dia) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario. <b>El mensajero pasará a recoger tu muestra el ' + P.dia + '.</b> Ese día la muestra ya tiene que estar tomada y el tubo cerrado.</p>' + casa() + sig + '</div>') +
+      mail('u2', 'La víspera de la recogida', 2,
+      head(DE(), PARA, 'Mañana pasa el mensajero') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Mañana pasa el mensajero a recoger tu muestra. <b>Ten la muestra tomada y el tubo cerrado.</b></p>' + casa() + sig + '</div>') +
+      mail('u3', 'Cuando Packlink crea la etiqueta (como hoy)', 3,
+      head('Biotasmart &lt;no-reply@biotasmart.com&gt;', PARA, 'Tu etiqueta de recogida') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Adjuntamos la etiqueta para el tubo. Pégala en el sobre antes de que llegue el mensajero.</p><div class="btns"><button type="button" class="yes">Descargar etiqueta</button></div>' + sig + '</div>');
+  }
+  function clinica() {
+    if (punto === 'clinica') {
+      return mail('k1', 'Al recibir el cuestionario en consulta', 1,
+        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha completado el cuestionario') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha completado el cuestionario del test #999001009001 y ha elegido <b>entregar la muestra en vuestra consulta</b>.</p><p>Cuando traiga el tubo, márcalo como entregado en su ficha. Hasta entonces no se puede pedir el mensajero.</p><div class="btns"><button type="button" class="yes">Ver la ficha</button></div></div>') +
+        mail('k2', 'Si el usuario pulsa «Sí, ya la he entregado»', 2,
+        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' dice que ya ha entregado su muestra') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> dice que ya ha llevado la muestra del test #999001009001 a la clínica.</p><p>Confírmalo cuando tengas el tubo en la mano.</p><div class="btns"><button type="button" class="yes">Confirmar muestra entregada</button></div></div>');
+    }
+    return mail('k1', 'Al recibir el cuestionario con recogida a domicilio', 1,
+      head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha completado el cuestionario') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha completado el cuestionario del test #999001009001 y ha elegido <b>recogida a domicilio el ' + P.dia + '</b>.</p><div class="btns"><button type="button" class="yes">Solicitar recogida</button></div></div>');
+  }
+
+  function render() {
+    document.getElementById('cols').innerHTML =
+      '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo del cuestionario, a nombre de la clínica.</p>' + usuario() + '</section>' +
+      '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica.</p>' + clinica() + '</section>';
+    document.getElementById('foot').innerHTML = punto === 'clinica'
+      ? '<b>En la consulta:</b> el usuario recibe el correo 1 al recibir el cuestionario y, solo si la muestra sigue sin marcarse como entregada al acabar el plazo (24 h o 48 h, lo confirma el laboratorio), el correo 2. Al marcarse la entrega dejan de salir. Si el usuario responde, la respuesta se ve en la ficha. No se pide el mensajero hasta que la clínica marca «Muestra entregada».'
+      : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera. La etiqueta llega cuando Packlink la crea, como hoy.';
+  }
+  document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
+  document.querySelectorAll('[data-plazo]').forEach(function (b) { b.onclick = function () { plazo = +b.dataset.plazo; document.querySelectorAll('[data-plazo]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
+  document.getElementById('cols').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-r]'); if (!b) return;
+    var id = b.dataset.r, base = id.split('-')[0];
+    ['si', 'no'].forEach(function (k) { var el = document.getElementById(base + '-' + k); if (el) el.hidden = (base + '-' + k) !== id; });
+  });
+  render();
+</script>
+</body>
+</html>

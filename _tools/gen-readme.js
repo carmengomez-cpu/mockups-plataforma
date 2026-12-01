@@ -16,7 +16,8 @@ const ROWS = [
   ['Editar cuenta: datos personales y direcciones de entrega (desde el desplegable del centro)', 'cuenta.html', ''],
   ['Ajustes: cobros con Stripe, avisos y acceso (mismo desplegable)', 'ajustes.html', ''],
   ['Estados vacíos', 'vacios/index.html', ''],
-  ['Emails de entrega de la muestra (F13)', 'emails-recordatorio.html', T('BTV-36')]
+  ['Emails de entrega de la muestra (F13)', 'emails-recordatorio.html', T('BTV-36')],
+  ['Emails de la entrega de la muestra: lo que recibe el usuario y la clínica (consulta o domicilio)', 'emails-entrega.html', T('BTV-36')],
 ];
 const hoy = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const sh = c => cp.execSync(c, { encoding: 'utf8' }).trim();
