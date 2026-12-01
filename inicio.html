@@ -26,12 +26,14 @@
   .q-who{font-size:13.5px;color:var(--gris);min-height:20px;margin-top:10px}
   .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
   .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
-  .acc-fila .btn.negro .cuenta{background:#fff;color:var(--cobalto)}
-  /* Las cuatro acciones, del mismo tamaño y separadas */
-  .acc-fila{gap:16px}
-  .acc-fila .btn.negro{flex:1 1 0;min-width:150px;justify-content:center;text-align:center;box-sizing:border-box;padding:13px 18px;font-size:15px;white-space:nowrap}
+  /* Acciones rápidas: discretas, mismo tamaño, fondo blanco y línea fina */
+  .acc-fila{gap:10px;align-items:center}
+  .acc-fila h2{font-size:15px;margin:0 8px 0 0!important}
+  .acc-fila .btn.negro{flex:none;width:168px;height:40px;padding:0 14px;box-sizing:border-box;justify-content:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea2)}
+  .acc-fila .btn.negro:hover{background:var(--blanco);color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
   .acc-fila .btn.negro[hidden]{display:none}
-  @media (max-width:700px){.acc-fila .btn.negro{flex:1 1 calc(50% - 8px)}}
+  .acc-fila .btn.negro .cuenta{background:var(--cobalto2);color:var(--cobalto);border-radius:999px;padding:0 8px;font:500 12px/20px var(--display)}
+  @media (max-width:700px){.acc-fila h2{flex:1 1 100%}.acc-fila .btn.negro{flex:1 1 calc(50% - 5px);width:auto;min-width:0;padding:0 8px}}
   .btn .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 7px;font:500 11.5px/18px var(--display);margin-left:2px}
   .rec-it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--papel);margin-bottom:6px;font-size:14px;cursor:pointer}
   .rec-it small{color:var(--gris);margin-left:auto}
