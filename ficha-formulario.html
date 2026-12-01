@@ -513,7 +513,7 @@
     if (enCons && t.modo === 'stock') {
       // La muestra aún no se ha tomado ni entregado: NO se solicita la recogida. Empieza el plazo de 15 días.
       t.enClinica = true; t.entrega = +QA.ent || ENTREGA_DIAS; t.dias = t.entrega; t.aviso = ''; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega';
-      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Entrega prevista en ' + t.entrega + ' días: te avisamos y le escribimos al usuario antes.');
+      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Entrega prevista en ' + t.entrega + ' días.');
     } else {
       t.enClinica = false; t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.recogida = 'En el domicilio del usuario · ' + (QA.fecha || 'fecha por confirmar');
       cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Recogida solicitada a domicilio.');
@@ -528,13 +528,12 @@
     if (!t.enClinica || t.done || t.dates['Recogida solicitada']) return '';
     if (t.state === 'Muestra en la clínica') return '<div class="entrega"><div class="aviso verde"><span><b>Muestra en la clínica</b> · entregada el ' + t.dates['Muestra en la clínica'] + (t.marcada ? ' · marcada por ' + t.marcada : '') + '. Ya puedes pedir el mensajero; si tienes varias, pídelas todas en una sola recogida.</span><span class="bots"><button type="button" class="btn negro chico" data-pedir="1">Solicitar recogida</button></span></div></div>';
     var N = t.entrega || ENTREGA_DIAS, d = t.dias === undefined ? N : t.dias, venc = d <= 0, cls = d <= 1 ? 'rojo' : 'amb';
-    var lim = addDias(d), rec = addDias(d - Math.floor(N / 2));
+    var lim = addDias(d);
     var tit = venc ? 'Plazo cumplido · la muestra sigue sin entregar' : 'Muestra sin entregar · prevista para el ' + lim + (d === 1 ? ' (queda 1 día)' : ' (quedan ' + d + ' días)');
     var txt = 'Formulario rellenado en consulta; el tubo aún no ha llegado a la clínica. Hasta que marques «Muestra entregada» no se puede pedir el mensajero.';
     if (t.aviso === 'si') txt = '<b>El usuario dice que ya la ha entregado</b> (botón del correo). Confírmalo cuando tengas el tubo en la mano.';
     else if (t.aviso === 'no') txt = '<b>El usuario dice que todavía no la ha entregado</b> (respuesta al último correo).';
-    var recs = '<b>Correos al usuario</b> (a nombre de la clínica): <b>correo 1</b> al recibir el cuestionario, con la fecha prevista y la dirección de la sede; <b>recordatorio</b> el ' + rec + ' (a mitad de plazo: «acuérdate de entregar tu muestra»); <b>último correo</b> el ' + lim + ' si sigue sin entregarse: «¿Has podido entregar tu muestra?» con Sí / No' + (venc ? ' <b>(ya enviado)</b>' : '') + '. Al marcar la entrega dejan de salir.';
-    return '<div class="entrega"><div class="aviso ' + cls + '"><span><b>' + tit + '</b><br>' + txt + '</span><span class="bots"><button type="button" class="btn negro chico" data-entregada="1">' + (t.aviso === 'si' ? 'Confirmar muestra entregada' : 'Muestra entregada') + '</button></span></div><p class="recs">' + recs + '</p></div>';
+    return '<div class="entrega"><div class="aviso ' + cls + '"><span><b>' + tit + '</b><br>' + txt + '</span><span class="bots"><button type="button" class="btn negro chico" data-entregada="1">' + (t.aviso === 'si' ? 'Confirmar muestra entregada' : 'Muestra entregada') + '</button></span></div></div>';
   }
   $('proceso').addEventListener('click', function (e) {
     var t = CON ? TESTS[curTest] : null; if (!t) return;
