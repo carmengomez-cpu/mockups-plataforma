@@ -43,6 +43,14 @@
   .em-tabla th{font-weight:400;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea2)}
   .em-tabla td{padding:12px 6px;border-bottom:1px solid var(--linea)}
   .em-tabla td small{display:block;color:var(--gris);font-size:12.5px}
+  .em-res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px}
+  .em-res div{border-radius:16px;padding:14px 16px;background:var(--papel)}
+  .em-res div.am{background:var(--ambar2)}.em-res div.ve{background:var(--verde2)}
+  .em-res b{display:block;font:500 30px/1 var(--display)}
+  .em-res span{display:block;margin-top:6px;font-size:13px;color:var(--gris)}
+  .em-sec{font-family:var(--display);font-weight:500;font-size:16px;margin:24px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .em-sec small{font:400 12.5px var(--text);color:var(--gris)}
+  .em-tabla.chica td,.em-tabla.chica th{padding-left:0}
   .em-chip{display:inline-block;font-size:12px;font-family:var(--display);font-weight:500;padding:3px 10px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);white-space:nowrap}
   .em-btn{display:inline-block;background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:13px 26px;border-radius:999px;margin-top:6px}
   .em-btn.sec{background:none;color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto);margin-left:8px}
@@ -95,12 +103,20 @@
           titulo: 'Falta la muestra de ' + P.nombre + ' ' + P.ape,
           texto: '<p>Has rellenado el cuestionario con ' + P.nombre + ' en consulta, pero el tubo con la muestra todavía no ha llegado a la clínica. Cuando lo traiga, márcalo como entregado para poder pedir el mensajero.</p>',
           filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Estado', 'Pendiente de entrega']], boton: 'Ver la ficha', pie: PIE_CLI })) +
-        bloque(2, 'Cada día, mientras haya muestras sin entregar (aviso diario)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes 2 muestras pendientes de entrega', quien: P.clinica, icono: '▤', color: 'az',
-          titulo: 'Tienes 2 muestras pendientes de entrega',
-          texto: '<p>Estos usuarios han rellenado su cuestionario en consulta y todavía no han traído la muestra.</p>',
-          tabla: '<table class="em-tabla"><thead><tr><th>Usuario</th><th>Test</th><th>Desde</th></tr></thead><tbody><tr><td><b>' + P.nombre + ' ' + P.ape + '</b></td><td>#999001009001<small>Intestinal</small></td><td><span class="em-chip">hoy</span></td></tr><tr><td><b>Carlos Vega</b></td><td>#999001010412<small>Intestinal</small></td><td><span class="em-chip">hace 5 días</span></td></tr></tbody></table>',
-          boton: 'Ver pendientes de entrega', pie: PIE_CLI }));
+        bloque(2, 'Cada día, mientras haya algo pendiente (aviso diario)',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes 4 cosas pendientes en tu consulta', quien: P.clinica, icono: '!', color: 'az',
+          titulo: 'Esto es lo que tienes pendiente hoy',
+          texto: '<p>Buenos días. Este es el resumen de tus tests en <b>' + P.clinica + '</b>. Entra en la plataforma para gestionarlos.</p>' +
+            '<div class="em-res"><div class="am"><b>2</b><span>pendientes de gestión</span></div><div class="ve"><b>2</b><span>listos para pedir la recogida</span></div></div>' +
+            '<div class="em-sec">Tests pendientes de gestión<small>2</small></div>' +
+            '<table class="em-tabla chica"><thead><tr><th>Test</th><th>Usuario</th><th>Estado</th><th>Desde</th></tr></thead><tbody>' +
+            '<tr><td>276569003085</td><td><b>Lucía Martín</b></td><td><span class="em-chip">Pendiente de entrega</span></td><td>01/12/2026<small>11:00</small></td></tr>' +
+            '<tr><td>273156005852</td><td><b>Carlos Vega</b></td><td><span class="em-chip">Pendiente de entrega</span></td><td>26/11/2026<small>13:57</small></td></tr></tbody></table>' +
+            '<div class="em-sec">Formularios pendientes de recogida<small>2</small></div>' +
+            '<table class="em-tabla chica"><thead><tr><th>Test</th><th>Usuario</th><th>Muestra en la clínica desde</th></tr></thead><tbody>' +
+            '<tr><td>273156000505</td><td><b>Sara Pons</b></td><td>30/11/2026<small>16:20</small></td></tr>' +
+            '<tr><td>234440005927</td><td><b>Iván Ríos</b></td><td>01/12/2026<small>09:05</small></td></tr></tbody></table>',
+          boton: 'Entrar en la plataforma', boton2: 'Solicitar recogida', pie: PIE_CLI }));
     }
     return bloque(1, 'Al recibir el cuestionario con recogida a domicilio',
       correo({ de: DE_BIO, para: A_CLI, asunto: P.nombre + ' ' + P.ape + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
@@ -131,7 +147,7 @@
       '<section class="lado" ' + (punto === 'clinica' ? 'style="grid-column:1/-1;max-width:640px"' : '') + '><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
       (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
     document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y mientras haya muestras sin entregar, un aviso diario. No hay fecha de entrega ni mensajes al usuario. Cuando la clínica marca «Muestra entregada», dejan de salir.'
+      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de gestión y los listos para pedir la recogida (con acceso directo a la plataforma). No hay fecha de entrega ni mensajes al usuario. Cuando la clínica marca «Muestra entregada», dejan de salir.'
       : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera; la etiqueta llega cuando Packlink la crea, como hoy.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
