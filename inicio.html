@@ -28,8 +28,8 @@
   .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
   /* Acciones: tarjetas sueltas como en Stock */
   .acciones-st{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
-  .acciones-st .acc-st{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;padding:22px 22px 24px;min-height:128px;box-sizing:border-box}
-  .acciones-st .acc-st b{font-size:17px}
+  .acciones-st .acc-st{flex-direction:row;align-items:center;gap:14px;padding:22px 20px;min-height:0;box-sizing:border-box}
+  .acciones-st .acc-st b{font-size:16px}
   .acciones-st .acc-st small{display:block;margin-top:3px;font-size:13px}
   .acciones-st .acc-st[hidden]{display:none}
   .acciones-st .acc-st b .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 8px;font:500 12px/20px var(--display);margin-left:6px;vertical-align:1px}
@@ -88,10 +88,10 @@
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
       <a class="acc-st" id="accVincular" href="activar-test.html?abrir=vincular" style="text-decoration:none">
-        <span class="ico ve">⇢</span><span><b>Vincular test</b><small>Sale del stock en cuanto lo das</small></span>
+        <span class="ico ve">⇢</span><span><b>Vincular test</b><small>Sale del stock al darlo</small></span>
       </a>
       <a class="acc-st" id="accPedir" href="pedir-tests.html?desde=inicio" style="text-decoration:none">
-        <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Sin mínimo · llega en 3-4 días laborables</small></span>
+        <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span>
       </a>
       <button type="button" class="acc-st" id="accRecoger" style="text-align:left;cursor:pointer;font:inherit;border:0">
         <span class="ico az">→</span><span><b>Solicitar recogida <span class="cuenta" id="nAccRec">0</span></b><small>Muestras ya en la clínica</small></span>
