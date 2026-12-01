@@ -120,8 +120,8 @@
       </div>
     </div>
 
-    <div style="margin-top:16px">
-      <div class="card">
+    <div style="margin-top:16px" id="infWrap">
+      <div class="card" id="cardInf">
         <div class="card-h"><h2>Informes nuevos <span class="cuenta" style="background:var(--cobalto);color:#fff;border-radius:999px;padding:0 8px;font:500 12px var(--display);vertical-align:3px">3</span></h2><small>Revísalos y decide qué compartes</small></div>
         <div class="fila-av"><span class="av">LM</span><div><b>Lucía M.</b><small><span class="ba int">Intestinal</span> Test Avanzado · listo ayer</small></div><a class="btn borde chico" href="ficha-informe.html">Abrir</a></div>
         <div class="fila-av"><span class="av">PR</span><div><b>Pablo R.</b><small><span class="ba int">Intestinal</span> Test Avanzado · listo hoy</small></div><a class="btn borde chico" href="ficha-informe.html">Abrir</a></div>
@@ -146,7 +146,10 @@
   function aplicarModoInicio(m) {
     var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
     document.getElementById('quickCard').hidden = presencial;
-    document.getElementById('fila2').classList.toggle('solo', presencial);     // solo presencial: no hay enlace de pago
+    document.getElementById('fila2').classList.remove('solo');
+    // presencial: no hay enlace de pago, así que «Informes nuevos» ocupa su sitio junto a «Para hoy»; en los demás modos va debajo, a todo el ancho
+    var inf = document.getElementById('cardInf'), wrap = document.getElementById('infWrap');
+    if (presencial) { document.getElementById('fila2').appendChild(inf); wrap.hidden = true; } else { wrap.appendChild(inf); wrap.hidden = false; }
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accVincular').hidden = online;        // online: sin stock físico
     document.getElementById('accPedir').hidden = online;
