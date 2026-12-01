@@ -241,7 +241,7 @@
     var email = $('qEmail').value.trim(), idx = USERS.findIndex(function (u) { return u[1] === email; });
     var valid = /^[^s@]+@[^s@]+.[^s@]+$/.test(email), who = $('qWho');
     who.className = 'q-who' + (idx >= 0 ? ' ok' : '');
-    who.innerHTML = !email ? 'Escribe el email: si ya es tu usuario, se asigna a su ficha; si no, se crea uno nuevo.'
+    who.innerHTML = !email ? ''
       : idx >= 0 ? '✓ Ya es tu usuario: <b>' + USERS[idx][0] + '</b>. El enlace se asigna a su ficha.'
       : valid ? '＋ Usuario nuevo: se crea con este email y completará sus datos al pagar.' : 'Escribe un email válido.';
     $('qSend').disabled = !(valid && qEnf);
