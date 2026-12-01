@@ -70,11 +70,13 @@
 <main>
   <img class="logo" src="assets/logo.svg" alt="Biotasmart">
   <h1>Emails de la entrega de la muestra</h1>
-  <p class="sub">Qué reciben la clínica y el usuario según cómo llegue la muestra: cuestionario en consulta, recogida a domicilio o entrega del usuario en la clínica. Es una propuesta de diseño: dime cómo quieres cada correo y lo ajusto. Todos los datos son de ejemplo.</p>
+  <p class="sub">Qué reciben la clínica y el usuario según cómo llegue la muestra (entrega en la clínica o recogida a domicilio) y quién rellene el cuestionario (la clínica en consulta o el usuario en su casa). Es una propuesta de diseño: dime cómo quieres cada correo y lo ajusto. Todos los datos son de ejemplo.</p>
 
   <div class="ctrls">
-    <div><label>Cómo llega la muestra</label>
-      <span class="seg"><button class="on" data-punto="clinica">En la consulta</button><button data-punto="domicilio">En el domicilio</button><button data-punto="entrega">El usuario la entrega en la clínica</button></span></div>
+    <div><label>La muestra llega</label>
+      <span class="seg" id="segEnt"><button class="on" data-ent="clinica">Entrega en la clínica</button><button data-ent="domicilio">Recogida a domicilio</button></span></div>
+    <div><label>El cuestionario lo rellena</label>
+      <span class="seg" id="segRel"><button class="on" data-rel="consulta">La clínica, en consulta</button><button data-rel="casa">El usuario, en su casa</button></span></div>
     <div><label>Tipo de clínica (aviso diario)</label>
       <span class="seg"><button data-tipo="presencial">Presencial</button><button data-tipo="online">Online</button><button class="on" data-tipo="hibrida">Híbrida</button></span></div>
   </div>
@@ -86,7 +88,7 @@
   var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid', dirClinica: 'C/ Demo 12 · 46001 Valencia' };
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function fecha(n) { var d = new Date(); d.setDate(d.getDate() + n); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
-  var punto = 'clinica', tipo = 'hibrida';
+  var entrega = 'clinica', rell = 'consulta', tipo = 'hibrida';
 
   // Plantilla de correo: cabecera, tarjeta con icono, título, texto, datos, botón y pie
   function correo(o) {
@@ -135,29 +137,27 @@
       titulo: 'Esto es lo que tienes pendiente hoy', texto: h, boton: 'Entrar en la plataforma', pie: PIE_CLI });
   }
   function clinica() {
-    var n = 0, h = '';
-    if (punto === 'clinica' && tipo !== 'online') {
+    var n = 0, h = '', NM = P.nombre + ' ' + P.ape, T = '#999001009001 · Intestinal';
+    if (rell === 'consulta') {
+      // la clínica ha rellenado el cuestionario con el usuario delante (también en consulta virtual)
+      var que = entrega === 'clinica' ? 'Su muestra queda pendiente de entrega: cuando la traiga, márcala como entregada para poder pedir el mensajero.' : 'Ha elegido que recojamos su muestra en su domicilio el ' + fecha(3) + '. Le hemos enviado la etiqueta por correo.';
       h += bloque(++n, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario de ' + P.nombre + ' ' + P.ape, quien: P.clinica, icono: '✓', color: 've',
-          titulo: 'Has completado el cuestionario de ' + P.nombre + ' ' + P.ape,
-          texto: '<p>Como clínica, has rellenado el cuestionario de ' + P.nombre + ' en consulta. Su muestra queda pendiente de entrega: cuando la traiga, márcala como entregada para poder pedir el mensajero.</p>',
-          filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Estado', 'Pendiente de entrega']], boton: 'Ver la ficha', pie: PIE_CLI }));
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario de ' + NM, quien: P.clinica, icono: '✓', color: 've',
+          titulo: 'Has completado el cuestionario de ' + NM,
+          texto: '<p>Como clínica, has rellenado el cuestionario de ' + P.nombre + ' en consulta. ' + que + '</p>',
+          filas: entrega === 'clinica' ? [['Usuario', NM], ['Test', T], ['Estado', 'Pendiente de entrega']] : [['Usuario', NM], ['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
+          boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
+    } else {
+      // el usuario lo ha rellenado por su cuenta
+      var que2 = entrega === 'clinica' ? 'ha elegido entregar su muestra en la clínica. Cuando la traiga, márcala como entregada.' : 'ha elegido que recojamos su muestra en su domicilio.';
+      h += bloque(++n, 'Al recibir el cuestionario que rellena el usuario',
+        correo({ de: DE_BIO, para: A_CLI, asunto: NM + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
+          titulo: NM + ' ha completado el cuestionario',
+          texto: '<p>Te avisamos de que ' + P.nombre + ' ha rellenado el cuestionario y ' + que2 + '</p>',
+          filas: entrega === 'clinica' ? [['Usuario', NM], ['Test', T], ['Estado', 'Pendiente de entrega']] : [['Usuario', NM], ['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
+          boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
     }
-    if (punto === 'entrega') {
-      h += bloque(++n, 'Al recibir el cuestionario con entrega en la clínica',
-        correo({ de: DE_BIO, para: A_CLI, asunto: P.nombre + ' ' + P.ape + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
-          titulo: P.nombre + ' ' + P.ape + ' ha completado el cuestionario',
-          texto: '<p>Te avisamos de que ' + P.nombre + ' ha rellenado el cuestionario y ha elegido entregar su muestra en la clínica. Cuando la traiga, márcala como entregada.</p>',
-          filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Estado', 'Pendiente de entrega']], boton: 'Ver la ficha', pie: PIE_CLI }));
-    }
-    if (punto === 'domicilio') {
-      h += bloque(++n, 'Al recibir el cuestionario con recogida a domicilio',
-        correo({ de: DE_BIO, para: A_CLI, asunto: P.nombre + ' ' + P.ape + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
-          titulo: P.nombre + ' ' + P.ape + ' ha completado el cuestionario',
-          texto: '<p>Te avisamos de que ' + P.nombre + ' ha rellenado el cuestionario y ha elegido que recojamos su muestra en su domicilio.</p>',
-          filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Recogida', 'En su domicilio · ' + fecha(3)]], pie: PIE_CLI }));
-    }
-    if (punto !== 'domicilio' && tipo !== 'online') {
+    if (entrega === 'clinica' && tipo !== 'online') {
       h += bloque(++n, 'Cuando la clínica solicita la recogida de sus muestras (una o varias a la vez)',
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Recogida solicitada: aquí tienes la etiqueta para el paquete', quien: P.clinica, icono: '→', color: 'az',
           titulo: 'Has solicitado la recogida',
@@ -167,24 +167,33 @@
     return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
   }
   function usuario() {
-    if (punto === 'clinica') return bloque(1, 'Al guardar el cuestionario en consulta',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario de Biotasmart', quien: P.clinica, icono: '✓', color: 've',
-        titulo: 'Has completado el cuestionario',
-        texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
-    if (punto === 'entrega') return bloque(1, 'Al rellenar el cuestionario (sin etiqueta: la muestra no se envía)',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · lleva tu muestra a la clínica', quien: P.clinica, icono: '✓', color: 've',
-        titulo: 'Has completado el cuestionario',
-        texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! Solo falta que entregues tu muestra en la clínica, con el tubo cerrado. No necesitas etiqueta.</p>',
-        filas: [['Dónde entregarla', P.clinica], ['Qué llevar', 'El tubo con la muestra, cerrado']], pie: PIE_USU })) +
-      bloque(2, 'Recordatorio si pasan dos días y aún no la ha entregado',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Recuerda entregar tu muestra en la clínica', quien: P.clinica, icono: '!', color: 'am',
-        titulo: 'Recuerda entregar tu muestra',
-        texto: '<p>Hola ' + P.nombre + ': todavía no hemos recibido tu muestra. Llévala a la clínica con el tubo cerrado en cuanto puedas, mañana o pasado, para que podamos enviarla al laboratorio.</p>',
-        filas: [['Dónde entregarla', P.clinica]], pie: PIE_USU }));
-    return bloque(1, 'Al recibir el cuestionario, con el día elegido',
+    var h = '', n = 0;
+    if (entrega === 'clinica') {
+      if (rell === 'consulta') {
+        return bloque(1, 'Al guardar el cuestionario en consulta (sin etiqueta: la muestra la entrega en la clínica)',
+          correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario de Biotasmart', quien: P.clinica, icono: '✓', color: 've',
+            titulo: 'Has completado el cuestionario',
+            texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
+      }
+      return bloque(1, 'Al rellenar el cuestionario (sin etiqueta: la muestra no se envía)',
+        correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · lleva tu muestra a la clínica', quien: P.clinica, icono: '✓', color: 've',
+          titulo: 'Has completado el cuestionario',
+          texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! Solo falta que entregues tu muestra en la clínica, con el tubo cerrado. No necesitas etiqueta.</p>',
+          filas: [['Dónde entregarla', P.clinica], ['Qué llevar', 'El tubo con la muestra, cerrado']], pie: PIE_USU })) +
+        bloque(2, 'Recordatorio si pasan dos días y aún no la ha entregado',
+        correo({ de: DE_CLI, para: A_USU, asunto: 'Recuerda entregar tu muestra en la clínica', quien: P.clinica, icono: '!', color: 'am',
+          titulo: 'Recuerda entregar tu muestra',
+          texto: '<p>Hola ' + P.nombre + ': todavía no hemos recibido tu muestra. Llévala a la clínica con el tubo cerrado en cuanto puedas, mañana o pasado, para que podamos enviarla al laboratorio.</p>',
+          filas: [['Dónde entregarla', P.clinica]], pie: PIE_USU }));
+    }
+    // recogida a domicilio: la etiqueta llega en el primer correo, rellene quien rellene
+    var intro = rell === 'consulta'
+      ? 'ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! '
+      : 'hemos recibido tu cuestionario, ¡gracias! ';
+    return bloque(1, rell === 'consulta' ? 'Al guardar el cuestionario en consulta (con el día y la etiqueta)' : 'Al recibir el cuestionario, con el día elegido y la etiqueta',
       correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · tu etiqueta de recogida', quien: P.clinica, icono: '✓', color: 've',
-        titulo: 'Has completado el cuestionario',
-        texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! El mensajero pasará el ' + fecha(3) + '. Aquí tienes la etiqueta para el paquete: pégala en el sobre antes de que llegue, con la muestra ya tomada y el tubo cerrado.</p>',
+        titulo: rell === 'consulta' ? 'Has completado el cuestionario en la clínica' : 'Has completado el cuestionario',
+        texto: '<p>Hola ' + P.nombre + ': ' + intro + 'El mensajero pasará el ' + fecha(3) + '. Aquí tienes la etiqueta para el paquete: pégala en el sobre antes de que llegue, con la muestra ya tomada y el tubo cerrado.</p>',
         filas: [['Día', fecha(3)], ['Dónde', P.dirCasa], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_USU })) +
       bloque(2, 'La víspera de la recogida',
       correo({ de: DE_CLI, para: A_USU, asunto: 'Mañana pasa el mensajero', quien: P.clinica, icono: '→', color: 'am',
@@ -198,15 +207,20 @@
     hibrida: '<br><b>Clínica híbrida:</b> un poco de todo, ordenado en tres grupos: «En tu consulta» (stock, entregas, recogidas), «Venta online» (pagos, cuestionarios sin rellenar) e «Informes».'
   };
   function render() {
+    var pieE = entrega === 'clinica'
+      ? '<b>Entrega en la clínica:</b> la muestra queda «Pendiente de entrega» hasta que la clínica la marca como entregada y pide la recogida; entonces recibe el correo con la etiqueta para el paquete. No hay etiqueta ni mensajero para el usuario. Solo para clínicas presenciales e híbridas.'
+      : '<b>Recogida a domicilio:</b> el primer correo al usuario ya lleva el día del mensajero y la etiqueta; la víspera recibe un recordatorio. La clínica recibe un aviso informativo.';
+    var pieR = rell === 'consulta'
+      ? '<br><b>Lo rellena la clínica en consulta</b> (en persona o por videollamada): el usuario recibe «Has completado el cuestionario» a nombre de la clínica y la clínica recibe «Has completado el cuestionario de Lucía».'
+      : '<br><b>Lo rellena el usuario en su casa:</b> la clínica recibe «Lucía ha completado el cuestionario»' + (entrega === 'clinica' ? ' y el usuario, un recordatorio si pasan dos días sin entregar.' : '.');
     document.getElementById('cols').innerHTML =
-      (punto !== 'clinica' ? '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo, a nombre de la clínica.</p>' + usuario() + '</section>' : '') +
-      '<section class="lado" ' + (punto === 'clinica' ? 'style="grid-column:1/-1;max-width:640px"' : '') + '><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
-      (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
-    document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). El usuario recibe un único correo de confirmación; no hay fecha de entrega ni recordatorios. Cuando la clínica marca «Muestra entregada», dejan de salir. Al solicitar la recogida de las muestras que ya están en la clínica, recibe un correo con la etiqueta para el paquete.' + TEXTO_TIPO[tipo]
-      : punto === 'entrega' ? '<b>El usuario entrega la muestra en la clínica:</b> rellena el cuestionario por su cuenta y elige llevar el tubo a la clínica. Solo para clínicas presenciales e híbridas. No necesita etiqueta ni mensajero: recibe un correo de confirmación con dónde entregarla y un recordatorio si pasan dos días sin entregarla. La clínica recibe un aviso y la muestra queda «Pendiente de entrega» hasta que la marca como entregada.' : '<b>A domicilio:</b> en cuanto el usuario rellena el cuestionario recibe un primer correo con el día de recogida y la etiqueta para el paquete; la víspera recibe un recordatorio.';
+      '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo, a nombre de la clínica.</p>' + usuario() + '</section>' +
+      '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>';
+    document.getElementById('foot').innerHTML = pieE + pieR + (entrega === 'clinica' ? TEXTO_TIPO[tipo] : '');
   }
-  document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
+  function seg(sel, attr, set) { document.querySelectorAll(sel + ' [' + attr + ']').forEach(function (b) { b.onclick = function () { set(b.getAttribute(attr)); document.querySelectorAll(sel + ' [' + attr + ']').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; }); }
+  seg('#segEnt', 'data-ent', function (v) { entrega = v; });
+  seg('#segRel', 'data-rel', function (v) { rell = v; });
   document.querySelectorAll('[data-tipo]').forEach(function (b) { b.onclick = function () { tipo = b.dataset.tipo; document.querySelectorAll('[data-tipo]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
   render();
 </script>
