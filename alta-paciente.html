@@ -83,7 +83,8 @@
             <div>
               <b>Centro Demo · Valencia</b>
               <p>Calle de Ejemplo, 12 · 46004 Valencia · España</p>
-              <label class="conf"><input type="checkbox" id="ok"> Confirmo que la dirección es correcta</label>
+              <label class="conf"><input type="checkbox" id="ok"> Confirmo que la dirección es correcta <span class="req">*</span></label>
+              <p class="campo-err" id="eConf" hidden>Confirma que la dirección es correcta para crear el usuario.</p>
             </div>
           </div>
           <div id="domicilio" hidden style="margin-top:14px">
@@ -130,6 +131,7 @@
       document.getElementById('domicilio').hidden = !home;
     });
   });
+  document.getElementById('ok').addEventListener('change', function () { document.getElementById('eConf').hidden = true; });
   document.getElementById('alta').addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true;
@@ -141,8 +143,8 @@
     });
     if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
     if (!enf) { ok = false; document.getElementById('eEnf').hidden = false; }
-    if (!home && !document.getElementById('ok').checked) { ok = false; Tema.toast('Confirma que la dirección es correcta.'); }
-    if (ok) { Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
+    if (!home && !document.getElementById('ok').checked) { ok = false; document.getElementById('eConf').hidden = false; }
+    if (ok) { try { localStorage.setItem('tema-tipo-usuario', tipo || (Tema.modo() === 'online' ? 'online' : 'presencial')); } catch (e) {} Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
   });
 </script>
 </body>

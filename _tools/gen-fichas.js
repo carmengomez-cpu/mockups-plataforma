@@ -15,7 +15,8 @@ const FICHAS = [
   { file: 'ficha-informe.html', title: 'Ficha del usuario · informe del test', tests: [0], modo: 'presencial', hideLink: true, steps: [], extra: [] },
   { file: 'ficha-vincular.html', title: 'Ficha del usuario · vincular un test', ficha: 'sin', tests: null, modo: null,
     steps: "[['stock', 'Con stock'], ['nostock', 'Sin stock']]", label: 'Simular cuenta:',
-    extra: [...MODO, T('Si ya tiene un test en curso:'), B('bq-perm', 'Se puede vincular otro'), B('bq-bloq', 'Bloqueado hasta que termine')] },
+    tipoUsuario: true,
+    extra: [...MODO, T('Tipo de usuario (clínica híbrida):'), B('tu-pres', 'Presencial'), B('tu-onl', 'Online'), T('Si ya tiene un test en curso:'), B('bq-perm', 'Se puede vincular otro'), B('bq-bloq', 'Bloqueado hasta que termine')] },
   { file: 'ficha-online.html', title: 'Ficha del usuario · clínica online', tests: [1, 4, 5], modo: 'online', steps: [],
     extra: [T('Formulario del test:'), B('fm-sin', 'Sin enviar'), B('fm-env', 'Enviado'), B('fm-rel', 'Recogida solicitada')] },
   { file: 'ficha-cambio-sede.html', title: 'Ficha del usuario · cambio de sede con la recogida solicitada', tests: [3], modo: 'presencial', hideLink: true, steps: [],
@@ -40,6 +41,13 @@ for (const c of FICHAS) {
   const usados = c.extra.map(x => (x.match(/id: '([^']+)'/) || [])[1]).filter(Boolean);
   const stubs = IDS.filter(i => !usados.includes(i)).map(i => `<button id="${i}"></button>`).join('');
   rep('<div class="velo" id="velo" hidden></div>', `<div hidden id="stubs">${stubs}</div>\n<div class="velo" id="velo" hidden></div>`);
+  if (c.tipoUsuario) {
+    // El tipo de usuario del alta (presencial/online) manda en una clínica híbrida: un usuario online ve el pago de Stripe, no el stock
+    rep('<script src="tema.js"></script>', '<script src="tema.js"></script>\n<script>var _modoClinica = Tema.modo; var TIPO_U = (function () { try { return localStorage.getItem(\'tema-tipo-usuario\') || \'presencial\'; } catch (e) { return \'presencial\'; } })();\nTema.modo = function () { var m = _modoClinica(); return (m === \'hibrido\' && TIPO_U === \'online\') ? \'online\' : m; };</script>');
+    rep("$('m-' + m).classList.toggle('on', Tema.modo() === m)", "$('m-' + m).classList.toggle('on', _modoClinica() === m)");
+    const z = s.lastIndexOf('</script>');
+    s = s.slice(0, z) + "  function pintarTU() { $('tu-pres').classList.toggle('on', TIPO_U !== 'online'); $('tu-onl').classList.toggle('on', TIPO_U === 'online'); }\n  ['pres', 'onl'].forEach(function (k) { $('tu-' + k).addEventListener('click', function () { TIPO_U = k === 'onl' ? 'online' : 'presencial'; try { localStorage.setItem('tema-tipo-usuario', TIPO_U); } catch (e) {} pintarTU(); renderAll(); }); });\n  pintarTU();\n" + s.slice(z);
+  }
   if (c.hideLink) rep('</style>', '  #bLink,#linkHint{display:none}\n</style>');
   fs.writeFileSync(c.file, s);
   console.log(c.file + ' generada');

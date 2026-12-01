@@ -276,15 +276,17 @@
 </div>
 
 <script src="tema.js"></script>
+<script>var _modoClinica = Tema.modo; var TIPO_U = (function () { try { return localStorage.getItem('tema-tipo-usuario') || 'presencial'; } catch (e) { return 'presencial'; } })();
+Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIPO_U === 'online') ? 'online' : m; };</script>
 <script>
   var $ = function (id) { return document.getElementById(id); };
   var CON = FICHA === 'con', hasStock = true, curTab = 'informe', curTest = 0, picked = null, current = 'Madrid';
   Tema.shell({
     nav: 'usuarios', badges: { usuarios: 2 },
     demo: { title: 'Ficha del usuario · vincular un test', label: 'Simular cuenta:', current: 'stock', steps: [['stock', 'Con stock'], ['nostock', 'Sin stock']], onStep: function (s) { hasStock = s === 'stock'; Tema.setStep(s); renderPago(); },
-      extra: [{ text: true, label: 'Tipo de consulta:' }, { id: 'm-presencial', label: 'Presencial' }, { id: 'm-online', label: 'Online' }, { id: 'm-hibrido', label: 'Híbrido' }, { text: true, label: 'Si ya tiene un test en curso:' }, { id: 'bq-perm', label: 'Se puede vincular otro' }, { id: 'bq-bloq', label: 'Bloqueado hasta que termine' }] }
+      extra: [{ text: true, label: 'Tipo de consulta:' }, { id: 'm-presencial', label: 'Presencial' }, { id: 'm-online', label: 'Online' }, { id: 'm-hibrido', label: 'Híbrido' }, { text: true, label: 'Tipo de usuario (clínica híbrida):' }, { id: 'tu-pres', label: 'Presencial' }, { id: 'tu-onl', label: 'Online' }, { text: true, label: 'Si ya tiene un test en curso:' }, { id: 'bq-perm', label: 'Se puede vincular otro' }, { id: 'bq-bloq', label: 'Bloqueado hasta que termine' }] }
   });
-  function pintarModo() { ['presencial', 'online', 'hibrido'].forEach(function (m) { $('m-' + m).classList.toggle('on', Tema.modo() === m); }); }
+  function pintarModo() { ['presencial', 'online', 'hibrido'].forEach(function (m) { $('m-' + m).classList.toggle('on', _modoClinica() === m); }); }
   ['presencial', 'online', 'hibrido'].forEach(function (m) { $('m-' + m).addEventListener('click', function () { Tema.setModo(m); pintarModo(); renderAll(); }); });
   $('u-' + FICHA).classList.add('on');   // una sola ficha: este interruptor cambia entre usuario con test y sin test
   $('u-con').addEventListener('click', function () { location.href = 'ficha-con-test.html'; });
@@ -524,7 +526,7 @@
   });
   $('fDemo').addEventListener('click', function () {   // atajo para probar: rellena lo obligatorio y salta a la recogida
     var f = diasLab(21)[2];
-    QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', fecha: f, ent: String(laborables()[4]), dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
+    QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
     QI = qpasos().indexOf(QSTEPS[8]); QERR = false; pintarForm();
   });
   function guardarForm() {
@@ -567,7 +569,10 @@
   function abrirRec() {
     var t = TESTS[curTest], d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + laborables()[2]);   // propuesto: hoy + 3 días laborables
     RC = { sel: calLabel(d), cm: 0 };
-    $('rcList').innerHTML = '<label class="rec-it"><input type="checkbox" data-r="0" checked> <b>' + t.code + '</b> · Lucía Martín<small>entregada ' + t.dates['Muestra en la clínica'] + '</small></label>';
+    var lote = false; try { lote = localStorage.getItem('tema-recogida-lote') === '1'; } catch (e) {}
+    var otros = lote ? [] : [['Sara Pons', '#999001012001'], ['Iván Ríos', '#999001012002']];   // los mismos que cuenta Inicio como «Listos para recoger»
+    $('rcList').innerHTML = '<label class="rec-it"><input type="checkbox" data-r="0" checked> <b>' + t.code + '</b> · Lucía Martín<small>entregada ' + t.dates['Muestra en la clínica'] + '</small></label>' +
+      otros.map(function (o, i) { return '<label class="rec-it"><input type="checkbox" data-r="' + (i + 1) + '" checked> <b>' + o[1] + '</b> · ' + o[0] + '<small>en la clínica</small></label>'; }).join('');
     pintarRecCal(); cuentaRec(); $('velo').hidden = false; $('ovRec').hidden = false;
   }
   $('rcCal').addEventListener('click', function (e) {
@@ -581,6 +586,7 @@
   $('rcSi').addEventListener('click', function () {
     var t = TESTS[curTest], d = hoy(), fecha = RC.sel, n = $('rcList').querySelectorAll('input:checked').length, mia = $('rcList').querySelector('[data-r="0"]').checked;
     if (mia) { t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.pickupAt = current; t.recogida = 'En la sede de ' + current + ' · ' + fecha; }
+    try { if ($('rcList').querySelectorAll('input[data-r]:checked').length > (mia ? 1 : 0)) localStorage.setItem('tema-recogida-lote', '1'); } catch (e) {}
     cerrarRec(); renderAll(); Tema.toast('Recogida solicitada para ' + n + (n === 1 ? ' muestra' : ' muestras') + ' · ' + fecha);
   });
   function ultimo() { var v = visibles(); return CON && v.length ? TESTS[v[0]] : null; }
@@ -695,6 +701,9 @@
   function openLink() { if (Tema.modo() === 'online') { nuevoTest('#9990010' + String(Math.floor(Math.random() * 90000) + 10000), 'intestinal', true); Tema.toast('Enlace de pago enviado a Lucía Martín. El test queda «Pendiente de pago».'); return; } if (hasStock) { picked = null; $('tq').value = ''; $('doLink').disabled = true; $('tRes').textContent = 'Elige un tubo.'; drawTubes(); openM('mStock'); } else openM('mNo'); }
   $('doLink').addEventListener('click', function () { var tb = STOCK[picked]; closeM(); nuevoTest(tb[0], /Vaginal/.test(tb[1]) ? 'vaginal' : 'intestinal', false); Tema.toast('Test ' + tb[0] + ' vinculado a Lucía Martín. Empieza en «Sin tubo».'); });
   renderAll();
+  function pintarTU() { $('tu-pres').classList.toggle('on', TIPO_U !== 'online'); $('tu-onl').classList.toggle('on', TIPO_U === 'online'); }
+  ['pres', 'onl'].forEach(function (k) { $('tu-' + k).addEventListener('click', function () { TIPO_U = k === 'onl' ? 'online' : 'presencial'; try { localStorage.setItem('tema-tipo-usuario', TIPO_U); } catch (e) {} pintarTU(); renderAll(); }); });
+  pintarTU();
 </script>
 </body>
 </html>

@@ -121,7 +121,11 @@
     if (punto === 'clinica') {
       return mail('k1', 'Al recibir el cuestionario en consulta', 1,
         head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha completado el cuestionario') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha completado el cuestionario del test #999001009001 y ha elegido <b>entregar la muestra en vuestra consulta</b>.</p><p>Cuando traiga el tubo, márcalo como entregado en su ficha. Hasta entonces no se puede pedir el mensajero.</p><div class="btns"><button type="button" class="yes">Ver la ficha</button></div></div>') +
-        mail('k2', 'Si el usuario pulsa «Sí, ya la he entregado»', 2,
+        mail('k2', 'Si el usuario cambia su fecha de entrega (el mismo aviso que llega a Notificaciones)', 2,
+        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha cambiado la fecha de entrega de su muestra') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha cambiado la fecha de entrega de la muestra del test #999001009001. Ahora la entregará el <b>' + fecha(plazo + 3) + '</b>.</p><p>La nueva fecha ya está en su ficha.</p><div class="btns"><button type="button" class="yes">Ver la ficha</button></div></div>') +
+        mail('k3', 'El día previsto de entrega, si la muestra sigue sin marcarse (seguimiento a la clínica)', 3,
+        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', 'Hoy debía entregar ' + P.nombre + ' ' + P.ape + ' su muestra') + '<div class="mb"><p>Hola:</p><p>Hoy, <b>' + fecha(plazo) + '</b>, era el día previsto para que <b>' + P.nombre + ' ' + P.ape + '</b> entregase en la clínica la muestra del test #999001009001.</p><p>Si ya la ha traído, márcala como entregada. Si no, puedes escribirle para acordar otro día.</p><div class="btns"><button type="button" class="yes">Marcar muestra entregada</button><button type="button" class="no">Ver la ficha</button></div></div>') +
+        mail('k4', 'Si el usuario pulsa «Sí, ya la he entregado»', 4,
         head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' dice que ya ha entregado su muestra') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> dice que ya ha llevado la muestra del test #999001009001 a la clínica.</p><p>Confírmalo cuando tengas el tubo en la mano.</p><div class="btns"><button type="button" class="yes">Confirmar muestra entregada</button></div></div>');
     }
     return mail('k1', 'Al recibir el cuestionario con recogida a domicilio', 1,
@@ -134,7 +138,7 @@
   var CM = 0, CS = null, HECHO = null;
   function pintarCambio() {
     var el = document.getElementById('cambio'); if (!el) return;
-    if (HECHO) { el.innerHTML = '<small>Al pulsar «gestiónalo aquí», el usuario ve esta página</small><div class="ok-c"><b>Hecho, ' + P.nombre + '.</b>Ahora entregarás la muestra el <b style="display:inline">' + HECHO + '</b>. Hemos avisado a ' + P.clinica + ' y te escribiremos unos días antes.<br><a class="cambia" href="notificaciones.html" target="_blank">Ver la notificación que recibe la clínica →</a></div>'; return; }
+    if (HECHO) { el.innerHTML = '<small>Al pulsar «gestiónalo aquí», el usuario ve esta página</small><div class="ok-c"><b>Hecho, ' + P.nombre + '.</b>Ahora entregarás la muestra el <b style="display:inline">' + HECHO + '</b>. Hemos avisado a ' + P.clinica + ' (lo recibe en Notificaciones y por correo) y te escribiremos unos días antes.<br><a class="cambia" href="notificaciones.html" target="_blank">Ver la notificación que recibe la clínica →</a></div>'; return; }
     var hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
     var first = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM, 1, 12), nextFirst = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM + 1, 1, 12), dias = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM + 1, 0, 12).getDate();
     var maxD = new Date(hoyD); maxD.setDate(maxD.getDate() + 15);
