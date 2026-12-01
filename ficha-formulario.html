@@ -361,7 +361,7 @@
     el.innerHTML = '<div class="ph-t"><h2>' + t.type + ' · ' + t.code + '</h2><span class="est ' + (t.done ? 'listo' : 'ambar') + '">' + t.state + '</span></div><p class="modo-t">' + MODO_TXT[t.modo] + '</p>' +
       '<ol class="track" style="grid-template-columns:repeat(' + flow.length + ',minmax(0,1fr))">' + flow.map(function (s, k) {
         var d = t.dates[s], extra = (s === 'Recogida solicitada' && d) ? '<small style="color:var(--cobalto)">' + t.recogida.replace('En el ', '').replace('En la ', '') + '</small>' : '';
-        return '<li class="' + (d ? (k === last && !t.done ? 'ya' : 'ok') : '') + '">' + s + '<small>' + (d || 'Pendiente') + '</small>' + extra + '</li>';
+        return '<li class="' + (d ? (k === last && !t.done ? 'ya' : 'ok') : '') + '">' + s + '<small>' + (d || '') + '</small>' + extra + '</li>';
       }).join('') + '</ol>' + bannerEntrega(t);
   }
   function renderPanel() {
