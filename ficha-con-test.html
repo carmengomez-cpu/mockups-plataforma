@@ -131,6 +131,7 @@
   .cal-d{height:36px;border-radius:50%;font-size:13.5px;background:none;text-align:center;position:relative}
   .cal-d:disabled{color:var(--gris2);opacity:.45;cursor:not-allowed}
   .cal-d:not(:disabled):hover{background:var(--cobalto2)}
+  .cal-d.hoy,.cal-d.hoy:disabled{box-shadow:inset 0 0 0 1.5px var(--cobalto);opacity:1;color:var(--tinta);border-radius:10px}
   .cal-d.on{background:var(--cobalto);color:#fff}
   .cal-d.prop:not(.on)::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cobalto)}
   .cal-n{font-size:12.5px;color:var(--gris);margin:8px 2px 0}
@@ -245,12 +246,12 @@
   <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="rcT">Solicitar la recogida</h2><p>Elige las muestras que están en la clínica y listas para recoger.</p></div><button type="button" class="cerrar" id="rcX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
     <div id="rcList"></div>
-    <div class="m-paso" style="margin-top:12px"><div style="width:100%"><h4>Cómo la pedimos</h4>
+    <p class="nota" id="rcNota" style="margin-top:6px">Aquí solo salen las muestras que has marcado como entregadas en la clínica.</p>
+    <div id="rcModo" style="margin-top:14px"><h4 style="margin:0 0 6px;font-size:14px">Cómo la pedimos</h4>
       <label class="rec-it"><input type="radio" name="rcM" value="junt" checked> Juntar las de la misma dirección</label>
-      <label class="rec-it"><input type="radio" name="rcM" value="una"> Una recogida por muestra</label></div></div>
-    <div class="m-paso"><div style="width:100%"><h4>Fecha de recogida</h4>
-      <select class="fi" id="rcFecha" aria-label="Fecha de recogida"></select>
-      <p class="nota" style="margin-top:6px">Desde mañana, de lunes a viernes y hasta 15 días.</p></div></div>
+      <label class="rec-it"><input type="radio" name="rcM" value="una"> Una recogida por muestra</label></div>
+    <div style="margin-top:14px"><h4 style="margin:0 0 6px;font-size:14px">Fecha de recogida</h4>
+      <div id="rcCal"></div></div>
   </div>
   <div class="m-pie"><span class="res" id="rcRes"></span><div class="bots"><button type="button" class="btn borde" id="rcNo">Cancelar</button><button type="button" class="btn negro" id="rcSi">Solicitar recogida</button></div></div>
 </div>
@@ -442,8 +443,8 @@
   function calLabel(d) { return ['lun', 'mar', 'mié', 'jue', 'vie'][d.getDay() - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); }
   function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6 && !esFest(d)) out.push(i); } return out; }
   // Calendario de los próximos 15 días (de lunes a viernes). Para la entrega guarda los días que faltan; para la recogida a domicilio, la etiqueta del día.
-  function calHtml(q, v) {
-    var m = QA._cm || 0, hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
+  function calHtml(q, v, ctx) {
+    ctx = ctx || QA; var m = ctx._cm || 0, hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
     var first = new Date(hoyD.getFullYear(), hoyD.getMonth() + m, 1, 12), nextFirst = new Date(hoyD.getFullYear(), hoyD.getMonth() + m + 1, 1, 12), dias = new Date(hoyD.getFullYear(), hoyD.getMonth() + m + 1, 0, 12).getDate();
     var maxD = new Date(hoyD); maxD.setDate(maxD.getDate() + 15); var prop = laborables()[2];
     var h = '<div class="cal"><div class="cal-h"><button type="button" data-cm="-1"' + (m <= 0 ? ' disabled' : '') + ' aria-label="Mes anterior">‹</button><span>' + MESN[first.getMonth()] + ' ' + first.getFullYear() + '</span><button type="button" data-cm="1"' + (nextFirst > maxD ? ' disabled' : '') + ' aria-label="Mes siguiente">›</button></div><div class="cal-g">';
@@ -452,9 +453,9 @@
     for (var k = 1; k <= dias; k++) {
       var d = new Date(first.getFullYear(), first.getMonth(), k, 12), n = Math.round((d - hoyD) / 86400000), ok = n >= 1 && n <= 15 && d.getDay() > 0 && d.getDay() < 6 && !esFest(d);
       var val = ok ? (q.f === 'entrega' ? String(n) : calLabel(d)) : '';
-      h += '<button type="button" class="cal-d' + (ok && String(v) === val ? ' on' : '') + (ok && q.f === 'fecha' && n === prop ? ' prop' : '') + '" data-cal="' + q.k + '" data-v="' + val + '"' + (ok ? '' : ' disabled') + (esFest(d) ? ' title="Festivo"' : '') + '>' + k + '</button>';
+      h += '<button type="button" class="cal-d' + (n === 0 ? ' hoy' : '') + (ok && String(v) === val ? ' on' : '') + (ok && q.f === 'fecha' && n === prop ? ' prop' : '') + '" data-cal="' + q.k + '" data-v="' + val + '"' + (ok ? '' : ' disabled') + (esFest(d) ? ' title="Festivo"' : '') + '>' + k + '</button>';
     }
-    return h + '</div>' + (q.f === 'fecha' ? '<p class="cal-n">El punto marca el día propuesto: hoy + 3 días laborables.</p>' : '') + '</div>';
+    return h + '</div>' + (q.f === 'fecha' ? '<p class="cal-n">El punto marca el día propuesto (hoy + 3 días laborables). Se puede elegir desde mañana y hasta 15 días, de lunes a viernes sin festivos.</p>' : '') + '</div>';
   }
   function diasN(n) { var out = [], d = new Date(); d.setDate(d.getDate() + 1); for (var i = 1; i <= n; i++) { var w = d.getDay(); out.push([['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][w] + ' ' + d.getDate() + '/' + (d.getMonth() + 1), i]); d.setDate(d.getDate() + 1); } return out; }
   function pintarForm() {
@@ -547,19 +548,24 @@
     if (e.target.closest('[data-entregada]')) { t.dates['Muestra en la clínica'] = hoy(); t.state = 'Muestra en la clínica'; t.marcada = 'Carmen Gómez'; t.recogida = 'En la clínica · lista para recoger'; renderAll(); Tema.toast('Muestra entregada en la clínica.'); }
     else if (e.target.closest('[data-pedir]')) abrirRec();
   });
-  var OTROS = [['#999001011201', 'María Gómez'], ['#999001011202', 'Pablo Ortega']];
+  var RC = { sel: '', cm: 0 };
+  function pintarRecCal() { $('rcCal').innerHTML = calHtml({ k: 'rec', f: 'fecha' }, RC.sel, RC); }
   function abrirRec() {
-    var t = TESTS[curTest];
-    $('rcList').innerHTML = '<label class="rec-it"><input type="checkbox" data-r="0" checked> <b>' + t.code + '</b> · Lucía Martín<small>entregada ' + t.dates['Muestra en la clínica'] + '</small></label>' + OTROS.map(function (o, i) { return '<label class="rec-it"><input type="checkbox" data-r="' + (i + 1) + '" checked> <b>' + o[0] + '</b> · ' + o[1] + '<small>en la clínica</small></label>'; }).join('');
-    $('rcFecha').innerHTML = diasLab(21).slice(0, 11).map(function (d, i) { return '<option value="' + d + '"' + (i === 2 ? ' selected' : '') + '>' + d + (i === 2 ? ' (propuesto: hoy + 3 días laborables)' : '') + '</option>'; }).join('');
-    cuentaRec(); $('velo').hidden = false; $('ovRec').hidden = false;
+    var t = TESTS[curTest], d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + laborables()[2]);   // propuesto: hoy + 3 días laborables
+    RC = { sel: calLabel(d), cm: 0 };
+    $('rcList').innerHTML = '<label class="rec-it"><input type="checkbox" data-r="0" checked> <b>' + t.code + '</b> · Lucía Martín<small>entregada ' + t.dates['Muestra en la clínica'] + '</small></label>';
+    pintarRecCal(); cuentaRec(); $('velo').hidden = false; $('ovRec').hidden = false;
   }
-  function cuentaRec() { var n = $('rcList').querySelectorAll('input:checked').length; $('rcRes').textContent = n + (n === 1 ? ' muestra' : ' muestras'); $('rcSi').disabled = !n; }
+  $('rcCal').addEventListener('click', function (e) {
+    var c = e.target.closest('button[data-cal]'); if (c) { RC.sel = c.dataset.v; pintarRecCal(); return; }
+    var nv = e.target.closest('button[data-cm]'); if (nv) { RC.cm += +nv.dataset.cm; pintarRecCal(); }
+  });
+  function cuentaRec() { var n = $('rcList').querySelectorAll('input:checked').length; $('rcModo').style.display = $('rcList').querySelectorAll('input').length > 1 ? '' : 'none'; $('rcRes').textContent = n + (n === 1 ? ' muestra' : ' muestras'); $('rcSi').disabled = !n; }
   $('rcList').addEventListener('change', cuentaRec);
   function cerrarRec() { $('ovRec').hidden = true; $('velo').hidden = true; }
   $('rcNo').addEventListener('click', cerrarRec); $('rcX').addEventListener('click', cerrarRec);
   $('rcSi').addEventListener('click', function () {
-    var t = TESTS[curTest], d = hoy(), fecha = $('rcFecha').value, n = $('rcList').querySelectorAll('input:checked').length, mia = $('rcList').querySelector('[data-r="0"]').checked;
+    var t = TESTS[curTest], d = hoy(), fecha = RC.sel, n = $('rcList').querySelectorAll('input:checked').length, mia = $('rcList').querySelector('[data-r="0"]').checked;
     if (mia) { t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.pickupAt = current; t.recogida = 'En la sede de ' + current + ' · ' + fecha; }
     cerrarRec(); renderAll(); Tema.toast('Recogida solicitada para ' + n + (n === 1 ? ' muestra' : ' muestras') + ' · ' + fecha);
   });

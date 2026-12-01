@@ -10,7 +10,8 @@ Abre cualquier mockup desde la tabla. Todos comparten `tema.css`, `tema.js` y la
 | Inicio | [inicio.html](inicio.html) | [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) | 27/11/2026 |
 | Usuarios (listado) | [listado-pacientes.html](listado-pacientes.html) | — | 27/11/2026 |
 | Nuevo usuario | [alta-paciente.html](alta-paciente.html) | — | 01/12/2026 |
-| Ficha del usuario (con test y sin test, cuestionario en consulta, entrega de la muestra y recogida · F19) | [ficha-con-test.html](ficha-con-test.html) | [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) | 01/12/2026 |
+| Ficha del usuario (con test y sin test, aviso de recogida al cambiar de sede · F19) | [ficha-con-test.html](ficha-con-test.html) | [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) | 01/12/2026 |
+| Ficha del usuario · cuestionario en consulta, entrega de la muestra y recogida (solo este flujo) | [ficha-formulario.html](ficha-formulario.html) | — | 01/12/2026 |
 | Stock | [stock-tests.html](stock-tests.html) | — | 27/11/2026 |
 | Pedidos, factura y cancelar solicitud (F16) | [pagos.html](pagos.html) | [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) | 30/11/2026 |
 | Pedidos (vista de administración): filtros a dos niveles y acciones rápidas | [pedidos-admin.html](pedidos-admin.html) | — | 30/11/2026 |
