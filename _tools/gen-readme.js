@@ -14,6 +14,7 @@ const ROWS = [
   ['Notificaciones del profesional (cambios de fecha de entrega, cuestionarios, informes…)', 'notificaciones.html', ''],
   ['Stock', 'stock-tests.html', ''],
   ['Pedidos, factura y cancelar solicitud (F16)', 'pagos.html', T('BTV-39')],
+  ['Profesionales (vista de administración): etiquetas con métricas y uso de la plataforma', 'profesionales-admin.html', ''],
   ['Pedidos (vista de administración): filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
   ['Gestión de tests (vista de administración): avanzar el estado de un clic con deshacer', 'gestion-tests-admin.html', ''],
   ['Pedir más tests y revisar la solicitud (F17 / F18)', 'pedir-tests.html', T('BTV-40') + ' · ' + T('BTV-41')],

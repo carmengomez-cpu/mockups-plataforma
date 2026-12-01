@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Profesionales (administración)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .adm-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:10px;position:relative;z-index:1;font-size:13px;color:var(--gris)}
+  .adm-top .yo{display:flex;align-items:center;gap:10px;text-align:right;line-height:1.25}
+  .adm-top .yo b{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:13.5px}
+  .adm-top .av{width:34px;height:34px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12.5px var(--display)}
+  .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
+  #vList>*{position:relative;z-index:1}
+  h2.sec{font:500 16px var(--display);margin:22px 4px 10px}
+  h2.sec small{font:400 12.5px var(--text);color:var(--gris);margin-left:8px}
+  /* Métricas generales */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 6px}
+  .kpi{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:14px 18px}
+  .kpi b{display:block;font:500 28px/1.1 var(--display)}
+  .kpi span{display:block;margin-top:4px;font-size:13px;color:var(--gris)}
+  .kpi small{display:block;margin-top:2px;font-size:12px;color:var(--verde-tinta)}
+  .kpi small.mal{color:var(--ambar-tinta)}
+  /* Etiquetas */
+  .etqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .etq{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:14px 18px;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;box-sizing:border-box;position:relative}
+  .etq:hover{box-shadow:var(--blk-sombra),inset 0 0 0 1.5px var(--cobalto2)}
+  .etq.on{box-shadow:inset 0 0 0 2px var(--cobalto)}
+  .etq h3{margin:0 0 2px;font:500 16px var(--display);display:flex;align-items:center;gap:8px}
+  .etq h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .etq .sub2{font-size:12.5px;color:var(--gris);margin-bottom:10px}
+  .etq .m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .etq .m div b{display:block;font:500 20px/1.1 var(--display)}
+  .etq .m div span{display:block;font-size:11.5px;color:var(--gris);margin-top:2px;line-height:1.25}
+  .etq .m div.al b{color:var(--ambar-tinta)}
+  .etq .uso{margin-top:10px;padding-top:9px;border-top:1px solid var(--linea);font-size:12.5px;color:var(--gris);display:flex;justify-content:space-between;gap:8px}
+  .etq .uso b{color:var(--tinta);font-weight:500}
+  /* Filtros */
+  .filtros{margin-bottom:10px}
+  .flt{position:relative}
+  .flt-r .flt-sel{flex:0 0 160px;width:160px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
+  .flt-r .flt-q{flex:1 1 220px;min-width:180px;height:40px;box-sizing:border-box}
+  .flt-r .flt-q input{padding:0}
+  .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
+  .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
+  .lnk-del:hover{text-decoration:underline}
+  /* Tabla */
+  .tabla-wrap{overflow-x:auto}
+  .tabla-min td.r,.tabla-min td.nw{white-space:nowrap}
+  .tabla-min td.r{text-align:right}
+  .tg{display:inline-block;font:500 11.5px var(--display);padding:2px 9px;border-radius:999px;background:var(--papel);color:var(--tinta);margin:0 4px 2px 0;white-space:nowrap}
+  .sinver{font:500 12px var(--display);padding:1px 9px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta)}
+  .sinver.cero{background:var(--papel);color:var(--gris)}
+  .acc-c{text-align:right;white-space:nowrap}
+  .res-n{font-size:12.5px;color:var(--gris);margin:12px 6px 4px}
+  .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
+  /* Detalle del profesional */
+  .barra{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+  .barra>span:first-child{flex:0 0 140px}
+  .barra .b{flex:1;height:8px;border-radius:99px;background:var(--papel);overflow:hidden}
+  .barra .b i{display:block;height:100%;background:var(--cobalto);border-radius:99px}
+  .barra em{font-style:normal;flex:0 0 40px;text-align:right;color:var(--gris);font-size:12.5px}
+  .det-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+  .det-g div{background:var(--papel);border-radius:14px;padding:10px 12px}
+  .det-g b{display:block;font:500 19px/1.1 var(--display)}
+  .det-g span{display:block;font-size:12px;color:var(--gris);margin-top:3px}
+  .m-cuerpo h4{margin:16px 0 4px;font:500 14px var(--display)}
+  @media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tabla-wrap{overflow:visible}
+    .tabla-min{min-width:0}
+    .tabla-min thead{display:none}
+    .tabla-min,.tabla-min tbody{display:block}
+    .tabla-min tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nom ult" "tg tg" "inf ses" "acc acc";gap:6px 12px;padding:14px 2px;border-bottom:1px solid var(--linea)}
+    .tabla-min tbody td{display:block;padding:0;border:0;min-width:0;width:auto}
+    .tabla-min td:nth-child(1){grid-area:nom;font-size:15px}
+    .tabla-min td:nth-child(2){grid-area:tg}
+    .tabla-min td:nth-child(3),.tabla-min td:nth-child(4){display:none}
+    .tabla-min td:nth-child(5){grid-area:inf;color:var(--gris);font-size:13px}
+    .tabla-min td:nth-child(6){grid-area:ult;text-align:right}
+    .tabla-min td:nth-child(7){grid-area:ses;text-align:right;color:var(--gris);font-size:13px}
+    .tabla-min td.acc-c{grid-area:acc;text-align:left}
+    .barra>span:first-child{flex-basis:96px}
+    .det-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+    <button type="button" class="menu-btn" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="adm-org">biotasmart · operaciones</div>
+    <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
+    <a class="nav-it" href="#">Inicio</a>
+    <a class="nav-it" href="#">Usuarios</a>
+    <a class="nav-it on" href="#">Profesionales</a>
+    <a class="nav-it" href="pedidos-admin.html">Pedidos</a>
+    <a class="nav-it" href="gestion-tests-admin.html">Gestión de tests</a>
+    <a class="nav-it" href="#">Métricas</a>
+    <a class="nav-it" href="#">Formularios sin tubo</a>
+    <a class="nav-it" href="#">Automatizaciones</a>
+  </aside>
+  <main class="main">
+    <section id="vList">
+      <span class="cel cel-doble" aria-hidden="true"></span>
+      <div class="adm-top">
+        <span>Español</span>
+        <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
+      </div>
+
+      <div class="cabecera">
+        <div><h1>Profesionales</h1><p class="meta">Quién usa la plataforma, cuánto y para qué. Las etiquetas agrupan a los profesionales.</p></div>
+        <div class="acciones"><button type="button" class="btn borde" id="bExp">Exportar</button> <button type="button" class="btn negro" id="bNuevo">＋ Nuevo profesional</button></div>
+      </div>
+
+      <div class="flt-r" style="margin:0 0 12px;display:flex;gap:10px;align-items:center">
+        <span style="font-size:13px;color:var(--gris)">Periodo de las métricas de uso</span>
+        <span class="flt-seg" id="fPer" role="group" aria-label="Periodo"><button type="button" data-p="7">7 días</button><button type="button" data-p="30" class="on">30 días</button><button type="button" data-p="90">90 días</button></span>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <h2 class="sec">Etiquetas<small>Pulsa una para filtrar la lista</small></h2>
+      <div class="etqs" id="etqs"></div>
+
+      <h2 class="sec">Profesionales<small id="subT"></small></h2>
+      <div class="card">
+        <div class="flt filtros">
+          <div class="flt-r">
+            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca profesional o centro" aria-label="Buscar" autocomplete="off"></label>
+            <select class="flt-sel" id="fEtq" aria-label="Etiqueta"><option value="">Etiqueta</option></select>
+            <select class="flt-sel" id="fAct" aria-label="Actividad"><option value="">Actividad</option><option value="act">Activos esta semana</option><option value="baj">Poco activos</option><option value="ina">Sin entrar en 30 días</option></select>
+            <select class="flt-sel" id="fVer" aria-label="Informes"><option value="">Informes</option><option value="1">Con informes sin ver</option></select>
+          </div>
+          <div class="flt-pie"><button type="button" class="lnk-del" id="fClear">Eliminar filtros</button></div>
+        </div>
+        <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
+      </div>
+      <p class="res-n" id="resN"></p>
+    </section>
+  </main>
+</div>
+
+<div class="velo" id="velo" hidden></div>
+<div class="modal" id="mDet" hidden role="dialog" aria-modal="true" aria-labelledby="dT">
+  <div class="m-cab"><span class="ico az" id="dIco">○</span><div><h2 id="dT"></h2><p id="dP"></p></div><button type="button" class="cerrar" id="dX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo" id="dB"></div>
+  <div class="m-pie"><span class="res" id="dRes"></span><div class="bots"><button type="button" class="btn borde" id="dCerrar">Cerrar</button></div></div>
+</div>
+
+<script src="tema.js"></script>
+<script src="cols.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  // Etiquetas: nombre, color, descripción
+  var ETQ = [
+    ['Nutrición', '#396a7f', 'Dietistas y nutricionistas'],
+    ['Mujer', '#D49A8E', 'Ginecología y salud de la mujer'],
+    ['Piloto', '#8A6FB0', 'Centros del programa piloto'],
+    ['Presencial', '#5BAA8F', 'Entregan el test en consulta'],
+    ['Online', '#C9A24A', 'Venden con enlace de pago']
+  ];
+  var DIAS = ['hoy', 'ayer'];
+  // [nombre, centro, etiquetas, tests, informes, sin ver, último acceso (días), sesiones, minutos/sesión, uso por sección, acciones]
+  // uso: Inicio, Usuarios, Informes, Stock, Pedidos, Notificaciones (% del tiempo) · acciones: altas, tests vinculados, recogidas, enlaces de pago
+  var D = [
+    ['Marina Soler', 'Centro Demo · Valencia', ['Nutrición', 'Presencial', 'Piloto'], 42, 31, 3, 0, 26, 9, [22, 34, 28, 6, 4, 6], [14, 18, 6, 0]],
+    ['Dr. Pablo Ferrer', 'Clínica Aurora', ['Mujer', 'Presencial'], 58, 49, 0, 1, 21, 12, [14, 30, 40, 8, 3, 5], [11, 15, 5, 0]],
+    ['Laura Vidal', 'Nutri Mediterráneo', ['Nutrición', 'Online'], 36, 30, 6, 2, 17, 7, [26, 18, 30, 0, 14, 12], [9, 0, 0, 22]],
+    ['Irene Campos', 'Centro Alba', ['Mujer', 'Online', 'Piloto'], 24, 17, 5, 4, 12, 8, [24, 22, 24, 0, 16, 14], [6, 0, 0, 14]],
+    ['Daniel Ortega', 'Biosalud Barcelona', ['Nutrición', 'Presencial', 'Online'], 51, 40, 2, 1, 19, 10, [18, 26, 26, 8, 12, 10], [10, 12, 4, 9]],
+    ['Elena Prieto', 'Clínica del Sur', ['Mujer', 'Presencial'], 19, 11, 8, 16, 4, 5, [40, 20, 18, 12, 0, 10], [2, 3, 1, 0]],
+    ['Javier Rubio', 'Vital Centro', ['Nutrición', 'Presencial'], 12, 9, 1, 47, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0]],
+    ['Carla Mena', 'Gineclínica Norte', ['Mujer', 'Online', 'Piloto'], 31, 24, 4, 3, 14, 9, [20, 24, 32, 0, 12, 12], [8, 0, 0, 18]]
+  ];
+  var SEC = ['Inicio', 'Usuarios', 'Informes', 'Stock', 'Pedidos', 'Notificaciones'], ACC = ['Altas de usuarios', 'Tests vinculados', 'Recogidas solicitadas', 'Enlaces de pago enviados'];
+  var factor = 1, ETIQ = '';   // factor según periodo
+  function ult(d) { return d === 0 ? 'Hoy' : d === 1 ? 'Ayer' : 'Hace ' + d + ' días'; }
+  function act(d) { return d.ses === 0 ? 'ina' : (d.dias <= 7 && d.ses >= 8 * factor / factor ? 'act' : (d.dias <= 7 ? 'act' : 'baj')); }
+  var R = D.map(function (d) { return { n: d[0], c: d[1], e: d[2], t: d[3], i: d[4], v: d[5], dias: d[6], ses: d[7], min: d[8], uso: d[9], ac: d[10] }; });
+  function per() { return +document.querySelector('#fPer .on').dataset.p; }
+  function sesP(r) { return Math.round(r.ses * per() / 30); }
+  function estAct(r) { return r.ses === 0 ? 'ina' : (r.dias <= 7 && r.ses >= 12 ? 'act' : 'baj'); }
+  var TXT = { act: 'Activo', baj: 'Poco activo', ina: 'Sin actividad' }, CLS = { act: 'verde', baj: 'ambar', ina: 'gris' };
+
+  function kpis() {
+    var tot = R.length, activos = R.filter(function (r) { return r.dias <= 7; }).length, sv = R.reduce(function (a, r) { return a + r.v; }, 0), inf = R.reduce(function (a, r) { return a + r.i; }, 0), ts = R.reduce(function (a, r) { return a + r.t; }, 0),
+        ses = R.reduce(function (a, r) { return a + sesP(r); }, 0);
+    $('kpis').innerHTML =
+      '<div class="kpi"><b>' + tot + '</b><span>Profesionales</span><small>' + activos + ' han entrado esta semana</small></div>' +
+      '<div class="kpi"><b>' + ts + '</b><span>Tests en total</span><small>' + inf + ' con informe</small></div>' +
+      '<div class="kpi"><b>' + sv + '</b><span>Informes sin ver</span><small class="mal">' + R.filter(function (r) { return r.v > 0; }).length + ' profesionales los tienen pendientes</small></div>' +
+      '<div class="kpi"><b>' + ses + '</b><span>Sesiones (' + per() + ' días)</span><small>' + Math.round(ses / tot) + ' por profesional de media</small></div>';
+  }
+  function etqs() {
+    $('etqs').innerHTML = ETQ.map(function (e) {
+      var rs = R.filter(function (r) { return r.e.indexOf(e[0]) >= 0; }), n = rs.length, t = 0, i = 0, v = 0, s = 0, m = 0;
+      rs.forEach(function (r) { t += r.t; i += r.i; v += r.v; s += sesP(r); m += r.min; });
+      var act7 = rs.filter(function (r) { return r.dias <= 7; }).length;
+      return '<button type="button" class="etq' + (ETIQ === e[0] ? ' on' : '') + '" data-e="' + e[0] + '"><h3><i style="background:' + e[1] + '"></i>' + e[0] + '</h3><div class="sub2">' + e[2] + ' · ' + n + ' profesionales</div>' +
+        '<div class="m"><div><b>' + t + '</b><span>tests en total</span></div><div><b>' + i + '</b><span>informes</span></div><div class="' + (v ? 'al' : '') + '"><b>' + v + '</b><span>sin ver</span></div></div>' +
+        '<div class="uso"><span><b>' + act7 + '</b> de ' + n + ' activos esta semana</span><span><b>' + s + '</b> sesiones</span></div></button>';
+    }).join('');
+    document.querySelectorAll('.etq').forEach(function (b) { b.onclick = function () { ETIQ = ETIQ === b.dataset.e ? '' : b.dataset.e; $('fEtq').value = ETIQ; etqs(); render(); }; });
+  }
+  ETQ.forEach(function (e) { $('fEtq').insertAdjacentHTML('beforeend', '<option>' + e[0] + '</option>'); });
+
+  Cols.init({ data: function () { return R.map(function (r) { return [r]; }); }, onChange: function () { render(); }, extra: '<th></th>', cols: [
+    { id: 'nom', label: 'Profesional', val: function (r) { return r[0].n; } },
+    { id: 'etq', label: 'Etiquetas', val: function (r) { return r[0].e.join(', '); } },
+    { id: 'tes', label: 'Tests', val: function (r) { return r[0].t; }, type: 'num', right: true },
+    { id: 'inf', label: 'Informes', val: function (r) { return r[0].i; }, type: 'num', right: true },
+    { id: 'ver', label: 'Sin ver', val: function (r) { return r[0].v; }, type: 'num', right: true },
+    { id: 'ult', label: 'Último acceso', val: function (r) { return ult(r[0].dias); }, sort: function (r) { return r[0].dias; }, type: 'num' },
+    { id: 'ses', label: 'Sesiones', val: function (r) { return sesP(r[0]); }, type: 'num', right: true }
+  ] });
+
+  function render() {
+    kpis();
+    var q = $('fQ').value.trim().toLowerCase(), e = $('fEtq').value, a = $('fAct').value, v = $('fVer').value;
+    var rows = R.filter(function (r) {
+      if (q && (r.n + ' ' + r.c).toLowerCase().indexOf(q) < 0) return false;
+      if (e && r.e.indexOf(e) < 0) return false;
+      if (a && estAct(r) !== a) return false;
+      if (v && !r.v) return false;
+      return true;
+    }).map(function (r) { return [r]; });
+    rows = Cols.apply(rows);
+    var h = Cols.head() + '<tbody>';
+    rows.forEach(function (x) {
+      var r = x[0];
+      h += '<tr><td><b style="font-weight:500">' + r.n + '</b><span class="sub">' + r.c + '</span></td>' +
+        '<td>' + r.e.map(function (t) { return '<span class="tg">' + t + '</span>'; }).join('') + '</td>' +
+        '<td class="r">' + r.t + '</td><td class="r">' + r.i + '</td>' +
+        '<td class="r"><span class="sinver' + (r.v ? '' : ' cero') + '">' + r.v + '</span></td>' +
+        '<td class="nw"><span class="est ' + CLS[estAct(r)] + '">' + ult(r.dias) + '</span></td>' +
+        '<td class="r">' + sesP(r) + '</td>' +
+        '<td class="acc-c"><button type="button" class="lnk" data-v="' + r.n + '">Ver uso</button></td></tr>';
+    });
+    if (!rows.length) h += '<tr><td colspan="8" class="vacio">Ningún profesional coincide con los filtros.</td></tr>';
+    $('list').innerHTML = h + '</tbody>';
+    $('resN').textContent = rows.length + ' de ' + R.length + ' profesionales';
+    $('subT').textContent = ETIQ ? 'Etiqueta: ' + ETIQ : 'Todas las etiquetas';
+    etqsMarca();
+  }
+  function etqsMarca() { document.querySelectorAll('.etq').forEach(function (b) { b.classList.toggle('on', b.dataset.e === ETIQ); }); }
+  ['fQ'].forEach(function (i) { $(i).addEventListener('input', render); });
+  ['fAct', 'fVer'].forEach(function (i) { $(i).addEventListener('change', render); });
+  $('fEtq').addEventListener('change', function () { ETIQ = $('fEtq').value; render(); });
+  document.querySelectorAll('#fPer button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('#fPer button').forEach(function (x) { x.classList.toggle('on', x === b); }); etqs(); render(); }); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fEtq', 'fAct', 'fVer'].forEach(function (i) { $(i).value = ''; }); ETIQ = ''; Cols.clearAll(); render(); });
+
+  // Detalle de uso de un profesional
+  $('list').addEventListener('click', function (e) {
+    var n = e.target.dataset.v; if (!n) return;
+    var r = R.filter(function (x) { return x.n === n; })[0], p = per(), f = p / 30;
+    $('dT').textContent = r.n; $('dP').textContent = r.c + ' · ' + r.e.join(', ');
+    var h = '<div class="det-g"><div><b>' + r.t + '</b><span>tests en total</span></div><div><b>' + r.i + '</b><span>informes</span></div><div><b>' + r.v + '</b><span>informes sin ver</span></div>' +
+      '<div><b>' + sesP(r) + '</b><span>sesiones en ' + p + ' días</span></div><div><b>' + r.min + ' min</b><span>por sesión de media</span></div><div><b>' + ult(r.dias) + '</b><span>último acceso</span></div></div>';
+    h += '<h4>A dónde entra</h4><p class="nota" style="margin:0 0 4px">Porcentaje del tiempo en cada sección.</p>';
+    SEC.forEach(function (s, i) { h += '<div class="barra"><span>' + s + '</span><span class="b"><i style="width:' + r.uso[i] + '%"></i></span><em>' + r.uso[i] + '%</em></div>'; });
+    h += '<h4>Qué hace</h4>';
+    ACC.forEach(function (s, i) { var v = Math.round(r.ac[i] * f); h += '<div class="barra"><span style="flex:1">' + s + '</span><em style="flex-basis:50px;color:var(--tinta);font-weight:500">' + v + '</em></div>'; });
+    $('dB').innerHTML = h; $('dRes').textContent = r.ses === 0 ? 'No ha entrado en los últimos 30 días.' : '';
+    $('velo').hidden = false; $('mDet').hidden = false;
+  });
+  function cerrar() { $('velo').hidden = true; $('mDet').hidden = true; }
+  ['dX', 'dCerrar', 'velo'].forEach(function (i) { $(i).addEventListener('click', cerrar); });
+  $('bExp').addEventListener('click', function () { Tema.toast('La exportación no está en este mockup.'); });
+  $('bNuevo').addEventListener('click', function () { Tema.toast('El alta de profesionales no está en este mockup.'); });
+  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  document.querySelectorAll('#side .nav-it').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); if (!a.classList.contains('on')) Tema.toast('Esta sección no está en este mockup.'); }); });
+  etqs(); render();
+</script>
+</body>
+</html>
