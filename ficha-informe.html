@@ -435,7 +435,7 @@
       { k: 'donde', t: '¿Dónde recogemos tu muestra?', f: 'one', o: ['En mi domicilio', 'En la consulta de Centro Demo · Valencia'], req: 1 },
       { k: 'dirb', t: 'Dirección de recogida', f: 'dir', req: 1, chk: function (a) { return !!(a.dir && a.cp && a.ciu && a.tel); }, show: function (a) { return a.donde === 'En mi domicilio'; } }] },
     { t: 'Fecha de recogida', intro: 'El mensajero pasará a recoger la muestra el día que elijas. Ese día la muestra ya tiene que estar tomada y el tubo cerrado.', cond: function (a) { return a.donde === 'En mi domicilio'; }, qs: [{ k: 'fecha', t: '¿Qué día quieres que recojamos la muestra?', h: 'desde mañana, de lunes a viernes y hasta 15 días', f: 'fecha', req: 1 }] },
-    { t: 'Consentimiento del usuario', intro: 'El consentimiento lo da el usuario, no la plataforma. Declara cómo lo has obtenido: se guardará con tu nombre y la hora.', qs: [{ k: 'cons', t: '', f: 'one', o: ['Verbal, en consulta', 'Firmado en papel', 'Firmado en pantalla'], req: 1 }] }
+    { t: 'Consentimiento del usuario', intro: 'El consentimiento lo da el usuario, no la plataforma. Confirma que lo ha dado: se guardará con tu nombre y la hora.', qs: [{ k: 'cons', t: '', f: 'check', req: 1 }] }
   ];
   var QA = {}, QI = 0, QERR = false;
   function qpasos() { return QSTEPS.filter(function (s) { return !s.cond || s.cond(QA); }); }
@@ -476,9 +476,12 @@
         h += '<div class="dirb"><span aria-hidden="true">📍</span><div style="flex:1"><b>' + (otra ? 'Otra dirección' : 'Dirección del usuario') + '</b>' + (QA.dirEdit ? '<div class="campos-d"><input class="fi" data-k="dir" placeholder="Calle y número" value="' + (QA.dir || '') + '"><input class="fi" data-k="cp" placeholder="Código postal" value="' + (QA.cp || '') + '"><input class="fi" data-k="ciu" placeholder="Ciudad" value="' + (QA.ciu || '') + '"><input class="fi" data-k="tel" placeholder="Teléfono" value="' + (QA.tel || '') + '"></div>' : '<p>' + (QA.dir ? QA.dir + ' · ' + QA.cp + ' ' + QA.ciu + '<br>Teléfono: ' + QA.tel : 'Sin dirección todavía') + '</p>') +
           '<div class="acc"><button type="button" data-d="edit">' + (QA.dirEdit ? 'Listo' : 'Editar') + '</button>' + (otra ? '<button type="button" data-d="ficha">Volver a la dirección del usuario</button>' : '<button type="button" data-d="otra">Recoger en otra dirección (empresa, otra casa…)</button>') + '</div></div></div>';
       }
-      else if (q.f === 'entrega' || q.f === 'fecha') h += calHtml(q, v);
+      else if (q.f === 'check') h += '<button type="button" class="fo' + (v ? ' on' : '') + '" data-ck="' + q.k + '" role="checkbox" aria-checked="' + (v ? 'true' : 'false') + '"><i>' + (v ? '✓' : '') + '</i>El usuario ha leído y acepta el tratamiento de sus datos</button>' +
+        '<a class="lnk" data-vercons="1" style="font-size:13px;color:var(--cobalto);cursor:pointer">' + (QA._vc ? 'Ocultar el consentimiento' : 'Revisar el consentimiento') + '</a>' +
+        (QA._vc ? '<div class="nota-f">Centro Demo · Valencia trata tus datos como responsable, y Biotasmart como encargado, para analizar tu microbiota y generar tu informe. Puedes ejercer tus derechos escribiendo a hola@centro-demo.es. <i>(Texto de ejemplo, pendiente de revisar.)</i></div>' : '');
+      else if (q.f === 'fecha') h += calHtml(q, v);
       else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + (q.k === 'nac' ? 'inputmode="numeric" maxlength="10" autocomplete="off" ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
-      if (q.k === 'donde' && v && v.indexOf('consulta') >= 0) h += '<div class="nota-f">Lleva el tubo con la muestra ya tomada a Centro Demo · Valencia antes de que pasemos a recogerla.</div>';
+      if (q.k === 'donde' && v && v.indexOf('consulta') >= 0) h += '<div class="nota-f">Esta muestra no se recoge en tu domicilio: llévala tú a Centro Demo · Valencia con el tubo cerrado. La clínica la enviará al laboratorio.</div>';
       h += (bad ? '<div class="ferr">Este campo es obligatorio.</div>' : '') + '</div>';
     });
     $('fBody').innerHTML = h;
@@ -494,6 +497,8 @@
   $('fBody').addEventListener('click', function (e) {
     var c = e.target.closest('button[data-cal]'); if (c) { QA[c.dataset.cal] = c.dataset.v; QERR = false; pintarForm(); return; }
     var nv = e.target.closest('button[data-cm]'); if (nv) { QA._cm = (QA._cm || 0) + (+nv.dataset.cm); pintarForm(); return; }
+    var ck = e.target.closest('button[data-ck]'); if (ck) { QA[ck.dataset.ck] = !QA[ck.dataset.ck]; QERR = false; pintarForm(); return; }
+    if (e.target.closest('[data-vercons]')) { QA._vc = !QA._vc; pintarForm(); return; }
     var b = e.target.closest('button[data-d]'); if (!b) return;
     if (b.dataset.d === 'edit') QA.dirEdit = !QA.dirEdit;
     else if (b.dataset.d === 'otra') { QA.dirModo = 'otra'; QA.dir = ''; QA.cp = ''; QA.ciu = ''; QA.dirEdit = true; }
@@ -531,7 +536,7 @@
   });
   function guardarForm() {
     var t = TESTS[curTest], d = hoy(), enCons = QA.donde.indexOf('consulta') >= 0;
-    t.rellenado = true; t.consent = QA.cons; t.dates['Cuestionario enviado'] = t.dates['Cuestionario enviado'] || d; t.cues = 'Rellenado en consulta el ' + d;
+    t.rellenado = true; t.consent = 'confirmado en pantalla'; t.dates['Cuestionario enviado'] = t.dates['Cuestionario enviado'] || d; t.cues = 'Rellenado en consulta el ' + d;
     delete t.dates['Recogida solicitada']; delete t.pickupAt;
     if (enCons && t.modo === 'stock') {
       // La muestra aún no se ha tomado ni entregado: NO se solicita la recogida. Empieza el plazo de 15 días.
