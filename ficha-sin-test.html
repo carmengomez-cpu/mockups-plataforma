@@ -433,11 +433,14 @@
   ];
   var QA = {}, QI = 0, QERR = false;
   function qpasos() { return QSTEPS.filter(function (s) { return !s.cond || s.cond(QA); }); }
-  function diasLab(n) { var out = [], d = new Date(); d.setDate(d.getDate() + 1); for (var i = 0; i < n; i++) { var w = d.getDay(); if (w > 0 && w < 6) out.push(['lun', 'mar', 'mié', 'jue', 'vie'][w - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1)); d.setDate(d.getDate() + 1); } return out; }
+  function diasLab(n) { var out = [], d = new Date(); d.setDate(d.getDate() + 1); for (var i = 0; i < n; i++) { var w = d.getDay(); if (w > 0 && w < 6 && !esFest(d)) out.push(['lun', 'mar', 'mié', 'jue', 'vie'][w - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1)); d.setDate(d.getDate() + 1); } return out; }
   function qOK(q) { var v = QA[q.k]; if (q.show && !q.show(QA)) return true; if (q.chk) return q.chk(QA); return !q.req || (Array.isArray(v) ? v.length : !!v); }
   var MESN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  // Festivos nacionales (día-mes): no se pueden elegir ni para entregar ni para recoger
+  var FESTIVOS = ['1-1', '6-1', '1-5', '15-8', '12-10', '1-11', '6-12', '8-12', '25-12'];
+  function esFest(d) { return FESTIVOS.indexOf(d.getDate() + '-' + (d.getMonth() + 1)) >= 0; }
   function calLabel(d) { return ['lun', 'mar', 'mié', 'jue', 'vie'][d.getDay() - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); }
-  function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6) out.push(i); } return out; }
+  function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6 && !esFest(d)) out.push(i); } return out; }
   // Calendario de los próximos 15 días (de lunes a viernes). Para la entrega guarda los días que faltan; para la recogida a domicilio, la etiqueta del día.
   function calHtml(q, v) {
     var m = QA._cm || 0, hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
@@ -447,9 +450,9 @@
     ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(function (x) { h += '<span>' + x + '</span>'; });
     for (var b = 0; b < (first.getDay() + 6) % 7; b++) h += '<i></i>';
     for (var k = 1; k <= dias; k++) {
-      var d = new Date(first.getFullYear(), first.getMonth(), k, 12), n = Math.round((d - hoyD) / 86400000), ok = n >= 1 && n <= 15 && d.getDay() > 0 && d.getDay() < 6;
+      var d = new Date(first.getFullYear(), first.getMonth(), k, 12), n = Math.round((d - hoyD) / 86400000), ok = n >= 1 && n <= 15 && d.getDay() > 0 && d.getDay() < 6 && !esFest(d);
       var val = ok ? (q.f === 'entrega' ? String(n) : calLabel(d)) : '';
-      h += '<button type="button" class="cal-d' + (ok && String(v) === val ? ' on' : '') + (ok && q.f === 'fecha' && n === prop ? ' prop' : '') + '" data-cal="' + q.k + '" data-v="' + val + '"' + (ok ? '' : ' disabled') + '>' + k + '</button>';
+      h += '<button type="button" class="cal-d' + (ok && String(v) === val ? ' on' : '') + (ok && q.f === 'fecha' && n === prop ? ' prop' : '') + '" data-cal="' + q.k + '" data-v="' + val + '"' + (ok ? '' : ' disabled') + (esFest(d) ? ' title="Festivo"' : '') + '>' + k + '</button>';
     }
     return h + '</div>' + (q.f === 'fecha' ? '<p class="cal-n">El punto marca el día propuesto: hoy + 3 días laborables.</p>' : '') + '</div>';
   }
