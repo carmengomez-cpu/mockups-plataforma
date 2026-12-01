@@ -63,8 +63,8 @@
 <script>
   Tema.shell({ nav: 'usuarios', badges: { usuarios: 2 } });
   var ESTADOS = [['', 'Todos'], ['listo', 'Informe listo'], ['lab', 'En el laboratorio'], ['usu', 'Cuestionario enviado'], ['rec', 'Recogida solicitada'], ['rep', 'Para repetir']];
-  var LABEL = { pago: 'Pendiente de pago', listo: 'Informe listo', lab: 'En el laboratorio', usu: 'Cuestionario enviado', rec: 'Recogida solicitada', rep: 'Para repetir' };
-  var CLS = { pago: 'ambar', listo: 'listo', lab: 'lab', usu: 'usu', rec: 'ambar', rep: 'rep' };
+  var LABEL = { asig: 'Tubo asignado', ent: 'Pendiente de entrega', cli: 'Muestra en la clínica', pago: 'Pendiente de pago', listo: 'Informe listo', lab: 'En el laboratorio', usu: 'Cuestionario enviado', rec: 'Recogida solicitada', rep: 'Para repetir' };
+  var CLS = { asig: 'usu', ent: 'ambar', cli: 'lab', pago: 'ambar', listo: 'listo', lab: 'lab', usu: 'usu', rec: 'ambar', rep: 'rep' };
   // nombre, correo, tipo, estado, novedad, sede, fecha
   var D = [
     ['Lucía Martín', 'lucia.martin@ejemplo.com', 'int', 'listo', 'Informe listo ayer', 'Madrid', '27 nov'],
@@ -101,6 +101,15 @@
       ? '<b>Enlace de pago enviado a ' + u + '</b> (' + email + '). Su test queda «Pendiente de pago» hasta que pague en Stripe.'
       : '<b>Enlace de pago enviado a ' + email + '.</b> Hemos creado el usuario solo con el email. Faltan sus datos (nombre, teléfono, dirección…): los rellenará él mismo mientras paga en Stripe.';
   })();
+  // Si se ha rellenado el cuestionario en la ficha del flujo «entrega de la muestra», Lucía Martín muestra ese estado
+  (function () {
+    var t = null; try { t = JSON.parse(sessionStorage.getItem('ficha-form-test') || 'null'); } catch (e) {}
+    if (!t) return;
+    var map = { 'Tubo asignado': ['asig', 'Cuestionario sin rellenar'], 'Pendiente de entrega': ['ent', t.dias <= 0 ? 'Plazo cumplido: la muestra sigue sin entregar' : 'Muestra sin entregar · quedan ' + (t.dias === undefined ? t.entrega : t.dias) + (t.dias === 1 ? ' día' : ' días')], 'Muestra en la clínica': ['cli', 'Muestra entregada · lista para pedir la recogida'], 'Recogida solicitada': ['rec', 'Recogida pedida · ' + (t.recogida || '')] };
+    var m = map[t.state]; if (!m) return;
+    D.forEach(function (d) { if (d[0] === 'Lucía Martín') { d[2] = 'int'; d[3] = m[0]; d[4] = m[1]; d[6] = '1 dic'; d.href = 'ficha-formulario.html'; } });
+    if (!ESTADOS.some(function (e) { return e[0] === m[0]; })) ESTADOS.splice(1, 0, [m[0], LABEL[m[0]]]);
+  })();
   D.forEach(function (d, i) { d.i = i; });
   var tipo = '', est = '', q = '';
   var $ = function (id) { return document.getElementById(id); };
@@ -117,7 +126,7 @@
         (!q || (d[0] + ' ' + d[1]).toLowerCase().indexOf(q) !== -1);
     });
     $('rows').innerHTML = rows.length ? rows.map(function (d) {
-      return '<tr class="click" data-href="ficha-con-test.html">' +
+      return '<tr class="click" data-href="' + (d.href || 'ficha-con-test.html') + '">' +
         '<td><div class="who"><span class="av' + (d[2] === 'vag' ? ' vag' : '') + '">' + (d.faltan ? '@' : d[0].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase()) + '</span><div><b>' + d[0] + '</b><small>' + (d.faltan ? '<span style="color:var(--ambar-tinta);font-weight:500">Faltan los datos del usuario</span>' : d[1]) + '</small></div></div></td>' +
         '<td>' + badge(d[2]) + '</td>' +
         '<td><span class="est ' + CLS[d[3]] + '">' + LABEL[d[3]] + '</span></td>' +
