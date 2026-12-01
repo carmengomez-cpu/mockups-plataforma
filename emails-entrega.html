@@ -83,7 +83,7 @@
   <div class="foot" id="foot"></div>
 </main>
 <script>
-  var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid' };
+  var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid', dirClinica: 'C/ Demo 12 · 46001 Valencia' };
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function fecha(n) { var d = new Date(); d.setDate(d.getDate() + n); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
   var punto = 'clinica', tipo = 'hibrida';
@@ -157,6 +157,13 @@
           texto: '<p>Te avisamos de que ' + P.nombre + ' ha rellenado el cuestionario y ha elegido que recojamos su muestra en su domicilio.</p>',
           filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Recogida', 'En su domicilio · ' + fecha(3)]], pie: PIE_CLI }));
     }
+    if (punto !== 'domicilio' && tipo !== 'online') {
+      h += bloque(++n, 'Cuando la clínica solicita la recogida de sus muestras (una o varias a la vez)',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Recogida solicitada: aquí tienes la etiqueta para el paquete', quien: P.clinica, icono: '→', color: 'az',
+          titulo: 'Has solicitado la recogida',
+          texto: '<p>Hemos pedido al mensajero que pase por la clínica el ' + fecha(3) + '. Aquí tienes la etiqueta: pégala en el paquete con las muestras antes de que llegue.</p>',
+          filas: [['Recogida', fecha(3) + ' · en la clínica'], ['Dónde', P.dirClinica], ['Muestras', '2 · Sara Pons, Iván Ríos'], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_CLI }));
+    }
     return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
   }
   function usuario() {
@@ -196,7 +203,7 @@
       '<section class="lado" ' + (punto === 'clinica' ? 'style="grid-column:1/-1;max-width:640px"' : '') + '><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
       (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
     document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). El usuario recibe un único correo de confirmación; no hay fecha de entrega ni recordatorios. Cuando la clínica marca «Muestra entregada», dejan de salir.' + TEXTO_TIPO[tipo]
+      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). El usuario recibe un único correo de confirmación; no hay fecha de entrega ni recordatorios. Cuando la clínica marca «Muestra entregada», dejan de salir. Al solicitar la recogida de las muestras que ya están en la clínica, recibe un correo con la etiqueta para el paquete.' + TEXTO_TIPO[tipo]
       : punto === 'entrega' ? '<b>El usuario entrega la muestra en la clínica:</b> rellena el cuestionario por su cuenta y elige llevar el tubo a la clínica. Solo para clínicas presenciales e híbridas. No necesita etiqueta ni mensajero: recibe un correo de confirmación con dónde entregarla y un recordatorio si pasan dos días sin entregarla. La clínica recibe un aviso y la muestra queda «Pendiente de entrega» hasta que la marca como entregada.' : '<b>A domicilio:</b> en cuanto el usuario rellena el cuestionario recibe un primer correo con el día de recogida y la etiqueta para el paquete; la víspera recibe un recordatorio.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
