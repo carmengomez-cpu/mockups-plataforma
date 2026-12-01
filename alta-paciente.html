@@ -142,7 +142,7 @@
     if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
     if (!enf) { ok = false; document.getElementById('eEnf').hidden = false; }
     if (!home && !document.getElementById('ok').checked) { ok = false; Tema.toast('Confirma que la dirección es correcta.'); }
-    if (ok) { Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-sin-test.html'; }, 1100); }
+    if (ok) { Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
   });
 </script>
 </body>

@@ -316,7 +316,7 @@
   var FIELD_NAMES = { name: 'nombre', street: 'dirección', cp: 'código postal', city: 'ciudad', province: 'provincia', phone: 'teléfono' };
   var sede = Object.assign({}, SEDE_START);
   var DESDE = new URLSearchParams(location.search).get('desde') || 'stock';
-  var ORIGENES = { inicio: ['inicio.html', 'Inicio', 'inicio'], stock: ['stock-tests.html', 'Stock', 'stock'], ficha: ['ficha-con-test.html', 'la ficha', 'usuarios'], pedidos: ['pagos.html', 'Pedidos', 'pedidos'] };
+  var ORIGENES = { inicio: ['inicio.html', 'Inicio', 'inicio'], stock: ['stock-tests.html', 'Stock', 'stock'], ficha: ['ficha-vincular.html', 'la ficha', 'usuarios'], pedidos: ['pagos.html', 'Pedidos', 'pedidos'] };
   var OR = ORIGENES[DESDE] || ORIGENES.stock, ORIGIN_URL = OR[0], ORIGIN_NAME = OR[1], NAV_KEY = OR[2];
   var origin = ACT ? 'home' : 'stock', current = origin, stockCount = 0, pendingPatient = null, method = 'card';
   var PATIENTS = ['Lucía Martín', 'Pedro Gómez', 'Elena Ruiz'];

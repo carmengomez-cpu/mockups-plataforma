@@ -34,9 +34,9 @@
   // Notificaciones del profesional: unas de ejemplo y las que generan los flujos (p. ej. el usuario cambia su fecha de entrega).
   // Se guardan en localStorage para que lleguen aunque el correo del usuario se abra en otra pestaña.
   var SEED = [
-    { id: 's1', t: '<b>Hugo Sáez</b> ha rellenado el cuestionario.', when: 'Hoy · 09:12', href: 'ficha-con-test.html' },
-    { id: 's2', t: 'El informe de <b>Elena Torres</b> ya está listo.', when: 'Ayer · 17:40', href: 'ficha-con-test.html', read: 1 },
-    { id: 's3', t: 'Recogida pedida para <b>Marta Gil</b>: viernes.', when: 'Ayer · 10:05', href: 'ficha-con-test.html', read: 1 }
+    { id: 's1', t: '<b>Hugo Sáez</b> ha rellenado el cuestionario.', when: 'Hoy · 09:12', href: 'ficha-informe.html' },
+    { id: 's2', t: 'El informe de <b>Elena Torres</b> ya está listo.', when: 'Ayer · 17:40', href: 'ficha-informe.html', read: 1 },
+    { id: 's3', t: 'Recogida pedida para <b>Marta Gil</b>: viernes.', when: 'Ayer · 10:05', href: 'ficha-informe.html', read: 1 }
   ];
   function lee(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } }
   function guarda(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }

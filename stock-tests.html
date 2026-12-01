@@ -182,7 +182,7 @@
     var c = tr.dataset.code; selected.has(c) ? selected['delete'](c) : selected.add(c); render();
   });
   $('ckAll').addEventListener('change', function () { selected = this.checked ? new Set(visible) : new Set(); render(); });
-  $('aFicha').addEventListener('click', function () { location.href = 'ficha-con-test.html'; });
+  $('aFicha').addEventListener('click', function () { location.href = 'ficha-informe.html'; });
   $('aClear').addEventListener('click', function () { selected.clear(); render(); });
   $('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); render(); });
   $('sede').addEventListener('change', render);
