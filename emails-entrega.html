@@ -43,6 +43,21 @@
   .foot{margin-top:26px;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:14px 20px;font-size:13px;line-height:1.6}
   .foot b{color:var(--cobalto);font-weight:500}
   @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.ctrls{position:static}}
+  a.cambia{color:var(--cobalto);text-decoration:underline;cursor:pointer}
+  .cambio{background:var(--blanco);box-shadow:var(--blk-sombra);color:var(--tinta);margin-top:12px}
+  .cambio b{font-family:var(--display);font-weight:500;display:block;margin-bottom:2px}
+  .cal{max-width:330px;background:var(--papel);border-radius:16px;padding:12px 12px 10px;margin:10px 0}
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--display);font-weight:500;text-transform:capitalize}
+  .cal-h button{width:30px;height:30px;border-radius:50%;background:var(--blanco);font-size:16px;line-height:1;text-align:center}
+  .cal-h button:disabled{opacity:.3;cursor:not-allowed}
+  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-g span{font-size:11.5px;color:var(--gris);padding:2px 0}
+  .cal-d{height:36px;border-radius:50%;font-size:13.5px;background:none;text-align:center}
+  .cal-d:disabled{color:var(--gris2);opacity:.45;cursor:not-allowed}
+  .cal-d:not(:disabled):hover{background:var(--cobalto2)}
+  .cal-d.hoy,.cal-d.hoy:disabled{box-shadow:inset 0 0 0 1.5px var(--cobalto);opacity:1;color:var(--tinta);border-radius:10px}
+  .cal-d.on{background:var(--cobalto);color:#fff}
+  .ok-c{background:var(--verde2);color:var(--verde-tinta);border-radius:12px;padding:12px 14px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -89,10 +104,10 @@
         head(DE(), PARA, 'Lleva tu muestra a ' + P.clinica + ' el ' + lim) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario, ¡gracias! Nos has dicho que podrás entregar la muestra <b>el ' + lim + '</b>. Te escribiremos unos días antes para recordártelo.</p>' + sede() +
         '<p>Antes de traerla:</p><ol><li>Toma la muestra el mismo día o el anterior.</li><li>Cierra bien el tubo y guárdalo en el sobre del test.</li><li>No hace falta que respondas a este correo.</li></ol>' + sig + '</div>') +
         mail('u2', 'A mitad de plazo: el ' + rec + ' (' + Math.floor(plazo / 2) + ' días después), si la clínica aún no ha marcado la muestra', 2,
-        head(DE(), PARA, 'Acuérdate de entregar tu muestra') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Te recordamos que <b>entregas tu muestra el ' + lim + '</b>. Cuando la tengas tomada, llévala a la clínica con el tubo cerrado.</p>' + sede() + '<p>Si necesitas cambiar el día, escribe a ' + P.mail + '.</p>' + sig + '</div>') +
+        head(DE(), PARA, 'Acuérdate de entregar tu muestra') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Te recordamos que <b>entregas tu muestra el ' + lim + '</b>. Cuando la tengas tomada, llévala a la clínica con el tubo cerrado.</p>' + sede() + '<p>Si necesitas cambiar el día, <a class="cambia" data-cambio="1">gestiónalo aquí</a>.</p>' + sig + '</div>') +
         mail('u3', 'El ' + lim + ', si sigue sin marcarse como entregada (último correo)', 3,
         head(DE(), PARA, '¿Has podido entregar tu muestra?') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hoy era el día previsto para entregar tu muestra en ' + P.clinica + '. ¿Has podido entregarla?</p>' + sede() +
-        resp('c2', '<b>Gracias, ' + P.nombre + '.</b><br>Hemos avisado a ' + P.clinica + ' de que ya la has entregado. Ellos lo confirmarán cuando tengan el tubo.', '<b>Gracias por avisarnos.</b><br>Recuerda llevar la muestra a ' + P.clinica + ' (' + P.dirClinica + ') cuanto antes. Si necesitas más tiempo, escribe a ' + P.mail + '.') + sig + '</div>',
+        resp('c2', '<b>Gracias, ' + P.nombre + '.</b><br>Hemos avisado a ' + P.clinica + ' de que ya la has entregado. Ellos lo confirmarán cuando tengan el tubo.', '<b>Gracias por avisarnos.</b><br>Recuerda llevar la muestra a ' + P.clinica + ' (' + P.dirClinica + ') cuanto antes. Si necesitas más tiempo, <a class="cambia" data-cambio="1">cambia la fecha aquí</a>.') + sig + '</div>',
         '<p class="nota-m">Cuando la clínica marca «Muestra entregada», los recordatorios dejan de enviarse. «Sí» no habilita la recogida: solo avisa a la clínica, que lo confirma con un clic.</p>');
     }
     return mail('u1', 'Al recibir el cuestionario, con el día elegido', 1,
@@ -113,6 +128,36 @@
       head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha completado el cuestionario') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha completado el cuestionario del test #999001009001 y ha elegido <b>recogida a domicilio el ' + P.dia + '</b>.</p><div class="btns"><button type="button" class="yes">Solicitar recogida</button></div></div>');
   }
 
+  // Página a la que llega el usuario al pulsar «gestiónalo aquí»: calendario de los próximos 15 días
+  var FEST = ['1-1', '6-1', '1-5', '15-8', '12-10', '1-11', '6-12', '8-12', '25-12'], MESN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var esF = function (d) { return FEST.indexOf(d.getDate() + '-' + (d.getMonth() + 1)) >= 0; };
+  var CM = 0, CS = null, HECHO = null;
+  function pintarCambio() {
+    var el = document.getElementById('cambio'); if (!el) return;
+    if (HECHO) { el.innerHTML = '<small>Al pulsar «gestiónalo aquí», el usuario ve esta página</small><div class="ok-c"><b>Hecho, ' + P.nombre + '.</b>Ahora entregarás la muestra el <b style="display:inline">' + HECHO + '</b>. Hemos avisado a ' + P.clinica + ' y te escribiremos unos días antes.<br><a class="cambia" href="notificaciones.html" target="_blank">Ver la notificación que recibe la clínica →</a></div>'; return; }
+    var hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
+    var first = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM, 1, 12), nextFirst = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM + 1, 1, 12), dias = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM + 1, 0, 12).getDate();
+    var maxD = new Date(hoyD); maxD.setDate(maxD.getDate() + 15);
+    var h = '<small>Al pulsar «gestiónalo aquí», el usuario ve esta página</small><b>Elige la nueva fecha de entrega</b><span style="font-size:13px;color:var(--gris)">Hasta 15 días, de lunes a viernes sin festivos.</span><div class="cal"><div class="cal-h"><button type="button" data-cm="-1"' + (CM <= 0 ? ' disabled' : '') + ' aria-label="Mes anterior">‹</button><span>' + MESN[first.getMonth()] + ' ' + first.getFullYear() + '</span><button type="button" data-cm="1"' + (nextFirst > maxD ? ' disabled' : '') + ' aria-label="Mes siguiente">›</button></div><div class="cal-g">';
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(function (x) { h += '<span>' + x + '</span>'; });
+    for (var b = 0; b < (first.getDay() + 6) % 7; b++) h += '<i></i>';
+    for (var k = 1; k <= dias; k++) {
+      var d = new Date(first.getFullYear(), first.getMonth(), k, 12), n = Math.round((d - hoyD) / 86400000), ok = n >= 1 && n <= 15 && d.getDay() > 0 && d.getDay() < 6 && !esF(d);
+      h += '<button type="button" class="cal-d' + (n === 0 ? ' hoy' : '') + (ok && CS === n ? ' on' : '') + '" data-cal="' + n + '"' + (ok ? '' : ' disabled') + (esF(d) ? ' title="Festivo"' : '') + '>' + k + '</button>';
+    }
+    el.innerHTML = h + '</div></div><div class="btns"><button type="button" class="yes" data-conf="1"' + (CS === null ? ' disabled style="opacity:.4"' : '') + '>Cambiar la fecha</button></div>';
+  }
+  function confirmarCambio() {
+    var d = new Date(); d.setDate(d.getDate() + CS); var lab = d.getDate() + ' de ' + MESN[d.getMonth()];
+    try {
+      var ex = JSON.parse(localStorage.getItem('tema-notifs-extra') || '[]');
+      ex.unshift({ id: 'c' + Date.now(), t: '<b>' + P.nombre + ' ' + P.ape + '</b> ha cambiado la fecha de entrega de la muestra al <b>' + lab + '</b>.', when: 'Ahora', href: 'ficha-formulario.html' });
+      localStorage.setItem('tema-notifs-extra', JSON.stringify(ex));
+      var t = JSON.parse(localStorage.getItem('ficha-form-test') || 'null');
+      if (t && t.state === 'Pendiente de entrega') { t.entrega = CS; t.dias = CS; t.cambio = lab; localStorage.setItem('ficha-form-test', JSON.stringify(t)); }
+    } catch (e) {}
+    HECHO = fecha(CS); pintarCambio();
+  }
   function render() {
     document.getElementById('cols').innerHTML =
       '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo del cuestionario, a nombre de la clínica.</p>' + usuario() + '</section>' +
@@ -127,6 +172,17 @@
     var b = e.target.closest('[data-r]'); if (!b) return;
     var id = b.dataset.r, base = id.split('-')[0];
     ['si', 'no'].forEach(function (k) { var el = document.getElementById(base + '-' + k); if (el) el.hidden = (base + '-' + k) !== id; });
+  });
+  document.getElementById('cols').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-cambio]');
+    if (a) {
+      e.preventDefault(); var el = document.getElementById('cambio');
+      if (!el) { el = document.createElement('div'); el.id = 'cambio'; el.className = 'res cambio'; }
+      a.closest('.mail').insertAdjacentElement('afterend', el); CM = 0; CS = null; HECHO = null; pintarCambio(); return;
+    }
+    var c = e.target.closest('button[data-cal]'); if (c) { CS = +c.dataset.cal; pintarCambio(); return; }
+    var nv = e.target.closest('button[data-cm]'); if (nv) { CM += +nv.dataset.cm; pintarCambio(); return; }
+    if (e.target.closest('[data-conf]') && CS !== null) confirmarCambio();
   });
   render();
 </script>

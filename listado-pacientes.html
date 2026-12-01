@@ -103,7 +103,7 @@
   })();
   // Si se ha rellenado el cuestionario en la ficha del flujo «entrega de la muestra», Lucía Martín muestra ese estado
   (function () {
-    var t = null; try { t = JSON.parse(sessionStorage.getItem('ficha-form-test') || 'null'); } catch (e) {}
+    var t = null; try { t = JSON.parse(localStorage.getItem('ficha-form-test') || 'null'); } catch (e) {}
     if (!t) return;
     var map = { 'Tubo asignado': ['asig', 'Cuestionario sin rellenar'], 'Pendiente de entrega': ['ent', t.dias <= 0 ? 'Plazo cumplido: la muestra sigue sin entregar' : 'Muestra sin entregar · quedan ' + (t.dias === undefined ? t.entrega : t.dias) + (t.dias === 1 ? ' día' : ' días')], 'Muestra en la clínica': ['cli', 'Muestra entregada · lista para pedir la recogida'], 'Recogida solicitada': ['rec', 'Recogida pedida · ' + (t.recogida || '')] };
     var m = map[t.state]; if (!m) return;

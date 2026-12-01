@@ -8,6 +8,7 @@ const ROWS = [
   ['Nuevo usuario', 'alta-paciente.html', ''],
   ['Ficha del usuario (con test y sin test, aviso de recogida al cambiar de sede · F19)', 'ficha-con-test.html', T('BTV-42')],
   ['Ficha del usuario · cuestionario en consulta, entrega de la muestra y recogida (solo este flujo)', 'ficha-formulario.html', ''],
+  ['Notificaciones del profesional (cambios de fecha de entrega, cuestionarios, informes…)', 'notificaciones.html', ''],
   ['Stock', 'stock-tests.html', ''],
   ['Pedidos, factura y cancelar solicitud (F16)', 'pagos.html', T('BTV-39')],
   ['Pedidos (vista de administración): filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],

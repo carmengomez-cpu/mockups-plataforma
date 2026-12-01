@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Notificaciones</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .lista{list-style:none;margin:0;padding:0}
+  .nt{display:flex;align-items:center;gap:14px;padding:14px 8px;border-bottom:1px solid var(--linea);cursor:pointer;border-radius:12px}
+  .nt:last-child{border-bottom:0}
+  .nt:hover{background:var(--papel)}
+  .nt .pt{width:9px;height:9px;border-radius:50%;background:var(--cobalto);flex:none}
+  .nt.leida .pt{background:transparent;box-shadow:inset 0 0 0 1.5px var(--linea2)}
+  .nt .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+  .nt.leida .tx{color:var(--gris)}
+  .nt .tx small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px}
+  .nt .ir{font-size:13px;color:var(--cobalto);white-space:nowrap}
+  .barra-n{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .barra-n .lnk{font-size:13px}
+  .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <span class="cel cel-doble" aria-hidden="true"></span>
+    <div class="cabecera">
+      <div><h1>Notificaciones</h1><p class="meta">Avisos de tus usuarios: cuestionarios, entregas de muestras, cambios de fecha, informes…</p></div>
+    </div>
+    <div class="card">
+      <div class="barra-n">
+        <div class="flt-est" id="fil" role="group" aria-label="Filtrar" style="margin-top:0">
+          <button type="button" data-f="todas" class="on">Todas</button><button type="button" data-f="nuevas">Sin leer</button>
+        </div>
+        <button type="button" class="lnk" id="todasLeidas">Marcar todas como leídas</button>
+      </div>
+      <ul class="lista" id="lista"></ul>
+    </div>
+    <p style="margin:16px 4px 0;font-size:12.5px;color:var(--gris)">Todos los datos son de ejemplo. <button type="button" class="lnk" id="reset" style="font-size:12.5px">Restablecer las notificaciones de la demo</button></p>
+  </main>
+</div>
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var filtro = 'todas';
+  Tema.shell({ nav: 'notificaciones', badges: { usuarios: 2 } });
+  function render() {
+    var N = Tema.notifs(), sin = N.filter(function (n) { return !n.read; });
+    $('fil').innerHTML = '<button type="button" data-f="todas"' + (filtro === 'todas' ? ' class="on"' : '') + '>Todas · ' + N.length + '</button><button type="button" data-f="nuevas"' + (filtro === 'nuevas' ? ' class="on"' : '') + '>Sin leer · ' + sin.length + '</button>';
+    var L = filtro === 'nuevas' ? sin : N;
+    $('lista').innerHTML = L.length ? L.map(function (n) {
+      return '<li class="nt' + (n.read ? ' leida' : '') + '" data-id="' + n.id + '" data-href="' + (n.href || '') + '"><span class="pt"></span><div class="tx">' + n.t + '<small>' + n.when + '</small></div><span class="ir">Ver ficha →</span></li>';
+    }).join('') : '<li class="vacio">No tienes notificaciones sin leer.</li>';
+    Tema.setBadge('notificaciones', sin.length);
+  }
+  $('fil').addEventListener('click', function (e) { var b = e.target.closest('button[data-f]'); if (!b) return; filtro = b.dataset.f; render(); });
+  $('lista').addEventListener('click', function (e) { var li = e.target.closest('li[data-id]'); if (!li) return; Tema.markRead(li.dataset.id); if (li.dataset.href) location.href = li.dataset.href; else render(); });
+  $('todasLeidas').addEventListener('click', function () { Tema.markRead('all'); render(); });
+  $('reset').addEventListener('click', function () { Tema.resetNotifs(); render(); Tema.toast('Notificaciones restablecidas'); });
+  render();
+</script>
+</body>
+</html>

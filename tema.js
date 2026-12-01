@@ -3,9 +3,9 @@
 (function () {
   var script = document.currentScript;
   var base = script && script.src ? script.src.replace(/[^\/]*$/, '') : '';
-  var LINKS = { inicio: 'inicio.html', usuarios: 'listado-pacientes.html', pedidos: 'pagos.html', stock: 'stock-tests.html' };
+  var LINKS = { inicio: 'inicio.html', usuarios: 'listado-pacientes.html', notificaciones: 'notificaciones.html', pedidos: 'pagos.html', stock: 'stock-tests.html' };
   var NAV = [
-    ['inicio', 'Inicio'], ['usuarios', 'Usuarios'], ['pedidos', 'Pedidos'], ['stock', 'Stock'],
+    ['inicio', 'Inicio'], ['usuarios', 'Usuarios'], ['notificaciones', 'Notificaciones'], ['pedidos', 'Pedidos'], ['stock', 'Stock'],
     ['venta', 'Venta online'], ['investigacion', 'Investigación']
   ];
   var toastEl, toastT;
@@ -31,9 +31,21 @@
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 2600);
   }
 
+  // Notificaciones del profesional: unas de ejemplo y las que generan los flujos (p. ej. el usuario cambia su fecha de entrega).
+  // Se guardan en localStorage para que lleguen aunque el correo del usuario se abra en otra pestaña.
+  var SEED = [
+    { id: 's1', t: '<b>Hugo Sáez</b> ha rellenado el cuestionario.', when: 'Hoy · 09:12', href: 'ficha-con-test.html' },
+    { id: 's2', t: 'El informe de <b>Elena Torres</b> ya está listo.', when: 'Ayer · 17:40', href: 'ficha-con-test.html', read: 1 },
+    { id: 's3', t: 'Recogida pedida para <b>Marta Gil</b>: viernes.', when: 'Ayer · 10:05', href: 'ficha-con-test.html', read: 1 }
+  ];
+  function lee(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } }
+  function guarda(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function notifs() { var rd = lee('tema-notifs-read'); return lee('tema-notifs-extra').concat(SEED).map(function (n) { return { id: n.id, t: n.t, when: n.when, href: n.href, read: !!n.read || rd.indexOf(n.id) >= 0 }; }); }
+  function sinLeer() { return notifs().filter(function (n) { return !n.read; }).length; }
   function renderSide(o) {
     var el = document.getElementById('side'); if (!el) return;
     var badges = o.badges || {};
+    if (badges.notificaciones === undefined) { badges = Object.assign({}, badges, { notificaciones: sinLeer() }); }
     var html = '<img class="logo" src="' + base + 'assets/logo.svg" alt="Biotasmart">' +
       '<button type="button" class="menu-btn" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>' +
       '<div class="centro-wrap"><button class="centro-sel" type="button" aria-haspopup="menu" aria-expanded="false"><b>Centro Demo · Valencia</b><small>Grupo Demo · cambiar de centro</small></button>' +
@@ -96,6 +108,10 @@
     modo: function () { return modo; },
     setModo: function (m) { modo = m; try { sessionStorage.setItem('tema-modo', m); } catch (e) {} aplicarModo(); document.dispatchEvent(new CustomEvent('tema-modo', { detail: m })); },
     toast: toast,
+    notifs: notifs,
+    addNotif: function (n) { var ex = lee('tema-notifs-extra'); ex.unshift({ id: 'n' + Date.now(), t: n.t, when: n.when || 'Ahora', href: n.href }); guarda('tema-notifs-extra', ex); },
+    markRead: function (id) { var rd = lee('tema-notifs-read'); (id === 'all' ? notifs().map(function (n) { return n.id; }) : [id]).forEach(function (x) { if (rd.indexOf(x) < 0) rd.push(x); }); guarda('tema-notifs-read', rd); },
+    resetNotifs: function () { try { localStorage.removeItem('tema-notifs-extra'); localStorage.removeItem('tema-notifs-read'); } catch (e) {} },
     shell: function (o) { o = o || {}; renderSide(o); renderDemo(o.demo); },
     setStep: function (id) {
       document.querySelectorAll('#demobar [data-step]').forEach(function (b) { b.classList.toggle('on', b.dataset.step === id); });

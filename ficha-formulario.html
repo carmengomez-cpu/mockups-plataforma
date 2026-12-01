@@ -534,6 +534,7 @@
     var lim = addDias(d);
     var tit = venc ? 'Plazo cumplido · la muestra sigue sin entregar' : 'Muestra sin entregar · prevista para el ' + lim + (d === 1 ? ' (queda 1 día)' : ' (quedan ' + d + ' días)');
     var txt = 'El tubo aún no ha llegado a la clínica; hasta que lo marques no se puede pedir el mensajero.';
+    if (t.cambio) txt = 'El usuario ha cambiado la fecha de entrega: ahora es el ' + t.cambio + '. ' + txt;
     if (t.aviso === 'si') txt = '<b>El usuario dice que ya la ha entregado</b> (botón del correo). Confírmalo cuando tengas el tubo en la mano.';
     else if (t.aviso === 'no') txt = '<b>El usuario dice que todavía no la ha entregado</b> (respuesta al último correo).';
     return '<div class="entrega"><div class="aviso ' + cls + '"><span><b>' + tit + '</b><br>' + txt + '</span><span class="bots"><button type="button" class="btn negro chico" data-entregada="1">' + (t.aviso === 'si' ? 'Confirmar muestra entregada' : 'Muestra entregada') + '</button></span></div></div>';
@@ -676,8 +677,8 @@
   function openLink() { if (Tema.modo() === 'online') { nuevoTest('#9990010' + String(Math.floor(Math.random() * 90000) + 10000), 'intestinal', true); Tema.toast('Enlace de pago enviado a Lucía Martín. El test queda «Pendiente de pago».'); return; } if (hasStock) { picked = null; $('tq').value = ''; $('doLink').disabled = true; $('tRes').textContent = 'Elige un tubo.'; drawTubes(); openM('mStock'); } else openM('mNo'); }
   $('doLink').addEventListener('click', function () { var tb = STOCK[picked]; closeM(); nuevoTest(tb[0], /Vaginal/.test(tb[1]) ? 'vaginal' : 'intestinal', false); Tema.toast('Test ' + tb[0] + ' vinculado a Lucía Martín. Empieza en «Sin tubo».'); });
   renderAll();
-  try { var _g = JSON.parse(sessionStorage.getItem('ficha-form-test') || 'null'); if (_g) TESTS[0] = _g; } catch (e) {}
-  var _ra = renderAll; renderAll = function () { _ra(); try { sessionStorage.setItem('ficha-form-test', JSON.stringify(TESTS[0])); } catch (e) {} };
+  try { var _g = JSON.parse(localStorage.getItem('ficha-form-test') || 'null'); if (_g) TESTS[0] = _g; } catch (e) {}
+  var _ra = renderAll; renderAll = function () { _ra(); try { localStorage.setItem('ficha-form-test', JSON.stringify(TESTS[0])); } catch (e) {} };
   renderAll();
   document.querySelector('.tab-f[data-tab="formulario"]').click();
 </script>

@@ -33,7 +33,7 @@ rep('</style>', '  #bLink,#linkHint{display:none}\n</style>');
 s = s.split("'Sin tubo'").join("'Tubo asignado'");
 // El estado del test se recuerda en la sesión: así Usuarios lo muestra y se puede volver a la ficha tal como estaba
 const z0 = s.lastIndexOf('</script>');
-s = s.slice(0, z0) + "  try { var _g = JSON.parse(sessionStorage.getItem('ficha-form-test') || 'null'); if (_g) TESTS[0] = _g; } catch (e) {}\n  var _ra = renderAll; renderAll = function () { _ra(); try { sessionStorage.setItem('ficha-form-test', JSON.stringify(TESTS[0])); } catch (e) {} };\n  renderAll();\n" + s.slice(z0);
+s = s.slice(0, z0) + "  try { var _g = JSON.parse(localStorage.getItem('ficha-form-test') || 'null'); if (_g) TESTS[0] = _g; } catch (e) {}\n  var _ra = renderAll; renderAll = function () { _ra(); try { localStorage.setItem('ficha-form-test', JSON.stringify(TESTS[0])); } catch (e) {} };\n  renderAll();\n" + s.slice(z0);
 // Se abre ya en la pestaña Formulario
 const z = s.lastIndexOf('</script>');
 s = s.slice(0, z) + "  document.querySelector('.tab-f[data-tab=\"formulario\"]').click();\n" + s.slice(z);
