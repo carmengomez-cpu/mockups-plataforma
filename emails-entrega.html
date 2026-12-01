@@ -54,6 +54,8 @@
   .em-alerta{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin:18px 0 0;font-size:14px;line-height:1.5}
   .em-alerta b{font-weight:500}
   .em-alerta a{color:var(--cobalto);font-weight:500;text-decoration:underline}
+  .em-sec .em-btn.mini{white-space:nowrap;flex:none;margin:0 0 0 auto;padding:7px 16px;font-size:13px;line-height:1.2}
+  .em-sec .em-btn.mini+small{margin-left:0}
   .em-chip{display:inline-block;font-size:12px;font-family:var(--display);font-weight:500;padding:3px 10px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);white-space:nowrap}
   .em-btn{display:inline-block;background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:13px 26px;border-radius:999px;margin-top:6px}
   .em-btn.sec{background:none;color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto);margin-left:8px}
@@ -107,15 +109,15 @@
       filas.map(function (f) { return '<tr><td>' + f[0] + '</td><td><b>' + f[1] + '</b></td><td><span class="em-chip">' + f[2] + '</span></td><td>' + f[3] + '<small>' + f[4] + '</small></td></tr>'; }).join('') + '</tbody></table>';
   }
   var COLS = ['Test', 'Usuario', 'Estado', 'Desde'];
-  function sec(t, n) { return '<div class="em-sec">' + t + '<small>' + n + '</small></div>'; }
+  function sec(t, n, btn) { return '<div class="em-sec">' + t + (btn ? '<a class="em-btn mini">' + btn + '</a>' : '') + '<small>' + n + '</small></div>'; }
   function diario() {
     var pres = tipo !== 'online', onl = tipo !== 'presencial', n = 0, h = '', boton2 = '';
     h += '<p>Buenos días. Estos son los tests de <b>' + P.clinica + '</b> que necesitan algo de ti. Entra en la plataforma para gestionarlos.</p>';
     if (pres) {
       h += '<div class="em-alerta"><b>Te queda poco stock:</b> 3 tests disponibles. <a>Pedir más tests</a></div>';
       h += sec('Tests pendientes de entrega en la clínica', 2) + tabla(COLS, [['276569003085', 'Lucía Martín', 'Pendiente de entrega', '01/12/2026', '11:00'], ['273156005852', 'Carlos Vega', 'Pendiente de entrega', '26/11/2026', '13:57']]);
-      h += sec('Tests en la clínica pendientes de recoger', 2) + tabla(COLS, [['273156000505', 'Sara Pons', 'Muestra en la clínica', '30/11/2026', '16:20'], ['234440005927', 'Iván Ríos', 'Muestra en la clínica', '01/12/2026', '09:05']]);
-      n += 4; boton2 = 'Solicitar recogida';
+      h += sec('Tests en la clínica pendientes de recoger', 2, 'Solicitar recogida') + tabla(COLS, [['273156000505', 'Sara Pons', 'Muestra en la clínica', '30/11/2026', '16:20'], ['234440005927', 'Iván Ríos', 'Muestra en la clínica', '01/12/2026', '09:05']]);
+      n += 4;
     }
     if (onl) {
       h += sec('Enlaces de pago sin pagar', 2) + tabla(COLS, [['298114002271', 'Ana Ruiz', 'Pendiente de pago', '28/11/2026', '10:12'], ['298114002305', 'Marta Gil', 'Pendiente de pago', '30/11/2026', '18:40']]);
@@ -124,7 +126,7 @@
     h += sec('Informes listos sin ver', 2) + tabla(['Test', 'Usuario', 'Estado', 'Listo desde'], [['271004008810', 'Elena Soto', 'Informe listo', '29/11/2026', '12:30'], ['271004008944', 'Pablo Cano', 'Informe listo', '30/11/2026', '09:50']]);
     n += 2;
     return correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes ' + n + ' tests por gestionar: entra y resuélvelos hoy', quien: P.clinica, icono: '!', color: 'az',
-      titulo: 'Esto es lo que tienes pendiente hoy', texto: h, boton: 'Entrar en la plataforma', boton2: boton2, pie: PIE_CLI });
+      titulo: 'Esto es lo que tienes pendiente hoy', texto: h, boton: 'Entrar en la plataforma', pie: PIE_CLI });
   }
   function clinica() {
     var n = 0, h = '';
