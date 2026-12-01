@@ -54,8 +54,8 @@
   <div class="ctrls">
     <div><label>La muestra se recoge</label>
       <span class="seg"><button class="on" data-punto="clinica">En la consulta</button><button data-punto="domicilio">En el domicilio</button></span></div>
-    <div><label>Plazo para entregarla</label>
-      <span class="seg"><button data-plazo="24">24 h</button><button class="on" data-plazo="48">48 h</button></span></div>
+    <div><label>El usuario dice que la entregará en</label>
+      <span class="seg"><button data-plazo="3">3 días</button><button data-plazo="7">1 semana</button><button class="on" data-plazo="10">10 días</button><button data-plazo="14">2 semanas</button></span></div>
   </div>
 
   <div class="cols" id="cols"></div>
@@ -64,7 +64,9 @@
 </main>
 <script>
   var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirClinica: 'Calle de Ejemplo, 12 · 46004 Valencia', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid', dia: 'viernes 4 de diciembre' };
-  var punto = 'clinica', plazo = 48;
+  var punto = 'clinica', plazo = 10;
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function fecha(n) { var d = new Date(); d.setDate(d.getDate() + n); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
   var head = function (de, para, asunto) { return '<div class="mh">De: <b>' + de + '</b><br>Para: ' + para + '<span class="asu">' + asunto + '</span></div>'; };
   var DE = function () { return P.clinica + ' &lt;' + P.mail + '&gt;'; };
   var PARA = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;';
@@ -82,13 +84,16 @@
 
   function usuario() {
     if (punto === 'clinica') {
+      var lim = fecha(plazo), rec = fecha(Math.floor(plazo / 2));
       return mail('u1', 'Al recibir el cuestionario (correo 1)', 1,
-        head(DE(), PARA, 'Lleva tu muestra a ' + P.clinica) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario, ¡gracias! Para terminar, tienes <b>' + plazo + ' horas</b> para tomar la muestra y llevarla a la clínica.</p>' + sede() +
-        '<p>Antes de traerla:</p><ol><li>Cierra bien el tubo.</li><li>Guárdalo en el sobre del test.</li><li>No hace falta que respondas a este correo.</li></ol>' + sig + '</div>') +
-        mail('u2', 'Al acabar el plazo (' + plazo + ' h) si la clínica no ha marcado la muestra (correo 2)', 2,
-        head(DE(), PARA, '¿Has podido entregar tu muestra?') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Han pasado ' + plazo + ' horas desde que completaste el cuestionario. ¿Has podido entregar tu muestra en ' + P.clinica + '?</p>' + sede() +
-        resp('c2', '<b>Gracias, ' + P.nombre + '.</b><br>Hemos avisado a ' + P.clinica + ' de que ya la has entregado. Ellos lo confirmarán cuando tengan el tubo.', '<b>Gracias por avisarnos.</b><br>Recuerda llevar la muestra a ' + P.clinica + ' (' + P.dirClinica + ') cuanto antes. Si tienes algún problema, escribe a ' + P.mail + '.') + sig + '</div>',
-        '<p class="nota-m">Cuando la clínica marca «Muestra entregada», este correo deja de enviarse. «Sí» no habilita la recogida: solo avisa a la clínica, que lo confirma con un clic.</p>');
+        head(DE(), PARA, 'Lleva tu muestra a ' + P.clinica + ' el ' + lim) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario, ¡gracias! Nos has dicho que podrás entregar la muestra <b>el ' + lim + '</b>. Te escribiremos unos días antes para recordártelo.</p>' + sede() +
+        '<p>Antes de traerla:</p><ol><li>Toma la muestra el mismo día o el anterior.</li><li>Cierra bien el tubo y guárdalo en el sobre del test.</li><li>No hace falta que respondas a este correo.</li></ol>' + sig + '</div>') +
+        mail('u2', 'A mitad de plazo: el ' + rec + ' (' + Math.floor(plazo / 2) + ' días después), si la clínica aún no ha marcado la muestra', 2,
+        head(DE(), PARA, 'Acuérdate de entregar tu muestra') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Te recordamos que <b>entregas tu muestra el ' + lim + '</b>. Cuando la tengas tomada, llévala a la clínica con el tubo cerrado.</p>' + sede() + '<p>Si necesitas cambiar el día, escribe a ' + P.mail + '.</p>' + sig + '</div>') +
+        mail('u3', 'El ' + lim + ', si sigue sin marcarse como entregada (último correo)', 3,
+        head(DE(), PARA, '¿Has podido entregar tu muestra?') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hoy era el día previsto para entregar tu muestra en ' + P.clinica + '. ¿Has podido entregarla?</p>' + sede() +
+        resp('c2', '<b>Gracias, ' + P.nombre + '.</b><br>Hemos avisado a ' + P.clinica + ' de que ya la has entregado. Ellos lo confirmarán cuando tengan el tubo.', '<b>Gracias por avisarnos.</b><br>Recuerda llevar la muestra a ' + P.clinica + ' (' + P.dirClinica + ') cuanto antes. Si necesitas más tiempo, escribe a ' + P.mail + '.') + sig + '</div>',
+        '<p class="nota-m">Cuando la clínica marca «Muestra entregada», los recordatorios dejan de enviarse. «Sí» no habilita la recogida: solo avisa a la clínica, que lo confirma con un clic.</p>');
     }
     return mail('u1', 'Al recibir el cuestionario, con el día elegido', 1,
       head(DE(), PARA, 'Recogida de tu muestra el ' + P.dia) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario. <b>El mensajero pasará a recoger tu muestra el ' + P.dia + '.</b> Ese día la muestra ya tiene que estar tomada y el tubo cerrado.</p>' + casa() + sig + '</div>') +
@@ -113,7 +118,7 @@
       '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo del cuestionario, a nombre de la clínica.</p>' + usuario() + '</section>' +
       '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica.</p>' + clinica() + '</section>';
     document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> el usuario recibe el correo 1 al recibir el cuestionario y, solo si la muestra sigue sin marcarse como entregada al acabar el plazo (24 h o 48 h, lo confirma el laboratorio), el correo 2. Al marcarse la entrega dejan de salir. Si el usuario responde, la respuesta se ve en la ficha. No se pide el mensajero hasta que la clínica marca «Muestra entregada».'
+      ? '<b>En la consulta:</b> en el cuestionario se pregunta qué día podrá entregar la muestra (hasta 15 días). El usuario recibe el correo 1 al momento, un recordatorio a mitad de plazo y un último correo el día previsto, solo mientras la muestra siga sin marcarse como entregada. Si el usuario responde, la respuesta se ve en la ficha. No se pide el mensajero hasta que la clínica marca «Muestra entregada».'
       : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera. La etiqueta llega cuando Packlink la crea, como hoy.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
