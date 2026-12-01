@@ -94,15 +94,15 @@
   .fq>b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px}
   .fq>b .req{color:var(--rojo)}
   .fq>small{display:block;color:var(--gris);font-size:12.5px;margin:2px 0 8px}
-  .fo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--papel);margin-bottom:6px;font-size:14px;box-shadow:inset 0 0 0 1.5px transparent}
+  .fo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#ECEEF2;margin-bottom:6px;font-size:14px;box-shadow:inset 0 0 0 1px #DCE0E7}
   .fo i{font-style:normal;font-size:11px;width:20px;height:20px;border-radius:6px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);display:flex;align-items:center;justify-content:center;color:var(--gris);flex:none}
   .fo.on{background:var(--cobalto2);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
   .fo.on i{background:var(--cobalto);color:#fff;box-shadow:none}
-  .fi{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:12px;padding:11px 14px;background:var(--papel)}
-  .fi:focus{outline:2px solid var(--cobalto);background:var(--blanco)}
-  .fi[readonly]{color:var(--gris)}
+  .fi{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:12px;padding:11px 14px;background:#ECEEF2;box-shadow:inset 0 0 0 1px #DCE0E7}
+  .fi:focus{outline:2px solid var(--cobalto);background:var(--blanco);box-shadow:none}
+  .fi[readonly]{color:var(--gris);background:#E4E7EC}
   .fesc{display:flex;gap:6px;flex-wrap:wrap}
-  .fesc button{width:34px;height:34px;border-radius:50%;background:var(--papel);font-size:13px;text-align:center}
+  .fesc button{width:34px;height:34px;border-radius:50%;background:#ECEEF2;box-shadow:inset 0 0 0 1px #DCE0E7;font-size:13px;text-align:center}
   .fesc button.on{background:var(--cobalto);color:#fff}
   .ferr{color:var(--rojo);font-size:12.5px;margin-top:4px}
   .nota-f{padding:10px 12px;border-radius:12px;background:var(--cobalto2);font-size:13px;margin-top:6px}
@@ -475,7 +475,7 @@
           '<div class="acc"><button type="button" data-d="edit">' + (QA.dirEdit ? 'Listo' : 'Editar') + '</button>' + (otra ? '<button type="button" data-d="ficha">Volver a la dirección del usuario</button>' : '<button type="button" data-d="otra">Recoger en otra dirección (empresa, otra casa…)</button>') + '</div></div></div>';
       }
       else if (q.f === 'entrega' || q.f === 'fecha') h += calHtml(q, v);
-      else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
+      else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + (q.k === 'nac' ? 'inputmode="numeric" maxlength="10" autocomplete="off" ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
       if (q.k === 'donde' && v && v.indexOf('consulta') >= 0) h += '<div class="nota-f">Lleva el tubo con la muestra ya tomada a Centro Demo · Valencia antes de que pasemos a recogerla.</div>';
       h += (bad ? '<div class="ferr">Este campo es obligatorio.</div>' : '') + '</div>';
     });
@@ -498,7 +498,18 @@
     else { QA.dirModo = 'ficha'; QA.dir = 'C/ Ejemplo 8, 2ºB'; QA.cp = '28010'; QA.ciu = 'Madrid'; QA.dirEdit = false; }
     pintarForm();
   });
-  $('fBody').addEventListener('input', function (e) { var i = e.target.closest('[data-k]'); if (i && i.tagName === 'INPUT') QA[i.dataset.k] = i.value; });
+  // Fecha de nacimiento: se escriben solo los números y las barras salen solas (dd/mm/aaaa)
+  function mascaraFecha(v, borrando) {
+    var d = String(v).replace(/\D/g, '').slice(0, 8), o = d.slice(0, 2);
+    if (d.length > 2) o += '/' + d.slice(2, 4); if (d.length > 4) o += '/' + d.slice(4);
+    if (!borrando && (d.length === 2 || d.length === 4)) o += '/';
+    return o;
+  }
+  $('fBody').addEventListener('input', function (e) {
+    var i = e.target.closest('[data-k]'); if (!i || i.tagName !== 'INPUT') return;
+    if (i.dataset.k === 'nac') i.value = mascaraFecha(i.value, /^delete/.test(e.inputType || ''));
+    QA[i.dataset.k] = i.value;
+  });
   $('fBody').addEventListener('change', function (e) { var i = e.target.closest('select[data-k]'); if (i) QA[i.dataset.k] = i.value; });
   function abrirForm() { QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false }; QI = 0; QERR = false; $('fmP').textContent = 'Muestra ' + TESTS[curTest].code + '. Quedará registrado que lo has rellenado tú en nombre del usuario.'; pintarForm(); $('velo').hidden = false; $('mForm').hidden = false; }
   function cerrarForm() { $('mForm').hidden = true; $('velo').hidden = true; }
