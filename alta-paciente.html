@@ -113,17 +113,14 @@
     demo: { title: 'Nuevo usuario', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],
       onStep: function (m) { Tema.setModo(m); Tema.setStep(m); aplicarModo(); } } });
   var tipo = '', enf = '';
-  var esInt = function () { return Tema.area() !== 'vag'; };   // el enfoque solo existe en el test intestinal (Todo o Intestinal en el menú)
   function marca(grupo, attr, val) {
     document.querySelectorAll('#' + grupo + ' [data-' + attr + ']').forEach(function (b) { var on = b.dataset[attr] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   }
   // Solo una clínica híbrida distingue entre usuarios online y presenciales
   function aplicarModo() { document.getElementById('secTipo').hidden = Tema.modo() !== 'hibrido'; if (Tema.modo() !== 'hibrido') { tipo = ''; marca('gTipo', 'tipo', ''); document.getElementById('eTipo').hidden = true; } }
-  function aplicarTest() { document.getElementById('secEnf').hidden = !esInt(); }
-  document.addEventListener('tema-area', aplicarTest);
   document.querySelectorAll('[data-tipo]').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.tipo; marca('gTipo', 'tipo', tipo); document.getElementById('eTipo').hidden = true; }); });
   document.querySelectorAll('[data-enf]').forEach(function (b) { b.addEventListener('click', function () { enf = b.dataset.enf; marca('gEnf', 'enf', enf); document.getElementById('eEnf').hidden = true; }); });
-  aplicarModo(); aplicarTest();
+  aplicarModo();
   var btns = document.querySelectorAll('[data-addr]'), home = false;
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -143,7 +140,7 @@
       if (!i.value.trim()) { ok = false; var c = i.closest('.campo'); c.classList.add('err'); c.insertAdjacentHTML('beforeend', '<span class="error">Este campo es obligatorio.</span>'); }
     });
     if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
-    if (esInt() && !enf) { ok = false; document.getElementById('eEnf').hidden = false; }
+    if (!enf) { ok = false; document.getElementById('eEnf').hidden = false; }
     if (!home && !document.getElementById('ok').checked) { ok = false; Tema.toast('Confirma que la dirección es correcta.'); }
     if (ok) { Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-sin-test.html'; }, 1100); }
   });
