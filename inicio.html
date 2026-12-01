@@ -50,7 +50,8 @@
   .quick{box-shadow:var(--blk-sombra)}
   .quick .card-h{margin-bottom:8px}
   .quick .card-h h2{font-size:17px}
-  .quick #quickNota{font-size:12.5px;padding:8px 12px;margin-bottom:10px!important}
+  .q-nota{font-size:12.5px;line-height:1.5;color:var(--gris);margin:6px 0 0}
+  .q-nota b{color:var(--tinta);font-weight:500}
   .q-row{flex-direction:column;align-items:stretch;gap:8px}
   .q-row input{flex:none;min-height:42px;font-size:14.5px}
   .q-row .btn.grande{padding:11px 20px;font-size:14.5px}
@@ -84,9 +85,8 @@
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Hugo S.">Enviar recordatorio</button></div>
       </div>
       <div class="card quick" id="quickCard">
-      <div class="card-h"><h2>Nuevo enlace de pago</h2><small>1 enlace = 1 test para 1 usuario</small></div>
-      <p class="aviso amb" id="quickNota" hidden style="display:block;margin-bottom:12px"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
-      <div class="q-row">
+      <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
+            <div class="q-row">
         <input id="qEmail" type="email" list="plist" placeholder="Email del usuario" autocomplete="off" aria-label="Email del usuario">
         <datalist id="plist"></datalist>
         <div class="chips-e" role="group" aria-label="Enfoque del test">
@@ -97,6 +97,7 @@
         <button type="button" class="btn negro grande" id="qSend" disabled>Enviar enlace</button>
       </div>
       <div class="q-who" id="qWho"></div>
+      <p class="q-nota" id="quickNota" hidden><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
       <div class="aviso verde" id="qOk" hidden style="margin-top:12px"></div>
     </div>
     </div>
