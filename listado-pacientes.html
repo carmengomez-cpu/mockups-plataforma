@@ -75,7 +75,7 @@
     ['Nerea Cano', 'nerea.cano@ejemplo.com', 'vag', 'lab', 'Muestra recibida en el laboratorio', 'Barcelona', '20 nov'],
     ['Alba Domínguez', 'alba.dominguez@ejemplo.com', 'vag', 'usu', 'Cuestionario sin rellenar', 'Madrid', '23 nov'],
     ['Hugo Sáez', 'hugo.saez@ejemplo.com', 'int', 'usu', 'Cuestionario enviado el 22 nov', 'Madrid', '22 nov'],
-    ['Carlos Vega', 'carlos.vega@ejemplo.com', 'int', 'ent', 'Muestra sin entregar · quedan 5 días', 'Madrid', '27 nov'],
+    ['Carlos Vega', 'carlos.vega@ejemplo.com', 'int', 'ent', 'Muestra pendiente de entrega', 'Madrid', '27 nov'],
     ['Sara Pons', 'sara.pons@ejemplo.com', 'int', 'cli', 'Muestra entregada · lista para pedir la recogida', 'Madrid', '30 nov'],
     ['Iván Ríos', 'ivan.rios@ejemplo.com', 'int', 'cli', 'Muestra entregada · lista para pedir la recogida', 'Madrid', '1 dic'],
     ['Diego Alonso', 'diego.alonso@ejemplo.com', 'int', 'rep', 'Test hecho hace 6 meses', 'Barcelona', '28 may']
@@ -110,7 +110,7 @@
   (function () {
     var t = null; try { t = JSON.parse(localStorage.getItem('ficha-form-test') || 'null'); } catch (e) {}
     if (!t) return;
-    var map = { 'Con tubo': ['asig', 'Cuestionario sin rellenar'], 'Tubo asignado': ['asig', 'Cuestionario sin rellenar'], 'Pendiente de entrega': ['ent', t.dias <= 0 ? 'Plazo cumplido: la muestra sigue sin entregar' : 'Muestra sin entregar · quedan ' + (t.dias === undefined ? t.entrega : t.dias) + (t.dias === 1 ? ' día' : ' días')], 'Muestra en la clínica': ['cli', 'Muestra entregada · lista para pedir la recogida'], 'Recogida solicitada': ['rec', 'Recogida pedida · ' + (t.recogida || '')] };
+    var map = { 'Con tubo': ['asig', 'Cuestionario sin rellenar'], 'Tubo asignado': ['asig', 'Cuestionario sin rellenar'], 'Pendiente de entrega': ['ent', 'Muestra pendiente de entrega'], 'Muestra en la clínica': ['cli', 'Muestra entregada · lista para pedir la recogida'], 'Recogida solicitada': ['rec', 'Recogida pedida · ' + (t.recogida || '')] };
     var m = map[t.state]; if (!m) return;
     D.forEach(function (d) { if (d[0] === 'Lucía Martín') { d[2] = 'int'; d[3] = m[0]; d[4] = m[1]; d[6] = '1 dic'; d.href = 'ficha-formulario.html'; } });
     if (!ESTADOS.some(function (e) { return e[0] === m[0]; })) ESTADOS.splice(1, 0, [m[0], LABEL[m[0]]]);   // (ent, cli y rec ya están en la lista de estados)

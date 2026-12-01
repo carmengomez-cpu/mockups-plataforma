@@ -12,9 +12,7 @@ rep('<title>Mockup · Ficha del usuario</title>', '<title>Mockup · Ficha: cuest
 const a = s.indexOf("    demo: { title: CON ? 'Ficha con test'"), b = s.indexOf('  });', a);
 if (a < 0 || b < 0) throw new Error('demo');
 s = s.slice(0, a) + `    demo: { title: 'Cuestionario y entrega de la muestra', label: '', current: '', steps: [], onStep: function () {},
-      extra: [{ text: true, label: 'Estado:' }, { id: 'fm-sin', label: 'Sin rellenar' }, { id: 'fm-pend', label: 'Pendiente de entrega' }, { id: 'fm-cli', label: 'Muestra en la clínica' }, { id: 'fm-rel', label: 'Recogida solicitada' },
-        { text: true, label: 'Entrega prevista (7 días):' }, { id: 'pz-ok', label: 'Con margen' }, { id: 'pz-3', label: 'Queda 1 día' }, { id: 'pz-0', label: 'Cumplido' },
-        { text: true, label: 'Respuesta del usuario al correo:' }, { id: 'ur-no', label: 'Sin respuesta' }, { id: 'ur-si', label: 'Dice que sí' }, { id: 'ur-nop', label: 'Dice que no' }] }
+      extra: [{ text: true, label: 'Estado:' }, { id: 'fm-sin', label: 'Sin rellenar' }, { id: 'fm-pend', label: 'Pendiente de entrega' }, { id: 'fm-cli', label: 'Muestra en la clínica' }, { id: 'fm-rel', label: 'Recogida solicitada' }] }
 ` + s.slice(b);
 
 // Un solo test: tubo asignado, de stock, sin cuestionario

@@ -211,7 +211,7 @@
   </main>
 </div>
 
-<div hidden id="stubs"><button id="u-con"></button><button id="u-sin"></button><button id="pl-draft"></button><button id="pl-acc"></button><button id="fm-sin"></button><button id="fm-env"></button><button id="fm-rel"></button><button id="fm-pend"></button><button id="fm-cli"></button><button id="pz-ok"></button><button id="pz-3"></button><button id="pz-0"></button><button id="ur-no"></button><button id="ur-si"></button><button id="ur-nop"></button></div>
+<div hidden id="stubs"><button id="u-con"></button><button id="u-sin"></button><button id="pl-draft"></button><button id="pl-acc"></button><button id="fm-sin"></button><button id="fm-env"></button><button id="fm-rel"></button><button id="fm-pend"></button><button id="fm-cli"></button></div>
 <div class="velo" id="velo" hidden></div>
 
 <!-- Cambio de sede (F10) -->
@@ -434,7 +434,6 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
       { k: 'donde', t: '¿Dónde recogemos tu muestra?', f: 'one', o: ['En mi domicilio', 'En la consulta de Centro Demo · Valencia'], req: 1 },
       { k: 'dirb', t: 'Dirección de recogida', f: 'dir', req: 1, chk: function (a) { return !!(a.dir && a.cp && a.ciu && a.tel); }, show: function (a) { return a.donde === 'En mi domicilio'; } }] },
     { t: 'Fecha de recogida', intro: 'El mensajero pasará a recoger la muestra el día que elijas. Ese día la muestra ya tiene que estar tomada y el tubo cerrado.', cond: function (a) { return a.donde === 'En mi domicilio'; }, qs: [{ k: 'fecha', t: '¿Qué día quieres que recojamos la muestra?', h: 'desde mañana, de lunes a viernes y hasta 15 días', f: 'fecha', req: 1 }] },
-    { t: 'Entrega de la muestra', intro: 'Dinos cuándo podrás traer el tubo con la muestra ya tomada. Te escribiremos unos días antes para recordártelo.', cond: function (a) { return a.donde && a.donde.indexOf('consulta') >= 0; }, qs: [{ k: 'ent', t: '¿Qué día vas a poder entregar la muestra en la clínica?', h: 'hasta 15 días', f: 'entrega', req: 1 }] },
     { t: 'Consentimiento del usuario', intro: 'El consentimiento lo da el usuario, no la plataforma. Declara cómo lo has obtenido: se guardará con tu nombre y la hora.', qs: [{ k: 'cons', t: '', f: 'one', o: ['Verbal, en consulta', 'Firmado en papel', 'Firmado en pantalla'], req: 1 }] }
   ];
   var QA = {}, QI = 0, QERR = false;
@@ -535,8 +534,9 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     delete t.dates['Recogida solicitada']; delete t.pickupAt;
     if (enCons && t.modo === 'stock') {
       // La muestra aún no se ha tomado ni entregado: NO se solicita la recogida. Empieza el plazo de 15 días.
-      t.enClinica = true; t.entrega = +QA.ent || ENTREGA_DIAS; t.dias = t.entrega; t.aviso = ''; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega';
-      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Entrega prevista en ' + t.entrega + ' días.');
+      t.enClinica = true; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega';
+      try { Tema.addNotif({ t: '<b>Lucía Martín</b> ha rellenado el cuestionario en consulta: su muestra está <b>pendiente de entrega</b>.', href: 'ficha-formulario.html' }); } catch (e) {}
+      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Muestra pendiente de entrega; te llega una notificación y un correo.');
     } else {
       t.enClinica = false; t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada'; t.recogida = 'En el domicilio del usuario · ' + (QA.fecha || 'fecha por confirmar');
       cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Recogida solicitada a domicilio.');
@@ -545,19 +545,10 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
 
   // ===== Muestra entregada en la clínica y recogida en lote =====
   // El usuario dice (o el profesional pregunta) cuándo podrá entregar la muestra: de ahí salen los recordatorios
-  var ENTREGA_DIAS = 7;
-  function addDias(n) { var d = new Date(); d.setDate(d.getDate() + n); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (x) { return String(x).padStart(2, '0'); }).join('/'); }
   function bannerEntrega(t) {
     if (!t.enClinica || t.done || t.dates['Recogida solicitada']) return '';
     if (t.state === 'Muestra en la clínica') return '<div class="entrega"><div class="aviso verde"><span><b>Muestra en la clínica</b> · entregada el ' + t.dates['Muestra en la clínica'] + (t.marcada ? ' · marcada por ' + t.marcada : '') + '. Ya puedes pedir el mensajero; si tienes varias, pídelas todas en una sola recogida.</span><span class="bots"><button type="button" class="btn negro chico" data-pedir="1">Solicitar recogida</button></span></div></div>';
-    var N = t.entrega || ENTREGA_DIAS, d = t.dias === undefined ? N : t.dias, venc = d <= 0, cls = d <= 1 ? 'rojo' : 'amb';
-    var lim = addDias(d);
-    var tit = venc ? 'Plazo cumplido · la muestra sigue sin entregar' : 'Muestra sin entregar · prevista para el ' + lim + (d === 1 ? ' (queda 1 día)' : ' (quedan ' + d + ' días)');
-    var txt = 'El tubo aún no ha llegado a la clínica; hasta que lo marques no se puede pedir el mensajero.';
-    if (t.cambio) txt = 'El usuario ha cambiado la fecha de entrega: ahora es el ' + t.cambio + '. ' + txt;
-    if (t.aviso === 'si') txt = '<b>El usuario dice que ya la ha entregado</b> (botón del correo). Confírmalo cuando tengas el tubo en la mano.';
-    else if (t.aviso === 'no') txt = '<b>El usuario dice que todavía no la ha entregado</b> (respuesta al último correo).';
-    return '<div class="entrega"><div class="aviso ' + cls + '"><span><b>' + tit + '</b><br>' + txt + '</span><span class="bots"><button type="button" class="btn negro chico" data-entregada="1">' + (t.aviso === 'si' ? 'Confirmar muestra entregada' : 'Muestra entregada') + '</button></span></div></div>';
+    return '<div class="entrega"><div class="aviso amb"><span><b>Muestra pendiente de entrega</b><br>El tubo aún no ha llegado a la clínica; hasta que lo marques no se puede pedir el mensajero.</span><span class="bots"><button type="button" class="btn negro chico" data-entregada="1">Muestra entregada</button></span></div></div>';
   }
   $('proceso').addEventListener('click', function (e) {
     var t = CON ? TESTS[curTest] : null; if (!t) return;
@@ -597,7 +588,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     if (t.done) { Tema.toast('Este test ya tiene informe. Elige otro en el desplegable.'); return; }
     if ((e === 'pend' || e === 'cli') && t.modo !== 'stock') { Tema.toast('Solo ocurre en tests presenciales (los online se recogen en el domicilio).'); return; }
     ['Cuestionario enviado', 'Recogida solicitada', 'Muestra en la clínica'].forEach(function (k) { delete t.dates[k]; });
-    delete t.pickupAt; delete t.dias; delete t.entrega; delete t.aviso; delete t.marcada; t.rellenado = false; t.enClinica = false;
+    delete t.pickupAt; delete t.marcada; t.rellenado = false; t.enClinica = false;
     var d = hoy();
     if (e === 'sin') {
       var previos = FLUJOS[t.modo].filter(function (x) { return t.dates[x]; });
@@ -606,22 +597,16 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     } else if (e === 'env') { t.dates['Cuestionario enviado'] = d; t.state = 'Cuestionario enviado'; t.cues = 'Enviado el ' + d; }
     else {
       t.rellenado = true; t.dates['Cuestionario enviado'] = d; t.cues = 'Rellenado en consulta el ' + d;
-      if (e === 'pend') { t.enClinica = true; t.entrega = ENTREGA_DIAS; t.dias = ENTREGA_DIAS; t.aviso = ''; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega'; }
+      if (e === 'pend') { t.enClinica = true; t.state = 'Pendiente de entrega'; t.recogida = 'En la clínica · pendiente de entrega'; }
       else if (e === 'cli') { t.enClinica = true; t.dates['Muestra en la clínica'] = d; t.state = 'Muestra en la clínica'; t.recogida = 'En la clínica · lista para recoger'; }
       else { t.dates['Recogida solicitada'] = d; t.state = 'Recogida solicitada';
         if (t.modo === 'stock') { t.enClinica = true; t.dates['Muestra en la clínica'] = d; t.pickupAt = current; t.recogida = 'En la sede de ' + current; } else t.recogida = 'En el domicilio del usuario'; }
     }
     renderAll();
   }
-  [['pz-ok', ENTREGA_DIAS, null], ['pz-3', 1, null], ['pz-0', 0, null], ['ur-no', null, ''], ['ur-si', null, 'si'], ['ur-nop', null, 'no']].forEach(function (p) {
-    $(p[0]).addEventListener('click', function () { var t = CON ? TESTS[curTest] : null; if (!t || t.state !== 'Pendiente de entrega') { Tema.toast('Primero pon el formulario en «Pendiente de entrega».'); return; } if (p[1] !== null) { t.dias = p[1]; if (!t.entrega) t.entrega = ENTREGA_DIAS; } if (p[2] !== null) t.aviso = p[2]; renderAll(); });
-  });
   function renderLink() {
     var tt = CON ? TESTS[curTest] : null, fs_ = !tt ? '' : (tt.dates['Recogida solicitada'] ? 'rel' : tt.state === 'Muestra en la clínica' ? 'cli' : tt.state === 'Pendiente de entrega' ? 'pend' : (tt.dates['Cuestionario enviado'] ? 'env' : 'sin'));
     ['sin', 'env', 'rel', 'pend', 'cli'].forEach(function (e) { $('fm-' + e).classList.toggle('on', fs_ === e); });
-    var dz = tt && tt.state === 'Pendiente de entrega' ? (tt.dias === undefined ? ENTREGA_DIAS : tt.dias) : -1, av = tt && tt.state === 'Pendiente de entrega' ? (tt.aviso || '') : null;
-    $('pz-ok').classList.toggle('on', dz > 1); $('pz-3').classList.toggle('on', dz === 1); $('pz-0').classList.toggle('on', dz === 0);
-    $('ur-no').classList.toggle('on', av === ''); $('ur-si').classList.toggle('on', av === 'si'); $('ur-nop').classList.toggle('on', av === 'no');
     var u = ultimo(), b = $('bLink'), enCurso = !!u && !u.done;
     b.disabled = bloqueo && enCurso;
     $('linkHint').hidden = !(bloqueo && enCurso);

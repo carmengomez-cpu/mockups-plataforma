@@ -7,7 +7,7 @@
 //   node _tools/gen-fichas.js
 const fs = require('fs');
 const BASE = fs.readFileSync('ficha-con-test.html', 'utf8');
-const IDS = ['u-con', 'u-sin', 'm-presencial', 'm-online', 'm-hibrido', 'pl-draft', 'pl-acc', 'bq-perm', 'bq-bloq', 'fm-sin', 'fm-env', 'fm-rel', 'fm-pend', 'fm-cli', 'pz-ok', 'pz-3', 'pz-0', 'ur-no', 'ur-si', 'ur-nop'];
+const IDS = ['u-con', 'u-sin', 'm-presencial', 'm-online', 'm-hibrido', 'pl-draft', 'pl-acc', 'bq-perm', 'bq-bloq', 'fm-sin', 'fm-env', 'fm-rel', 'fm-pend', 'fm-cli', ];
 const B = (id, label) => `{ id: '${id}', label: '${label}' }`, T = label => `{ text: true, label: '${label}' }`;
 const MODO = [T('Tipo de consulta:'), B('m-presencial', 'Presencial'), B('m-online', 'Online'), B('m-hibrido', 'Híbrido')];
 

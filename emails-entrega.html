@@ -8,186 +8,133 @@
 <link rel="stylesheet" href="tema.css">
 <style>
   body{min-height:100vh}
-  main{max-width:1180px;margin:0 auto;padding:26px 16px 56px}
+  main{padding:26px 24px 56px}
   .logo{height:18px;width:130px;display:block;margin-bottom:22px}
   h1{font-size:34px;line-height:1.05;margin:0 0 8px}
-  .sub{color:var(--gris);margin:0 0 20px;max-width:780px;line-height:1.55;font-size:14.5px}
-  .ctrls{display:flex;gap:26px;flex-wrap:wrap;align-items:center;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:12px 18px;margin-bottom:22px;position:sticky;top:8px;z-index:5}
+  .sub{color:var(--gris);margin:0 0 20px;max-width:820px;line-height:1.55;font-size:14.5px}
+  .ctrls{display:flex;gap:26px;flex-wrap:wrap;align-items:center;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:12px 18px;margin-bottom:22px}
   .ctrls label{font-size:12px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase}
   .seg{margin-left:8px}
-  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:26px;align-items:start}
   .lado h2{font-size:18px;margin:0 0 4px}
   .lado>p{margin:0 0 14px;color:var(--gris);font-size:13px}
-  .cuando{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase;margin:18px 0 8px}
+  .cuando{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase;margin:22px 0 8px}
   .cuando i{font-style:normal;background:var(--cobalto);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:0}
-  .mail{background:var(--blanco);border-radius:18px;overflow:hidden;box-shadow:var(--blk-sombra)}
-  .mh{padding:12px 18px;border-bottom:1px solid var(--linea);background:var(--papel);font-size:12.5px;color:var(--gris);line-height:1.65}
+  .aviso-flujo{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-bottom:6px}
+  /* El correo */
+  .mail{background:#EEF1F4;border-radius:20px;overflow:hidden;box-shadow:var(--blk-sombra)}
+  .mh{padding:12px 20px;background:var(--blanco);border-bottom:1px solid var(--linea);font-size:12.5px;color:var(--gris);line-height:1.65}
   .mh b{color:var(--tinta);font-weight:500}
-  .mh .asu{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:15px;margin-top:4px}
-  .mb{padding:20px 22px;line-height:1.6;font-size:14.5px}
-  .mb p{margin:0 0 11px}
-  .punto{background:var(--cobalto2);border-radius:12px;padding:11px 14px;margin:12px 0}
-  .punto small{display:block;color:var(--gris);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-  .punto b{display:block;font-family:var(--display);font-weight:500}
-  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .btns button{border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:500;font-size:13.5px}
-  .btns .yes{background:var(--cobalto);color:#fff}
-  .btns .no{background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)}
-  .btns .yes:hover{background:var(--hover)}
-  .sig{color:var(--gris);font-size:12.5px;margin-top:14px}
-  ol{margin:4px 0 10px;padding-left:20px}
-  .res{margin:12px 0 0;border-radius:14px;padding:12px 14px;background:var(--verde2);color:var(--verde-tinta);font-size:13.5px}
-  .res small{display:block;color:var(--gris);margin-bottom:4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-  .res[hidden]{display:none}
-  .nota-m{margin-top:8px;font-size:12.5px;color:var(--gris);line-height:1.5}
+  .mh .asu{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:15.5px;margin-top:4px}
+  .em{padding:26px 18px 22px}
+  .em-in{max-width:520px;margin:0 auto}
+  .em-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 14px;font-size:12.5px;color:var(--gris)}
+  .em-top img{height:15px;width:108px;display:block}
+  .em-card{background:var(--blanco);border-radius:22px;padding:30px 30px 26px;box-shadow:0 1px 2px rgba(22,22,22,.05)}
+  .em-ico{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:16px}
+  .em-ico.az{background:var(--cobalto2);color:var(--cobalto)}.em-ico.am{background:var(--ambar2);color:var(--ambar-tinta)}.em-ico.ve{background:var(--verde2);color:var(--verde-tinta)}
+  .em-card h3{font-family:var(--display);font-weight:500;font-size:23px;line-height:1.2;margin:0 0 10px}
+  .em-card p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#3a3a37}
+  .em-filas{background:var(--papel);border-radius:16px;padding:6px 16px;margin:16px 0}
+  .em-filas div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
+  .em-filas div:last-child{border-bottom:0}
+  .em-filas span{color:var(--gris)}.em-filas b{font-family:var(--display);font-weight:500;text-align:right}
+  .em-tabla{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  .em-tabla th{font-weight:400;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea2)}
+  .em-tabla td{padding:12px 6px;border-bottom:1px solid var(--linea)}
+  .em-tabla td small{display:block;color:var(--gris);font-size:12.5px}
+  .em-chip{display:inline-block;font-size:12px;font-family:var(--display);font-weight:500;padding:3px 10px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);white-space:nowrap}
+  .em-btn{display:inline-block;background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:13px 26px;border-radius:999px;margin-top:6px}
+  .em-btn.sec{background:none;color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto);margin-left:8px}
+  .em-pie{margin:16px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:var(--gris)}
+  .em-pie b{color:var(--tinta);font-weight:500}
   .foot{margin-top:26px;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:14px 20px;font-size:13px;line-height:1.6}
   .foot b{color:var(--cobalto);font-weight:500}
-  @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.ctrls{position:static}}
-  a.cambia{color:var(--cobalto);text-decoration:underline;cursor:pointer}
-  .cambio{background:var(--blanco);box-shadow:var(--blk-sombra);color:var(--tinta);margin-top:12px}
-  .cambio b{font-family:var(--display);font-weight:500;display:block;margin-bottom:2px}
-  .cal{max-width:330px;background:var(--papel);border-radius:16px;padding:12px 12px 10px;margin:10px 0}
-  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--display);font-weight:500;text-transform:capitalize}
-  .cal-h button{width:30px;height:30px;border-radius:50%;background:var(--blanco);font-size:16px;line-height:1;text-align:center}
-  .cal-h button:disabled{opacity:.3;cursor:not-allowed}
-  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-  .cal-g span{font-size:11.5px;color:var(--gris);padding:2px 0}
-  .cal-d{height:36px;border-radius:50%;font-size:13.5px;background:none;text-align:center}
-  .cal-d:disabled{color:var(--gris2);opacity:.45;cursor:not-allowed}
-  .cal-d:not(:disabled):hover{background:var(--cobalto2)}
-  .cal-d.hoy,.cal-d.hoy:disabled{box-shadow:inset 0 0 0 1.5px var(--cobalto);opacity:1;color:var(--tinta);border-radius:10px}
-  .cal-d.on{background:var(--cobalto);color:#fff}
-  .ok-c{background:var(--verde2);color:var(--verde-tinta);border-radius:12px;padding:12px 14px;margin-top:10px}
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="assets/logo.svg" alt="Biotasmart">
-  <h1>Emails de entrega de la muestra</h1>
-  <p class="sub">Lo que recibe el usuario (a nombre de la clínica) y lo que recibe la clínica cuando se rellena el cuestionario en consulta. Cambia el lugar de recogida para ver cada caso. Todos los datos son de ejemplo.</p>
+  <h1>Emails de la entrega de la muestra</h1>
+  <p class="sub">Qué recibe la clínica cuando se rellena el cuestionario en consulta y qué recibe el usuario cuando la recogida es a domicilio. Es una propuesta de diseño: dime cómo quieres cada correo y lo ajusto. Todos los datos son de ejemplo.</p>
 
   <div class="ctrls">
     <div><label>La muestra se recoge</label>
       <span class="seg"><button class="on" data-punto="clinica">En la consulta</button><button data-punto="domicilio">En el domicilio</button></span></div>
-    <div><label>El usuario dice que la entregará en</label>
-      <span class="seg"><button data-plazo="3">3 días</button><button data-plazo="7">1 semana</button><button class="on" data-plazo="10">10 días</button><button data-plazo="14">2 semanas</button></span></div>
   </div>
 
   <div class="cols" id="cols"></div>
-
   <div class="foot" id="foot"></div>
 </main>
 <script>
-  var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirClinica: 'Calle de Ejemplo, 12 · 46004 Valencia', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid', dia: 'viernes 4 de diciembre' };
-  var punto = 'clinica', plazo = 10;
+  var P = { nombre: 'Lucía', ape: 'Martín', clinica: 'Centro Demo · Valencia', mail: 'hola@centro-demo.es', dirCasa: 'C/ Ejemplo 8, 2ºB · 28010 Madrid' };
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function fecha(n) { var d = new Date(); d.setDate(d.getDate() + n); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
-  var head = function (de, para, asunto) { return '<div class="mh">De: <b>' + de + '</b><br>Para: ' + para + '<span class="asu">' + asunto + '</span></div>'; };
-  var DE = function () { return P.clinica + ' &lt;' + P.mail + '&gt;'; };
-  var PARA = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;';
-  var sig = '<div class="sig">Un saludo,<br>' + P.clinica + '</div>';
-  var sede = function () { return '<div class="punto"><small>Dónde entregarla</small><b>' + P.clinica + '</b>' + P.dirClinica + '</div>'; };
-  var casa = function () { return '<div class="punto"><small>Dónde la recogemos</small><b>En tu domicilio</b>' + P.dirCasa + '<br>El mensajero pasará el <b>' + P.dia + '</b></div>'; };
+  var punto = 'clinica';
 
-  function mail(id, cuando, n, html, extra) {
-    return '<div class="cuando"><i>' + n + '</i>' + cuando + '</div><div class="mail">' + html + '</div>' + (extra || '');
+  // Plantilla de correo: cabecera, tarjeta con icono, título, texto, datos, botón y pie
+  function correo(o) {
+    var h = '<div class="mh">De: <b>' + o.de + '</b><br>Para: ' + o.para + '<span class="asu">' + o.asunto + '</span></div>';
+    var c = '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span>' + o.quien + '</span></div><div class="em-card">' +
+      '<div class="em-ico ' + (o.color || 'az') + '">' + o.icono + '</div><h3>' + o.titulo + '</h3>' + o.texto +
+      (o.filas ? '<div class="em-filas">' + o.filas.map(function (f) { return '<div><span>' + f[0] + '</span><b>' + f[1] + '</b></div>'; }).join('') + '</div>' : '') +
+      (o.tabla || '') +
+      (o.boton ? '<a class="em-btn">' + o.boton + '</a>' + (o.boton2 ? '<a class="em-btn sec">' + o.boton2 + '</a>' : '') : '') +
+      '</div><div class="em-pie">' + o.pie + '</div></div></div>';
+    return '<div class="mail">' + h + c + '</div>';
   }
-  function resp(id, si, no) {
-    return '<div class="btns"><button type="button" class="yes" data-r="' + id + '-si">Sí, ya la he entregado</button><button type="button" class="no" data-r="' + id + '-no">Todavía no</button></div>' +
-      '<div class="res" id="' + id + '-si" hidden><small>Al pulsar «Sí», el usuario ve esta página</small>' + si + '</div><div class="res" id="' + id + '-no" hidden style="background:var(--ambar2);color:#5A3A10"><small>Al pulsar «Todavía no», el usuario ve esta página</small>' + no + '</div>';
-  }
+  function bloque(n, cuando, html) { return '<div class="cuando"><i>' + n + '</i>' + cuando + '</div>' + html; }
+  var DE_BIO = 'Biotasmart &lt;no-reply@biotasmart.com&gt;', A_CLI = P.clinica + ' &lt;' + P.mail + '&gt;', A_USU = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;', DE_CLI = P.clinica + ' &lt;' + P.mail + '&gt;';
+  var PIE_CLI = 'Recibes este correo porque eres administrador de <b>' + P.clinica + '</b>.<br>También lo ves en <b>Notificaciones</b> · Ajustar avisos';
+  var PIE_USU = 'Este correo lo envía <b>' + P.clinica + '</b> a través de Biotasmart.<br>' + P.mail;
 
-  function usuario() {
-    if (punto === 'clinica') {
-      var lim = fecha(plazo), rec = fecha(Math.floor(plazo / 2));
-      return mail('u1', 'Al recibir el cuestionario (correo 1)', 1,
-        head(DE(), PARA, 'Lleva tu muestra a ' + P.clinica + ' el ' + lim) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario, ¡gracias! Nos has dicho que podrás entregar la muestra <b>el ' + lim + '</b>. Te escribiremos unos días antes para recordártelo.</p>' + sede() +
-        '<p>Antes de traerla:</p><ol><li>Toma la muestra el mismo día o el anterior.</li><li>Cierra bien el tubo y guárdalo en el sobre del test.</li><li>No hace falta que respondas a este correo.</li></ol>' + sig + '</div>') +
-        mail('u2', 'A mitad de plazo: el ' + rec + ' (' + Math.floor(plazo / 2) + ' días después), si la clínica aún no ha marcado la muestra', 2,
-        head(DE(), PARA, 'Acuérdate de entregar tu muestra') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Te recordamos que <b>entregas tu muestra el ' + lim + '</b>. Cuando la tengas tomada, llévala a la clínica con el tubo cerrado.</p>' + sede() + '<p>Si necesitas cambiar el día, <a class="cambia" data-cambio="1">gestiónalo aquí</a>.</p>' + sig + '</div>') +
-        mail('u3', 'El ' + lim + ', si sigue sin marcarse como entregada (último correo)', 3,
-        head(DE(), PARA, '¿Has podido entregar tu muestra?') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hoy era el día previsto para entregar tu muestra en ' + P.clinica + '. ¿Has podido entregarla?</p>' + sede() +
-        resp('c2', '<b>Gracias, ' + P.nombre + '.</b><br>Hemos avisado a ' + P.clinica + ' de que ya la has entregado. Ellos lo confirmarán cuando tengan el tubo.', '<b>Gracias por avisarnos.</b><br>Recuerda llevar la muestra a ' + P.clinica + ' (' + P.dirClinica + ') cuanto antes. Si necesitas más tiempo, <a class="cambia" data-cambio="1">cambia la fecha aquí</a>.') + sig + '</div>',
-        '<p class="nota-m">Cuando la clínica marca «Muestra entregada», los recordatorios dejan de enviarse. «Sí» no habilita la recogida: solo avisa a la clínica, que lo confirma con un clic.</p>');
-    }
-    return mail('u1', 'Al recibir el cuestionario, con el día elegido', 1,
-      head(DE(), PARA, 'Recogida de tu muestra el ' + P.dia) + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Hemos recibido tu cuestionario. <b>El mensajero pasará a recoger tu muestra el ' + P.dia + '.</b> Ese día la muestra ya tiene que estar tomada y el tubo cerrado.</p>' + casa() + sig + '</div>') +
-      mail('u2', 'La víspera de la recogida', 2,
-      head(DE(), PARA, 'Mañana pasa el mensajero') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Mañana pasa el mensajero a recoger tu muestra. <b>Ten la muestra tomada y el tubo cerrado.</b></p>' + casa() + sig + '</div>') +
-      mail('u3', 'Cuando Packlink crea la etiqueta (como hoy)', 3,
-      head('Biotasmart &lt;no-reply@biotasmart.com&gt;', PARA, 'Tu etiqueta de recogida') + '<div class="mb"><p>Hola ' + P.nombre + ':</p><p>Adjuntamos la etiqueta para el tubo. Pégala en el sobre antes de que llegue el mensajero.</p><div class="btns"><button type="button" class="yes">Descargar etiqueta</button></div>' + sig + '</div>');
-  }
   function clinica() {
     if (punto === 'clinica') {
-      return mail('k1', 'Al recibir el cuestionario en consulta', 1,
-        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha completado el cuestionario') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha completado el cuestionario del test #999001009001 y ha elegido <b>entregar la muestra en vuestra consulta</b>.</p><p>Cuando traiga el tubo, márcalo como entregado en su ficha. Hasta entonces no se puede pedir el mensajero.</p><div class="btns"><button type="button" class="yes">Ver la ficha</button></div></div>') +
-        mail('k2', 'Si el usuario cambia su fecha de entrega (el mismo aviso que llega a Notificaciones)', 2,
-        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha cambiado la fecha de entrega de su muestra') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha cambiado la fecha de entrega de la muestra del test #999001009001. Ahora la entregará el <b>' + fecha(plazo + 3) + '</b>.</p><p>La nueva fecha ya está en su ficha.</p><div class="btns"><button type="button" class="yes">Ver la ficha</button></div></div>') +
-        mail('k3', 'El día previsto de entrega, si la muestra sigue sin marcarse (seguimiento a la clínica)', 3,
-        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', 'Hoy debía entregar ' + P.nombre + ' ' + P.ape + ' su muestra') + '<div class="mb"><p>Hola:</p><p>Hoy, <b>' + fecha(plazo) + '</b>, era el día previsto para que <b>' + P.nombre + ' ' + P.ape + '</b> entregase en la clínica la muestra del test #999001009001.</p><p>Si ya la ha traído, márcala como entregada. Si no, puedes escribirle para acordar otro día.</p><div class="btns"><button type="button" class="yes">Marcar muestra entregada</button><button type="button" class="no">Ver la ficha</button></div></div>') +
-        mail('k4', 'Si el usuario pulsa «Sí, ya la he entregado»', 4,
-        head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' dice que ya ha entregado su muestra') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> dice que ya ha llevado la muestra del test #999001009001 a la clínica.</p><p>Confírmalo cuando tengas el tubo en la mano.</p><div class="btns"><button type="button" class="yes">Confirmar muestra entregada</button></div></div>');
+      return bloque(1, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Falta la muestra de ' + P.nombre + ' ' + P.ape, quien: P.clinica, icono: '⏳', color: 'am',
+          titulo: 'Falta la muestra de ' + P.nombre + ' ' + P.ape,
+          texto: '<p>Has rellenado el cuestionario con ' + P.nombre + ' en consulta, pero el tubo con la muestra todavía no ha llegado a la clínica. Cuando lo traiga, márcalo como entregado para poder pedir el mensajero.</p>',
+          filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Estado', 'Pendiente de entrega']], boton: 'Ver la ficha', pie: PIE_CLI })) +
+        bloque(2, 'Cada día, mientras haya muestras sin entregar (aviso diario)',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes 2 muestras pendientes de entrega', quien: P.clinica, icono: '▤', color: 'az',
+          titulo: 'Tienes 2 muestras pendientes de entrega',
+          texto: '<p>Estos usuarios han rellenado su cuestionario en consulta y todavía no han traído la muestra.</p>',
+          tabla: '<table class="em-tabla"><thead><tr><th>Usuario</th><th>Test</th><th>Desde</th></tr></thead><tbody><tr><td><b>' + P.nombre + ' ' + P.ape + '</b></td><td>#999001009001<small>Intestinal</small></td><td><span class="em-chip">hoy</span></td></tr><tr><td><b>Carlos Vega</b></td><td>#999001010412<small>Intestinal</small></td><td><span class="em-chip">hace 5 días</span></td></tr></tbody></table>',
+          boton: 'Ver pendientes de entrega', pie: PIE_CLI }));
     }
-    return mail('k1', 'Al recibir el cuestionario con recogida a domicilio', 1,
-      head('Biotasmart &lt;no-reply@biotasmart.com&gt;', P.clinica + ' &lt;' + P.mail + '&gt;', P.nombre + ' ' + P.ape + ' ha completado el cuestionario') + '<div class="mb"><p>Hola:</p><p><b>' + P.nombre + ' ' + P.ape + '</b> ha completado el cuestionario del test #999001009001 y ha elegido <b>recogida a domicilio el ' + P.dia + '</b>.</p><div class="btns"><button type="button" class="yes">Solicitar recogida</button></div></div>');
+    return bloque(1, 'Al recibir el cuestionario con recogida a domicilio',
+      correo({ de: DE_BIO, para: A_CLI, asunto: P.nombre + ' ' + P.ape + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
+        titulo: P.nombre + ' ' + P.ape + ' ha completado el cuestionario',
+        texto: '<p>Ha elegido que recojamos su muestra en su domicilio. Solo falta que pidas el mensajero.</p>',
+        filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Recogida', 'En su domicilio · ' + fecha(3)]], boton: 'Solicitar recogida', pie: PIE_CLI }));
   }
-
-  // Página a la que llega el usuario al pulsar «gestiónalo aquí»: calendario de los próximos 15 días
-  var FEST = ['1-1', '6-1', '1-5', '15-8', '12-10', '1-11', '6-12', '8-12', '25-12'], MESN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  var esF = function (d) { return FEST.indexOf(d.getDate() + '-' + (d.getMonth() + 1)) >= 0; };
-  var CM = 0, CS = null, HECHO = null;
-  function pintarCambio() {
-    var el = document.getElementById('cambio'); if (!el) return;
-    if (HECHO) { el.innerHTML = '<small>Al pulsar «gestiónalo aquí», el usuario ve esta página</small><div class="ok-c"><b>Hecho, ' + P.nombre + '.</b>Ahora entregarás la muestra el <b style="display:inline">' + HECHO + '</b>. Hemos avisado a ' + P.clinica + ' (lo recibe en Notificaciones y por correo) y te escribiremos unos días antes.<br><a class="cambia" href="notificaciones.html" target="_blank">Ver la notificación que recibe la clínica →</a></div>'; return; }
-    var hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
-    var first = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM, 1, 12), nextFirst = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM + 1, 1, 12), dias = new Date(hoyD.getFullYear(), hoyD.getMonth() + CM + 1, 0, 12).getDate();
-    var maxD = new Date(hoyD); maxD.setDate(maxD.getDate() + 15);
-    var h = '<small>Al pulsar «gestiónalo aquí», el usuario ve esta página</small><b>Elige la nueva fecha de entrega</b><span style="font-size:13px;color:var(--gris)">Hasta 15 días, de lunes a viernes sin festivos.</span><div class="cal"><div class="cal-h"><button type="button" data-cm="-1"' + (CM <= 0 ? ' disabled' : '') + ' aria-label="Mes anterior">‹</button><span>' + MESN[first.getMonth()] + ' ' + first.getFullYear() + '</span><button type="button" data-cm="1"' + (nextFirst > maxD ? ' disabled' : '') + ' aria-label="Mes siguiente">›</button></div><div class="cal-g">';
-    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(function (x) { h += '<span>' + x + '</span>'; });
-    for (var b = 0; b < (first.getDay() + 6) % 7; b++) h += '<i></i>';
-    for (var k = 1; k <= dias; k++) {
-      var d = new Date(first.getFullYear(), first.getMonth(), k, 12), n = Math.round((d - hoyD) / 86400000), ok = n >= 1 && n <= 15 && d.getDay() > 0 && d.getDay() < 6 && !esF(d);
-      h += '<button type="button" class="cal-d' + (n === 0 ? ' hoy' : '') + (ok && CS === n ? ' on' : '') + '" data-cal="' + n + '"' + (ok ? '' : ' disabled') + (esF(d) ? ' title="Festivo"' : '') + '>' + k + '</button>';
-    }
-    el.innerHTML = h + '</div></div><div class="btns"><button type="button" class="yes" data-conf="1"' + (CS === null ? ' disabled style="opacity:.4"' : '') + '>Cambiar la fecha</button></div>';
-  }
-  function confirmarCambio() {
-    var d = new Date(); d.setDate(d.getDate() + CS); var lab = d.getDate() + ' de ' + MESN[d.getMonth()];
-    try {
-      var ex = JSON.parse(localStorage.getItem('tema-notifs-extra') || '[]');
-      ex.unshift({ id: 'c' + Date.now(), t: '<b>' + P.nombre + ' ' + P.ape + '</b> ha cambiado la fecha de entrega de la muestra al <b>' + lab + '</b>.', when: 'Ahora', href: 'ficha-formulario.html' });
-      localStorage.setItem('tema-notifs-extra', JSON.stringify(ex));
-      var t = JSON.parse(localStorage.getItem('ficha-form-test') || 'null');
-      if (t && t.state === 'Pendiente de entrega') { t.entrega = CS; t.dias = CS; t.cambio = lab; localStorage.setItem('ficha-form-test', JSON.stringify(t)); }
-    } catch (e) {}
-    HECHO = fecha(CS); pintarCambio();
+  function usuario() {
+    if (punto === 'clinica') return '<div class="aviso-flujo"><b>En este flujo el usuario no recibe correos.</b> Ya no hay fecha de entrega ni recordatorios: el seguimiento lo hace la clínica con el estado «Pendiente de entrega», con su notificación y los correos de al lado.</div>';
+    return bloque(1, 'Al recibir el cuestionario, con el día elegido',
+      correo({ de: DE_CLI, para: A_USU, asunto: 'Recogida de tu muestra el ' + fecha(3), quien: P.clinica, icono: '✓', color: 've',
+        titulo: 'Recogeremos tu muestra el ' + fecha(3),
+        texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! Ese día la muestra ya tiene que estar tomada y el tubo cerrado.</p>',
+        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU })) +
+      bloque(2, 'La víspera de la recogida',
+      correo({ de: DE_CLI, para: A_USU, asunto: 'Mañana pasa el mensajero', quien: P.clinica, icono: '🚚', color: 'am',
+        titulo: 'Mañana pasa el mensajero',
+        texto: '<p>Hola ' + P.nombre + ': mañana pasa a recoger tu muestra. Ten la muestra tomada y el tubo cerrado.</p>',
+        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU })) +
+      bloque(3, 'Cuando Packlink crea la etiqueta (como hoy)',
+      correo({ de: DE_BIO, para: A_USU, asunto: 'Tu etiqueta de recogida', quien: 'Biotasmart', icono: '⤓', color: 'az',
+        titulo: 'Tu etiqueta de recogida',
+        texto: '<p>Hola ' + P.nombre + ': adjuntamos la etiqueta del tubo. Pégala en el sobre antes de que llegue el mensajero.</p>', boton: 'Descargar etiqueta', pie: PIE_USU }));
   }
   function render() {
     document.getElementById('cols').innerHTML =
-      '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo del cuestionario, a nombre de la clínica.</p>' + usuario() + '</section>' +
-      '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica.</p>' + clinica() + '</section>';
+      (punto === 'domicilio' ? '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo, a nombre de la clínica.</p>' + usuario() + '</section>' : '') +
+      '<section class="lado" ' + (punto === 'clinica' ? 'style="grid-column:1/-1;max-width:640px"' : '') + '><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
+      (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
     document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> en el cuestionario se pregunta qué día podrá entregar la muestra (hasta 15 días). El usuario recibe el correo 1 al momento, un recordatorio a mitad de plazo y un último correo el día previsto, solo mientras la muestra siga sin marcarse como entregada. Si el usuario responde, la respuesta se ve en la ficha. No se pide el mensajero hasta que la clínica marca «Muestra entregada».'
-      : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera. La etiqueta llega cuando Packlink la crea, como hoy.';
+      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y mientras haya muestras sin entregar, un aviso diario. No hay fecha de entrega ni mensajes al usuario. Cuando la clínica marca «Muestra entregada», dejan de salir.'
+      : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera; la etiqueta llega cuando Packlink la crea, como hoy.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
-  document.querySelectorAll('[data-plazo]').forEach(function (b) { b.onclick = function () { plazo = +b.dataset.plazo; document.querySelectorAll('[data-plazo]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
-  document.getElementById('cols').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-r]'); if (!b) return;
-    var id = b.dataset.r, base = id.split('-')[0];
-    ['si', 'no'].forEach(function (k) { var el = document.getElementById(base + '-' + k); if (el) el.hidden = (base + '-' + k) !== id; });
-  });
-  document.getElementById('cols').addEventListener('click', function (e) {
-    var a = e.target.closest('[data-cambio]');
-    if (a) {
-      e.preventDefault(); var el = document.getElementById('cambio');
-      if (!el) { el = document.createElement('div'); el.id = 'cambio'; el.className = 'res cambio'; }
-      a.closest('.mail').insertAdjacentElement('afterend', el); CM = 0; CS = null; HECHO = null; pintarCambio(); return;
-    }
-    var c = e.target.closest('button[data-cal]'); if (c) { CS = +c.dataset.cal; pintarCambio(); return; }
-    var nv = e.target.closest('button[data-cm]'); if (nv) { CM += +nv.dataset.cm; pintarCambio(); return; }
-    if (e.target.closest('[data-conf]') && CS !== null) confirmarCambio();
-  });
   render();
 </script>
 </body>
