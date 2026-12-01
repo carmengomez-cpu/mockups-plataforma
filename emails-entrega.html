@@ -91,7 +91,7 @@
   function clinica() {
     if (punto === 'clinica') {
       return bloque(1, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Falta la muestra de ' + P.nombre + ' ' + P.ape, quien: P.clinica, icono: '⏳', color: 'am',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Falta la muestra de ' + P.nombre + ' ' + P.ape, quien: P.clinica, icono: '!', color: 'am',
           titulo: 'Falta la muestra de ' + P.nombre + ' ' + P.ape,
           texto: '<p>Has rellenado el cuestionario con ' + P.nombre + ' en consulta, pero el tubo con la muestra todavía no ha llegado a la clínica. Cuando lo traiga, márcalo como entregado para poder pedir el mensajero.</p>',
           filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Estado', 'Pendiente de entrega']], boton: 'Ver la ficha', pie: PIE_CLI })) +
@@ -116,7 +116,7 @@
         texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! Ese día la muestra ya tiene que estar tomada y el tubo cerrado.</p>',
         filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU })) +
       bloque(2, 'La víspera de la recogida',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Mañana pasa el mensajero', quien: P.clinica, icono: '🚚', color: 'am',
+      correo({ de: DE_CLI, para: A_USU, asunto: 'Mañana pasa el mensajero', quien: P.clinica, icono: '→', color: 'am',
         titulo: 'Mañana pasa el mensajero',
         texto: '<p>Hola ' + P.nombre + ': mañana pasa a recoger tu muestra. Ten la muestra tomada y el tubo cerrado.</p>',
         filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU })) +

@@ -46,11 +46,10 @@
   .fila-2.solo{grid-template-columns:minmax(0,1fr)}
   .fila-2>.card{margin:0}
   @media (max-width:1100px){.fila-2{grid-template-columns:minmax(0,1fr)}}
-  /* Acciones rápidas: verde corporativo, bien señalizadas */
-  .acc-fila .btn.ac{background:var(--verde);color:#0E3B2E;box-shadow:none;font-size:15px;padding:12px 22px;gap:9px}
-  .acc-fila .btn.ac:hover{background:#3f9a81;color:#fff}
-  .acc-fila .btn.ac i{font-style:normal;font-size:16px;line-height:1}
-  .acc-fila .btn.ac .cuenta{background:#0E3B2E;color:#fff;border-radius:999px;padding:0 8px;font:500 12px/20px var(--display)}
+  /* Acciones rápidas: el azul verdoso corporativo, bien señalizadas */
+  .acc-fila .btn.ac{background:var(--cobalto);color:#fff;box-shadow:none;font-size:15px;padding:12px 24px}
+  .acc-fila .btn.ac:hover{background:var(--hover)}
+  .acc-fila .btn.ac .cuenta{background:#fff;color:var(--cobalto);border-radius:999px;padding:0 8px;font:500 12px/20px var(--display)}
   /* Enlace de pago: tarjeta estrecha, a una columna */
   .quick{box-shadow:var(--blk-sombra)}
   .quick .card-h{margin-bottom:8px}
@@ -75,10 +74,10 @@
     <div class="card">
       <div class="acc-fila">
         <h2 style="margin-right:6px">Acciones rápidas</h2>
-        <a class="btn ac" href="alta-paciente.html"><i aria-hidden="true">＋</i>Nuevo usuario</a>
-        <a class="btn ac" id="accVincular" href="activar-test.html?abrir=vincular"><i aria-hidden="true">⇢</i>Vincular test</a>
-        <a class="btn ac" id="accPedir" href="pedir-tests.html?desde=inicio"><i aria-hidden="true">▣</i>Pedir más tests</a>
-        <button type="button" class="btn ac" id="accRecoger"><i aria-hidden="true">↗</i>Solicitar recogida <span class="cuenta" id="nAccRec">0</span></button>
+        <a class="btn ac" href="alta-paciente.html">Nuevo usuario</a>
+        <a class="btn ac" id="accVincular" href="activar-test.html?abrir=vincular">Vincular test</a>
+        <a class="btn ac" id="accPedir" href="pedir-tests.html?desde=inicio">Pedir más tests</a>
+        <button type="button" class="btn ac" id="accRecoger">Solicitar recogida <span class="cuenta" id="nAccRec">0</span></button>
       </div>
     </div>
 
