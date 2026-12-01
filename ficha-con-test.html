@@ -121,6 +121,19 @@
   .dirb .acc button{font-size:13px;color:var(--cobalto)}
   .dirb .campos-d{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:8px 0 6px}
   .dirb .campos-d .fi{padding:9px 12px;font-size:14px}
+  .cal{max-width:340px;background:var(--papel);border-radius:16px;padding:12px 12px 10px}
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--display);font-weight:500;text-transform:capitalize}
+  .cal-h button{width:30px;height:30px;border-radius:50%;background:var(--blanco);font-size:16px;line-height:1;text-align:center}
+  .cal-h button:disabled{opacity:.3;cursor:not-allowed}
+  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-g span{font-size:11.5px;color:var(--gris);padding:2px 0}
+  .cal-g i{display:block}
+  .cal-d{height:36px;border-radius:50%;font-size:13.5px;background:none;text-align:center;position:relative}
+  .cal-d:disabled{color:var(--gris2);opacity:.45;cursor:not-allowed}
+  .cal-d:not(:disabled):hover{background:var(--cobalto2)}
+  .cal-d.on{background:var(--cobalto);color:#fff}
+  .cal-d.prop:not(.on)::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cobalto)}
+  .cal-n{font-size:12.5px;color:var(--gris);margin:8px 2px 0}
 </style>
 </head>
 <body>
@@ -422,6 +435,24 @@
   function qpasos() { return QSTEPS.filter(function (s) { return !s.cond || s.cond(QA); }); }
   function diasLab(n) { var out = [], d = new Date(); d.setDate(d.getDate() + 1); for (var i = 0; i < n; i++) { var w = d.getDay(); if (w > 0 && w < 6) out.push(['lun', 'mar', 'mié', 'jue', 'vie'][w - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1)); d.setDate(d.getDate() + 1); } return out; }
   function qOK(q) { var v = QA[q.k]; if (q.show && !q.show(QA)) return true; if (q.chk) return q.chk(QA); return !q.req || (Array.isArray(v) ? v.length : !!v); }
+  var MESN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function calLabel(d) { return ['lun', 'mar', 'mié', 'jue', 'vie'][d.getDay() - 1] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); }
+  function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6) out.push(i); } return out; }
+  // Calendario de los próximos 15 días (de lunes a viernes). Para la entrega guarda los días que faltan; para la recogida a domicilio, la etiqueta del día.
+  function calHtml(q, v) {
+    var m = QA._cm || 0, hoyD = new Date(); hoyD.setHours(12, 0, 0, 0);
+    var first = new Date(hoyD.getFullYear(), hoyD.getMonth() + m, 1, 12), nextFirst = new Date(hoyD.getFullYear(), hoyD.getMonth() + m + 1, 1, 12), dias = new Date(hoyD.getFullYear(), hoyD.getMonth() + m + 1, 0, 12).getDate();
+    var maxD = new Date(hoyD); maxD.setDate(maxD.getDate() + 15); var prop = laborables()[2];
+    var h = '<div class="cal"><div class="cal-h"><button type="button" data-cm="-1"' + (m <= 0 ? ' disabled' : '') + ' aria-label="Mes anterior">‹</button><span>' + MESN[first.getMonth()] + ' ' + first.getFullYear() + '</span><button type="button" data-cm="1"' + (nextFirst > maxD ? ' disabled' : '') + ' aria-label="Mes siguiente">›</button></div><div class="cal-g">';
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(function (x) { h += '<span>' + x + '</span>'; });
+    for (var b = 0; b < (first.getDay() + 6) % 7; b++) h += '<i></i>';
+    for (var k = 1; k <= dias; k++) {
+      var d = new Date(first.getFullYear(), first.getMonth(), k, 12), n = Math.round((d - hoyD) / 86400000), ok = n >= 1 && n <= 15 && d.getDay() > 0 && d.getDay() < 6;
+      var val = ok ? (q.f === 'entrega' ? String(n) : calLabel(d)) : '';
+      h += '<button type="button" class="cal-d' + (ok && String(v) === val ? ' on' : '') + (ok && q.f === 'fecha' && n === prop ? ' prop' : '') + '" data-cal="' + q.k + '" data-v="' + val + '"' + (ok ? '' : ' disabled') + '>' + k + '</button>';
+    }
+    return h + '</div>' + (q.f === 'fecha' ? '<p class="cal-n">El punto marca el día propuesto: hoy + 3 días laborables.</p>' : '') + '</div>';
+  }
   function diasN(n) { var out = [], d = new Date(); d.setDate(d.getDate() + 1); for (var i = 1; i <= n; i++) { var w = d.getDay(); out.push([['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][w] + ' ' + d.getDate() + '/' + (d.getMonth() + 1), i]); d.setDate(d.getDate() + 1); } return out; }
   function pintarForm() {
     var ps = qpasos(), s = ps[QI], h = '<h3>' + s.t + '</h3>' + (s.intro ? '<p class="nota" style="margin:-6px 0 14px">' + s.intro + '</p>' : '');
@@ -436,8 +467,7 @@
         h += '<div class="dirb"><span aria-hidden="true">📍</span><div style="flex:1"><b>' + (otra ? 'Otra dirección' : 'Dirección del usuario') + '</b>' + (QA.dirEdit ? '<div class="campos-d"><input class="fi" data-k="dir" placeholder="Calle y número" value="' + (QA.dir || '') + '"><input class="fi" data-k="cp" placeholder="Código postal" value="' + (QA.cp || '') + '"><input class="fi" data-k="ciu" placeholder="Ciudad" value="' + (QA.ciu || '') + '"><input class="fi" data-k="tel" placeholder="Teléfono" value="' + (QA.tel || '') + '"></div>' : '<p>' + (QA.dir ? QA.dir + ' · ' + QA.cp + ' ' + QA.ciu + '<br>Teléfono: ' + QA.tel : 'Sin dirección todavía') + '</p>') +
           '<div class="acc"><button type="button" data-d="edit">' + (QA.dirEdit ? 'Listo' : 'Editar') + '</button>' + (otra ? '<button type="button" data-d="ficha">Volver a la dirección del usuario</button>' : '<button type="button" data-d="otra">Recoger en otra dirección (empresa, otra casa…)</button>') + '</div></div></div>';
       }
-      else if (q.f === 'entrega') h += '<select class="fi" data-k="' + q.k + '"><option value="">Elige un día</option>' + diasN(15).map(function (d) { return '<option value="' + d[1] + '"' + (String(v) === String(d[1]) ? ' selected' : '') + '>' + d[0] + ' · ' + (d[1] === 1 ? 'mañana' : 'en ' + d[1] + ' días') + '</option>'; }).join('') + '</select>';
-      else if (q.f === 'fecha') h += '<select class="fi" data-k="' + q.k + '"><option value="">Elige un día</option>' + diasLab(21).slice(0, 11).map(function (d, i) { return '<option value="' + d + '"' + (v === d ? ' selected' : '') + '>' + d + (i === 2 ? ' (propuesto: hoy + 3 días laborables)' : '') + '</option>'; }).join('') + '</select>';
+      else if (q.f === 'entrega' || q.f === 'fecha') h += calHtml(q, v);
       else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
       if (q.k === 'donde' && v && v.indexOf('consulta') >= 0) h += '<div class="nota-f">Lleva el tubo con la muestra ya tomada a Centro Demo · Valencia antes de que pasemos a recogerla.</div>';
       h += (bad ? '<div class="ferr">Este campo es obligatorio.</div>' : '') + '</div>';
@@ -453,6 +483,8 @@
     QERR = false; pintarForm();
   });
   $('fBody').addEventListener('click', function (e) {
+    var c = e.target.closest('button[data-cal]'); if (c) { QA[c.dataset.cal] = c.dataset.v; QERR = false; pintarForm(); return; }
+    var nv = e.target.closest('button[data-cm]'); if (nv) { QA._cm = (QA._cm || 0) + (+nv.dataset.cm); pintarForm(); return; }
     var b = e.target.closest('button[data-d]'); if (!b) return;
     if (b.dataset.d === 'edit') QA.dirEdit = !QA.dirEdit;
     else if (b.dataset.d === 'otra') { QA.dirModo = 'otra'; QA.dir = ''; QA.cp = ''; QA.ciu = ''; QA.dirEdit = true; }
@@ -474,7 +506,7 @@
   });
   $('fDemo').addEventListener('click', function () {   // atajo para probar: rellena lo obligatorio y salta a la recogida
     var f = diasLab(21)[2];
-    QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', fecha: f, ent: '5', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
+    QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', fecha: f, ent: String(laborables()[4]), dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
     QI = qpasos().indexOf(QSTEPS[8]); QERR = false; pintarForm();
   });
   function guardarForm() {
