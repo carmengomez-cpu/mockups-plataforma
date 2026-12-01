@@ -25,9 +25,6 @@
   .chip-e[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--cobalto);background:var(--menta2)}
   .q-who{font-size:13.5px;color:var(--gris);min-height:20px;margin-top:10px}
   .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
-  .avrec{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--verde2);color:var(--verde-tinta);border-radius:16px;padding:12px 18px;font-size:14px}
-  .avrec b{font-family:var(--display);font-weight:500}
-  .avrec[hidden]{display:none}
   .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
   .btn .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 7px;font:500 11.5px/18px var(--display);margin-left:2px}
   .rec-it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--papel);margin-bottom:6px;font-size:14px;cursor:pointer}
@@ -83,9 +80,7 @@
       <div class="aviso verde" id="qOk" hidden style="margin-top:12px"></div>
     </div>
 
-    <div class="avrec" id="avRec" hidden><span><b id="avRecT"></b> · ya están en la clínica; pídelos todos en una sola recogida.</span><button type="button" class="btn negro chico" id="avRecBtn">Solicitar recogida</button></div>
-
-    <div class="card" style="margin-top:16px">
+        <div class="card" style="margin-top:16px">
       <div class="card-h"><h2>Dónde están tus test</h2><small>Toca una etapa para ver quién está en ella</small></div>
       <div class="etapas">
         <a class="etapa" id="etapaStock" href="stock-tests.html"><b>8</b><strong>En tu centro</strong><span>Listos para dar</span></a>
@@ -156,8 +151,6 @@
     var n = listos().length, p = pendientes(), online = Tema.modo() === 'online';
     document.getElementById('nCli').textContent = n; document.getElementById('nEnt').textContent = p; document.getElementById('nAccRec').textContent = n;
     document.getElementById('nAccRec').hidden = !n;
-    document.getElementById('avRec').hidden = online || !n;
-    document.getElementById('avRecT').textContent = 'Tienes ' + n + (n === 1 ? ' test listo' : ' tests listos') + ' para solicitar recogida';
   }
   var RC = { sel: '', cm: 0, n: 0 };
   function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6 && !esF(d)) out.push(i); } return out; }
@@ -182,7 +175,7 @@
     pintarCal(); cuenta(); document.getElementById('velo').hidden = false; document.getElementById('ovRec').hidden = false;
   }
   function cerrarRec() { document.getElementById('velo').hidden = true; document.getElementById('ovRec').hidden = true; }
-  document.getElementById('accRecoger').addEventListener('click', abrirRec); document.getElementById('avRecBtn').addEventListener('click', abrirRec);
+  document.getElementById('accRecoger').addEventListener('click', abrirRec);
   document.getElementById('rcNo').addEventListener('click', cerrarRec); document.getElementById('rcX').addEventListener('click', cerrarRec); document.getElementById('velo').addEventListener('click', cerrarRec);
   document.getElementById('rcList').addEventListener('change', cuenta);
   document.getElementById('rcCal').addEventListener('click', function (e) {
