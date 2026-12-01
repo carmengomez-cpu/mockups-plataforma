@@ -5,8 +5,8 @@
   var base = script && script.src ? script.src.replace(/[^\/]*$/, '') : '';
   var LINKS = { inicio: 'inicio.html', usuarios: 'listado-pacientes.html', notificaciones: 'notificaciones.html', pedidos: 'pagos.html', stock: 'stock-tests.html' };
   var NAV = [
-    ['inicio', 'Inicio'], ['usuarios', 'Usuarios'], ['notificaciones', 'Notificaciones'], ['pedidos', 'Pedidos'], ['stock', 'Stock'],
-    ['venta', 'Venta online'], ['investigacion', 'Investigación']
+    ['inicio', 'Inicio'], ['usuarios', 'Usuarios'], ['pedidos', 'Pedidos'], ['stock', 'Stock'],
+    ['venta', 'Venta online'], ['investigacion', 'Investigación'], ['notificaciones', 'Notificaciones']
   ];
   var toastEl, toastT;
   var area = 'todo';   // qué test ver (menú lateral): todo | int | vag; se recuerda entre páginas
