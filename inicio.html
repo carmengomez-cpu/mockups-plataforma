@@ -26,7 +26,11 @@
   .q-who{font-size:13.5px;color:var(--gris);min-height:20px;margin-top:10px}
   .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
   .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
-  /* Acciones rápidas: discretas, mismo tamaño, fondo blanco y línea fina */
+  /* Acciones: tarjetas sueltas como en Stock */
+  .acciones-st{margin:6px 0 0;grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+  .acciones-st .acc-st[hidden]{display:none}
+  .acciones-st .acc-st b .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 8px;font:500 12px/20px var(--display);margin-left:6px;vertical-align:1px}
+  /* (estilo anterior de las acciones rápidas, ya sin uso) */
   .acc-fila{gap:10px;align-items:center}
   .acc-fila h2{font-size:15px;margin:0 8px 0 0!important}
   .acc-fila .btn.negro{flex:none;width:168px;height:40px;padding:0 14px;box-sizing:border-box;justify-content:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea2)}
@@ -76,14 +80,19 @@
     <p class="migas">Miércoles, 25 de noviembre · Centro Demo</p>
     <h1 class="titular">Hola, Marta.<span>Hoy tienes 3 informes nuevos y 2 cosas pendientes.</span></h1>
 
-    <div class="card">
-      <div class="acc-fila">
-        <h2 style="margin-right:6px">Acciones rápidas</h2>
-        <a class="btn negro" href="alta-paciente.html">Nuevo usuario</a>
-        <a class="btn negro" id="accVincular" href="activar-test.html?abrir=vincular">Vincular test</a>
-        <a class="btn negro" id="accPedir" href="pedir-tests.html?desde=inicio">Pedir más tests</a>
-        <button type="button" class="btn negro" id="accRecoger">Solicitar recogida <span class="cuenta" id="nAccRec">0</span></button>
-      </div>
+    <div class="acciones-st" id="accRow">
+      <a class="acc-st" href="alta-paciente.html" style="text-decoration:none">
+        <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
+      </a>
+      <a class="acc-st" id="accVincular" href="activar-test.html?abrir=vincular" style="text-decoration:none">
+        <span class="ico ve">⇢</span><span><b>Vincular test</b><small>Sale del stock en cuanto lo das</small></span>
+      </a>
+      <a class="acc-st" id="accPedir" href="pedir-tests.html?desde=inicio" style="text-decoration:none">
+        <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Sin mínimo · llega en 3-4 días laborables</small></span>
+      </a>
+      <button type="button" class="acc-st" id="accRecoger" style="text-align:left;cursor:pointer;font:inherit;border:0">
+        <span class="ico az">→</span><span><b>Solicitar recogida <span class="cuenta" id="nAccRec">0</span></b><small>Muestras ya en la clínica</small></span>
+      </button>
     </div>
 
     <div class="fila-2" id="fila2">
