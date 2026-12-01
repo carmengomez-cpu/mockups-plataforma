@@ -152,19 +152,15 @@
         titulo: 'Has completado el cuestionario',
         texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
     return bloque(1, 'Al recibir el cuestionario, con el día elegido',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Recogida de tu muestra el ' + fecha(3), quien: P.clinica, icono: '✓', color: 've',
-        titulo: 'Recogeremos tu muestra el ' + fecha(3),
-        texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! Ese día la muestra ya tiene que estar tomada y el tubo cerrado.</p>',
-        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU })) +
+      correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · tu etiqueta de recogida', quien: P.clinica, icono: '✓', color: 've',
+        titulo: 'Has completado el cuestionario',
+        texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! El mensajero pasará el ' + fecha(3) + '. Aquí tienes la etiqueta para el paquete: pégala en el sobre antes de que llegue, con la muestra ya tomada y el tubo cerrado.</p>',
+        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_USU })) +
       bloque(2, 'La víspera de la recogida',
       correo({ de: DE_CLI, para: A_USU, asunto: 'Mañana pasa el mensajero', quien: P.clinica, icono: '→', color: 'am',
         titulo: 'Mañana pasa el mensajero',
         texto: '<p>Hola ' + P.nombre + ': mañana pasa a recoger tu muestra. Ten la muestra tomada y el tubo cerrado.</p>',
-        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU })) +
-      bloque(3, 'Cuando Packlink crea la etiqueta (como hoy)',
-      correo({ de: DE_BIO, para: A_USU, asunto: 'Tu etiqueta de recogida', quien: 'Biotasmart', icono: '⤓', color: 'az',
-        titulo: 'Tu etiqueta de recogida',
-        texto: '<p>Hola ' + P.nombre + ': adjuntamos la etiqueta del tubo. Pégala en el sobre antes de que llegue el mensajero.</p>', boton: 'Descargar etiqueta', pie: PIE_USU }));
+        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU }));
   }
   var TEXTO_TIPO = {
     presencial: '<br><b>Clínica presencial:</b> el aviso diario lleva entrega, recogida, informes listos sin ver y la alerta de stock bajo. No lleva enlaces de pago.',
@@ -178,7 +174,7 @@
       (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
     document.getElementById('foot').innerHTML = punto === 'clinica'
       ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). El usuario recibe un único correo de confirmación; no hay fecha de entrega ni recordatorios. Cuando la clínica marca «Muestra entregada», dejan de salir.' + TEXTO_TIPO[tipo]
-      : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera; la etiqueta llega cuando Packlink la crea, como hoy.';
+      : '<b>A domicilio:</b> en cuanto el usuario rellena el cuestionario recibe un primer correo con el día de recogida y la etiqueta para el paquete; la víspera recibe un recordatorio.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
   document.querySelectorAll('[data-tipo]').forEach(function (b) { b.onclick = function () { tipo = b.dataset.tipo; document.querySelectorAll('[data-tipo]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
