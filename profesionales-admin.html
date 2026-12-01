@@ -114,6 +114,36 @@
   .ed-etq{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
   .ed-etq label{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--tinta);background:var(--papel);padding:6px 12px;border-radius:999px;cursor:pointer}
   @media (max-width:700px){.ed-g{grid-template-columns:1fr}.des-f{grid-template-columns:minmax(0,1fr) 44px}.des-f .b{display:none}}
+  .kpi i{display:none}
+  .kpi{position:relative}
+  .kpi::after{content:"›";position:absolute;right:16px;top:14px;font-size:22px;color:var(--gris2);line-height:1}
+  .kpi:hover::after{color:var(--cobalto)}
+  .kpi b small{display:inline;margin:0;font:400 14px var(--text);color:var(--gris)}
+  .flt-r #fHoy{flex-basis:185px;width:185px}
+  .tabs-ai{display:flex;gap:8px;margin:20px 0 12px;flex-wrap:wrap}
+  .tabs-ai button{font:500 14px var(--display);border:0;border-radius:999px;padding:9px 18px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer}
+  .tabs-ai button span{color:var(--gris);font-weight:400;margin-left:6px}
+  .tabs-ai button.on{background:var(--cobalto);color:#fff;box-shadow:none}
+  .tabs-ai button.on span{color:#dfeaee}
+  .pro.ina{background:var(--papel);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--gris)}
+  .pro.ina h3{color:var(--gris)}
+  .pro .hoy{font-size:13px;color:var(--tinta);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pro .hoy .on{font:500 12px var(--display);padding:2px 10px;border-radius:999px;background:var(--verde2);color:var(--verde-tinta)}
+  .pro .hoy .off{font:500 12px var(--display);padding:2px 10px;border-radius:999px;background:var(--papel);color:var(--gris)}
+  .pro .hoy .hs{color:var(--gris);font-size:12.5px}
+  .pro .badge-ina{font:500 11.5px var(--display);padding:2px 10px;border-radius:999px;background:var(--linea);color:var(--gris);white-space:nowrap}
+  .des-seg{display:flex;gap:6px;margin:0 0 10px}
+  .des-seg button{font:500 13px var(--display);border:0;border-radius:999px;padding:6px 14px;background:var(--papel);color:var(--tinta);cursor:pointer}
+  .des-seg button.on{background:var(--cobalto);color:#fff}
+  .des-h{font:500 12px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--gris);margin:14px 6px 2px}
+  .des-e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--linea);cursor:pointer;border-radius:10px}
+  .des-e:hover{background:var(--papel)}
+  .des-e b{font-weight:500;font-size:14px}
+  .des-e small{display:block;font-size:12px;color:var(--gris);margin-top:1px}
+  .des-e .n{font:500 14px var(--display);white-space:nowrap;text-align:right}
+  .des-e .hrs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .des-e .hrs span{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--papel);color:var(--tinta)}
+  .des-e:hover .hrs span{background:var(--blanco)}
 </style>
 </head>
 <body>
@@ -141,24 +171,19 @@
       </div>
 
       <div class="cabecera">
-        <div><h1>Profesionales</h1><p class="meta">Quién usa la plataforma, cuánto y para qué. Las etiquetas agrupan a los profesionales.</p></div>
+        <div><h1>Profesionales</h1><p class="meta">Quién usa la plataforma hoy y cuánto. Los profesionales que ya no trabajan con nosotros están en Inactivos.</p></div>
         <div class="acciones"><button type="button" class="btn borde" id="bExp">Exportar</button> <button type="button" class="btn negro" id="bNuevo">＋ Nuevo profesional</button></div>
-      </div>
-
-      <div class="flt-r" style="margin:0 0 12px;display:flex;gap:10px;align-items:center">
-        <span style="font-size:13px;color:var(--gris)">Periodo de las métricas de uso</span>
-        <span class="flt-seg" id="fPer" role="group" aria-label="Periodo"><button type="button" data-p="7">7 días</button><button type="button" data-p="30" class="on">30 días</button><button type="button" data-p="90">90 días</button></span>
       </div>
 
       <div class="kpis" id="kpis"></div>
 
-      <h2 class="sec">Profesionales<small>Pulsa una métrica de arriba para ver el desglose por profesional</small></h2>
+      <div class="tabs-ai" id="tabsAI" role="group" aria-label="Activos o inactivos"></div>
       <div class="card">
         <div class="flt filtros">
           <div class="flt-r">
             <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca profesional o centro" aria-label="Buscar" autocomplete="off"></label>
             <select class="flt-sel" id="fEtq" aria-label="Etiqueta"><option value="">Etiqueta</option></select>
-            <select class="flt-sel" id="fAct" aria-label="Actividad"><option value="">Actividad</option><option value="act">Activos esta semana</option><option value="baj">Poco activos</option><option value="ina">Sin entrar en 30 días</option></select>
+            <select class="flt-sel" id="fHoy" aria-label="Entradas de hoy"><option value="">Entradas de hoy</option><option value="si">Han entrado hoy</option><option value="no">No han entrado hoy</option></select>
             <select class="flt-sel" id="fVer" aria-label="Informes"><option value="">Informes</option><option value="1">Con informes sin ver</option></select>
           </div>
           <div class="flt-pie"><button type="button" class="lnk-del" id="fClear">Eliminar filtros</button></div>
@@ -192,84 +217,123 @@
 <script>
   var $ = function (id) { return document.getElementById(id); };
   var ETQ = ['Nutrición', 'Mujer', 'Piloto', 'Presencial', 'Online'];
-  // nombre, centro, etiquetas, tests, informes, sin ver, último acceso (días), sesiones/30d, min/sesión, uso por sección (%), acciones, tests en stock
+  // nombre, centro, etiquetas, tests, informes, sin ver, último acceso (días), entradas en 30 días, min por entrada, uso por sección (%), acciones (30 días), tests en stock,
+  // entradas de hoy (horas), minutos hoy, secciones de hoy, inactivo desde
   var R = [
-    ['Marina Soler', 'Centro Demo · Valencia', ['Nutrición', 'Presencial', 'Piloto'], 42, 31, 3, 0, 26, 9, [22, 34, 28, 6, 4, 6], [14, 18, 6, 0], 8],
-    ['Dr. Pablo Ferrer', 'Clínica Aurora', ['Mujer', 'Presencial'], 58, 49, 0, 1, 21, 12, [14, 30, 40, 8, 3, 5], [11, 15, 5, 0], 12],
-    ['Laura Vidal', 'Nutri Mediterráneo', ['Nutrición', 'Online'], 36, 30, 6, 2, 17, 7, [26, 18, 30, 0, 14, 12], [9, 0, 0, 22], 0],
-    ['Irene Campos', 'Centro Alba', ['Mujer', 'Online', 'Piloto'], 24, 17, 5, 4, 12, 8, [24, 22, 24, 0, 16, 14], [6, 0, 0, 14], 0],
-    ['Daniel Ortega', 'Biosalud Barcelona', ['Nutrición', 'Presencial', 'Online'], 51, 40, 2, 1, 19, 10, [18, 26, 26, 8, 12, 10], [10, 12, 4, 9], 5],
-    ['Elena Prieto', 'Clínica del Sur', ['Mujer', 'Presencial'], 19, 11, 8, 16, 4, 5, [40, 20, 18, 12, 0, 10], [2, 3, 1, 0], 2],
-    ['Javier Rubio', 'Vital Centro', ['Nutrición', 'Presencial'], 12, 9, 1, 47, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], 3],
-    ['Carla Mena', 'Gineclínica Norte', ['Mujer', 'Online', 'Piloto'], 31, 24, 4, 3, 14, 9, [20, 24, 32, 0, 12, 12], [8, 0, 0, 18], 0]
-  ].map(function (d) { return { n: d[0], c: d[1], e: d[2], t: d[3], i: d[4], v: d[5], dias: d[6], ses: d[7], min: d[8], uso: d[9], ac: d[10], st: d[11] }; });
+    ['Marina Soler', 'Centro Demo · Valencia', ['Nutrición', 'Presencial', 'Piloto'], 42, 31, 3, 0, 26, 9, [22, 34, 28, 6, 4, 6], [14, 18, 6, 0], 8, ['09:12', '11:40', '16:05'], 38, ['Usuarios', 'Informes', 'Stock'], ''],
+    ['Dr. Pablo Ferrer', 'Clínica Aurora', ['Mujer', 'Presencial'], 58, 49, 0, 0, 21, 12, [14, 30, 40, 8, 3, 5], [11, 15, 5, 0], 12, ['10:02'], 14, ['Informes'], ''],
+    ['Laura Vidal', 'Nutri Mediterráneo', ['Nutrición', 'Online'], 36, 30, 6, 0, 17, 7, [26, 18, 30, 0, 14, 12], [9, 0, 0, 22], 0, ['09:50'], 9, ['Pedidos'], ''],
+    ['Irene Campos', 'Centro Alba', ['Mujer', 'Online', 'Piloto'], 24, 17, 5, 4, 12, 8, [24, 22, 24, 0, 16, 14], [6, 0, 0, 14], 0, [], 0, [], ''],
+    ['Daniel Ortega', 'Biosalud Barcelona', ['Nutrición', 'Presencial', 'Online'], 51, 40, 2, 0, 19, 10, [18, 26, 26, 8, 12, 10], [10, 12, 4, 9], 5, ['08:45', '13:20'], 27, ['Usuarios', 'Pedidos'], ''],
+    ['Elena Prieto', 'Clínica del Sur', ['Mujer', 'Presencial'], 19, 11, 8, 16, 4, 5, [40, 20, 18, 12, 0, 10], [2, 3, 1, 0], 2, [], 0, [], ''],
+    ['Javier Rubio', 'Vital Centro', ['Nutrición', 'Presencial'], 12, 9, 1, 47, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], 3, [], 0, [], ''],
+    ['Carla Mena', 'Gineclínica Norte', ['Mujer', 'Online', 'Piloto'], 31, 24, 4, 0, 14, 9, [20, 24, 32, 0, 12, 12], [8, 0, 0, 18], 0, ['12:30'], 11, ['Informes'], ''],
+    ['Raquel Nieto', 'Centro Sol', ['Nutrición', 'Presencial'], 27, 27, 0, 289, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], 0, [], 0, [], 'marzo de 2026'],
+    ['Hugo Peña', 'Clínica Lumen', ['Mujer', 'Online'], 9, 9, 0, 176, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], 0, [], 0, [], 'junio de 2026'],
+    ['Paula Cruz', 'NutriVida', ['Nutrición', 'Online'], 15, 14, 1, 98, 0, 0, [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], 0, [], 0, [], 'septiembre de 2026']
+  ].map(function (d) { return { n: d[0], c: d[1], e: d[2], t: d[3], i: d[4], v: d[5], dias: d[6], ses: d[7], min: d[8], uso: d[9], ac: d[10], st: d[11], hoy: d[12], mHoy: d[13], secHoy: d[14], baja: d[15], activo: !d[15] }; });
   var SEC = ['Inicio', 'Usuarios', 'Informes', 'Stock', 'Pedidos', 'Notificaciones'], ACC = ['Altas de usuarios', 'Tests vinculados', 'Recogidas solicitadas', 'Enlaces de pago enviados'];
-  function ult(d) { return d === 0 ? 'Hoy' : d === 1 ? 'Ayer' : 'Hace ' + d + ' días'; }
-  function per() { return +document.querySelector('#fPer .on').dataset.p; }
-  function sesP(r) { return Math.round(r.ses * per() / 30); }
-  function estAct(r) { return r.ses === 0 ? 'ina' : (r.dias <= 7 && r.ses >= 12 ? 'act' : 'baj'); }
+  var VISTA = 'act', DES_P = 'hoy';
+  function ult(d) { return d === 0 ? 'hoy' : d === 1 ? 'ayer' : 'hace ' + d + ' días'; }
   function conStock(r) { return r.e.indexOf('Presencial') >= 0; }
+  function veces(r, p) { return p === 'hoy' ? r.hoy.length : Math.round(r.ses * (p === '7' ? 7 : 30) / 30); }
+  function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
+  function sum(arr, f) { return arr.reduce(function (a, r) { return a + f(r); }, 0); }
+  var ACT = function () { return R.filter(function (r) { return r.activo; }); };
 
-  // Métricas generales: cada una abre el desglose por profesional
+  // Métricas generales: cada bloque entra en su desglose
   var KP = {
-    pro: { t: 'Profesionales', f: function (r) { return r.dias <= 7 ? 1 : 0; }, v: function () { return R.length; }, sub: function () { return R.filter(function (r) { return r.dias <= 7; }).length + ' han entrado esta semana'; }, titulo: 'Profesionales y último acceso', desg: function (r) { return { n: ult(r.dias), x: 100 - Math.min(r.dias, 50) * 2 }; } },
-    tes: { t: 'Tests en total', v: function () { return sum('t'); }, sub: function () { return sum('i') + ' con informe'; }, titulo: 'Tests en total por profesional', desg: function (r) { return { n: r.t, x: r.t / 58 * 100 }; } },
-    ver: { t: 'Informes sin ver', v: function () { return sum('v'); }, sub: function () { return R.filter(function (r) { return r.v > 0; }).length + ' profesionales los tienen pendientes'; }, titulo: 'Informes sin ver por profesional', mal: 1, desg: function (r) { return { n: r.v, x: r.v / 8 * 100 }; } },
-    ses: { t: 'Sesiones', v: function () { return R.reduce(function (a, r) { return a + sesP(r); }, 0); }, sub: function () { return 'en ' + per() + ' días'; }, titulo: 'Sesiones por profesional', desg: function (r) { return { n: sesP(r), x: sesP(r) / (26 * per() / 30) * 100 }; } }
+    pro: { t: 'Profesionales activos', v: function () { return ACT().length; }, sub: function () { return R.length - ACT().length + ' inactivos'; } },
+    hoy: { t: 'Han entrado hoy', v: function () { return ACT().filter(function (r) { return r.hoy.length; }).length + '<small> de ' + ACT().length + '</small>'; }, sub: function () { return sum(ACT(), function (r) { return r.hoy.length; }) + ' entradas hoy'; } },
+    ver: { t: 'Informes sin ver', v: function () { return sum(ACT(), function (r) { return r.v; }); }, sub: function () { return ACT().filter(function (r) { return r.v > 0; }).length + ' profesionales los tienen pendientes'; }, mal: 1 },
+    tes: { t: 'Tests en total', v: function () { return sum(ACT(), function (r) { return r.t; }); }, sub: function () { return sum(ACT(), function (r) { return r.i; }) + ' con informe'; } }
   };
-  function sum(k) { return R.reduce(function (a, r) { return a + r[k]; }, 0); }
   function kpis() {
     $('kpis').innerHTML = Object.keys(KP).map(function (k) { var m = KP[k];
-      return '<button type="button" class="kpi" data-k="' + k + '"><b>' + m.v() + '</b><span>' + m.t + (k === 'ses' ? ' (' + per() + ' días)' : '') + '</span><small class="' + (m.mal ? 'mal' : '') + '">' + m.sub() + '</small><i>Ver desglose →</i></button>'; }).join('');
+      return '<button type="button" class="kpi" data-k="' + k + '"><b>' + m.v() + '</b><span>' + m.t + '</span><small class="' + (m.mal ? 'mal' : '') + '">' + m.sub() + '</small></button>'; }).join('');
     document.querySelectorAll('.kpi').forEach(function (b) { b.onclick = function () { desglose(b.dataset.k); }; });
   }
+  function fila(r, n, sub, extra) { return '<div class="des-e" data-v="' + r.n + '"><span><b>' + r.n + '</b><small>' + r.c + (sub ? ' · ' + sub : '') + '</small></span><span class="n">' + n + '</span>' + (extra || '') + '</div>'; }
   function desglose(k) {
-    var m = KP[k], rows = R.map(function (r) { return { r: r, d: m.desg(r) }; });
-    if (k === 'pro') rows.sort(function (a, b) { return a.r.dias - b.r.dias; }); else rows.sort(function (a, b) { return b.d.x - a.d.x; });
-    $('gT').textContent = m.titulo; $('gP').textContent = k === 'ses' || k === 'pro' ? 'Periodo: ' + per() + ' días' : 'Todos los profesionales';
-    $('gB').innerHTML = rows.map(function (x) { return '<div class="des-f" data-v="' + x.r.n + '"><span><b>' + x.r.n + '</b><small>' + x.r.c + '</small></span><span class="b"><i style="width:' + Math.max(2, Math.min(100, x.d.x)) + '%"></i></span><em>' + (k === 'pro' ? '' : x.d.n) + (k === 'pro' ? '<small style="font:400 12px var(--text);color:var(--gris);white-space:nowrap">' + x.d.n + '</small>' : '') + '</em></div>'; }).join('');
+    var a = ACT(), h = '', t = '', p = '';
+    if (k === 'hoy') {
+      t = 'Quién ha entrado en la plataforma'; p = 'Entradas de los profesionales activos';
+      h += '<div class="des-seg" id="desSeg">' + [['hoy', 'Hoy'], ['7', '7 días'], ['30', '30 días']].map(function (x) { return '<button type="button" data-p="' + x[0] + '"' + (DES_P === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
+      var con = a.filter(function (r) { return veces(r, DES_P) > 0; }).sort(function (x, y) { return veces(y, DES_P) - veces(x, DES_P); }), sin = a.filter(function (r) { return veces(r, DES_P) === 0; });
+      h += '<div class="des-h">' + (DES_P === 'hoy' ? 'Han entrado hoy · ' : 'Han entrado · ') + con.length + ' de ' + a.length + ' · ' + sum(con, function (r) { return veces(r, DES_P); }) + ' entradas</div>';
+      con.forEach(function (r) {
+        if (DES_P === 'hoy') h += fila(r, plural(r.hoy.length, 'vez', 'veces'), r.mHoy + ' min · ' + r.secHoy.join(', '), '<div class="hrs">' + r.hoy.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>');
+        else h += fila(r, plural(veces(r, DES_P), 'entrada', 'entradas'), r.min + ' min por entrada');
+      });
+      if (sin.length) { h += '<div class="des-h">No han entrado ' + (DES_P === 'hoy' ? 'hoy' : 'en ese periodo') + ' · ' + sin.length + '</div>'; sin.forEach(function (r) { h += fila(r, ult(r.dias) === 'hoy' ? '—' : 'último acceso ' + ult(r.dias), ''); }); }
+    } else if (k === 'pro') {
+      t = 'Profesionales activos e inactivos'; p = R.length + ' profesionales en la plataforma';
+      h += '<div class="des-h">Activos · ' + a.length + '</div>'; a.forEach(function (r) { h += fila(r, r.hoy.length ? 'entró hoy' : 'último acceso ' + ult(r.dias), ''); });
+      h += '<div class="des-h">Inactivos · ' + (R.length - a.length) + '</div>'; R.filter(function (r) { return !r.activo; }).forEach(function (r) { h += fila(r, 'inactivo desde ' + r.baja, ''); });
+    } else if (k === 'ver') {
+      t = 'Informes sin ver por profesional'; p = 'Profesionales activos';
+      a.slice().sort(function (x, y) { return y.v - x.v; }).forEach(function (r) { h += fila(r, plural(r.v, 'informe', 'informes'), 'de ' + r.i + ' informes'); });
+    } else {
+      t = 'Tests en total por profesional'; p = 'Profesionales activos';
+      a.slice().sort(function (x, y) { return y.t - x.t; }).forEach(function (r) { h += fila(r, r.t + ' tests', r.i + ' con informe'); });
+    }
+    $('gT').textContent = t; $('gP').textContent = p; $('gB').innerHTML = h;
     abrir('mDes');
-    document.querySelectorAll('#gB .des-f').forEach(function (f) { f.onclick = function () { cerrar(); uso(f.dataset.v); }; });
+    document.querySelectorAll('#gB .des-e').forEach(function (f) { f.onclick = function () { cerrar(); uso(f.dataset.v); }; });
+    document.querySelectorAll('#desSeg button').forEach(function (b) { b.onclick = function () { DES_P = b.dataset.p; desglose('hoy'); }; });
   }
 
-  // Tarjetas por profesional
+  // Activos / inactivos y tarjetas por profesional
   ETQ.forEach(function (e) { $('fEtq').insertAdjacentHTML('beforeend', '<option>' + e + '</option>'); });
+  function tabs() {
+    var na = ACT().length, ni = R.length - na;
+    $('tabsAI').innerHTML = '<button type="button" data-t="act" class="' + (VISTA === 'act' ? 'on' : '') + '">Activos<span>' + na + '</span></button><button type="button" data-t="ina" class="' + (VISTA === 'ina' ? 'on' : '') + '">Inactivos<span>' + ni + '</span></button>';
+    document.querySelectorAll('#tabsAI button').forEach(function (b) { b.onclick = function () { VISTA = b.dataset.t; $('fHoy').disabled = VISTA === 'ina'; $('fHoy').value = ''; render(); }; });
+  }
   function render() {
-    kpis();
-    var q = $('fQ').value.trim().toLowerCase(), e = $('fEtq').value, a = $('fAct').value, v = $('fVer').value;
+    kpis(); tabs();
+    var q = $('fQ').value.trim().toLowerCase(), e = $('fEtq').value, hy = $('fHoy').value, v = $('fVer').value;
     var rows = R.filter(function (r) {
+      if ((VISTA === 'act') !== r.activo) return false;
       if (q && (r.n + ' ' + r.c).toLowerCase().indexOf(q) < 0) return false;
       if (e && r.e.indexOf(e) < 0) return false;
-      if (a && estAct(r) !== a) return false;
+      if (hy === 'si' && !r.hoy.length) return false;
+      if (hy === 'no' && r.hoy.length) return false;
       if (v && !r.v) return false;
       return true;
     });
     $('pros').innerHTML = rows.map(function (r) {
-      return '<div class="pro"><div><h3>' + r.n + '</h3><div class="cen">' + r.c + ' · ' + (r.dias <= 7 ? 'entró ' + ult(r.dias).toLowerCase() : 'último acceso ' + ult(r.dias).toLowerCase()) + '</div>' +
-        '<div class="tgs">' + r.e.map(function (t) { return '<span class="tg">' + t + '</span>'; }).join('') + '</div></div>' +
+      var tg = '<div class="tgs">' + r.e.map(function (t) { return '<span class="tg">' + t + '</span>'; }).join('') + '</div>';
+      if (!r.activo) return '<div class="pro ina"><div class="top"><div><h3>' + r.n + '</h3><div class="cen">' + r.c + '</div>' + tg + '</div><span class="badge-ina">Inactivo</span></div>' +
+        '<div class="cen" style="margin:0">Inactivo desde ' + r.baja + ' · último acceso ' + ult(r.dias) + '</div>' +
+        '<div class="mt"><span class="mc"><b>' + r.t + '</b> tests</span><span class="mc"><b>' + r.i + '</b> informes</span></div>' +
+        '<div class="bt"><button type="button" class="btn borde" data-re="' + r.n + '">Reactivar</button><button type="button" class="btn borde" data-ed="' + r.n + '">Editar</button></div></div>';
+      var hoy = r.hoy.length ? '<span class="on">Hoy: ' + plural(r.hoy.length, 'entrada', 'entradas') + '</span><span class="hs">última a las ' + r.hoy[r.hoy.length - 1] + ' · ' + r.mHoy + ' min</span>' : '<span class="off">Hoy no ha entrado</span><span class="hs">último acceso ' + ult(r.dias) + '</span>';
+      return '<div class="pro"><div><h3>' + r.n + '</h3><div class="cen">' + r.c + '</div>' + tg + '</div><div class="hoy">' + hoy + '</div>' +
         '<div class="mt"><span class="mc' + (r.v ? ' al' : '') + '"><b>' + r.v + '</b> ' + (r.v === 1 ? 'informe sin ver' : 'informes sin ver') + '</span><span class="mc"><b>' + r.i + '</b> ' + (r.i === 1 ? 'informe' : 'informes') + '</span>' +
         '<span class="mc"><b>' + r.t + '</b> ' + (r.t === 1 ? 'test' : 'tests') + '</span>' + (conStock(r) ? '<span class="mc' + (r.st <= 2 ? ' al' : '') + '"><b>' + r.st + '</b> ' + (r.st === 1 ? 'test en stock' : 'tests en stock') + '</span>' : '') + '</div>' +
         '<div class="bt"><button type="button" class="btn borde" data-ent="' + r.n + '">Entrar como</button><button type="button" class="btn borde" data-ed="' + r.n + '">Editar</button></div></div>';
     }).join('') || '<p class="vacio">Ningún profesional coincide con los filtros.</p>';
-    $('resN').textContent = rows.length + ' de ' + R.length + ' profesionales';
+    $('resN').textContent = rows.length + ' profesionales ' + (VISTA === 'act' ? 'activos' : 'inactivos');
   }
   ['fQ'].forEach(function (id) { $(id).addEventListener('input', render); });
-  ['fEtq', 'fAct', 'fVer'].forEach(function (id) { $(id).addEventListener('change', render); });
-  document.querySelectorAll('#fPer button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('#fPer button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }); });
-  $('fClear').addEventListener('click', function () { ['fQ', 'fEtq', 'fAct', 'fVer'].forEach(function (id) { $(id).value = ''; }); render(); });
+  ['fEtq', 'fHoy', 'fVer'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fEtq', 'fHoy', 'fVer'].forEach(function (id) { $(id).value = ''; }); render(); });
 
-  // Entrar como / Editar
+  // Entrar como / Editar / Reactivar
   $('pros').addEventListener('click', function (e) {
     var t = e.target;
     if (t.dataset.ent) Tema.toast('Entrarías en la plataforma como ' + t.dataset.ent + '. No está en este mockup.');
     if (t.dataset.ed) editar(t.dataset.ed);
+    if (t.dataset.re) { R.forEach(function (r) { if (r.n === t.dataset.re) { r.activo = true; r.baja = ''; r.dias = 0; } }); Tema.toast(t.dataset.re + ' vuelve a estar activo (demo).'); render(); }
   });
   var edN = null;
   function editar(n) {
     var r = R.filter(function (x) { return x.n === n; })[0]; edN = n;
     $('eT').textContent = r.n;
     $('eB').innerHTML = '<div class="ed-g"><label>Nombre<input value="' + r.n + '"></label><label>Correo<input value="' + r.n.toLowerCase().replace(/[^a-z ]/g, '').replace(/ /g, '.') + '@ejemplo.com"></label>' +
-      '<label>Centro<input value="' + r.c + '"></label><label>Tipo de consulta<select><option' + (r.e.indexOf('Presencial') >= 0 && r.e.indexOf('Online') < 0 ? ' selected' : '') + '>Presencial</option><option' + (r.e.indexOf('Online') >= 0 && r.e.indexOf('Presencial') < 0 ? ' selected' : '') + '>Online</option><option' + (r.e.indexOf('Online') >= 0 && r.e.indexOf('Presencial') >= 0 ? ' selected' : '') + '>Híbrida</option></select></label></div>' +
+      '<label>Centro<input value="' + r.c + '"></label><label>Tipo de consulta<select><option' + (r.e.indexOf('Presencial') >= 0 && r.e.indexOf('Online') < 0 ? ' selected' : '') + '>Presencial</option><option' + (r.e.indexOf('Online') >= 0 && r.e.indexOf('Presencial') < 0 ? ' selected' : '') + '>Online</option><option' + (r.e.indexOf('Online') >= 0 && r.e.indexOf('Presencial') >= 0 ? ' selected' : '') + '>Híbrida</option></select></label>' +
+      '<label>Estado<select><option' + (r.activo ? ' selected' : '') + '>Activo</option><option' + (r.activo ? '' : ' selected') + '>Inactivo (ya no trabaja con nosotros)</option></select></label></div>' +
       '<b style="font:500 14px var(--display)">Etiquetas</b><div class="ed-etq">' + ETQ.map(function (e) { return '<label><input type="checkbox"' + (r.e.indexOf(e) >= 0 ? ' checked' : '') + '>' + e + '</label>'; }).join('') + '</div>';
     abrir('mEd');
   }
@@ -278,14 +342,15 @@
 
   // Uso de la plataforma de un profesional
   function uso(n) {
-    var r = R.filter(function (x) { return x.n === n; })[0], p = per(), f = p / 30;
-    $('dT').textContent = r.n; $('dP').textContent = r.c + ' · ' + r.e.join(', ');
-    var h = '<div class="det-g"><div><b>' + r.t + '</b><span>tests en total</span></div><div><b>' + r.i + '</b><span>informes</span></div><div><b>' + r.v + '</b><span>informes sin ver</span></div>' +
-      '<div><b>' + sesP(r) + '</b><span>sesiones en ' + p + ' días</span></div><div><b>' + r.min + ' min</b><span>por sesión de media</span></div><div><b>' + ult(r.dias) + '</b><span>último acceso</span></div></div>';
-    h += '<h4>A dónde entra</h4><p class="nota" style="margin:0 0 4px">Porcentaje del tiempo en cada sección.</p>';
+    var r = R.filter(function (x) { return x.n === n; })[0];
+    $('dT').textContent = r.n; $('dP').textContent = r.c + ' · ' + r.e.join(', ') + (r.activo ? '' : ' · inactivo');
+    var h = '<div class="det-g"><div><b>' + r.hoy.length + '</b><span>entradas hoy</span></div><div><b>' + veces(r, '7') + '</b><span>entradas en 7 días</span></div><div><b>' + r.ses + '</b><span>entradas en 30 días</span></div>' +
+      '<div><b>' + r.min + ' min</b><span>por entrada de media</span></div><div><b>' + r.v + '</b><span>informes sin ver</span></div><div><b>' + ult(r.dias).replace(/^./, function (c) { return c.toUpperCase(); }) + '</b><span>último acceso</span></div></div>';
+    if (r.hoy.length) h += '<h4>Hoy</h4><div class="hrs" style="display:flex;gap:6px;flex-wrap:wrap">' + r.hoy.map(function (x) { return '<span class="tg">Entró a las ' + x + '</span>'; }).join('') + '</div><p class="nota" style="margin:6px 0 0">' + r.mHoy + ' min en total · ha mirado: ' + r.secHoy.join(', ') + '.</p>';
+    h += '<h4>A dónde entra</h4><p class="nota" style="margin:0 0 4px">Porcentaje del tiempo en cada sección (30 días).</p>';
     SEC.forEach(function (s, k) { h += '<div class="barra"><span>' + s + '</span><span class="b"><i style="width:' + r.uso[k] + '%"></i></span><em>' + r.uso[k] + '%</em></div>'; });
-    h += '<h4>Qué hace</h4>';
-    ACC.forEach(function (s, k) { h += '<div class="barra"><span style="flex:1">' + s + '</span><em style="flex-basis:50px;color:var(--tinta);font-weight:500">' + Math.round(r.ac[k] * f) + '</em></div>'; });
+    h += '<h4>Qué hace (30 días)</h4>';
+    ACC.forEach(function (s, k) { h += '<div class="barra"><span style="flex:1">' + s + '</span><em style="flex-basis:50px;color:var(--tinta);font-weight:500">' + r.ac[k] + '</em></div>'; });
     $('dB').innerHTML = h; $('dRes').textContent = r.ses === 0 ? 'No ha entrado en los últimos 30 días.' : '';
     abrir('mDet');
   }
