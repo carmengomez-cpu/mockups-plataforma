@@ -130,9 +130,9 @@
     var n = 0, h = '';
     if (punto === 'clinica' && tipo !== 'online') {
       h += bloque(++n, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Falta la muestra de ' + P.nombre + ' ' + P.ape, quien: P.clinica, icono: '!', color: 'am',
-          titulo: 'Falta la muestra de ' + P.nombre + ' ' + P.ape,
-          texto: '<p>Has rellenado el cuestionario con ' + P.nombre + ' en consulta, pero el tubo con la muestra todavía no ha llegado a la clínica. Cuando lo traiga, márcalo como entregado para poder pedir el mensajero.</p>',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario de ' + P.nombre + ' ' + P.ape, quien: P.clinica, icono: '✓', color: 've',
+          titulo: 'Has completado el cuestionario de ' + P.nombre + ' ' + P.ape,
+          texto: '<p>Como clínica, has rellenado el cuestionario de ' + P.nombre + ' en consulta. Su muestra queda pendiente de entrega: cuando la traiga, márcala como entregada para poder pedir el mensajero.</p>',
           filas: [['Usuario', P.nombre + ' ' + P.ape], ['Test', '#999001009001 · Intestinal'], ['Estado', 'Pendiente de entrega']], boton: 'Ver la ficha', pie: PIE_CLI }));
     }
     if (punto === 'domicilio') {
@@ -145,7 +145,10 @@
     return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
   }
   function usuario() {
-    if (punto === 'clinica') return '<div class="aviso-flujo"><b>En este flujo el usuario no recibe correos.</b> Ya no hay fecha de entrega ni recordatorios: el seguimiento lo hace la clínica con el estado «Pendiente de entrega», con su notificación y los correos de al lado.</div>';
+    if (punto === 'clinica') return bloque(1, 'Al guardar el cuestionario en consulta',
+      correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario de Biotasmart', quien: P.clinica, icono: '✓', color: 've',
+        titulo: 'Has completado el cuestionario',
+        texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
     return bloque(1, 'Al recibir el cuestionario, con el día elegido',
       correo({ de: DE_CLI, para: A_USU, asunto: 'Recogida de tu muestra el ' + fecha(3), quien: P.clinica, icono: '✓', color: 've',
         titulo: 'Recogeremos tu muestra el ' + fecha(3),
@@ -172,7 +175,7 @@
       '<section class="lado" ' + (punto === 'clinica' ? 'style="grid-column:1/-1;max-width:640px"' : '') + '><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
       (punto === 'clinica' ? '<section class="lado" style="max-width:640px"><h2>Lo que recibe el usuario</h2><p>&nbsp;</p>' + usuario() + '</section>' : '');
     document.getElementById('foot').innerHTML = punto === 'clinica'
-      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). No hay fecha de entrega ni mensajes al usuario. Cuando la clínica marca «Muestra entregada», dejan de salir.' + TEXTO_TIPO[tipo]
+      ? '<b>En la consulta:</b> al guardar el cuestionario la muestra queda «Pendiente de entrega» y la gestiona el profesional. La clínica recibe una notificación en la plataforma y un correo, y cada día, mientras tenga algo pendiente, un resumen con sus tests pendientes de entrega en la clínica y los que ya están en la clínica pendientes de recoger (con acceso directo a la plataforma). El usuario recibe un único correo de confirmación; no hay fecha de entrega ni recordatorios. Cuando la clínica marca «Muestra entregada», dejan de salir.' + TEXTO_TIPO[tipo]
       : '<b>A domicilio:</b> el usuario recibe un correo con el día elegido y otro la víspera; la etiqueta llega cuando Packlink la crea, como hoy.';
   }
   document.querySelectorAll('[data-punto]').forEach(function (b) { b.onclick = function () { punto = b.dataset.punto; document.querySelectorAll('[data-punto]').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
