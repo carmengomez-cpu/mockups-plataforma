@@ -21,7 +21,7 @@
   .pie-f{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--linea)}
   .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--gris2);color:var(--gris);font:600 11px/1 var(--display);margin-left:8px;position:relative;cursor:help;flex:none}
   .info:hover,.info:focus-visible{color:var(--cobalto);box-shadow:inset 0 0 0 1.4px var(--cobalto)}
-  .info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:230px;background:var(--tinta);color:#fff;font-family:inherit;font-weight:400;font-size:12.5px;line-height:1.4;padding:8px 11px;border-radius:10px;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20}
+  .info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:260px;background:var(--tinta);color:#fff;font-family:inherit;font-weight:400;font-size:12.5px;line-height:1.4;padding:8px 11px;border-radius:10px;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20}
   .info:hover::after,.info:focus-visible::after{opacity:1}
   .opc-big b{display:flex;align-items:center}
   .opc-grid.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -67,8 +67,8 @@
           <div id="secEnf" style="margin-top:26px">
             <h2 class="sec-t">Enfoque del informe <span class="req">*</span></h2>
             <div class="opc-grid dos" id="gEnf" role="radiogroup" aria-label="Enfoque del informe">
-              <button type="button" class="opc-big" data-enf="nutricion" role="radio" aria-checked="false"><span><b>Nutrición</b><small>Informe con enfoque nutricional</small></span><span class="chk"></span></button>
-              <button type="button" class="opc-big" data-enf="mujer" role="radio" aria-checked="false"><span><b>Mujer</b><small>Informe con enfoque en la salud de la mujer</small></span><span class="chk"></span></button>
+              <button type="button" class="opc-big" data-enf="nutricion" role="radio" aria-checked="false"><span><b>Nutrición<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Informe centrado en la alimentación y la microbiota intestinal.">i</span></b></span><span class="chk"></span></button>
+              <button type="button" class="opc-big" data-enf="mujer" role="radio" aria-checked="false"><span><b>Mujer<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Incluye además el estroboloma: qué hormonas pesan más en cada etapa de la mujer (edad fértil, embarazo, menopausia).">i</span></b></span><span class="chk"></span></button>
             </div>
             <p class="campo-err" id="eEnf" hidden>Elige el enfoque del informe.</p>
           </div>
