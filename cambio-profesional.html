@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Cambio de profesional con consentimiento</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .shell.fuera{grid-template-columns:minmax(0,1fr)}
+  .shell.fuera .side{display:none}
+  .cab-ficha{display:flex;gap:16px;align-items:center}
+  .av.grande{width:60px;height:60px;font-size:20px}
+  .dos-fil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+  .dos-fil>.card{margin-top:0}
+  .lbl-s{display:block;font-size:12px;color:var(--gris);letter-spacing:.06em;margin:16px 0 6px;text-transform:uppercase}
+  .lbl-s:first-child{margin-top:0}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea);font-size:14px}
+  .kv span:first-child{color:var(--gris)}
+  .kv .vacio{color:var(--rojo)}
+  .pro-box{border-radius:14px;background:var(--papel2);padding:12px 14px;font-size:14px}
+  .pro-box b{display:block;font-family:var(--display);font-weight:500}
+  .pro-box small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px;line-height:1.5}
+  .pro-box.pend{background:var(--ambar2)}
+  .acc-fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pasos{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:10px}
+  .pasos li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:14px}
+  .pasos .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:500 12.5px var(--display);background:var(--papel2);color:var(--gris)}
+  .pasos li.ok .n{background:var(--verde);color:#fff}
+  .pasos li.ya .n{background:var(--ambar);color:#fff}
+  .pasos b{font-family:var(--display);font-weight:500;display:block}
+  .pasos small{display:block;color:var(--gris);font-size:12.5px}
+  .regla{font-size:13.5px;line-height:1.55;margin:8px 0 0;padding-left:18px}
+  .regla li{margin:3px 0}
+  .stat-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  /* correo */
+  .mail{max-width:640px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 1px 0 var(--linea),0 10px 30px rgba(22,22,22,.07);overflow:hidden}
+  .mail-h{padding:14px 20px;background:var(--papel2);font-size:12.5px;color:var(--gris);line-height:1.6}
+  .mail-h b{color:var(--tinta);font-weight:500}
+  .mail-c{padding:28px 28px 24px}
+  .mail-c h2{font-size:24px;margin:10px 0 12px}
+  .mail-c p{font-size:15px;line-height:1.6;margin:0 0 12px}
+  .mail-ic{width:44px;height:44px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:grid;place-items:center;font:500 22px var(--display)}
+  .mail-f{padding:16px 28px;border-top:1px solid var(--linea);font-size:12px;color:var(--gris)}
+  .tabla-k{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px}
+  .tabla-k td{padding:9px 0;border-bottom:1px solid var(--linea)}
+  .tabla-k td:first-child{color:var(--gris);width:38%}
+  .botones{display:flex;gap:10px;flex-wrap:wrap}
+  /* consentimiento */
+  .cons{max-width:560px;margin:10px auto 0;background:#fff;border-radius:24px;box-shadow:var(--blk-sombra);padding:32px 30px}
+  .cons .logo-t{font:500 13px var(--display);letter-spacing:.14em;color:var(--cobalto);text-transform:uppercase;margin-bottom:18px}
+  .cons h1{font-size:28px;margin-bottom:10px}
+  .cons p{font-size:15px;line-height:1.6;margin:0 0 12px}
+  .acepto{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--linea2);margin:14px 0 18px;font-size:14px;line-height:1.5;cursor:pointer}
+  .acepto input{margin-top:3px}
+  .hecho-c{text-align:center;padding:12px 0}
+  .hecho-c .grande-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font:500 28px var(--display);color:#fff}
+  /* inicio */
+  .saludo{margin:0 0 18px}
+  .us-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}
+  .us-item:first-of-type{border-top:0}
+  .us-item small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px;line-height:1.5}
+  .us-item b{font-family:var(--display);font-weight:500}
+  .dlg-av{border-top:6px solid var(--ambar)}
+  .a-cab{display:flex;gap:14px;align-items:center;padding:22px 24px 8px}
+  .a-ic{width:44px;height:44px;border-radius:50%;background:var(--ambar2);color:var(--ambar-tinta);display:grid;place-items:center;font:500 24px var(--display);flex:none}
+  .a-cab small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar-tinta);font-family:var(--display);font-weight:500}
+  .a-cab h2{font-size:22px}
+  .a-txt{padding:6px 24px 4px;font-size:15px;line-height:1.55}
+  .a-lista{padding:6px 24px 10px;display:grid;gap:10px}
+  .oblig{color:var(--rojo);font-weight:500}
+  .campo .ayuda{font-size:12.5px;color:var(--gris)}
+  .sin-form{padding:6px 24px 10px}
+  @media (max-width:900px){.dos-fil{grid-template-columns:minmax(0,1fr)}.us-item{grid-template-columns:auto minmax(0,1fr)}.us-item .bots{grid-column:1/-1}.main{padding:22px 16px 48px}}
+</style>
+</head>
+<body>
+<div id="demobar"></div>
+<div class="shell" id="shell">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="vista"></main>
+</div>
+
+<div class="velo" id="velo" hidden></div>
+
+<!-- Editar usuario: el email es obligatorio -->
+<div class="modal sm" id="mEd" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
+  <div class="m-cab"><span class="ico az">✎</span><div><h2 id="edT">Editar usuario</h2><p>Lucía Martín</p></div></div>
+  <div class="m-cuerpo">
+    <div class="campos" style="padding:8px 0 4px">
+      <label class="campo" id="cNom">Nombre <span class="oblig">*</span><input id="edNom" value="Lucía"></label>
+      <label class="campo">Apellidos <span class="oblig">*</span><input id="edApe" value="Martín"></label>
+      <label class="campo full" id="cMail">Correo electrónico <span class="oblig">* obligatorio</span><input id="edMail" type="email" placeholder="usuario@ejemplo.com">
+        <span class="ayuda">Lo necesitamos para enviarle avisos y el consentimiento cuando cambie de profesional.</span><span class="error" id="edErr" hidden>Escribe un correo electrónico.</span></label>
+      <label class="campo">Teléfono<input value="+34 600 000 000"></label>
+      <label class="campo">Fecha de nacimiento <span class="oblig">*</span><input value="08/10/1990"></label>
+    </div>
+  </div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="edCancel">Cancelar</button><button type="button" class="btn negro" id="edSave">Guardar cambios</button></div></div>
+</div>
+
+<!-- Cambiar de profesional · paso 1 -->
+<div class="modal sm" id="mCp1" hidden role="dialog" aria-modal="true" aria-labelledby="cp1T">
+  <div class="m-cab"><span class="ico os">⇄</span><div><h2 id="cp1T">Cambiar de profesional</h2><p>Lucía Martín · ahora con <span id="cp1Act"></span></p></div></div>
+  <div class="m-cuerpo">
+    <div class="campos" style="padding:8px 0 4px">
+      <label class="campo full">Profesional nuevo<select id="cpPro"></select></label>
+      <label class="campo">Sede<select id="cpSede"><option>Madrid</option><option>Barcelona</option><option>Valencia</option></select></label>
+      <label class="campo">Motivo<select id="cpMot"><option>Cambio de clínica</option><option>Cambio de profesional dentro de la clínica</option><option>Otro</option></select></label>
+    </div>
+  </div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" data-cerrar>Cancelar</button><button type="button" class="btn negro" id="cp1Go">Continuar</button></div></div>
+</div>
+
+<!-- Cambiar de profesional · paso 2: qué va a pasar -->
+<div class="modal sm dlg-av" id="mCp2" hidden role="dialog" aria-modal="true" aria-labelledby="cp2T">
+  <div class="a-cab"><span class="a-ic" id="cp2Ic">!</span><div><small id="cp2K">Antes de confirmar</small><h2 id="cp2T"></h2></div></div>
+  <p class="a-txt" id="cp2Txt"></p>
+  <div class="a-lista" id="cp2Lista"></div>
+  <p class="a-txt nota" style="padding-bottom:12px">La facturación no cambia.</p>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cp2Back">Volver</button><button type="button" class="btn negro" id="cp2Ok">Confirmar cambio</button></div></div>
+</div>
+
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var NOM = 'Lucía Martín';
+  var PROS = {
+    p1: { id: 'p1', n: 'Marta Ejemplo', emp: 'Clínica Presencial Demo', nif: 'B-00000001', tipo: 'presencial' },
+    p2: { id: 'p2', n: 'Pablo Prueba', emp: 'Clínica Presencial Demo (otra sede)', nif: 'B-00000001', tipo: 'presencial' },
+    p3: { id: 'p3', n: 'Irene Demo', emp: 'Clínica Híbrida Demo', nif: 'B-00000002', tipo: 'híbrida' }
+  };
+  var ESC = {
+    otro: { t: 'Otro NIF · con tests', cur: 'p1', bc: false, tests: 1, dest: 'p3' },
+    mismo: { t: 'Mismo NIF', cur: 'p1', bc: false, tests: 1, dest: 'p2' },
+    sinpro: { t: 'Sin profesional', cur: null, bc: false, tests: 1, dest: 'p3' },
+    bc: { t: 'Viene de BC Clinic', cur: 'p1', bc: true, tests: 1, dest: 'p3' },
+    sintest: { t: 'Otro NIF · sin tests', cur: 'p1', bc: false, tests: 0, dest: 'p3' }
+  };
+  var S = {}, vista = 'ficha', esc = 'otro';
+  function reinicia() {
+    var e = ESC[esc];
+    S = { cur: e.cur ? PROS[e.cur] : null, bc: e.bc, tests: e.tests, email: 'lucia.martin@ejemplo.com', fase: 'normal', dest: null, sede: 'Madrid', userOk: false, motivo: '', hecho: '' };
+  }
+  reinicia();
+
+  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['consent', 'Consentimiento (usuario)'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va']];
+  var extra = [{ text: true, label: 'Caso:' }];
+  Object.keys(ESC).forEach(function (k) { extra.push({ id: 'esc-' + k, label: ESC[k].t }); });
+  extra.push({ id: 'sinmail', label: 'Sin correo', cls: '' }, { id: 'reset', label: 'Reiniciar', cls: 'r' });
+  Tema.shell({ nav: 'usuarios', badges: { usuarios: 2 },
+    demo: { title: 'Cambio de profesional', label: 'Pantalla:', current: 'ficha', steps: VISTAS, extra: extra,
+      onStep: function (s) { ir(s); } } });
+  function pintaEsc() { Object.keys(ESC).forEach(function (k) { $('esc-' + k).classList.toggle('on', k === esc); }); $('sinmail').classList.toggle('on', !S.email); }
+  Object.keys(ESC).forEach(function (k) { $('esc-' + k).addEventListener('click', function () { esc = k; reinicia(); ir('ficha'); }); });
+  $('sinmail').addEventListener('click', function () { S.email = S.email ? '' : 'lucia.martin@ejemplo.com'; render(); });
+  $('reset').addEventListener('click', function () { reinicia(); ir('ficha'); });
+
+  function ir(v) { vista = v; Tema.setStep(v); render(); window.scrollTo(0, 0); }
+  function hoy() { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); }
+  function pendiente() { return S.fase === 'espera-usuario' || S.fase === 'espera-pro'; }
+  function regla(dest) {
+    if (!S.cur) return { c: false, why: 'El usuario no tiene profesional asignado.' };
+    if (S.bc) return { c: false, why: 'El usuario viene de BC Clinic.' };
+    if (S.cur.nif === dest.nif) return { c: false, why: 'Los dos profesionales son de la misma empresa (mismo NIF).' };
+    if (!S.tests) return { c: false, why: 'El usuario aún no tiene ningún test (ni con tubo asignado, ni en el laboratorio, ni con informe).' };
+    return { c: true };
+  }
+
+  // ======================= Vistas =======================
+  function render() {
+    var sh = $('shell'), m = $('vista');
+    sh.classList.toggle('fuera', vista === 'correo' || vista === 'consent');
+    Tema.setNav(vista === 'nuevo' || vista === 'viejo' ? 'inicio' : 'usuarios');
+    m.innerHTML = ({ ficha: vFicha, correo: vCorreo, consent: vConsent, nuevo: vNuevo, viejo: vViejo })[vista]();
+    bind(); pintaEsc();
+  }
+
+  function estadoBanner() {
+    var d = S.dest, h = '';
+    if (S.fase === 'espera-usuario' || S.fase === 'espera-pro') {
+      h += '<div class="aviso amb" style="display:block;margin-bottom:14px"><div class="stat-h"><b>Cambio de profesional pendiente</b><span class="est ambar">Falta ' + (S.fase === 'espera-usuario' ? 'el consentimiento del usuario' : 'que ' + d.n + ' lo acepte') + '</span></div>' +
+        '<ol class="pasos">' +
+        '<li class="ok"><span class="n">✓</span><div><b>Cambio solicitado</b><small>' + hoy() + ' · de ' + S.cur.n + ' a ' + d.n + ' (' + d.emp + ')</small></div></li>' +
+        '<li class="' + (S.userOk ? 'ok' : 'ya') + '"><span class="n">' + (S.userOk ? '✓' : '2') + '</span><div><b>El usuario acepta el consentimiento</b><small>' + (S.userOk ? 'Aceptado el ' + hoy() : 'Le hemos enviado un correo a ' + S.email) + '</small></div></li>' +
+        '<li class="' + (S.userOk ? 'ya' : '') + '"><span class="n">3</span><div><b>' + d.n + ' acepta al usuario</b><small>Lo verá en su Inicio como «usuario por aceptar»</small></div></li>' +
+        '</ol><div class="acc-fila">' + (S.fase === 'espera-usuario' ? '<button class="btn borde chico" data-a="reenviar">Reenviar el correo</button>' : '') + '<button class="btn rojo chico" data-a="cancelar">Cancelar el cambio</button></div></div>';
+    } else if (S.fase === 'hecho') {
+      h += '<div class="aviso verde" style="display:block;margin-bottom:14px"><b>Cambio completado</b><br>' + S.hecho + '</div>';
+    } else if (S.fase === 'rechazado') {
+      h += '<div class="aviso rojo" style="display:block;margin-bottom:14px"><b>El cambio no se ha completado</b><br>' + S.hecho + ' El usuario sigue con ' + S.cur.n + '.<div class="acc-fila"><button class="btn borde chico" data-a="cerrar">Entendido</button></div></div>';
+    }
+    return h;
+  }
+
+  function vFicha() {
+    var cur = S.cur;
+    var proTxt = cur ? '<b>' + cur.n + '</b><small>' + cur.emp + ' · ' + cur.tipo + '</small>' : '<b>Sin profesional</b><small>Este usuario aún no tiene profesional asignado.</small>';
+    var pend = pendiente() ? '<div class="pro-box pend" style="margin-top:8px"><b>Pasará a ' + S.dest.n + '</b><small>' + S.dest.emp + ' · cuando todos lo acepten</small></div>' : '';
+    var estTest = S.tests ? '<span class="est ambar">Con tubo</span>' : '<span class="est gris">Sin test vinculado</span>';
+    return '<span class="cel cel-doble" aria-hidden="true"></span><p class="migas"><a href="listado-pacientes.html">Usuarios</a> / ' + NOM + '</p>' +
+      '<div class="cabecera"><div class="cab-ficha"><span class="av grande">LM</span><div><h1>' + NOM + '</h1><p class="meta">' + (S.tests ? '#999001009001 · ' : '') + estTest + '</p></div></div>' +
+      '<div class="acciones"><button class="btn borde" data-a="editar">✎ Editar usuario</button><button class="btn negro" data-a="cambiar"' + (pendiente() ? ' disabled title="Ya hay un cambio de profesional en curso"' : '') + '>⇄ Cambiar de profesional</button></div></div>' +
+      estadoBanner() +
+      '<div class="dos-fil"><section class="card"><span class="lbl-s">Profesional</span><div class="pro-box">' + proTxt + '</div>' + pend +
+      '<span class="lbl-s">Sede</span><div class="pro-box"><b>' + S.sede + '</b></div>' +
+      '<span class="lbl-s">Contacto</span><div class="kv"><span>Correo</span><span' + (S.email ? '' : ' class="vacio"') + '>' + (S.email || 'Falta el correo') + '</span></div><div class="kv"><span>Teléfono</span><span>+34 600 000 000</span></div></section>' +
+      '<section class="card"><h2>Proceso del test</h2>' + (S.tests ? '<ol class="track cuatro"><li class="ya">Con tubo<small>26/11/2026</small></li><li>Cuestionario enviado<small>Pendiente</small></li><li>Procesando<small>Pendiente</small></li><li>Informe listo<small>Pendiente</small></li></ol>' : '<p class="nota" style="margin-top:8px">Este usuario aún no tiene ningún test.</p>') +
+      '<span class="lbl-s">Cuándo hace falta el consentimiento del usuario</span><ul class="regla"><li><b>Sí</b>, si el profesional nuevo es de <b>otra empresa</b> (distinto NIF) y el usuario tiene tests: con tubo asignado, en el laboratorio o con informe.</li><li><b>No</b>, si el usuario no tiene profesional, si los dos son de la misma empresa (mismo NIF) o si viene de BC Clinic: el cambio es directo.</li></ul></section></div>';
+  }
+
+  function vCorreo() {
+    var d = S.dest || PROS.p3, c = S.cur || PROS.p1;
+    return '<p class="migas" style="text-align:center">Correo que recibe el usuario cuando hace falta su consentimiento <span class="est ambar">solo si es otra empresa</span></p>' +
+      '<div class="mail"><div class="mail-h"><b>De:</b> Biotasmart en nombre de ' + c.emp + '<br><b>Para:</b> ' + (S.email || 'lucia.martin@ejemplo.com') + '<br><b>Asunto:</b> ' + NOM.split(' ')[0] + ', ¿aceptas pasar con otro profesional?</div>' +
+      '<div class="mail-c"><div class="mail-ic">⇄</div><h2>¿Aceptas el cambio de profesional?</h2>' +
+      '<p>Hola ' + NOM.split(' ')[0] + ': tu profesional actual, <b>' + c.n + '</b> (' + c.emp + '), quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
+      '<p>Si aceptas, ' + d.n + ' y su clínica podrán ver tus datos, tus tests y tus informes. Hasta que lo aceptes, nada cambia.</p>' +
+      '<table class="tabla-k"><tr><td>Profesional actual</td><td>' + c.n + ' · ' + c.emp + '</td></tr><tr><td>Profesional nuevo</td><td>' + d.n + ' · ' + d.emp + '</td></tr><tr><td>Tus tests</td><td>1 test con tubo asignado</td></tr></table>' +
+      '<div class="botones"><button class="btn negro grande" data-a="abrirconsent">Revisar y aceptar</button></div></div>' +
+      '<div class="mail-f">Si no esperabas este correo, puedes ignorarlo: no se hará ningún cambio.</div></div>';
+  }
+
+  function vConsent() {
+    var d = S.dest || PROS.p3, c = S.cur || PROS.p1;
+    if (S.fase === 'espera-pro' || (S.userOk && S.fase === 'hecho')) {
+      return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><div class="grande-ic" style="background:var(--verde)">✓</div><h1>Gracias, ' + NOM.split(' ')[0] + '</h1><p>Has aceptado el cambio. Hemos avisado a ' + d.n + ' (' + d.emp + ') para que te acepte en su cuenta.</p></div></div>';
+    }
+    if (S.fase === 'rechazado') {
+      return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><div class="grande-ic" style="background:var(--gris)">–</div><h1>Has rechazado el cambio</h1><p>Seguirás con ' + c.n + '. No se ha cambiado nada.</p></div></div>';
+    }
+    if (S.fase !== 'espera-usuario') {
+      return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><h1>No hay nada que aceptar</h1><p>Este enlace ya no está activo. Usa «Caso: Otro NIF · con tests» y confirma un cambio desde la ficha para ver esta pantalla.</p></div></div>';
+    }
+    return '<div class="cons"><div class="logo-t">Biotasmart</div><h1>Cambio de profesional</h1>' +
+      '<p>Hola ' + NOM.split(' ')[0] + ': <b>' + c.n + '</b> (' + c.emp + ') quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
+      '<table class="tabla-k"><tr><td>Qué verá el profesional nuevo</td><td>Tus datos, tus tests y tus informes</td></tr><tr><td>Tus tests</td><td>1 test con tubo asignado</td></tr><tr><td>Facturación</td><td>No cambia</td></tr></table>' +
+      '<label class="acepto"><input type="checkbox" id="cOk"><span>Acepto que <b>' + d.n + '</b> y <b>' + d.emp + '</b> accedan a mis datos, tests e informes para hacer mi seguimiento.</span></label>' +
+      '<div class="botones"><button class="btn negro grande" id="cAcc" disabled data-a="aceptarUsu">Aceptar el cambio</button><button class="btn borde grande" data-a="rechazarUsu">No aceptar</button></div></div>';
+  }
+
+  function inicioBase(titulo, cuerpo) {
+    return '<span class="cel cel-racimo" aria-hidden="true"></span><div class="cabecera"><div><h1>Inicio</h1><p class="meta">' + titulo + '</p></div></div>' + cuerpo;
+  }
+  function vNuevo() {
+    var d = S.dest || PROS.p3, c = S.cur || PROS.p1, h = '';
+    var hay = S.fase === 'espera-usuario' || S.fase === 'espera-pro';
+    if (hay) {
+      h += '<div class="banda"><span class="ico">⇄</span><div><h2>Tienes 1 usuario nuevo que aceptar</h2><p>Otro profesional quiere pasarte a ' + NOM + '.</p></div></div>';
+      h += '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Usuarios por aceptar</h2></div>' +
+        '<div class="us-item"><span class="av">LM</span><div><b>' + NOM + '</b><small>Viene de ' + c.n + ' · ' + c.emp + '<br>1 test con tubo asignado · ' + (S.userOk ? '<span class="est verde">El usuario ya ha dado su consentimiento</span>' : '<span class="est ambar">Esperando el consentimiento del usuario</span>') + '</small></div>' +
+        '<div class="bots acciones"><button class="btn negro chico" data-a="aceptarPro"' + (S.userOk ? '' : ' disabled title="Hasta que el usuario acepte no puedes aceptarlo"') + '>Aceptar usuario</button><button class="btn borde chico" data-a="rechazarPro">Rechazar</button></div></div>' +
+        (S.userOk ? '' : '<p class="nota" style="margin-top:6px">Podrás aceptarlo en cuanto el usuario dé su consentimiento por correo.</p>') + '</div>';
+    } else if (S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id) {
+      h += '<div class="aviso verde" style="display:block"><b>' + NOM + ' ya es tu usuario.</b> Lo encuentras en tu lista de usuarios.</div>';
+    } else {
+      h += '<div class="card"><h2>Usuarios por aceptar</h2><p class="nota" style="margin-top:8px">No tienes ningún usuario pendiente de aceptar.</p></div>';
+    }
+    return inicioBase('Vista de ' + d.n + ' · ' + d.emp, h);
+  }
+  function vViejo() {
+    var d = S.dest || PROS.p3, c = S.cur || PROS.p1, h = '';
+    var o = (S.fase === 'hecho' && S.cur && S.dest && S.cur.id === S.dest.id) ? c : null;
+    if (pendiente()) {
+      h += '<div class="aviso amb" style="display:block"><b>' + NOM + ' se va a cambiar de profesional</b><br>Pasará a ' + d.n + ' (' + d.emp + '). Hasta que el usuario y ' + d.n + ' lo acepten, sigue siendo tu usuario y puedes atenderle como siempre.' +
+        '<div class="acc-fila"><button class="btn borde chico" data-a="verficha">Ver la ficha</button></div></div>';
+    } else if (S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id && S.hecho) {
+      h += '<div class="aviso verde" style="display:block"><b>' + NOM + ' ya no es tu usuario</b><br>Ha pasado a ' + d.n + ' (' + d.emp + ') el ' + hoy() + '.</div>';
+    } else {
+      h += '<div class="card"><h2>Avisos</h2><p class="nota" style="margin-top:8px">No tienes cambios de profesional en curso.</p></div>';
+    }
+    return inicioBase('Vista de ' + (S.cur && S.dest && S.cur.id === S.dest.id ? 'la clínica anterior' : c.n + ' · ' + c.emp), h);
+  }
+
+  // ======================= Acciones =======================
+  function bind() {
+    document.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { acc(b.dataset.a); }; });
+    var ok = $('cOk'); if (ok) ok.onchange = function () { $('cAcc').disabled = !ok.checked; };
+  }
+  function acc(a) {
+    if (a === 'editar') { $('edMail').value = S.email; $('edErr').hidden = true; $('cMail').classList.remove('err'); abre('mEd'); }
+    else if (a === 'cambiar') abreCp1();
+    else if (a === 'reenviar') Tema.toast('Correo reenviado a ' + S.email + '.');
+    else if (a === 'cancelar') { S.fase = 'normal'; S.userOk = false; S.dest = null; render(); Tema.toast('Cambio cancelado. Avisamos al usuario y al otro profesional.'); }
+    else if (a === 'cerrar') { S.fase = 'normal'; S.dest = null; render(); }
+    else if (a === 'abrirconsent') ir('consent');
+    else if (a === 'aceptarUsu') { S.userOk = true; S.fase = 'espera-pro'; Tema.addNotif && Tema.addNotif({ t: '<b>' + NOM + '</b> ha dado su consentimiento para pasar contigo.', href: 'cambio-profesional.html' }); render(); }
+    else if (a === 'rechazarUsu') { S.fase = 'rechazado'; S.hecho = 'El usuario no ha dado su consentimiento.'; render(); }
+    else if (a === 'aceptarPro') { S.cur = S.dest; S.fase = 'hecho'; S.hecho = NOM + ' ya está con ' + S.dest.n + ' (' + S.dest.emp + ').'; render(); Tema.toast('Usuario aceptado.'); }
+    else if (a === 'rechazarPro') { S.fase = 'rechazado'; S.hecho = S.dest.n + ' ha rechazado al usuario.'; render(); }
+    else if (a === 'verficha') ir('ficha');
+  }
+  function abre(id) { $('velo').hidden = false; $(id).hidden = false; }
+  function cierra() { $('velo').hidden = true; ['mEd', 'mCp1', 'mCp2'].forEach(function (i) { $(i).hidden = true; }); }
+  document.querySelectorAll('[data-cerrar]').forEach(function (b) { b.addEventListener('click', cierra); });
+  $('velo').addEventListener('click', cierra);
+  $('edCancel').addEventListener('click', cierra);
+  $('edSave').addEventListener('click', function () {
+    var v = $('edMail').value.trim();
+    if (!v) { $('edErr').hidden = false; $('cMail').classList.add('err'); return; }
+    S.email = v; cierra(); render(); Tema.toast('Usuario guardado.');
+  });
+
+  function abreCp1() {
+    $('cp1Act').textContent = S.cur ? S.cur.n : 'nadie (sin profesional)';
+    var def = ESC[esc].dest;
+    $('cpPro').innerHTML = Object.keys(PROS).filter(function (k) { return !S.cur || k !== S.cur.id; }).map(function (k) {
+      var p = PROS[k]; return '<option value="' + k + '"' + (k === def ? ' selected' : '') + '>' + p.n + ' · ' + p.emp + '</option>';
+    }).join('');
+    $('cpSede').value = 'Madrid'; abre('mCp1');
+  }
+  $('cp1Go').addEventListener('click', function () {
+    var d = PROS[$('cpPro').value], r = regla(d); S.dest = d; S.sede = $('cpSede').value; S.motivo = $('cpMot').value;
+    $('mCp1').hidden = true; $('cp2Ok').disabled = false;
+    var l = [];
+    if (r.c) {
+      $('cp2Ic').textContent = '!'; $('cp2K').textContent = 'Hace falta el consentimiento del usuario';
+      $('cp2T').textContent = 'Pasar a ' + NOM + ' con ' + d.n;
+      $('cp2Txt').innerHTML = d.emp + ' es de <b>otra empresa</b> (otro NIF) y el usuario tiene un test con tubo asignado. Hasta que todos lo acepten, el usuario sigue con ' + S.cur.n + '.';
+      l.push(['1', 'El usuario recibe un correo para aceptar el cambio', S.email ? 'Se lo enviamos a ' + S.email + '.' : '<span class="oblig">Este usuario no tiene correo.</span> Añádelo en «Editar usuario» para poder pedirle el consentimiento.']);
+      l.push(['2', d.n + ' lo verá en su Inicio', '«Tienes 1 usuario nuevo que aceptar». No podrá aceptarlo hasta que el usuario dé su consentimiento.']);
+      l.push(['3', S.cur.n + ' verá un aviso en su Inicio', NOM + ' se va a cambiar de profesional. Sigue siendo su usuario hasta que se complete.']);
+      if (!S.email) $('cp2Ok').disabled = true;
+    } else {
+      $('cp2Ic').textContent = '✓'; $('cp2K').textContent = 'No hace falta el consentimiento';
+      $('cp2T').textContent = 'Pasar a ' + NOM + ' con ' + d.n;
+      $('cp2Txt').innerHTML = r.why + ' El cambio se hace directamente, sin pedir nada al usuario.';
+      l.push(['•', 'El cambio es inmediato', NOM + ' pasa a ' + d.n + ' (' + d.emp + ') en cuanto confirmes.']);
+    }
+    $('cp2Lista').innerHTML = l.map(function (x) { return '<div class="m-paso" style="border:0;padding:4px 0"><span class="m-num">' + x[0] + '</span><div><b style="font-family:var(--display);font-weight:500">' + x[1] + '</b><div class="nota">' + x[2] + '</div></div></div>'; }).join('');
+    S._r = r; $('mCp2').hidden = false;
+  });
+  $('cp2Back').addEventListener('click', function () { $('mCp2').hidden = true; $('mCp1').hidden = false; });
+  $('cp2Ok').addEventListener('click', function () {
+    var d = S.dest; cierra();
+    if (S._r.c) { S.fase = 'espera-usuario'; S.userOk = false; Tema.toast('Cambio solicitado. Hemos enviado el correo de consentimiento a ' + S.email + '.'); }
+    else { S.cur = d; S.fase = 'hecho'; S.hecho = NOM + ' ya está con ' + d.n + ' (' + d.emp + '). ' + S._r.why; Tema.toast('Usuario cambiado a ' + d.n + '.'); }
+    render();
+  });
+  render();
+</script>
+</body>
+</html>
