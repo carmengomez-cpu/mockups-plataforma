@@ -142,7 +142,6 @@
     mismo: { t: 'Mismo NIF', cur: 'p1', bc: false, tests: 1, dest: 'p2' },
     sinpro: { t: 'Sin profesional', cur: null, bc: false, tests: 1, dest: 'p3' },
     bc: { t: 'Viene de BC Clinic', cur: 'p1', bc: true, tests: 1, dest: 'p3' },
-    informe: { t: 'Otro NIF · con informe listo', cur: 'p1', bc: false, tests: 1, informe: true, dest: 'p3' },
     sintest: { t: 'Otro NIF · sin tests', cur: 'p1', bc: false, tests: 0, dest: 'p3' }
   };
   var S = {}, vista = 'ficha', esc = 'otro';
@@ -152,7 +151,7 @@
   }
   reinicia();
 
-  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va'], ['informe', 'Informe (vista del usuario)']];
+  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va']];
   var extra = [{ text: true, label: 'Caso:' }];
   Object.keys(ESC).forEach(function (k) { extra.push({ id: 'esc-' + k, label: ESC[k].t }); });
   extra.push({ id: 'sinmail', label: 'Sin correo', cls: '' }, { id: 'reset', label: 'Reiniciar', cls: 'r' });
@@ -179,9 +178,9 @@
   // ======================= Vistas =======================
   function render() {
     var sh = $('shell'), m = $('vista');
-    sh.classList.toggle('fuera', vista === 'correo' || vista === 'informe');
+    sh.classList.toggle('fuera', vista === 'correo');
     Tema.setNav(vista === 'nuevo' || vista === 'viejo' ? 'inicio' : 'usuarios');
-    m.innerHTML = ({ informe: vInforme, ficha: vFicha, correo: vCorreo, nuevo: vNuevo, viejo: vViejo })[vista]();
+    m.innerHTML = ({ ficha: vFicha, correo: vCorreo, nuevo: vNuevo, viejo: vViejo })[vista]();
     bind(); pintaEsc();
   }
 
@@ -218,20 +217,6 @@
       '<span class="lbl-s">Cuándo hace falta el consentimiento del usuario</span><ul class="regla"><li><b>Sí</b>, si el profesional nuevo es de <b>otra empresa</b> (distinto NIF) y el usuario tiene tests: con tubo asignado, en el laboratorio o con informe.</li><li><b>No</b>, si el usuario no tiene profesional, si los dos son de la misma empresa (mismo NIF) o si viene de BC Clinic: el cambio es directo.</li></ul></section></div>';
   }
 
-  // Lo que ve el usuario (Lucía) en su propio informe, antes y después del cambio de profesional
-  function vInforme() {
-    if (!S.informe) return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><h1>Esta pantalla es para el caso con informe</h1><p>Elige «Caso: Otro NIF · con informe listo» en la barra de arriba.</p></div></div>';
-    var c = S.orig || S.cur || PROS.p1, d = S.dest || PROS.p3, hecho = S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id;
-    var quien = hecho ? d : S.cur || c, aviso = '';
-    if (S.fase === 'espera-usuario') aviso = '<div class="aviso amb" style="display:block;margin-bottom:14px"><b>' + c.n + ' quiere que pases con ' + d.n + ' (' + d.emp + ').</b><br>Hasta que lo aceptes, tu informe sigue como hasta ahora.<div class="acc-fila"><button class="btn negro chico" data-a="abrirconsent">Revisar y aceptar</button></div></div>';
-    else if (S.fase === 'espera-pro') aviso = '<div class="aviso amb" style="display:block;margin-bottom:14px"><b>Has aceptado el cambio.</b> Falta que ' + d.n + ' te acepte en su centro. Mientras tanto tu informe sigue en ' + c.emp + '.</div>';
-    else if (hecho) aviso = '<div class="aviso verde" style="display:block;margin-bottom:14px"><b>Ahora te atiende ' + d.n + ' · ' + d.emp + '.</b><br>Tu informe sigue disponible aquí y ' + d.n + ' ya puede verlo.</div>';
-    return '<div class="cons" style="max-width:760px"><div class="logo-t">Biotasmart</div><p class="nota" style="margin:0 0 4px">Informe de ' + NOM + '</p><h1>Tu informe de microbiota intestinal</h1>' +
-      '<p class="nota" style="margin-bottom:16px">#999001002824 · listo el 20/10/2026 · <b>' + quien.n + '</b> · ' + quien.emp + '</p>' + aviso +
-      '<div class="card" style="box-shadow:inset 0 0 0 1px var(--linea);padding:18px 20px"><h2>La muestra</h2><p class="nota" style="margin:4px 0 12px">Firmicutes (59,84 %) y Bacteroidota (32,71 %) son los filos principales.</p>' +
-      '<div class="etapas"><div class="etapa"><b>4,07</b><strong>Diversidad</strong></div><div class="etapa"><b>193</b><strong>Riqueza</strong></div><div class="etapa"><b>0,77</b><strong>Uniformidad</strong></div></div></div>' +
-      '<div class="card" style="box-shadow:inset 0 0 0 1px var(--linea);padding:18px 20px;margin-top:12px"><div class="stat-h"><h2>Fuera del rango</h2><span class="est ambar">18</span></div><p class="nota">de la población de referencia · Alistipes 15,9 %</p></div></div>';
-  }
   function vCorreo() {
     var d = S.dest || PROS.p3, c = S.orig || S.cur || PROS.p1, nm = NOM.split(' ')[0], cuerpo;
     if (S.fase === 'espera-pro' || (S.userOk && S.fase === 'hecho')) {
