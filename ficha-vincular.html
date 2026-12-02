@@ -173,7 +173,7 @@
             <div>
               <p class="ttl-m">Formulario</p>
               <div class="btns-f">
-                <button class="btn borde chico" type="button" data-toast="Formulario enviado por correo.">✉ Enviar</button>
+                <button class="btn borde chico" type="button" id="bEnviarL" data-toast="Formulario enviado por correo.">✉ Enviar</button>
                 <button class="btn borde chico" type="button" id="bRellenarL">✎ Rellenar en consulta</button>
               </div>
               <div class="sub-st" id="formSt"></div>
@@ -378,7 +378,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     var p = $('panel'); document.querySelectorAll('.solo-informe').forEach(function (b) { b.hidden = true; });
     if (!CON) {
       var onl = Tema.modo() === 'online';   // online: no se vincula nada, se manda el enlace de pago
-      p.innerHTML = '<div class="card vacio-c"><div class="e">▣</div><h2>Este usuario aún no tiene ningún test</h2><p>' + (onl ? 'Envíale el enlace de pago: cuando pague, le mandamos el test a casa. Mientras tanto puedes rellenar el formulario con él en consulta, si quieres. Aquí aparecerá su informe cuando esté listo.' : 'Vincula su primer test para empezar el proceso. Aquí aparecerá su informe cuando esté listo.') + '</p><button class="btn negro" id="bLink2" type="button">' + (onl ? '＋ Enviar enlace de pago' : '＋ Vincular test') + '</button></div>';
+      p.innerHTML = '<div class="card vacio-c"><div class="e">▣</div><h2>Este usuario aún no tiene ningún test</h2><p>' + (onl ? 'Envíale el enlace de pago: cuando pague, le mandamos el test a casa. Aquí aparecerá su informe cuando esté listo.' : 'Vincula su primer test para empezar el proceso. Aquí aparecerá su informe cuando esté listo.') + '</p><button class="btn negro" id="bLink2" type="button">' + (onl ? '＋ Enviar enlace de pago' : '＋ Vincular test') + '</button></div>';
       $('bLink2').addEventListener('click', openLink); return;
     }
     var t = TESTS[curTest];
@@ -397,9 +397,12 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     $('paySedeT').textContent = sinEnlace ? 'Envía el enlace de pago al usuario.' : (CON ? 'Cobra el test en el centro.' : 'Vincula uno y cóbralo en el centro.');
   }
   function hoy() { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); }
+  // El formulario solo existe cuando el usuario tiene el test en la mano: presencial, al vincular; online, cuando ya se le ha enviado el test
+  function tieneTubo(t) { return !!t && (t.modo === 'stock' || !!t.dates['Envío del test'] || !!t.dates['Cuestionario enviado']); }
   function formRelleno() { return CON && (!!TESTS[curTest].rellenado || !!TESTS[curTest].dates['Recogida solicitada']); }   // en consulta presencial el formulario NO solicita la recogida: eso pasa cuando entregan la muestra
   function panelForm(t) {
     var m = Tema.modo(), ok = formRelleno();
+    if (!tieneTubo(t)) return '<div class="card vacio-c"><div class="e">▣</div><h2>El formulario aún no está disponible</h2><p>Solo se puede enviar o rellenar cuando el usuario tiene el test en la mano' + (t.modo === 'online' ? ': en cuanto le llegue el test que le enviamos tras el pago.' : '.') + '</p></div>';
     var h = '<div class="card vacio-c"><div class="e">' + (ok ? '✓' : '✎') + '</div><h2>' + (ok ? 'Formulario rellenado' : 'Formulario pendiente') + '</h2>';
     if (ok) h += '<p>' + t.cues + '. ' + (t.dates['Recogida solicitada'] ? 'Ya se ha solicitado la recogida de la muestra.' : t.state === 'Muestra en la clínica' ? 'La muestra ya está en la clínica; falta pedir la recogida.' : 'La recogida aún no está solicitada: falta que el usuario entregue la muestra.') + (t.consent ? ' Consentimiento: ' + t.consent.toLowerCase() + '.' : '') + '</p>';
     else if (t.dates['Cuestionario enviado']) h = '<div class="card vacio-c"><div class="e">✉</div><h2>Formulario enviado el ' + t.dates['Cuestionario enviado'] + '</h2><p>El usuario lo tiene en su correo. Si necesita que se lo reenvíen, usa «Enviar» en la columna de la izquierda.</p></div>';
@@ -411,7 +414,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     return h + '</div></div>';
   }
   function renderForm() {   // el formulario no es opcional: mientras falte, la pestaña lleva un aviso
-    var pend = CON && !formRelleno(), tab = document.querySelector('.tab-f[data-tab="formulario"]');
+    var pend = CON && tieneTubo(TESTS[curTest]) && !formRelleno(), tab = document.querySelector('.tab-f[data-tab="formulario"]');
     tab.innerHTML = 'Formulario' + (pend ? '<span class="alerta" title="Formulario pendiente" aria-label="Formulario pendiente">!</span>' : '');
     if (curTab === 'formulario') renderPanel();
   }
@@ -627,9 +630,10 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     if (u) $('linkHint').textContent = (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + u.code + ').';
     // Formulario en consulta: también para usuarios online (necesita un test al que asociarlo)
     var bl = $('bRellenarL'), f = CON ? TESTS[curTest] : null;
-    bl.disabled = !!f && (f.done || formRelleno());
-    bl.title = !f ? 'Primero envía el enlace de pago o vincula un test' : '';
-    bl.onclick = function () { if (!f) { Tema.toast('El formulario se asocia a un test: primero ' + (Tema.modo() === 'online' ? 'envía el enlace de pago.' : 'vincula un test.')); return; } abrirForm(); };
+    var sin = !tieneTubo(f), be = $('bEnviarL');
+    bl.disabled = sin || f.done || formRelleno(); be.disabled = sin || f.done || !!f.dates['Cuestionario enviado'];
+    bl.title = be.title = sin ? 'Solo cuando el usuario tiene el test en la mano' : '';
+    bl.onclick = abrirForm;
   }
   // Crea el test nuevo y lo deja como el actual: empieza desde el principio del proceso
   function nuevoTest(code, tipoTxt, online) {
