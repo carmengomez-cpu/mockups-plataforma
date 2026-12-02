@@ -142,16 +142,17 @@
     mismo: { t: 'Mismo NIF', cur: 'p1', bc: false, tests: 1, dest: 'p2' },
     sinpro: { t: 'Sin profesional', cur: null, bc: false, tests: 1, dest: 'p3' },
     bc: { t: 'Viene de BC Clinic', cur: 'p1', bc: true, tests: 1, dest: 'p3' },
+    informe: { t: 'Otro NIF · con informe listo', cur: 'p1', bc: false, tests: 1, informe: true, dest: 'p3' },
     sintest: { t: 'Otro NIF · sin tests', cur: 'p1', bc: false, tests: 0, dest: 'p3' }
   };
   var S = {}, vista = 'ficha', esc = 'otro';
   function reinicia() {
     var e = ESC[esc];
-    S = { cur: e.cur ? PROS[e.cur] : null, bc: e.bc, tests: e.tests, email: 'lucia.martin@ejemplo.com', fase: 'normal', dest: null, sede: 'Madrid', userOk: false, motivo: '', hecho: '' };
+    S = { cur: e.cur ? PROS[e.cur] : null, bc: e.bc, tests: e.tests, informe: !!e.informe, email: 'lucia.martin@ejemplo.com', fase: 'normal', dest: null, sede: 'Madrid', userOk: false, motivo: '', hecho: '' };
   }
   reinicia();
 
-  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['consent', 'Consentimiento (usuario)'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va']];
+  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['consent', 'Consentimiento (usuario)'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va'], ['informe', 'Informe (vista del usuario)']];
   var extra = [{ text: true, label: 'Caso:' }];
   Object.keys(ESC).forEach(function (k) { extra.push({ id: 'esc-' + k, label: ESC[k].t }); });
   extra.push({ id: 'sinmail', label: 'Sin correo', cls: '' }, { id: 'reset', label: 'Reiniciar', cls: 'r' });
@@ -165,6 +166,7 @@
 
   function ir(v) { vista = v; Tema.setStep(v); render(); window.scrollTo(0, 0); }
   function hoy() { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); }
+  function txtTest() { return S.informe ? '1 test con informe listo' : '1 test con tubo asignado'; }
   function pendiente() { return S.fase === 'espera-usuario' || S.fase === 'espera-pro'; }
   function regla(dest) {
     if (!S.cur) return { c: false, why: 'El usuario no tiene profesional asignado.' };
@@ -177,9 +179,9 @@
   // ======================= Vistas =======================
   function render() {
     var sh = $('shell'), m = $('vista');
-    sh.classList.toggle('fuera', vista === 'correo' || vista === 'consent');
+    sh.classList.toggle('fuera', vista === 'correo' || vista === 'consent' || vista === 'informe');
     Tema.setNav(vista === 'nuevo' || vista === 'viejo' ? 'inicio' : 'usuarios');
-    m.innerHTML = ({ ficha: vFicha, correo: vCorreo, consent: vConsent, nuevo: vNuevo, viejo: vViejo })[vista]();
+    m.innerHTML = ({ informe: vInforme, ficha: vFicha, correo: vCorreo, consent: vConsent, nuevo: vNuevo, viejo: vViejo })[vista]();
     bind(); pintaEsc();
   }
 
@@ -204,7 +206,7 @@
     var cur = S.cur;
     var proTxt = cur ? '<b>' + cur.n + '</b><small>' + cur.emp + ' · ' + cur.tipo + '</small>' : '<b>Sin profesional</b><small>Este usuario aún no tiene profesional asignado.</small>';
     var pend = pendiente() ? '<div class="pro-box pend" style="margin-top:8px"><b>Pasará a ' + S.dest.n + '</b><small>' + S.dest.emp + ' · cuando todos lo acepten</small></div>' : '';
-    var estTest = S.tests ? '<span class="est ambar">Con tubo</span>' : '<span class="est gris">Sin test vinculado</span>';
+    var estTest = S.tests ? (S.informe ? '<span class="est listo">Informe listo</span>' : '<span class="est ambar">Con tubo</span>') : '<span class="est gris">Sin test vinculado</span>';
     return '<span class="cel cel-doble" aria-hidden="true"></span><p class="migas"><a href="listado-pacientes.html">Usuarios</a> / ' + NOM + '</p>' +
       '<div class="cabecera"><div class="cab-ficha"><span class="av grande">LM</span><div><h1>' + NOM + '</h1><p class="meta">' + (S.tests ? '#999001009001 · ' : '') + estTest + '</p></div></div>' +
       '<div class="acciones"><button class="btn borde" data-a="editar">✎ Editar usuario</button><button class="btn negro" data-a="cambiar"' + (pendiente() ? ' disabled title="Ya hay un cambio de profesional en curso"' : '') + '>⇄ Cambiar de profesional</button></div></div>' +
@@ -212,10 +214,24 @@
       '<div class="dos-fil"><section class="card"><span class="lbl-s">Profesional</span><div class="pro-box">' + proTxt + '</div>' + pend +
       '<span class="lbl-s">Sede</span><div class="pro-box"><b>' + S.sede + '</b></div>' +
       '<span class="lbl-s">Contacto</span><div class="kv"><span>Correo</span><span' + (S.email ? '' : ' class="vacio"') + '>' + (S.email || 'Falta el correo') + '</span></div><div class="kv"><span>Teléfono</span><span>+34 600 000 000</span></div></section>' +
-      '<section class="card"><h2>Proceso del test</h2>' + (S.tests ? '<ol class="track cuatro"><li class="ya">Con tubo<small>26/11/2026</small></li><li>Cuestionario enviado<small>Pendiente</small></li><li>Procesando<small>Pendiente</small></li><li>Informe listo<small>Pendiente</small></li></ol>' : '<p class="nota" style="margin-top:8px">Este usuario aún no tiene ningún test.</p>') +
+      '<section class="card"><h2>Proceso del test</h2>' + (S.tests && S.informe ? '<ol class="track cuatro"><li class="ok">Con tubo<small>15/09/2026</small></li><li class="ok">Cuestionario enviado<small>17/09/2026</small></li><li class="ok">Procesando<small>07/10/2026</small></li><li class="ok">Informe listo<small>20/10/2026</small></li></ol>' : S.tests ? '<ol class="track cuatro"><li class="ya">Con tubo<small>26/11/2026</small></li><li>Cuestionario enviado<small>Pendiente</small></li><li>Procesando<small>Pendiente</small></li><li>Informe listo<small>Pendiente</small></li></ol>' : '<p class="nota" style="margin-top:8px">Este usuario aún no tiene ningún test.</p>') +
       '<span class="lbl-s">Cuándo hace falta el consentimiento del usuario</span><ul class="regla"><li><b>Sí</b>, si el profesional nuevo es de <b>otra empresa</b> (distinto NIF) y el usuario tiene tests: con tubo asignado, en el laboratorio o con informe.</li><li><b>No</b>, si el usuario no tiene profesional, si los dos son de la misma empresa (mismo NIF) o si viene de BC Clinic: el cambio es directo.</li></ul></section></div>';
   }
 
+  // Lo que ve el usuario (Lucía) en su propio informe, antes y después del cambio de profesional
+  function vInforme() {
+    if (!S.informe) return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><h1>Esta pantalla es para el caso con informe</h1><p>Elige «Caso: Otro NIF · con informe listo» en la barra de arriba.</p></div></div>';
+    var c = S.orig || S.cur || PROS.p1, d = S.dest || PROS.p3, hecho = S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id;
+    var quien = hecho ? d : S.cur || c, aviso = '';
+    if (S.fase === 'espera-usuario') aviso = '<div class="aviso amb" style="display:block;margin-bottom:14px"><b>' + c.n + ' quiere que pases con ' + d.n + ' (' + d.emp + ').</b><br>Hasta que lo aceptes, tu informe sigue como hasta ahora.<div class="acc-fila"><button class="btn negro chico" data-a="abrirconsent">Revisar y aceptar</button></div></div>';
+    else if (S.fase === 'espera-pro') aviso = '<div class="aviso amb" style="display:block;margin-bottom:14px"><b>Has aceptado el cambio.</b> Falta que ' + d.n + ' te acepte en su centro. Mientras tanto tu informe sigue en ' + c.emp + '.</div>';
+    else if (hecho) aviso = '<div class="aviso verde" style="display:block;margin-bottom:14px"><b>Ahora te atiende ' + d.n + ' · ' + d.emp + '.</b><br>Tu informe sigue disponible aquí y ' + d.n + ' ya puede verlo.</div>';
+    return '<div class="cons" style="max-width:760px"><div class="logo-t">Biotasmart</div><p class="nota" style="margin:0 0 4px">Informe de ' + NOM + '</p><h1>Tu informe de microbiota intestinal</h1>' +
+      '<p class="nota" style="margin-bottom:16px">#999001002824 · listo el 20/10/2026 · <b>' + quien.n + '</b> · ' + quien.emp + '</p>' + aviso +
+      '<div class="card" style="box-shadow:inset 0 0 0 1px var(--linea);padding:18px 20px"><h2>La muestra</h2><p class="nota" style="margin:4px 0 12px">Firmicutes (59,84 %) y Bacteroidota (32,71 %) son los filos principales.</p>' +
+      '<div class="etapas"><div class="etapa"><b>4,07</b><strong>Diversidad</strong></div><div class="etapa"><b>193</b><strong>Riqueza</strong></div><div class="etapa"><b>0,77</b><strong>Uniformidad</strong></div></div></div>' +
+      '<div class="card" style="box-shadow:inset 0 0 0 1px var(--linea);padding:18px 20px;margin-top:12px"><div class="stat-h"><h2>Fuera del rango</h2><span class="est ambar">18</span></div><p class="nota">de la población de referencia · Alistipes 15,9 %</p></div></div>';
+  }
   function vCorreo() {
     var d = S.dest || PROS.p3, c = S.cur || PROS.p1;
     return '<p class="migas" style="text-align:center">Correo que recibe el usuario cuando hace falta su consentimiento <span class="est ambar">solo si es otra empresa</span></p>' +
@@ -223,7 +239,7 @@
       '<div class="mail-c"><div class="mail-ic">⇄</div><h2>¿Aceptas el cambio de profesional?</h2>' +
       '<p>Hola ' + NOM.split(' ')[0] + ': tu profesional actual, <b>' + c.n + '</b> (' + c.emp + '), quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
       '<p>Si aceptas, ' + d.n + ' y su clínica podrán ver tus datos, tus tests y tus informes. Hasta que lo aceptes, nada cambia.</p>' +
-      '<table class="tabla-k"><tr><td>Profesional actual</td><td>' + c.n + ' · ' + c.emp + '</td></tr><tr><td>Profesional nuevo</td><td>' + d.n + ' · ' + d.emp + '</td></tr><tr><td>Tus tests</td><td>1 test con tubo asignado</td></tr></table>' +
+      '<table class="tabla-k"><tr><td>Profesional actual</td><td>' + c.n + ' · ' + c.emp + '</td></tr><tr><td>Profesional nuevo</td><td>' + d.n + ' · ' + d.emp + '</td></tr><tr><td>Tus tests</td><td>' + txtTest() + '</td></tr></table>' +
       '<div class="botones"><button class="btn negro grande" data-a="abrirconsent">Revisar y aceptar</button></div></div>' +
       '<div class="mail-f">Si no esperabas este correo, puedes ignorarlo: no se hará ningún cambio.</div></div>';
   }
@@ -241,7 +257,7 @@
     }
     return '<div class="cons"><div class="logo-t">Biotasmart</div><h1>Cambio de profesional</h1>' +
       '<p>Hola ' + NOM.split(' ')[0] + ': <b>' + c.n + '</b> (' + c.emp + ') quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
-      '<table class="tabla-k"><tr><td>Qué verá el profesional nuevo</td><td>Tus datos, tus tests y tus informes</td></tr><tr><td>Tus tests</td><td>1 test con tubo asignado</td></tr><tr><td>Facturación</td><td>No cambia</td></tr></table>' +
+      '<table class="tabla-k"><tr><td>Qué verá el profesional nuevo</td><td>Tus datos, tus tests y tus informes</td></tr><tr><td>Tus tests</td><td>' + txtTest() + '</td></tr><tr><td>Facturación</td><td>No cambia</td></tr></table>' +
       '<label class="acepto"><input type="checkbox" id="cOk"><span>Acepto que <b>' + d.n + '</b> y <b>' + d.emp + '</b> accedan a mis datos, tests e informes para hacer mi seguimiento.</span></label>' +
       '<div class="botones"><button class="btn negro grande" id="cAcc" disabled data-a="aceptarUsu">Aceptar el cambio</button><button class="btn borde grande" data-a="rechazarUsu">No aceptar</button></div></div>';
   }
@@ -261,7 +277,7 @@
   function vNuevo() {
     var d = S.dest || PROS.p3, c = S.orig || S.cur || PROS.p1, f = [];
     if (pendiente()) {
-      f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' quiere pasar a tu centro</b><small>Viene de ' + c.n + ' · ' + c.emp + ' · 1 test con tubo asignado<br>' + (S.userOk ? '<span class="est verde">El usuario ya ha dado su consentimiento</span>' : '<span class="est ambar">Esperando el consentimiento del usuario</span>') + '</small></div>' +
+      f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' quiere pasar a tu centro</b><small>Viene de ' + c.n + ' · ' + c.emp + ' · ' + txtTest() + '<br>' + (S.userOk ? '<span class="est verde">El usuario ya ha dado su consentimiento</span>' : '<span class="est ambar">Esperando el consentimiento del usuario</span>') + '</small></div>' +
         '<div class="acciones"><button class="btn negro chico" data-a="aceptarPro"' + (S.userOk ? '' : ' disabled title="Podrás aceptarlo cuando el usuario dé su consentimiento"') + '>Aceptar</button><button class="btn borde chico" data-a="rechazarPro">Rechazar</button></div></div>');
     } else if (S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id) {
       f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' ya es tu usuario</b><small><span class="est verde">Aceptado</span> Lo encuentras en tu lista de usuarios</small></div><a class="btn borde chico" href="listado-pacientes.html">Ver usuarios</a></div>');
@@ -322,7 +338,7 @@
     if (r.c) {
       $('cp2Ic').textContent = '!'; $('cp2K').textContent = 'Hace falta el consentimiento del usuario';
       $('cp2T').textContent = 'Pasar a ' + NOM + ' con ' + d.n;
-      $('cp2Txt').innerHTML = d.emp + ' es de <b>otra empresa</b> (otro NIF) y el usuario tiene un test con tubo asignado. Hasta que todos lo acepten, el usuario sigue con ' + S.cur.n + '.';
+      $('cp2Txt').innerHTML = d.emp + ' es de <b>otra empresa</b> (otro NIF) y el usuario tiene ' + (S.informe ? 'un test con informe listo' : 'un test con tubo asignado') + '. Hasta que todos lo acepten, el usuario sigue con ' + S.cur.n + '.';
       l.push(['1', 'El usuario recibe un correo para aceptar el cambio', S.email ? 'Se lo enviamos a ' + S.email + '.' : '<span class="oblig">Este usuario no tiene correo.</span> Añádelo en «Editar usuario» para poder pedirle el consentimiento.']);
       l.push(['2', d.n + ' lo verá en su Inicio', '«Tienes 1 usuario nuevo que aceptar». No podrá aceptarlo hasta que el usuario dé su consentimiento.']);
       l.push(['3', S.cur.n + ' verá un aviso en su Inicio', NOM + ' se va a cambiar de profesional. Sigue siendo su usuario hasta que se complete.']);
