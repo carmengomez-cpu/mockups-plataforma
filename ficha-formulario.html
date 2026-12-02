@@ -53,6 +53,9 @@
   .tab-f.on .alerta{background:#F5B94A;color:#161616}
   .btns-f{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
   .btn[disabled]{cursor:not-allowed}
+  .tip-w{position:relative;width:100%}
+  .tip-w[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:290px;padding:9px 12px;border-radius:10px;background:var(--tinta);color:#fff;font-size:12.5px;line-height:1.4;text-align:center;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+  .tip-w[data-tip]:hover::before{content:"";position:absolute;left:50%;top:calc(100% + 3px);margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:var(--tinta);z-index:20;pointer-events:none}
   .panel{display:flex;flex-direction:column;gap:16px}
   .muestra{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
   .muestra h2{margin-bottom:6px}.muestra p{color:var(--gris);max-width:44ch}
@@ -156,8 +159,8 @@
         <h1>Lucía Martín</h1>
         <div id="codeWrap"></div>
         <div><span class="est" id="estado"></span></div>
-        <button class="btn negro ancho" type="button" id="bLink"></button>
-        <div class="sub-st nn" id="linkHint" hidden style="text-align:center"></div>
+        <div class="tip-w" id="linkWrap"><button class="btn negro ancho" type="button" id="bLink"></button></div>
+        <div id="linkHint" hidden></div>
 
         <div class="bloque">
           <div class="sends">
@@ -615,8 +618,8 @@
     ['sin', 'env', 'rel', 'pend', 'cli'].forEach(function (e) { $('fm-' + e).classList.toggle('on', fs_ === e); });
     var u = ultimo(), b = $('bLink'), enCurso = !!u && !u.done;
     b.disabled = bloqueo && enCurso;
-    $('linkHint').hidden = !(bloqueo && enCurso);
-    if (u) $('linkHint').textContent = (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + u.code + ').';
+    var wrap = $('linkWrap'), txt = u ? (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + u.code + ').' : '';
+    if (bloqueo && enCurso) wrap.setAttribute('data-tip', txt); else wrap.removeAttribute('data-tip');
     // Formulario en consulta: también para usuarios online (necesita un test al que asociarlo)
     var bl = $('bRellenarL'), f = CON ? TESTS[curTest] : null;
     var sin = !tieneTubo(f), be = $('bEnviarL');
