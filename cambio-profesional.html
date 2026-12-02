@@ -125,7 +125,7 @@
   <p class="a-txt" id="cp2Txt"></p>
   <div class="a-lista" id="cp2Lista"></div>
   <p class="a-txt nota" style="padding-bottom:12px">La facturación no cambia.</p>
-  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cp2Back">Volver</button><button type="button" class="btn negro" id="cp2Ok">Confirmar cambio</button></div></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cp2Back">Volver</button><button type="button" class="btn negro" id="cp2Mail" hidden>Añadir correo</button><button type="button" class="btn negro" id="cp2Ok">Confirmar cambio</button></div></div>
 </div>
 
 <script src="tema.js"></script>
@@ -307,7 +307,7 @@
   }
   $('cp1Go').addEventListener('click', function () {
     var d = PROS[$('cpPro').value], r = regla(d); S.dest = d; S.orig = S.cur; S.sede = $('cpSede').value; S.motivo = $('cpMot').value;
-    $('mCp1').hidden = true; $('cp2Ok').disabled = false;
+    $('mCp1').hidden = true; $('cp2Ok').disabled = false; $('cp2Mail').hidden = true;
     var l = [];
     if (r.c) {
       $('cp2Ic').textContent = '!'; $('cp2K').textContent = 'Hace falta el consentimiento del usuario';
@@ -323,9 +323,15 @@
       $('cp2Txt').innerHTML = r.why + ' El cambio se hace directamente, sin pedir nada al usuario.';
       l.push(['•', 'El cambio es inmediato', NOM + ' pasa a ' + d.n + ' (' + d.emp + ') en cuanto confirmes.']);
     }
+    if (!S.email) {   // el correo es obligatorio para cualquier cambio de profesional
+      $('cp2Ic').textContent = '!'; $('cp2K').textContent = 'Falta el correo del usuario'; $('cp2Ic').style.background = 'var(--rojo2)'; $('cp2Ic').style.color = 'var(--rojo)';
+      $('cp2T').textContent = 'No se puede cambiar de profesional'; $('cp2Txt').innerHTML = '<b>El correo del usuario es obligatorio.</b> Lo necesitamos para avisarle del cambio' + (r.c ? ' y pedirle su consentimiento' : '') + '. Añádelo en «Editar usuario» y vuelve a intentarlo.';
+      l = []; $('cp2Ok').disabled = true; $('cp2Mail').hidden = false;
+    } else { $('cp2Ic').style.background = ''; $('cp2Ic').style.color = ''; }
     $('cp2Lista').innerHTML = l.map(function (x) { return '<div class="m-paso" style="border:0;padding:4px 0"><span class="m-num">' + x[0] + '</span><div><b style="font-family:var(--display);font-weight:500">' + x[1] + '</b><div class="nota">' + x[2] + '</div></div></div>'; }).join('');
     S._r = r; $('mCp2').hidden = false;
   });
+  $('cp2Mail').addEventListener('click', function () { $('mCp2').hidden = true; $('edMail').value = S.email; $('edErr').hidden = true; $('cMail').classList.remove('err'); $('mEd').hidden = false; });
   $('cp2Back').addEventListener('click', function () { $('mCp2').hidden = true; $('mCp1').hidden = false; });
   $('cp2Ok').addEventListener('click', function () {
     var d = S.dest; cierra();
