@@ -16,7 +16,7 @@ const FICHAS = [
   { file: 'ficha-vincular.html', title: 'Ficha del usuario · vincular un test', ficha: 'sin', tests: null, modo: null,
     steps: "[['stock', 'Con stock'], ['nostock', 'Sin stock']]", label: 'Simular cuenta:',
     tipoUsuario: true,
-    extra: [...MODO, T('Tipo de usuario (clínica híbrida):'), B('tu-pres', 'Presencial'), B('tu-onl', 'Online'), T('Si ya tiene un test en curso:'), B('bq-perm', 'Se puede vincular otro'), B('bq-bloq', 'Bloqueado hasta que termine')] },
+    extra: [...MODO, T('Tipo de usuario (clínica híbrida):'), B('tu-pres', 'Presencial'), B('tu-onl', 'Online')] },
   { file: 'ficha-online.html', title: 'Ficha del usuario · clínica online', tests: [1, 4, 5], modo: 'online', steps: [],
     extra: [T('Formulario del test:'), B('fm-sin', 'Sin enviar'), B('fm-env', 'Enviado'), B('fm-rel', 'Recogida solicitada')] },
   { file: 'ficha-cambio-sede.html', title: 'Ficha del usuario · cambio de sede con la recogida solicitada', tests: [3], modo: 'presencial', hideLink: true, steps: [],

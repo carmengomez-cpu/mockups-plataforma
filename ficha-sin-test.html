@@ -174,6 +174,7 @@
               <p class="ttl-m">Formulario</p>
               <div class="btns-f">
                 <button class="btn borde chico" type="button" data-toast="Formulario enviado por correo.">✉ Enviar</button>
+                <button class="btn borde chico" type="button" id="bRellenarL">✎ Rellenar en consulta</button>
               </div>
               <div class="sub-st" id="formSt"></div>
               
@@ -294,7 +295,7 @@
   $('pl-draft').addEventListener('click', function () { plMode = 'draft'; pintarPl(); });
   $('pl-acc').addEventListener('click', function () { plMode = 'accepted'; pintarPl(); });
   pintarPl();
-  var bloqueo = false;   // ¿se puede vincular un test nuevo mientras el último sigue en proceso?
+  var bloqueo = true;   // regla: no se vincula ni se paga otro test hasta que llegue el informe del actual
   function pintarBq() { $('bq-perm').classList.toggle('on', !bloqueo); $('bq-bloq').classList.toggle('on', bloqueo); }
   $('bq-perm').addEventListener('click', function () { bloqueo = false; pintarBq(); renderAll(); });
   $('bq-bloq').addEventListener('click', function () { bloqueo = true; pintarBq(); renderAll(); });
@@ -373,7 +374,11 @@
   }
   function renderPanel() {
     var p = $('panel'); document.querySelectorAll('.solo-informe').forEach(function (b) { b.hidden = true; });
-    if (!CON) { p.innerHTML = '<div class="card vacio-c"><div class="e">▣</div><h2>Este usuario aún no tiene ningún test</h2><p>Vincula su primer test para empezar el proceso. Aquí aparecerá su informe cuando esté listo.</p><button class="btn negro" id="bLink2" type="button">＋ Vincular test</button></div>'; $('bLink2').addEventListener('click', openLink); return; }
+    if (!CON) {
+      var onl = Tema.modo() === 'online';   // online: no se vincula nada, se manda el enlace de pago
+      p.innerHTML = '<div class="card vacio-c"><div class="e">▣</div><h2>Este usuario aún no tiene ningún test</h2><p>' + (onl ? 'Envíale el enlace de pago: cuando pague, le mandamos el test a casa. Mientras tanto puedes rellenar el formulario con él en consulta, si quieres. Aquí aparecerá su informe cuando esté listo.' : 'Vincula su primer test para empezar el proceso. Aquí aparecerá su informe cuando esté listo.') + '</p><button class="btn negro" id="bLink2" type="button">' + (onl ? '＋ Enviar enlace de pago' : '＋ Vincular test') + '</button></div>';
+      $('bLink2').addEventListener('click', openLink); return;
+    }
     var t = TESTS[curTest];
     if (curTab === 'formulario') { p.innerHTML = panelForm(t); bindToast(); var bf = $('bRellenar'); if (bf) bf.addEventListener('click', abrirForm); return; }
     if (curTab !== 'informe') { p.innerHTML = '<div class="card vacio-c"><p>Contenido de «' + curTab + '» del test ' + t.code + ' (no incluido en este mockup).</p></div>'; return; }
@@ -383,7 +388,12 @@
       '<div class="card fuera"><div class="t"><span class="n">18</span><div><h3>Fuera del rango</h3><p class="nota">de la población de referencia</p></div></div><div class="f"><span>Alistipes</span><b>15,9 %</b></div></div>';
   }
   function bindToast() { document.querySelectorAll('[data-toast]').forEach(function (b) { if (b._t) return; b._t = 1; b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); }); }
-  function renderPago() { $('paySede').hidden = !conStock(); $('payOnline').hidden = conStock(); $('paySedeT').textContent = CON ? 'Cobra el test en el centro.' : 'Vincula uno y cóbralo en el centro.'; }
+  function renderPago() {
+    var sinEnlace = !CON && !conStock();   // online sin ningún test: todavía no se ha enviado enlace
+    $('paySede').hidden = !conStock() && !sinEnlace; $('payOnline').hidden = conStock() || sinEnlace;
+    $('paySede').querySelector('b').textContent = sinEnlace ? 'Sin enlace enviado' : 'Tienes tests en stock';
+    $('paySedeT').textContent = sinEnlace ? 'Envía el enlace de pago al usuario.' : (CON ? 'Cobra el test en el centro.' : 'Vincula uno y cóbralo en el centro.');
+  }
   function hoy() { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); }
   function formRelleno() { return CON && (!!TESTS[curTest].rellenado || !!TESTS[curTest].dates['Recogida solicitada']); }   // en consulta presencial el formulario NO solicita la recogida: eso pasa cuando entregan la muestra
   function panelForm(t) {
@@ -391,12 +401,11 @@
     var h = '<div class="card vacio-c"><div class="e">' + (ok ? '✓' : '✎') + '</div><h2>' + (ok ? 'Formulario rellenado' : 'Formulario pendiente') + '</h2>';
     if (ok) h += '<p>' + t.cues + '. ' + (t.dates['Recogida solicitada'] ? 'Ya se ha solicitado la recogida de la muestra.' : t.state === 'Muestra en la clínica' ? 'La muestra ya está en la clínica; falta pedir la recogida.' : 'La recogida aún no está solicitada: falta que el usuario entregue la muestra.') + (t.consent ? ' Consentimiento: ' + t.consent.toLowerCase() + '.' : '') + '</p>';
     else if (t.dates['Cuestionario enviado']) h = '<div class="card vacio-c"><div class="e">✉</div><h2>Formulario enviado el ' + t.dates['Cuestionario enviado'] + '</h2><p>El usuario lo tiene en su correo. Si necesita que se lo reenvíen, usa «Enviar» en la columna de la izquierda.</p></div>';
-    else if (m === 'online') h += '<p>El usuario lo rellena desde el enlace del correo.</p>';
-    else h += '<p>Puedes enviárselo por correo o rellenarlo aquí mismo, con el usuario delante.</p>';
+    else h += '<p>Puedes enviárselo por correo o rellenarlo aquí mismo, con el usuario delante: también lo puede hacer en digital desde la consulta.</p>';
     if (!ok && t.dates['Cuestionario enviado']) return h;   // ya enviado: sin botones
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px">';
     if (!ok) h += '<button class="btn borde" type="button" data-toast="Formulario enviado por correo.">✉ Enviar por correo</button>';
-    if (!ok && m !== 'online') h += '<button class="btn negro" type="button" id="bRellenar">✎ Rellenar en consulta</button>';
+    if (!ok) h += '<button class="btn negro" type="button" id="bRellenar">✎ Rellenar en consulta</button>';
     return h + '</div></div>';
   }
   function renderForm() {   // el formulario no es opcional: mientras falte, la pestaña lleva un aviso
@@ -613,7 +622,12 @@
     var u = ultimo(), b = $('bLink'), enCurso = !!u && !u.done;
     b.disabled = bloqueo && enCurso;
     $('linkHint').hidden = !(bloqueo && enCurso);
-    if (u) $('linkHint').textContent = 'Podrás vincular otro test cuando termine el actual (' + u.code + ').';
+    if (u) $('linkHint').textContent = (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + u.code + ').';
+    // Formulario en consulta: también para usuarios online (necesita un test al que asociarlo)
+    var bl = $('bRellenarL'), f = CON ? TESTS[curTest] : null;
+    bl.disabled = !!f && (f.done || formRelleno());
+    bl.title = !f ? 'Primero envía el enlace de pago o vincula un test' : '';
+    bl.onclick = function () { if (!f) { Tema.toast('El formulario se asocia a un test: primero ' + (Tema.modo() === 'online' ? 'envía el enlace de pago.' : 'vincula un test.')); return; } abrirForm(); };
   }
   // Crea el test nuevo y lo deja como el actual: empieza desde el principio del proceso
   function nuevoTest(code, tipoTxt, online) {
