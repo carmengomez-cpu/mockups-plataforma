@@ -152,7 +152,7 @@
   }
   reinicia();
 
-  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['consent', 'Consentimiento (usuario)'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va'], ['informe', 'Informe (vista del usuario)']];
+  var VISTAS = [['ficha', 'Ficha del usuario'], ['correo', 'Correo al usuario'], ['nuevo', 'Inicio del profesional nuevo'], ['viejo', 'Inicio del profesional que se va'], ['informe', 'Informe (vista del usuario)']];
   var extra = [{ text: true, label: 'Caso:' }];
   Object.keys(ESC).forEach(function (k) { extra.push({ id: 'esc-' + k, label: ESC[k].t }); });
   extra.push({ id: 'sinmail', label: 'Sin correo', cls: '' }, { id: 'reset', label: 'Reiniciar', cls: 'r' });
@@ -179,9 +179,9 @@
   // ======================= Vistas =======================
   function render() {
     var sh = $('shell'), m = $('vista');
-    sh.classList.toggle('fuera', vista === 'correo' || vista === 'consent' || vista === 'informe');
+    sh.classList.toggle('fuera', vista === 'correo' || vista === 'informe');
     Tema.setNav(vista === 'nuevo' || vista === 'viejo' ? 'inicio' : 'usuarios');
-    m.innerHTML = ({ informe: vInforme, ficha: vFicha, correo: vCorreo, consent: vConsent, nuevo: vNuevo, viejo: vViejo })[vista]();
+    m.innerHTML = ({ informe: vInforme, ficha: vFicha, correo: vCorreo, nuevo: vNuevo, viejo: vViejo })[vista]();
     bind(); pintaEsc();
   }
 
@@ -233,33 +233,21 @@
       '<div class="card" style="box-shadow:inset 0 0 0 1px var(--linea);padding:18px 20px;margin-top:12px"><div class="stat-h"><h2>Fuera del rango</h2><span class="est ambar">18</span></div><p class="nota">de la población de referencia · Alistipes 15,9 %</p></div></div>';
   }
   function vCorreo() {
-    var d = S.dest || PROS.p3, c = S.cur || PROS.p1;
-    return '<p class="migas" style="text-align:center">Correo que recibe el usuario cuando hace falta su consentimiento <span class="est ambar">solo si es otra empresa</span></p>' +
-      '<div class="mail"><div class="mail-h"><b>De:</b> Biotasmart en nombre de ' + c.emp + '<br><b>Para:</b> ' + (S.email || 'lucia.martin@ejemplo.com') + '<br><b>Asunto:</b> ' + NOM.split(' ')[0] + ', ¿aceptas pasar con otro profesional?</div>' +
-      '<div class="mail-c"><div class="mail-ic">⇄</div><h2>¿Aceptas el cambio de profesional?</h2>' +
-      '<p>Hola ' + NOM.split(' ')[0] + ': tu profesional actual, <b>' + c.n + '</b> (' + c.emp + '), quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
-      '<p>Si aceptas, ' + d.n + ' y su clínica podrán ver tus datos, tus tests y tus informes. Hasta que lo aceptes, nada cambia.</p>' +
-      '<table class="tabla-k"><tr><td>Profesional actual</td><td>' + c.n + ' · ' + c.emp + '</td></tr><tr><td>Profesional nuevo</td><td>' + d.n + ' · ' + d.emp + '</td></tr><tr><td>Tus tests</td><td>' + txtTest() + '</td></tr></table>' +
-      '<div class="botones"><button class="btn negro grande" data-a="abrirconsent">Revisar y aceptar</button></div></div>' +
-      '<div class="mail-f">Si no esperabas este correo, puedes ignorarlo: no se hará ningún cambio.</div></div>';
-  }
-
-  function vConsent() {
-    var d = S.dest || PROS.p3, c = S.cur || PROS.p1;
+    var d = S.dest || PROS.p3, c = S.orig || S.cur || PROS.p1, nm = NOM.split(' ')[0], cuerpo;
     if (S.fase === 'espera-pro' || (S.userOk && S.fase === 'hecho')) {
-      return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><div class="grande-ic" style="background:var(--verde)">✓</div><h1>Gracias, ' + NOM.split(' ')[0] + '</h1><p>Has aceptado el cambio. Hemos avisado a ' + d.n + ' (' + d.emp + ') para que te acepte en su cuenta.</p></div></div>';
+      cuerpo = '<div class="aviso verde" style="display:block"><b>Has aceptado el cambio.</b><br>Hemos avisado a ' + d.n + ' (' + d.emp + ') para que te acepte en su centro. Te escribiremos cuando esté hecho.</div>';
+    } else if (S.fase === 'rechazado') {
+      cuerpo = '<div class="aviso" style="display:block;background:var(--papel2)"><b>No has aceptado el cambio.</b><br>Seguirás con ' + c.n + '. No se ha cambiado nada.</div>';
+    } else {
+      cuerpo = '<div class="botones"><button class="btn negro grande" data-a="aceptarUsu">Aceptar el cambio</button><button class="btn borde grande" data-a="rechazarUsu">No aceptar</button></div>' +
+        '<p class="nota" style="margin-top:12px">Al pulsar «Aceptar el cambio» das tu consentimiento para que ' + d.n + ' y ' + d.emp + ' accedan a tus datos, tus tests y tus informes. Si no quieres, pulsa «No aceptar» o ignora este correo: no se hará ningún cambio.</p>';
     }
-    if (S.fase === 'rechazado') {
-      return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><div class="grande-ic" style="background:var(--gris)">–</div><h1>Has rechazado el cambio</h1><p>Seguirás con ' + c.n + '. No se ha cambiado nada.</p></div></div>';
-    }
-    if (S.fase !== 'espera-usuario') {
-      return '<div class="cons"><div class="logo-t">Biotasmart</div><div class="hecho-c"><h1>No hay nada que aceptar</h1><p>Este enlace ya no está activo. Usa «Caso: Otro NIF · con tests» y confirma un cambio desde la ficha para ver esta pantalla.</p></div></div>';
-    }
-    return '<div class="cons"><div class="logo-t">Biotasmart</div><h1>Cambio de profesional</h1>' +
-      '<p>Hola ' + NOM.split(' ')[0] + ': <b>' + c.n + '</b> (' + c.emp + ') quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
-      '<table class="tabla-k"><tr><td>Qué verá el profesional nuevo</td><td>Tus datos, tus tests y tus informes</td></tr><tr><td>Tus tests</td><td>' + txtTest() + '</td></tr><tr><td>Facturación</td><td>No cambia</td></tr></table>' +
-      '<label class="acepto"><input type="checkbox" id="cOk"><span>Acepto que <b>' + d.n + '</b> y <b>' + d.emp + '</b> accedan a mis datos, tests e informes para hacer mi seguimiento.</span></label>' +
-      '<div class="botones"><button class="btn negro grande" id="cAcc" disabled data-a="aceptarUsu">Aceptar el cambio</button><button class="btn borde grande" data-a="rechazarUsu">No aceptar</button></div></div>';
+    return '<p class="migas" style="text-align:center">Correo que recibe el usuario cuando hace falta su consentimiento <span class="est ambar">solo si es otra empresa</span> · se acepta desde el propio correo</p>' +
+      '<div class="mail"><div class="mail-h"><b>De:</b> Biotasmart en nombre de ' + c.emp + '<br><b>Para:</b> ' + (S.email || 'lucia.martin@ejemplo.com') + '<br><b>Asunto:</b> ' + nm + ', ¿aceptas pasar con otro profesional?</div>' +
+      '<div class="mail-c"><div class="mail-ic">⇄</div><h2>¿Aceptas el cambio de profesional?</h2>' +
+      '<p>Hola ' + nm + ': tu profesional actual, <b>' + c.n + '</b> (' + c.emp + '), quiere que tu seguimiento pase a <b>' + d.n + '</b> (' + d.emp + ').</p>' +
+      '<table class="tabla-k"><tr><td>Profesional actual</td><td>' + c.n + ' · ' + c.emp + '</td></tr><tr><td>Profesional nuevo</td><td>' + d.n + ' · ' + d.emp + '</td></tr><tr><td>Qué podrá ver</td><td>Tus datos, tus tests y tus informes</td></tr><tr><td>Tus tests</td><td>' + txtTest() + '</td></tr><tr><td>Facturación</td><td>No cambia</td></tr></table>' +
+      cuerpo + '</div>' + (S.fase === 'espera-usuario' || S.fase === 'normal' ? '<div class="mail-f">Hasta que aceptes, nada cambia y sigues con ' + c.n + '.</div>' : '') + '</div>';
   }
 
   // Inicio como el de la plataforma: titular, acciones, «Para hoy» y «Dónde están tus test»
@@ -305,7 +293,8 @@
     else if (a === 'reenviar') Tema.toast('Correo reenviado a ' + S.email + '.');
     else if (a === 'cancelar') { S.fase = 'normal'; S.userOk = false; S.dest = null; render(); Tema.toast('Cambio cancelado. Avisamos al usuario y al otro profesional.'); }
     else if (a === 'cerrar') { S.fase = 'normal'; S.dest = null; render(); }
-    else if (a === 'abrirconsent') ir('consent');
+    else if (a === 'abrirconsent') ir('correo');
+    else if ((a === 'aceptarUsu' || a === 'rechazarUsu') && S.fase !== 'espera-usuario') Tema.toast('Primero confirma un cambio desde la ficha (caso con otro NIF).');
     else if (a === 'aceptarUsu') { S.userOk = true; S.fase = 'espera-pro'; Tema.addNotif && Tema.addNotif({ t: '<b>' + NOM + '</b> ha dado su consentimiento para pasar contigo.', href: 'cambio-profesional.html' }); render(); }
     else if (a === 'rechazarUsu') { S.fase = 'rechazado'; S.hecho = 'El usuario no ha dado su consentimiento.'; render(); }
     else if (a === 'aceptarPro') { S.cur = S.dest; S.fase = 'hecho'; S.hecho = NOM + ' ya está con ' + S.dest.n + ' (' + S.dest.emp + ').'; render(); Tema.toast('Usuario aceptado.'); }
