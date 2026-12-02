@@ -71,6 +71,13 @@
   .oblig{color:var(--rojo);font-weight:500}
   .campo .ayuda{font-size:12.5px;color:var(--gris)}
   .sin-form{padding:6px 24px 10px}
+  .etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .etapa{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--linea)}
+  .etapa b{font:500 42px/1 var(--display)}
+  .etapa strong{font-family:var(--display);font-weight:500;font-size:14.5px;margin-top:6px}
+  .etapa span{font-size:12.5px;color:var(--gris)}
+  .etapa.ambar{background:var(--ambar2);box-shadow:none}.etapa.ambar b{color:var(--ambar-tinta)}
+  @media (max-width:1100px){.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:900px){.dos-fil{grid-template-columns:minmax(0,1fr)}.us-item{grid-template-columns:auto minmax(0,1fr)}.us-item .bots{grid-column:1/-1}.main{padding:22px 16px 48px}}
 </style>
 </head>
@@ -239,37 +246,36 @@
       '<div class="botones"><button class="btn negro grande" id="cAcc" disabled data-a="aceptarUsu">Aceptar el cambio</button><button class="btn borde grande" data-a="rechazarUsu">No aceptar</button></div></div>';
   }
 
-  function inicioBase(titulo, cuerpo) {
-    return '<span class="cel cel-racimo" aria-hidden="true"></span><div class="cabecera"><div><h1>Inicio</h1><p class="meta">' + titulo + '</p></div></div>' + cuerpo;
+  // Inicio como el de la plataforma: titular, acciones, «Para hoy» y «Dónde están tus test»
+  function inicioBase(nombre, filas) {
+    var n = filas.length + 2;
+    var acc = '<div class="acciones-st"><a class="acc-st" href="alta-paciente.html" style="text-decoration:none"><span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span></a>' +
+      '<a class="acc-st" href="activar-test.html?abrir=vincular" style="text-decoration:none"><span class="ico ve">⇢</span><span><b>Vincular test</b><small>Sale del stock al darlo</small></span></a>' +
+      '<a class="acc-st" href="pedir-tests.html?desde=inicio" style="text-decoration:none"><span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span></a></div>';
+    var hoyC = '<div class="fila-2 solo"><div class="card"><div class="card-h"><h2>Para hoy</h2><small>0 de ' + n + ' hechas</small></div>' + filas.join('') +
+      '<div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Alba D. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 5 días</small></div><button class="btn borde chico" onclick="Tema.toast(&quot;Recordatorio enviado a Alba D.&quot;)">Enviar recordatorio</button></div>' +
+      '<div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" onclick="Tema.toast(&quot;Recordatorio enviado a Hugo S.&quot;)">Enviar recordatorio</button></div></div></div>';
+    var etapas = '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Dónde están tus test</h2><small>Toca una etapa para ver quién está en ella</small></div><div class="etapas"><div class="etapa"><b>8</b><strong>En tu centro</strong><span>Listos para dar</span></div><div class="etapa"><b>2</b><strong>Cuestionario enviado</strong><span>Pendiente de rellenar</span></div><div class="etapa ambar"><b>1</b><strong>Pendiente de entrega</strong><span>Cuestionario hecho; falta traer la muestra</span></div><div class="etapa"><b>2</b><strong>En el laboratorio</strong><span>Unos 15 días hasta el informe</span></div></div></div>';
+    return '<img class="celulas" src="assets/img/celulas-inicio.jpeg" alt=""><p class="migas">Miércoles, 25 de noviembre · Centro Demo</p><h1 class="titular">Hola, ' + nombre + '.<span>Hoy tienes ' + n + ' cosas pendientes.</span></h1>' + acc + hoyC + etapas;
   }
   function vNuevo() {
-    var d = S.dest || PROS.p3, c = S.cur || PROS.p1, h = '';
-    var hay = S.fase === 'espera-usuario' || S.fase === 'espera-pro';
-    if (hay) {
-      h += '<div class="banda"><span class="ico">⇄</span><div><h2>Tienes 1 usuario nuevo que aceptar</h2><p>Otro profesional quiere pasarte a ' + NOM + '.</p></div></div>';
-      h += '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Usuarios por aceptar</h2></div>' +
-        '<div class="us-item"><span class="av">LM</span><div><b>' + NOM + '</b><small>Viene de ' + c.n + ' · ' + c.emp + '<br>1 test con tubo asignado · ' + (S.userOk ? '<span class="est verde">El usuario ya ha dado su consentimiento</span>' : '<span class="est ambar">Esperando el consentimiento del usuario</span>') + '</small></div>' +
-        '<div class="bots acciones"><button class="btn negro chico" data-a="aceptarPro"' + (S.userOk ? '' : ' disabled title="Hasta que el usuario acepte no puedes aceptarlo"') + '>Aceptar usuario</button><button class="btn borde chico" data-a="rechazarPro">Rechazar</button></div></div>' +
-        (S.userOk ? '' : '<p class="nota" style="margin-top:6px">Podrás aceptarlo en cuanto el usuario dé su consentimiento por correo.</p>') + '</div>';
+    var d = S.dest || PROS.p3, c = S.orig || S.cur || PROS.p1, f = [];
+    if (pendiente()) {
+      f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' quiere pasar a tu centro</b><small>Viene de ' + c.n + ' · ' + c.emp + ' · 1 test con tubo asignado<br>' + (S.userOk ? '<span class="est verde">El usuario ya ha dado su consentimiento</span>' : '<span class="est ambar">Esperando el consentimiento del usuario</span>') + '</small></div>' +
+        '<div class="acciones"><button class="btn negro chico" data-a="aceptarPro"' + (S.userOk ? '' : ' disabled title="Podrás aceptarlo cuando el usuario dé su consentimiento"') + '>Aceptar</button><button class="btn borde chico" data-a="rechazarPro">Rechazar</button></div></div>');
     } else if (S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id) {
-      h += '<div class="aviso verde" style="display:block"><b>' + NOM + ' ya es tu usuario.</b> Lo encuentras en tu lista de usuarios.</div>';
-    } else {
-      h += '<div class="card"><h2>Usuarios por aceptar</h2><p class="nota" style="margin-top:8px">No tienes ningún usuario pendiente de aceptar.</p></div>';
+      f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' ya es tu usuario</b><small><span class="est verde">Aceptado</span> Lo encuentras en tu lista de usuarios</small></div><a class="btn borde chico" href="listado-pacientes.html">Ver usuarios</a></div>');
     }
-    return inicioBase('Vista de ' + d.n + ' · ' + d.emp, h);
+    return inicioBase(d.n.split(' ')[0], f);
   }
   function vViejo() {
-    var d = S.dest || PROS.p3, c = S.cur || PROS.p1, h = '';
-    var o = (S.fase === 'hecho' && S.cur && S.dest && S.cur.id === S.dest.id) ? c : null;
+    var d = S.dest || PROS.p3, c = S.orig || S.cur || PROS.p1, f = [];
     if (pendiente()) {
-      h += '<div class="aviso amb" style="display:block"><b>' + NOM + ' se va a cambiar de profesional</b><br>Pasará a ' + d.n + ' (' + d.emp + '). Hasta que el usuario y ' + d.n + ' lo acepten, sigue siendo tu usuario y puedes atenderle como siempre.' +
-        '<div class="acc-fila"><button class="btn borde chico" data-a="verficha">Ver la ficha</button></div></div>';
-    } else if (S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id && S.hecho) {
-      h += '<div class="aviso verde" style="display:block"><b>' + NOM + ' ya no es tu usuario</b><br>Ha pasado a ' + d.n + ' (' + d.emp + ') el ' + hoy() + '.</div>';
-    } else {
-      h += '<div class="card"><h2>Avisos</h2><p class="nota" style="margin-top:8px">No tienes cambios de profesional en curso.</p></div>';
+      f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' se va a cambiar de profesional</b><small>Pasará a ' + d.n + ' · ' + d.emp + '. Hasta que se complete sigue siendo tu usuario</small></div><button class="btn borde chico" data-a="verficha">Ver ficha</button></div>');
+    } else if (S.fase === 'hecho' && S.dest && S.cur && S.cur.id === S.dest.id && S.orig) {
+      f.push('<div class="fila-av"><span class="av">LM</span><div><b>' + NOM + ' ya no es tu usuario</b><small>Ha pasado a ' + d.n + ' · ' + d.emp + '</small></div></div>');
     }
-    return inicioBase('Vista de ' + (S.cur && S.dest && S.cur.id === S.dest.id ? 'la clínica anterior' : c.n + ' · ' + c.emp), h);
+    return inicioBase(c.n.split(' ')[0], f);
   }
 
   // ======================= Acciones =======================
@@ -310,7 +316,7 @@
     $('cpSede').value = 'Madrid'; abre('mCp1');
   }
   $('cp1Go').addEventListener('click', function () {
-    var d = PROS[$('cpPro').value], r = regla(d); S.dest = d; S.sede = $('cpSede').value; S.motivo = $('cpMot').value;
+    var d = PROS[$('cpPro').value], r = regla(d); S.dest = d; S.orig = S.cur; S.sede = $('cpSede').value; S.motivo = $('cpMot').value;
     $('mCp1').hidden = true; $('cp2Ok').disabled = false;
     var l = [];
     if (r.c) {
