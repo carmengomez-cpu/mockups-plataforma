@@ -94,7 +94,7 @@
   <main class="main">
     <img class="celulas" src="assets/img/celulas-inicio.jpeg" alt="">
     <p class="migas">Miércoles, 25 de noviembre · Centro Demo</p>
-    <h1 class="titular">Hola, Marta.<span id="titSub">Hoy tienes 3 informes nuevos y 3 cosas pendientes.</span></h1>
+    <h1 class="titular">Hola, Marta</h1>
 
     <div class="acciones-st" id="accRow">
       <a class="acc-st" href="alta-paciente.html" style="text-decoration:none">
@@ -184,6 +184,7 @@
     if (presencial) { document.getElementById('fila2').appendChild(inf); wrap.hidden = true; } else { wrap.appendChild(inf); wrap.hidden = false; }
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accPedir').hidden = online;
+    document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: dos acciones, que ocupen todo el ancho
     document.getElementById('avCamino').hidden = online;           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
     document.getElementById('etapaCli').hidden = online;   // entregar la muestra en la consulta solo existe con consulta física
@@ -230,7 +231,6 @@
       c.innerHTML = '<div class="card-h"><h2>Tus usuarios ahora</h2><a class="lnk" href="listado-pacientes.html" style="font-size:13px">Ver todos →</a></div>' +
         RESUMEN.map(function (r) { return '<div class="fila-av"><span class="av' + (r[2] === 'vag' ? ' vag' : '') + '">' + r[0] + '</span><div><b>' + r[1] + '</b><small>' + r[3] + '</small></div><a class="btn ' + (r[4] === 'ok' ? 'negro' : 'borde') + ' chico" href="' + r[6] + '">' + r[5] + '</a></div>'; }).join('');
     }
-    document.getElementById('titSub').textContent = con ? 'Hoy tienes 3 informes nuevos y 3 cosas pendientes.' : 'Hoy tienes 3 cosas pendientes.';
     document.getElementById('d-inf').textContent = 'Informes: ' + (con ? 'con' : 'sin');
   }
   var RC = { sel: '', cm: 0, n: 0 };
