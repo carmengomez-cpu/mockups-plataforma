@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Correo «Formulario recibido»</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  body{min-height:100vh}
+  main{max-width:1200px;margin:0 auto;padding:26px 16px 48px}
+  .logo{height:18px;width:130px;display:block;margin-bottom:22px}
+  h1{font-size:34px;line-height:1.05;margin:0 0 8px}
+  .sub{color:var(--gris);margin:0 0 20px;max-width:760px;line-height:1.55;font-size:14.5px}
+  .ctrls{display:flex;gap:22px;flex-wrap:wrap;align-items:center;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:12px 18px;margin-bottom:22px}
+  .ctrls label{font-size:12px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase}
+  .seg{margin-left:8px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .lado h2{font-size:18px;margin:0 0 4px}
+  .lado>p{margin:0 0 12px;color:var(--gris);font-size:13px}
+  .bandeja{background:#EFEFEF;border-radius:18px;padding:22px 20px 26px}
+  .bandeja .lg{height:20px;width:150px;display:block;margin:0 0 18px 6px}
+  .carta{background:#fff;border-radius:18px;padding:34px 36px 38px;font-family:Arial,Helvetica,sans-serif;color:#222}
+  .carta h3{font:700 25px/1.25 Arial,Helvetica,sans-serif;margin:0 0 22px}
+  .carta p{font-size:15.5px;line-height:1.5;margin:0}
+  /* antes */
+  .antes p{margin:0}
+  .antes .url{word-break:break-all}
+  /* ahora */
+  .ficha{width:100%;border-collapse:collapse;margin:0 0 26px}
+  .ficha th{width:38%;text-align:left;vertical-align:top;font-size:15.5px;color:#222;font-weight:700;padding:10px 14px 10px 0;border-top:1px solid #E7E7E7}
+  .ficha td{font-size:15.5px;padding:10px 0;border-top:1px solid #E7E7E7}
+  .ficha tr:first-child th,.ficha tr:first-child td{border-top:0}
+  .boton{display:inline-block;background:#396a7f;color:#fff;text-decoration:none;border-radius:999px;padding:13px 26px;font:700 15px Arial,Helvetica,sans-serif}
+  .notas{margin:18px 0 0;padding:14px 18px;background:var(--blanco);border-radius:16px;box-shadow:var(--blk-sombra);font-size:13.5px;line-height:1.6}
+  .notas li{margin:3px 0}
+  @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.carta{padding:24px 20px 28px}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <h1>Correo «Formulario recibido»</h1>
+  <p class="sub">El aviso que llega cuando se recibe un formulario. A la izquierda, el correo de ahora; a la derecha, el rehecho: el número de tubo solo aparece en el título, las etiquetas van en negrita y la ficha se abre con un botón.</p>
+
+  <div class="ctrls">
+    <div><label>Vía</label><span class="seg" id="segVia"><button class="on" data-v="propio">Formulario propio</button><button data-v="consulta">Rellenado en consulta</button></span></div>
+    <div><label>Recogida</label><span class="seg" id="segRec"><button class="on" data-r="Domicilio">Domicilio</button><button data-r="Clínica">Entrega en la clínica</button></span></div>
+  </div>
+
+  <div class="cols">
+    <section class="lado"><h2>Antes</h2><p>El correo actual, tal cual.</p>
+      <div class="bandeja"><img class="lg" src="assets/logo.svg" alt="Biotasmart"><div class="carta antes" id="antes"></div></div></section>
+    <section class="lado"><h2>Ahora</h2><p>Etiquetas en negrita, sin repetir el tubo, sin la referencia y con botón.</p>
+      <div class="bandeja"><img class="lg" src="assets/logo.svg" alt="Biotasmart"><div class="carta" id="ahora"></div></div></section>
+  </div>
+
+  <ul class="notas">
+    <li><b>Tubo:</b> ya está en el título, así que se quita de la lista.</li>
+    <li><b>Referencia:</b> la quito del correo. Es un identificador interno del formulario que a quien lo lee no le dice nada; si el equipo la necesita para buscar una incidencia, puede ir en letra pequeña al pie.</li>
+    <li><b>Ficha:</b> el enlace largo pasa a un botón «Ver ficha del usuario».</li>
+  </ul>
+</main>
+
+<script src="tema.js"></script>
+<script>
+  var via = 'propio', rec = 'Domicilio';
+  var D = { tubo: '999903122604', tipo: 'Intestinal', centro: 'Centro Demo', contacto: 'Marta Ejemplo', fecha: '03/12/2026 12:06',
+    ref: '68032f24-d80a-4a65-b442-844c6d6cb179', url: 'https://app.biotasmart.com/pacientes/3e76be45-57a4-44de-a591-0c3b733fc715?testId=46f0cb9f-01eb-4f4d-8933-cd2f40c52cef' };
+  function render() {
+    var v = via === 'propio' ? 'Formulario propio' : 'Rellenado en consulta';
+    document.getElementById('antes').innerHTML = '<h3>Formulario recibido · tubo ' + D.tubo + '</h3>' +
+      ['Tubo: ' + D.tubo, 'Tipo de test: ' + D.tipo, 'Vía: ' + v, 'Centro: ' + D.centro, 'Contacto del centro: ' + D.contacto, 'Recogida: ' + rec, 'Enviado: ' + D.fecha, 'Referencia: ' + D.ref, 'Ficha: <span class="url">' + D.url + '</span>'].map(function (l) { return '<p>' + l + '</p>'; }).join('');
+    document.getElementById('ahora').innerHTML = '<h3>Formulario recibido · tubo ' + D.tubo + '</h3>' +
+      '<table class="ficha"><tr><th>Tipo de test</th><td>' + D.tipo + '</td></tr><tr><th>Vía</th><td>' + v + '</td></tr><tr><th>Centro</th><td>' + D.centro + '</td></tr><tr><th>Contacto del centro</th><td>' + D.contacto + '</td></tr><tr><th>Recogida</th><td>' + rec + '</td></tr><tr><th>Enviado</th><td>' + D.fecha + '</td></tr></table>' +
+      '<a class="boton" href="#" onclick="return false">Ver ficha del usuario</a>';
+  }
+  function seg(id, attr, set) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.onclick = function () { set(b.getAttribute(attr)); document.querySelectorAll('#' + id + ' button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; }); }
+  seg('segVia', 'data-v', function (v) { via = v; });
+  seg('segRec', 'data-r', function (v) { rec = v; });
+  render();
+</script>
+</body>
+</html>
