@@ -18,6 +18,7 @@ const ROWS = [
   ['Cambio de profesional con consentimiento: ficha, correo donde el usuario acepta, e Inicio de los dos profesionales', 'cambio-profesional.html', ''],
   ['Correo «Formulario recibido» rehecho: etiquetas en negrita, sin repetir el tubo y con botón a la ficha', 'email-formulario-recibido.html', ''],
   ['Pedidos (vista de administración): filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
+  ['Nueva solicitud de pago (administración): los errores ya no se repiten', 'pedido-nuevo-admin.html', ''],
   ['Gestión de tests (vista de administración): avanzar el estado de un clic con deshacer', 'gestion-tests-admin.html', ''],
   ['Pedir más tests y revisar la solicitud (F17 / F18)', 'pedir-tests.html', T('BTV-40') + ' · ' + T('BTV-41')],
   ['Vincular test, con pedir tests si no hay stock', 'activar-test.html', T('BTV-40')],

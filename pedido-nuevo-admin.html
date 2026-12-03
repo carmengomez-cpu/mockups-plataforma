@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Nueva solicitud de pago (administración)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .adm-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:10px;position:relative;z-index:1;font-size:13px;color:var(--gris)}
+  .adm-top .yo{display:flex;align-items:center;gap:10px;text-align:right;line-height:1.25}
+  .adm-top .yo b{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:13.5px}
+  .adm-top .av{width:34px;height:34px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12.5px var(--display)}
+  .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
+  #vNew>*{position:relative;z-index:1}
+  .migas{font-size:13px;color:var(--gris);margin:0 0 14px}
+  .migas a{color:var(--gris);text-decoration:none}
+  .form{max-width:1000px}
+  .f-lbl{display:block;font-size:14px;margin:0 0 8px}
+  .f-in,.f-sel{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:0 18px;height:44px;box-sizing:border-box;background:var(--gris-fondo,#F1F1F1);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);width:100%}
+  .f-sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),linear-gradient(135deg,var(--tinta) 50%,transparent 50%);background-position:calc(100% - 22px) 19px,calc(100% - 16px) 19px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+  .f-in:focus,.f-sel:focus{outline:2px solid var(--cobalto);outline-offset:1px}
+  .f-in.mal,.f-sel.mal{box-shadow:inset 0 0 0 1px var(--rojo)}
+  .f-in:disabled{color:var(--gris)}
+  .ayuda{font-size:12.5px;color:var(--gris);margin:8px 0 0}
+  .lineas{background:var(--gris-fondo,#F1F1F1);border-radius:22px;padding:14px 14px 10px;margin:18px 0 12px;box-shadow:inset 0 0 0 1px var(--linea)}
+  .lin{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr) 32px;gap:12px;align-items:end;padding:0 0 12px}
+  .lin>div{min-width:0}
+  .lin .f-lbl{font-size:12.5px;color:var(--gris);margin:0 0 6px}
+  .lin .f-in,.lin .f-sel{background-color:var(--blanco)}
+  .lin .imp{font-family:var(--display);font-weight:500;height:44px;display:flex;align-items:center}
+  .lin .del{border:0;background:none;color:var(--gris2);font-size:17px;height:44px;cursor:pointer}
+  .lin .del:hover{color:var(--rojo)}
+  .lin .campo-msg{font-size:12px;color:var(--rojo);margin:5px 0 0 6px;line-height:1.3}
+  .tot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+  .tot .t{font-size:14px;color:var(--gris)}
+  .tot .t b{font-family:var(--display);font-weight:500;color:var(--tinta);font-size:17px;margin-left:6px}
+  .avisos{list-style:none;margin:14px 0 4px;padding:0;color:var(--rojo);font-size:14px}
+  .avisos li{padding:2px 0 2px 18px;position:relative}
+  .avisos li:before{content:"•";position:absolute;left:4px}
+  .botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .botones .btn[disabled]{opacity:.45;cursor:not-allowed}
+  textarea.f-in{height:92px;padding:14px 18px;border-radius:22px;resize:vertical}
+  .nota-mock{max-width:1000px;margin:18px 0 0;padding:14px 18px;background:var(--blanco);border-radius:16px;box-shadow:var(--blk-sombra);font-size:13.5px;line-height:1.6}
+  @media (max-width:900px){.lin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.lin .del{justify-self:end}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+    <button type="button" class="menu-btn" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="adm-org">biotasmart · operaciones</div>
+    <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
+    <a class="nav-it" href="#">Inicio</a>
+    <a class="nav-it" href="#">Usuarios</a>
+    <a class="nav-it" href="profesionales-admin.html">Profesionales</a>
+    <a class="nav-it on" href="pedidos-admin.html">Pedidos</a>
+    <a class="nav-it" href="gestion-tests-admin.html">Gestión de tests</a>
+    <a class="nav-it" href="#">Métricas</a>
+    <a class="nav-it" href="#">Formularios sin tubo</a>
+    <a class="nav-it" href="#">Automatizaciones</a>
+  </aside>
+  <main class="main">
+    <section id="vNew">
+      <span class="cel cel-doble" aria-hidden="true"></span>
+      <div class="adm-top">
+        <span>Español</span>
+        <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
+      </div>
+      <p class="migas"><a href="pedidos-admin.html">Pedidos</a> › Nuevo</p>
+      <div class="cabecera"><div><h1>Nueva solicitud de pago</h1><p class="meta">Elige el centro y los tests que va a pedir.</p></div></div>
+
+      <div class="card form">
+        <label class="f-lbl" for="cen">Centro</label>
+        <select class="f-sel" id="cen"></select>
+        <p class="ayuda" id="dto"></p>
+
+        <div class="lineas" id="lineas"></div>
+        <div class="tot">
+          <button type="button" class="btn borde" id="bAdd">＋ Añadir línea</button>
+          <span class="t" id="tot"></span>
+        </div>
+        <p class="ayuda">Mínimo de tubos por pedido: 1. El total definitivo lo calcula el servidor al guardar.</p>
+        <ul class="avisos" id="avisos"></ul>
+
+        <label class="f-lbl" for="notas" style="margin-top:22px">Notas internas</label>
+        <textarea class="f-in" id="notas"></textarea>
+        <p class="ayuda">Solo las ve el equipo; el centro no.</p>
+
+        <div class="botones">
+          <button type="button" class="btn borde" id="bBorr">Guardar borrador</button>
+          <button type="button" class="btn negro" id="bEnv">Guardar y enviar</button>
+          <button type="button" class="btn borde" id="bCan">Cancelar</button>
+        </div>
+      </div>
+
+      <ul class="nota-mock">
+        <li><b>Errores:</b> cada fallo sale una sola vez. Antes, «La cantidad debe ser un número entero mayor que 0» y «El pedido no llega al mínimo de tubos (1)» decían lo mismo cuando no había cantidad; ahora es un único aviso, y «Elige el enfoque» se marca además en su casilla.</li>
+        <li><b>Los avisos salen solo cuando falta algo:</b> si la línea está completa no aparece ninguno y se activan «Guardar borrador» y «Guardar y enviar».</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var TARIFA = 349, MIN = 1;
+  var CEN = [['Biotapresencial', 15], ['Centro Mediterráneo', 10], ['Clínica Aurora', 0]];
+  var L = [{ tipo: 'Intestinal', enf: '', cant: '' }];
+  var eur = function (n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1] + ' €'; };
+  var dto = function () { return CEN[$('cen').selectedIndex][1]; };
+  var precio = function () { return TARIFA * (1 - dto() / 100); };
+  var cantOk = function (l) { return /^[1-9]\d*$/.test(String(l.cant)); };
+  var enfOk = function (l) { return l.tipo !== 'Intestinal' || !!l.enf; };
+
+  CEN.forEach(function (c) { $('cen').insertAdjacentHTML('beforeend', '<option>' + c[0] + '</option>'); });
+
+  function dibujar() {
+    var h = '';
+    L.forEach(function (l, i) {
+      var eMal = !enfOk(l), cMal = !cantOk(l);
+      var imp = cantOk(l) ? precio() * Number(l.cant) : 0;
+      h += '<div class="lin" data-i="' + i + '">' +
+        '<div><label class="f-lbl">Tipo</label><select class="f-sel" data-k="tipo"><option' + (l.tipo === 'Intestinal' ? ' selected' : '') + '>Intestinal</option><option' + (l.tipo === 'Vaginal' ? ' selected' : '') + '>Vaginal</option></select></div>' +
+        '<div><label class="f-lbl">Enfoque</label>' + (l.tipo === 'Intestinal'
+          ? '<select class="f-sel' + (eMal ? ' mal' : '') + '" data-k="enf"><option value="">Elige enfoque</option><option' + (l.enf === 'Nutrición' ? ' selected' : '') + '>Nutrición</option><option' + (l.enf === 'Mujer' ? ' selected' : '') + '>Mujer</option></select>'
+          : '<select class="f-sel" disabled><option>No aplica</option></select>') + '</div>' +
+        '<div><label class="f-lbl">Cantidad</label><input class="f-in' + (cMal ? ' mal' : '') + '" data-k="cant" inputmode="numeric" value="' + l.cant + '"></div>' +
+        '<div><label class="f-lbl">Precio unitario</label><input class="f-in" disabled value="' + precio().toFixed(2).replace('.', ',') + '"></div>' +
+        '<div><label class="f-lbl">Importe</label><div class="imp">' + eur(imp) + '</div></div>' +
+        '<button type="button" class="del" data-d="' + i + '" aria-label="Quitar línea" title="Quitar línea">🗑</button></div>';
+    });
+    $('lineas').innerHTML = h;
+    estado();
+  }
+
+  function estado() {
+    var tubos = 0, total = 0;
+    L.forEach(function (l) { if (cantOk(l)) { tubos += Number(l.cant); total += Number(l.cant) * precio(); } });
+    $('tot').innerHTML = tubos + (tubos === 1 ? ' tubo' : ' tubos') + ' · <b>' + eur(total) + '</b>';
+    $('dto').textContent = dto() ? 'Los precios incluyen el descuento del centro (' + dto() + ' %).' : 'Este centro no tiene descuento.';
+    var av = [];
+    if (L.some(function (l) { return !enfOk(l); })) av.push('Elige el enfoque (Nutrición o Mujer) de cada línea intestinal.');
+    if (L.some(function (l) { return !cantOk(l); })) av.push('Indica cuántos tubos pide cada línea (un número entero, mínimo 1).');
+    else if (tubos < MIN) av.push('El pedido no llega al mínimo de tubos (' + MIN + ').');
+    $('avisos').innerHTML = av.map(function (a) { return '<li>' + a + '</li>'; }).join('');
+    $('bBorr').disabled = $('bEnv').disabled = av.length > 0;
+  }
+
+  $('lineas').addEventListener('change', function (e) {
+    var i = +e.target.closest('.lin').dataset.i, k = e.target.dataset.k;
+    if (!k) return;
+    L[i][k] = e.target.value;
+    if (k === 'tipo') L[i].enf = '';
+    dibujar();
+  });
+  $('lineas').addEventListener('input', function (e) {
+    if (e.target.dataset.k !== 'cant') return;
+    var i = +e.target.closest('.lin').dataset.i;
+    L[i].cant = e.target.value.trim();
+    var lin = e.target.closest('.lin');
+    e.target.classList.toggle('mal', !cantOk(L[i]));
+    lin.querySelector('.imp').textContent = eur(cantOk(L[i]) ? precio() * Number(L[i].cant) : 0);
+    estado();
+  });
+  $('lineas').addEventListener('click', function (e) {
+    var d = e.target.dataset.d;
+    if (d === undefined) return;
+    if (L.length === 1) { Tema.toast('El pedido necesita al menos una línea.'); return; }
+    L.splice(+d, 1); dibujar();
+  });
+  $('bAdd').addEventListener('click', function () { L.push({ tipo: 'Intestinal', enf: '', cant: '' }); dibujar(); });
+  $('cen').addEventListener('change', dibujar);
+  $('bBorr').addEventListener('click', function () { if (!this.disabled) Tema.toast('Borrador guardado'); });
+  $('bEnv').addEventListener('click', function () { if (!this.disabled) Tema.toast('Solicitud enviada al centro'); });
+  $('bCan').addEventListener('click', function () { location.href = 'pedidos-admin.html'; });
+  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  document.querySelectorAll('#side .nav-it').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
+  dibujar();
+</script>
+</body>
+</html>

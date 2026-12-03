@@ -246,7 +246,7 @@
   });
   $('aTarifa').addEventListener('click', function () { Tema.toast('La tarifa no está en este mockup.'); });
   $('aFact').addEventListener('click', function () { Tema.toast('Las facturas emitidas no están en este mockup.'); });
-  $('bNueva').addEventListener('click', function () { Tema.toast('La nueva solicitud no está en este mockup.'); });
+  $('bNueva').addEventListener('click', function () { location.href = 'pedido-nuevo-admin.html'; });
   document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
   document.querySelectorAll('#side .nav-it').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); if (!a.classList.contains('on')) Tema.toast('Esta sección no está en este mockup.'); }); });
   render();

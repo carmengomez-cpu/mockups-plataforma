@@ -21,7 +21,8 @@ Abre cualquier mockup desde la tabla. Todos comparten `tema.css`, `tema.js` y la
 | Profesionales (vista de administración): métricas con desglose y una tarjeta por profesional | [profesionales-admin.html](profesionales-admin.html) | — | 01/12/2026 |
 | Cambio de profesional con consentimiento: ficha, correo donde el usuario acepta, e Inicio de los dos profesionales | [cambio-profesional.html](cambio-profesional.html) | — | 02/12/2026 |
 | Correo «Formulario recibido» rehecho: etiquetas en negrita, sin repetir el tubo y con botón a la ficha | [email-formulario-recibido.html](email-formulario-recibido.html) | — | 03/12/2026 |
-| Pedidos (vista de administración): filtros a dos niveles y acciones rápidas | [pedidos-admin.html](pedidos-admin.html) | — | 01/12/2026 |
+| Pedidos (vista de administración): filtros a dos niveles y acciones rápidas | [pedidos-admin.html](pedidos-admin.html) | — | 03/12/2026 |
+| Nueva solicitud de pago (administración): los errores ya no se repiten | [pedido-nuevo-admin.html](pedido-nuevo-admin.html) | — | 03/12/2026 |
 | Gestión de tests (vista de administración): avanzar el estado de un clic con deshacer | [gestion-tests-admin.html](gestion-tests-admin.html) | — | 01/12/2026 |
 | Pedir más tests y revisar la solicitud (F17 / F18) | [pedir-tests.html](pedir-tests.html) | [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) | 01/12/2026 |
 | Vincular test, con pedir tests si no hay stock | [activar-test.html](activar-test.html) | [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) | 01/12/2026 |
