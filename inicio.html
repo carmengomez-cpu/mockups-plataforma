@@ -166,6 +166,8 @@
 
 <script src="tema.js"></script>
 <script>
+  // Avisos de «recogida» y «pedido en camino»: por defecto no hay ninguno (botón «Avisos» de la barra para verlos)
+  function avisosSin() { try { return localStorage.getItem('tema-inicio-avisos') !== 'con'; } catch (e) { return true; } }
   // Tipo de consulta del profesional: cambia qué se ve en Inicio y en el menú
   function aplicarModoInicio(m) {
     var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
@@ -174,7 +176,7 @@
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accPedir').hidden = online;
     document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: dos acciones, que ocupen todo el ancho
-    document.getElementById('avCamino').hidden = online;           // online: sin stock físico, no hay pedidos de tests por llegar
+    document.getElementById('avCamino').hidden = online || avisosSin();           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
     document.getElementById('etapaCli').hidden = online;   // entregar la muestra en la consulta solo existe con consulta física
     if (window.pintarRecogidas) pintarRecogidas();
@@ -182,7 +184,7 @@
   Tema.shell({ nav: 'inicio', badges: { usuarios: 2 },
     demo: { title: 'Inicio', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],
       onStep: function (m) { Tema.setModo(m); aplicarModoInicio(m); Tema.setStep(m); },
-      extra: [{ text: true, label: 'Recogidas:' }, { id: 'd-inf', label: 'Informes: con' }, { id: 'd-rst', label: 'Restablecer demo' }] } });
+      extra: [{ text: true, label: 'Recogidas:' }, { id: 'd-av', label: 'Avisos: sin' }, { id: 'd-inf', label: 'Informes: con' }, { id: 'd-rst', label: 'Restablecer demo' }] } });
   // ---- Recogida en lote: tests ya entregados en la clínica
   var FEST = ['1-1', '6-1', '1-5', '15-8', '12-10', '1-11', '6-12', '8-12', '25-12'], MESN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var esF = function (d) { return FEST.indexOf(d.getDate() + '-' + (d.getMonth() + 1)) >= 0; };
@@ -199,7 +201,7 @@
     var n = listos().length, online = Tema.modo() === 'online';
     document.getElementById('nCli').textContent = n;
     document.getElementById('avRecN').textContent = n + (n === 1 ? ' muestra' : ' muestras');
-    document.getElementById('avRecoger').hidden = online || !n;
+    document.getElementById('avRecoger').hidden = online || !n || avisosSin();
     document.getElementById('avisos').hidden = document.getElementById('avRecoger').hidden && document.getElementById('avCamino').hidden;
   }
   // ---- Informes nuevos: ya no hay bloque; se ven en la métrica «Informe listo»
@@ -253,6 +255,8 @@
   window.pintarRecogidas = pintarRecogidas;
   document.getElementById('d-inf').addEventListener('click', function () { try { localStorage.setItem('tema-inicio-inf', infEstado() === 'con' ? 'sin' : 'con'); } catch (e) {} pintarInf(); });
   pintarInf();
+  document.getElementById('d-av').textContent = 'Avisos: ' + (avisosSin() ? 'sin' : 'con');
+  document.getElementById('d-av').addEventListener('click', function () { try { localStorage.setItem('tema-inicio-avisos', avisosSin() ? 'con' : 'sin'); } catch (e) {} this.textContent = 'Avisos: ' + (avisosSin() ? 'sin' : 'con'); aplicarModoInicio(Tema.modo()); });
   aplicarModoInicio(Tema.modo());
   var $ = function (id) { return document.getElementById(id); };
   var USERS = [['Lucía Martín', 'lucia.martin@ejemplo.com'], ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com'], ['Elena Torres', 'elena.torres@ejemplo.com'], ['Marta Gil', 'marta.gil@ejemplo.com'], ['Jorge Sanz', 'jorge.sanz@ejemplo.com'], ['Nerea Cano', 'nerea.cano@ejemplo.com'], ['Alba Domínguez', 'alba.dominguez@ejemplo.com'], ['Hugo Sáez', 'hugo.saez@ejemplo.com'], ['Diego Alonso', 'diego.alonso@ejemplo.com']];
