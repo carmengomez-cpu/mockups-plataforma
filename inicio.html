@@ -94,7 +94,7 @@
   <main class="main">
     <img class="celulas" src="assets/img/celulas-inicio.jpeg" alt="">
     <p class="migas">Miércoles, 25 de noviembre · Centro Demo</p>
-    <h1 class="titular">Hola, Marta.<span id="titSub">Hoy tienes 3 informes nuevos y 2 cosas pendientes.</span></h1>
+    <h1 class="titular">Hola, Marta.<span id="titSub">Hoy tienes 3 informes nuevos y 3 cosas pendientes.</span></h1>
 
     <div class="acciones-st" id="accRow">
       <a class="acc-st" href="alta-paciente.html" style="text-decoration:none">
@@ -115,9 +115,10 @@
 
     <div class="fila-2" id="fila2">
       <div class="card" id="cardHoy">
-        <div class="card-h"><h2>Para hoy</h2><small>0 de 2 hechas</small></div>
+        <div class="card-h"><h2>Para hoy</h2><small>0 de 3 hechas</small></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Alba D. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 5 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Alba D.">Enviar recordatorio</button></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Hugo S.">Enviar recordatorio</button></div>
+        <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Marta G. no ha entregado la muestra</b><small>Rellenó el cuestionario hace 4 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Marta G.">Enviar recordatorio</button></div>
       </div>
       <div class="card quick" id="quickCard">
       <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
@@ -229,7 +230,7 @@
       c.innerHTML = '<div class="card-h"><h2>Tus usuarios ahora</h2><a class="lnk" href="listado-pacientes.html" style="font-size:13px">Ver todos →</a></div>' +
         RESUMEN.map(function (r) { return '<div class="fila-av"><span class="av' + (r[2] === 'vag' ? ' vag' : '') + '">' + r[0] + '</span><div><b>' + r[1] + '</b><small>' + r[3] + '</small></div><a class="btn ' + (r[4] === 'ok' ? 'negro' : 'borde') + ' chico" href="' + r[6] + '">' + r[5] + '</a></div>'; }).join('');
     }
-    document.getElementById('titSub').textContent = con ? 'Hoy tienes 3 informes nuevos y 2 cosas pendientes.' : 'Hoy tienes 2 cosas pendientes.';
+    document.getElementById('titSub').textContent = con ? 'Hoy tienes 3 informes nuevos y 3 cosas pendientes.' : 'Hoy tienes 3 cosas pendientes.';
     document.getElementById('d-inf').textContent = 'Informes: ' + (con ? 'con' : 'sin');
   }
   var RC = { sel: '', cm: 0, n: 0 };
