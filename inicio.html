@@ -85,6 +85,40 @@
   .q-row .btn.grande{padding:11px 20px;font-size:14.5px}
   .chip-e{min-height:36px;padding:0 12px;font-size:13px}
   .q-who{margin-top:8px;font-size:12.5px;min-height:0}
+  /* Avisos en fila (se reparten el ancho) */
+  #avisos{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+  #avisos[hidden]{display:none}
+  #avisos .aviso{flex:1 1 380px;margin:0}
+  /* Pantallas bajas (zoom 100 % en portátil): todo Inicio visible sin hacer scroll */
+  @media (min-width:901px) and (max-height:1000px){
+    .main{padding-top:16px;padding-bottom:18px}
+    .migas{margin-bottom:0}
+    .titular{font-size:34px;margin:0 0 12px}
+    .acciones-st{margin:0}
+    .acciones-st .acc-st{padding:12px 16px}
+    #avisos{margin:10px 0 10px}
+    .aviso{padding:8px 14px}
+    .fila-2{margin-top:10px;gap:12px}
+    .card{padding:14px 18px}
+    .card-h{margin-bottom:6px}
+    .card-h h2,.quick .card-h h2{font-size:17px}
+    .fila-av{padding:8px 0;gap:12px}
+    .fila-av b{font-size:14.5px}
+    .quick .q-row input{min-height:38px}
+    .chip-e{min-height:32px}
+    .q-row .btn.grande{padding:9px 20px}
+    .q-who{margin-top:4px}
+    .etapas-card{margin-top:8px!important;padding-top:0}
+    .etapas-card .card-h{margin-bottom:6px}
+    .etapa{padding:6px 12px;flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .etapa span{display:none}
+    .etapa strong{margin-top:0}
+    .etapa b{font-size:18px}
+    #infWrap{margin-top:10px!important}
+    #infWrap #cardInf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+    #infWrap #cardInf .card-h{grid-column:1/-1}
+    #infWrap #cardInf .fila-av{border-top:0;padding:6px 0}
+  }
 </style>
 </head>
 <body>
@@ -108,7 +142,7 @@
       </a>
     </div>
 
-    <div id="avisos" style="display:flex;flex-direction:column;gap:10px;margin:14px 0 16px">
+    <div id="avisos">
       <div class="aviso" id="avRecoger" hidden><span><b id="avRecN">2 muestras</b> ya están en la clínica y listas para recoger.</span><button type="button" class="btn negro chico" id="accRecoger">Solicitar recogida</button></div>
       <div class="aviso" id="avCamino"><span><b>20 tests en camino</b> porque has pedido stock. Llegan en 3-4 días laborables.</span><a class="lnk" href="stock-tests.html">Ver pedido →</a></div>
     </div>
@@ -218,7 +252,7 @@
   var RESUMEN = [
     ['RS', 'Raúl Sánchez', 'int', 'Informe listo', 'ok', 'Ver informe', 'ficha-informe.html'],
     ['MG', 'María Garrido', 'vag', 'Procesando en el laboratorio', '', 'Ver ficha', 'ficha-con-test.html'],
-    ['AD', 'Alba Domínguez', 'int', 'Cuestionario sin rellenar · 5 días', '', 'Ver ficha', 'ficha-con-test.html']
+    ['AD', 'Alba Domínguez', 'int', 'Cuestionario sin rellenar · 5 días', 'rec', 'Enviar recordatorio', '']
   ];
   function pintarInf() {
     var con = infEstado() === 'con', c = document.getElementById('cardInf');
@@ -229,10 +263,11 @@
         '<div class="fila-av"><span class="av vag">ET</span><div><b>Elena T.</b><small><span class="ba vag">Vaginal</span> Test Avanzado · listo ayer</small></div><a class="btn borde chico" href="ficha-informe.html">Abrir</a></div>';
     } else {
       c.innerHTML = '<div class="card-h"><h2>Tus usuarios ahora</h2><a class="lnk" href="listado-pacientes.html" style="font-size:13px">Ver todos →</a></div>' +
-        RESUMEN.map(function (r) { return '<div class="fila-av"><span class="av' + (r[2] === 'vag' ? ' vag' : '') + '">' + r[0] + '</span><div><b>' + r[1] + '</b><small>' + r[3] + '</small></div><a class="btn ' + (r[4] === 'ok' ? 'negro' : 'borde') + ' chico" href="' + r[6] + '">' + r[5] + '</a></div>'; }).join('');
+        RESUMEN.map(function (r) { return '<div class="fila-av"><span class="av' + (r[2] === 'vag' ? ' vag' : '') + '">' + r[0] + '</span><div><b>' + r[1] + '</b><small>' + r[3] + '</small></div>' + (r[4] === 'rec' ? '<button type="button" class="btn borde chico" data-rec="' + r[1] + '">' + r[5] + '</button>' : '<a class="btn ' + (r[4] === 'ok' ? 'negro' : 'borde') + ' chico" href="' + r[6] + '">' + r[5] + '</a>') + '</div>'; }).join('');
     }
     document.getElementById('d-inf').textContent = 'Informes: ' + (con ? 'con' : 'sin');
   }
+  document.getElementById('cardInf').addEventListener('click', function (e) { var b = e.target.closest('[data-rec]'); if (b) { b.textContent = 'Recordatorio enviado'; b.disabled = true; Tema.toast('Recordatorio enviado a ' + b.dataset.rec); } });
   var RC = { sel: '', cm: 0, n: 0 };
   function laborables() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 1; i <= 15; i++) { d.setDate(d.getDate() + 1); if (d.getDay() > 0 && d.getDay() < 6 && !esF(d)) out.push(i); } return out; }
   function pintarCal() {
