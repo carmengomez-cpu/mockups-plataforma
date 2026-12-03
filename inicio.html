@@ -26,9 +26,22 @@
   .q-who{font-size:13.5px;color:var(--gris);min-height:20px;margin-top:10px}
   .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
   .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
+  /* «Dónde están tus test»: información de apoyo, sin protagonismo */
+  .etapas-card{background:transparent;box-shadow:none;padding:6px 2px 0}
+  .etapas-card .card-h{margin-bottom:8px}
+  .etapas-card .card-h h2{font-size:14px;color:var(--gris);font-weight:500}
+  .etapas-card .card-h small{font-size:12px}
+  .etapas{gap:8px}
+  .etapa{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.55)}
+  .etapa b{font-size:20px}
+  .etapa strong{font-size:12.5px;margin-top:3px}
+  .etapa span{font-size:11.5px}
   /* Acciones: tarjetas sueltas como en Stock */
-  .acciones-st{margin:6px 0 0;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
-  .acciones-st .acc-st{flex-direction:row;align-items:center;gap:14px;padding:22px 20px;min-height:0;box-sizing:border-box}
+  .acciones-st{margin:6px 0 0;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .acciones-st .acc-st{grid-column:span var(--sp,4)}
+  @media (max-width:900px){.acciones-st{grid-template-columns:repeat(2,minmax(0,1fr))}.acciones-st .acc-st{grid-column:auto}}
+  @media (max-width:560px){.acciones-st{grid-template-columns:minmax(0,1fr)}}
+  .acciones-st .acc-st{flex-direction:row;align-items:center;gap:16px;padding:24px 26px;min-height:0;box-sizing:border-box}
   .acciones-st .acc-st b{font-size:16px}
   .acciones-st .acc-st small{display:block;margin-top:3px;font-size:13px}
   .acciones-st .acc-st[hidden]{display:none}
@@ -87,6 +100,9 @@
       <a class="acc-st" href="alta-paciente.html" style="text-decoration:none">
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
+      <button type="button" class="acc-st" id="accCuest" style="text-align:left;cursor:pointer;font:inherit;border:0">
+        <span class="ico az">✉</span><span><b>Enviar cuestionario</b><small>Al usuario que ya tiene su test</small></span>
+      </button>
       <a class="acc-st" id="accVincular" href="activar-test.html?abrir=vincular" style="text-decoration:none">
         <span class="ico ve">⇢</span><span><b>Vincular test</b><small>Sale del stock al darlo</small></span>
       </a>
@@ -124,12 +140,11 @@
     </div>
     </div>
 
-    <div class="card" style="margin-top:16px">
+    <div class="card etapas-card" style="margin-top:16px">
       <div class="card-h"><h2>Dónde están tus test</h2><small>Toca una etapa para ver quién está en ella</small></div>
       <div class="etapas">
         <a class="etapa" id="etapaStock" href="stock-tests.html"><b>8</b><strong>En tu centro</strong><span>Listos para dar</span></a>
         <a class="etapa" href="listado-pacientes.html?estado=usu"><b>2</b><strong>Cuestionario enviado</strong><span>Pendiente de rellenar</span></a>
-        <a class="etapa ambar" id="etapaEnt" href="listado-pacientes.html?estado=ent"><b id="nEnt">1</b><strong>Pendiente de entrega</strong><span>Cuestionario hecho; falta traer la muestra</span></a>
         <a class="etapa verde" id="etapaCli" href="listado-pacientes.html?estado=cli"><b id="nCli">2</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
         <a class="etapa" href="listado-pacientes.html?estado=lab"><b>2</b><strong>En el laboratorio</strong><span>Unos 15 días hasta el informe</span></a>
         <a class="etapa" href="listado-pacientes.html?estado=listo"><b>3</b><strong>Informe listo</strong><span>Para revisar y compartir</span></a>
@@ -147,6 +162,14 @@
   </main>
 </div>
 <div class="velo" id="velo" hidden></div>
+<div class="modal sm" id="ovCu" hidden role="dialog" aria-modal="true" aria-labelledby="cuT">
+  <div class="m-cab"><span class="ico az">✉</span><div><h2 id="cuT">Enviar cuestionario</h2><p>Al usuario que ya tiene su test. Le llega por correo para que lo rellene.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo">
+    <input id="cuEmail" type="email" list="plist" placeholder="Email del usuario" autocomplete="off" aria-label="Email del usuario" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)">
+    <div class="q-who" id="cuWho"></div>
+  </div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cuNo">Cancelar</button><button type="button" class="btn negro" id="cuSi" disabled>Enviar cuestionario</button></div></div>
+</div>
 <div class="modal sm" id="ovRec" hidden role="dialog" aria-modal="true" aria-labelledby="rcT">
   <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="rcT">Solicitar la recogida</h2><p>Estas muestras ya están en la clínica. Elige cuáles recoge el mensajero.</p></div><button type="button" class="cerrar" id="rcX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
@@ -171,7 +194,10 @@
     document.getElementById('accPedir').hidden = online;
     document.getElementById('avCamino').hidden = online;           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
-    ['accRecoger', 'etapaEnt', 'etapaCli'].forEach(function (id) { document.getElementById(id).hidden = online; });   // entregar la muestra en la consulta solo existe con consulta física
+    ['accRecoger', 'etapaCli'].forEach(function (id) { document.getElementById(id).hidden = online; });   // entregar la muestra en la consulta solo existe con consulta física
+    // reparto de las acciones visibles para que ocupen todo el ancho: 1→12, 2→6+6, 3→4+4+4, 4→3×4, 5→4+4+4 / 6+6
+    var vis = Array.prototype.filter.call(document.querySelectorAll('#accRow .acc-st'), function (a) { return !a.hidden; }), n = vis.length;
+    vis.forEach(function (a, i) { a.style.setProperty('--sp', n === 1 ? 12 : n === 2 ? 6 : n === 4 ? 3 : n === 5 ? (i < 3 ? 4 : 6) : 4); });
     if (window.pintarRecogidas) pintarRecogidas();
   }
   Tema.shell({ nav: 'inicio', badges: { usuarios: 2 },
@@ -191,8 +217,8 @@
   }
   function pendientes() { var t = flujo(); return 1 + (t && t.state === 'Pendiente de entrega' ? 1 : 0); }
   function pintarRecogidas() {
-    var n = listos().length, p = pendientes(), online = Tema.modo() === 'online';
-    document.getElementById('nCli').textContent = n; document.getElementById('nEnt').textContent = p; document.getElementById('nAccRec').textContent = n;
+    var n = listos().length, online = Tema.modo() === 'online';
+    document.getElementById('nCli').textContent = n; document.getElementById('nAccRec').textContent = n;
     document.getElementById('nAccRec').hidden = !n;
   }
   var RC = { sel: '', cm: 0, n: 0 };
@@ -262,6 +288,18 @@
     setTimeout(function () { location.href = url; }, 900);   // el flujo sigue en Usuarios: ahí aparece el usuario con el enlace pendiente
   });
   qState();
+  // Enviar cuestionario (acción rápida)
+  function cuEstado() {
+    var email = $('cuEmail').value.trim(), idx = USERS.findIndex(function (u) { return u[1] === email; });
+    $('cuWho').className = 'q-who' + (idx >= 0 ? ' ok' : '');
+    $('cuWho').innerHTML = !email ? '' : idx >= 0 ? '✓ <b>' + USERS[idx][0] + '</b>: el cuestionario se envía a este correo.' : 'Elige un usuario de tu centro.';
+    $('cuSi').disabled = idx < 0; return idx;
+  }
+  function cuAbrir() { $('cuEmail').value = ''; cuEstado(); $('velo').hidden = false; $('ovCu').hidden = false; $('cuEmail').focus(); }
+  function cuCerrar() { $('velo').hidden = true; $('ovCu').hidden = true; }
+  $('accCuest').addEventListener('click', cuAbrir); $('cuNo').addEventListener('click', cuCerrar); $('cuX').addEventListener('click', cuCerrar);
+  $('velo').addEventListener('click', cuCerrar); $('cuEmail').addEventListener('input', cuEstado);
+  $('cuSi').addEventListener('click', function () { var i = cuEstado(); if (i < 0) return; cuCerrar(); Tema.toast('Cuestionario enviado a ' + USERS[i][0]); });
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
 </script>
 </body>
