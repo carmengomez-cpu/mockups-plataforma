@@ -63,6 +63,12 @@
   .cal-n{font-size:12.5px;color:var(--gris);margin:6px 2px 0}
   .fila-2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
   .fila-2.solo{grid-template-columns:minmax(0,1fr)}
+  /* Online: el enlace de pago arriba, a todo el ancho y en una línea; «Para hoy» debajo */
+  .fila-2.apilado{grid-template-columns:minmax(0,1fr)}
+  .fila-2.apilado #quickCard{order:-1}
+  .fila-2.apilado .q-row{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+  .fila-2.apilado .q-row input{flex:1 1 280px}
+  .fila-2.apilado .q-row .btn.grande{flex:0 0 auto;white-space:nowrap}
   .fila-2>.card{margin:0}
   @media (max-width:1100px){.fila-2{grid-template-columns:minmax(0,1fr)}}
   /* Enlace de pago: tarjeta estrecha, a una columna */
@@ -172,7 +178,8 @@
   function aplicarModoInicio(m) {
     var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
     document.getElementById('quickCard').hidden = presencial;
-    document.getElementById('fila2').classList.toggle('solo', presencial);   // presencial: sin enlace de pago, «Para hoy» ocupa todo el ancho
+    document.getElementById('fila2').classList.toggle('solo', presencial);
+    document.getElementById('fila2').classList.toggle('apilado', online);   // presencial: sin enlace de pago, «Para hoy» ocupa todo el ancho
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accPedir').hidden = online;
     document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: dos acciones, que ocupen todo el ancho
