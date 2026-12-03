@@ -98,6 +98,8 @@
       </button>
     </div>
 
+    <div class="aviso" id="avCamino" style="margin:14px 0 16px"><span><b>20 tests en camino</b> porque has pedido stock. Llegan en 3-4 días laborables.</span><a class="lnk" href="stock-tests.html">Ver pedido →</a></div>
+
     <div class="fila-2" id="fila2">
       <div class="card" id="cardHoy">
         <div class="card-h"><h2>Para hoy</h2><small>0 de 2 hechas</small></div>
@@ -167,6 +169,7 @@
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accVincular').hidden = online;        // online: sin stock físico
     document.getElementById('accPedir').hidden = online;
+    document.getElementById('avCamino').hidden = online;           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
     ['accRecoger', 'etapaEnt', 'etapaCli'].forEach(function (id) { document.getElementById(id).hidden = online; });   // entregar la muestra en la consulta solo existe con consulta física
     if (window.pintarRecogidas) pintarRecogidas();
