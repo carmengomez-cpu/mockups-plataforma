@@ -22,6 +22,7 @@
   .f-in:focus,.f-sel:focus{outline:2px solid var(--cobalto);outline-offset:1px}
   .f-in.mal,.f-sel.mal{box-shadow:inset 0 0 0 1px var(--rojo)}
   .f-in:disabled{color:var(--gris)}
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{opacity:1;height:26px;cursor:pointer}
   .ayuda{font-size:12.5px;color:var(--gris);margin:8px 0 0}
   .lineas{background:var(--gris-fondo,#F1F1F1);border-radius:22px;padding:14px 14px 10px;margin:18px 0 12px;box-shadow:inset 0 0 0 1px var(--linea)}
   .lin{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr) 32px;gap:12px;align-items:end;padding:0 0 12px}
@@ -127,7 +128,7 @@
         '<div><label class="f-lbl">Enfoque</label>' + (l.tipo === 'Intestinal'
           ? '<select class="f-sel' + (eMal ? ' mal' : '') + '" data-k="enf"><option value="">Elige enfoque</option><option' + (l.enf === 'Nutrición' ? ' selected' : '') + '>Nutrición</option><option' + (l.enf === 'Mujer' ? ' selected' : '') + '>Mujer</option></select>'
           : '<select class="f-sel" disabled><option>No aplica</option></select>') + '</div>' +
-        '<div><label class="f-lbl">Cantidad</label><input class="f-in' + (cMal ? ' mal' : '') + '" data-k="cant" inputmode="numeric" value="' + l.cant + '"></div>' +
+        '<div><label class="f-lbl">Cantidad</label><input class="f-in' + (cMal ? ' mal' : '') + '" data-k="cant" type="number" min="1" step="1" value="' + l.cant + '"></div>' +
         '<div><label class="f-lbl">Precio unitario</label><input class="f-in" disabled value="' + precio().toFixed(2).replace('.', ',') + '"></div>' +
         '<div><label class="f-lbl">Importe</label><div class="imp">' + eur(imp) + '</div></div>' +
         '<button type="button" class="del" data-d="' + i + '" aria-label="Quitar línea" title="Quitar línea">🗑</button></div>';
