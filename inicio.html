@@ -68,18 +68,15 @@
   /* Enlace de pago: tarjeta estrecha, a una columna */
   .quick{box-shadow:var(--blk-sombra);display:flex;flex-direction:column}
   .quick .q-row{flex:1 1 auto;min-height:0}
-  .q-bus{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--gris)}
-  .q-bus:focus-within{outline:2px solid var(--cobalto);outline-offset:1px}
-  .q-bus input{flex:1 1 auto!important;width:100%;min-width:0;border:0;background:none;outline:0;min-height:0!important;padding:0!important;box-shadow:none!important;font:inherit;font-size:14.5px;color:var(--tinta)}
-  .q-lista{flex:1 1 0;min-height:190px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
-  .q-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:8px 12px;border-radius:14px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea);font:inherit;cursor:pointer;width:100%}
-  .q-it:hover{box-shadow:inset 0 0 0 1.5px var(--cobalto)}
-  .q-it[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--cobalto);background:var(--menta2)}
-  .q-it .av{width:32px;height:32px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12px var(--display)}
-  .q-it b{display:block;font-family:var(--display);font-weight:500;font-size:14px}
-  .q-it small{display:block;font-size:12px;color:var(--gris)}
-  .q-it .est{font-size:11.5px;white-space:nowrap}
-  .q-vacio{padding:18px 8px;text-align:center;color:var(--gris);font-size:13px}
+  .quick .q-row{justify-content:space-between}
+  .q-camp{position:relative}
+  .q-camp input{width:100%;box-sizing:border-box}
+  .q-drop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--blanco);border-radius:16px;box-shadow:0 0 0 1px var(--linea2),0 14px 34px rgba(22,22,22,.14);padding:6px;max-height:210px;overflow:auto}
+  .q-drop[hidden]{display:none}
+  .q-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  .q-opt:hover,.q-opt.on{background:var(--cobalto2)}
+  .q-opt small{font-size:11.5px;color:var(--gris);white-space:nowrap}
+  .q-vacio{padding:12px;text-align:left;color:var(--gris);font-size:13px}
   .quick .card-h{margin-bottom:8px}
   .quick .card-h h2{font-size:17px}
   .q-nota{font-size:12.5px;line-height:1.5;color:var(--gris);margin:6px 0 0}
@@ -131,8 +128,7 @@
       <div class="card quick" id="quickCard">
       <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
             <div class="q-row">
-        <label class="q-bus"><span aria-hidden="true">⌕</span><input id="qBus" type="search" placeholder="Busca por nombre o email" autocomplete="off" aria-label="Buscar usuario"></label>
-        <div class="q-lista" id="qLista" role="listbox" aria-label="Usuarios con informe listo"></div>
+        <div class="q-camp"><input id="qEmail" type="text" inputmode="email" placeholder="Escribe un email o busca entre tus usuarios" autocomplete="off" aria-label="Email del usuario" aria-expanded="false"><div class="q-drop" id="qDrop" role="listbox" aria-label="Tus usuarios activos" hidden></div></div>
         <datalist id="plist"></datalist>
         <div class="chips-e" role="group" aria-label="Enfoque del test">
           <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button>
@@ -273,33 +269,34 @@
   aplicarModoInicio(Tema.modo());
   var $ = function (id) { return document.getElementById(id); };
   var USERS = [['Lucía Martín', 'lucia.martin@ejemplo.com'], ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com'], ['Elena Torres', 'elena.torres@ejemplo.com'], ['Marta Gil', 'marta.gil@ejemplo.com'], ['Jorge Sanz', 'jorge.sanz@ejemplo.com'], ['Nerea Cano', 'nerea.cano@ejemplo.com'], ['Alba Domínguez', 'alba.dominguez@ejemplo.com'], ['Hugo Sáez', 'hugo.saez@ejemplo.com'], ['Diego Alonso', 'diego.alonso@ejemplo.com']];
-  $('plist').innerHTML = USERS.map(function (u) { return '<option value="' + u[1] + '">' + u[0] + '</option>'; }).join('');
-  var qEnf = null, qSel = null;
-  // Solo se puede crear un enlace de pago para usuarios que ya tienen el informe listo
-  var LISTOS = [['Lucía Martín', 'lucia.martin@ejemplo.com', 'listo ayer'], ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com', 'listo hoy'], ['Elena Torres', 'elena.torres@ejemplo.com', 'listo ayer'], ['Raúl Sánchez', 'raul.sanchez@ejemplo.com', 'listo hace 3 días'], ['Irene Bosch', 'irene.bosch@ejemplo.com', 'listo hace 5 días'], ['Carla Vidal', 'carla.vidal@ejemplo.com', 'listo hace 1 semana']];
-  function initials(n) { return n.split(' ').map(function (p) { return p[0]; }).join('').slice(0, 2); }
-  function pintaLista() {
-    var q = $('qBus').value.trim().toLowerCase();
-    var l = LISTOS.filter(function (u) { return !q || (u[0] + ' ' + u[1]).toLowerCase().indexOf(q) >= 0; });
-    $('qLista').innerHTML = l.length ? l.map(function (u) {
-      return '<button type="button" class="q-it" role="option" data-e="' + u[1] + '" aria-selected="' + (qSel === u[1]) + '"><span class="av">' + initials(u[0]) + '</span><span><b>' + u[0] + '</b><small>' + u[1] + '</small></span><span class="est verde">Informe ' + u[2] + '</span></button>';
-    }).join('') : '<div class="q-vacio">Ningún usuario con informe listo coincide con la búsqueda.</div>';
+  $('plist').innerHTML = USERS.map(function (u) { return '<option value="' + u[1] + '"></option>'; }).join('');
+  var qEnf = null;
+  var okMail = function (e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); };
+  function pintaDrop() {
+    var q = $('qEmail').value.trim().toLowerCase(), l = USERS.filter(function (u) { return !q || u[1].indexOf(q) >= 0; });
+    $('qDrop').innerHTML = l.length ? l.map(function (u) { return '<button type="button" class="q-opt" role="option" data-e="' + u[1] + '"><span>' + u[1] + '</span><small>Usuario activo</small></button>'; }).join('')
+      : '<div class="q-vacio">' + (okMail(q) ? 'Sin coincidencias entre tus usuarios: se usará este email.' : 'Sin coincidencias entre tus usuarios.') + '</div>';
   }
-  function qState() { $('qSend').disabled = !(qSel && qEnf); }
-  $('qBus').addEventListener('input', pintaLista);
-  $('qLista').addEventListener('click', function (e) { var b = e.target.closest('.q-it'); if (!b) return; qSel = b.dataset.e; pintaLista(); qState(); });
+  function abreDrop(v) { $('qDrop').hidden = !v; $('qEmail').setAttribute('aria-expanded', String(v)); }
+  function qState() { $('qSend').disabled = !(okMail($('qEmail').value.trim()) && qEnf); }
+  $('qEmail').addEventListener('focus', function () { pintaDrop(); abreDrop(true); });
+  $('qEmail').addEventListener('input', function () { pintaDrop(); abreDrop(true); qState(); });
+  $('qDrop').addEventListener('mousedown', function (e) { var b = e.target.closest('.q-opt'); if (!b) return; e.preventDefault(); $('qEmail').value = b.dataset.e; abreDrop(false); qState(); });
+  document.addEventListener('mousedown', function (e) { if (!e.target.closest('.q-camp')) abreDrop(false); });
+  $('qEmail').addEventListener('keydown', function (e) { if (e.key === 'Escape') abreDrop(false); });
   document.querySelectorAll('.chip-e').forEach(function (b) {
     b.addEventListener('click', function () { qEnf = b.dataset.enf; document.querySelectorAll('.chip-e').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); qState(); });
   });
   $('qSend').addEventListener('click', function () {
-    if (!(qSel && qEnf)) return;
-    var u = LISTOS.filter(function (x) { return x[1] === qSel; })[0];
-    Tema.toast('Enlace enviado a ' + u[1]);
-    var url = 'listado-pacientes.html?enlace=' + encodeURIComponent(u[1]) + '&enf=' + qEnf + '&u=' + encodeURIComponent(u[0]);
+    var email = $('qEmail').value.trim();
+    if (!(okMail(email) && qEnf)) return;
+    var u = USERS.filter(function (x) { return x[1] === email; })[0];
+    Tema.toast('Enlace enviado a ' + email);
+    var url = 'listado-pacientes.html?enlace=' + encodeURIComponent(email) + '&enf=' + qEnf + (u ? '&u=' + encodeURIComponent(u[0]) : '');
     $('qSend').disabled = true;
     setTimeout(function () { location.href = url; }, 900);   // el flujo sigue en Usuarios: ahí aparece el usuario con el enlace pendiente
   });
-  pintaLista(); qState();
+  qState();
   // Enviar cuestionario (acción rápida) (acción rápida)
   function cuEstado() {
     var email = $('cuEmail').value.trim(), idx = USERS.findIndex(function (u) { return u[1] === email; });
