@@ -141,6 +141,12 @@
   .cal-d.on{background:var(--cobalto);color:#fff}
   .cal-d.prop:not(.on)::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cobalto)}
   .cal-n{font-size:12.5px;color:var(--gris);margin:8px 2px 0}
+  .env-comp{margin-top:16px;padding-top:14px;border-top:1px solid var(--linea)}
+  .env-comp h4{margin:0 0 8px;font-size:14px;font-weight:500;font-family:var(--display)}
+  .env-link{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:999px;background:var(--papel2,#F1F1F1);padding:4px 4px 4px 14px;min-width:0}
+  .env-link span{font-size:13px;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .env-vias{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .env-nota{font-size:12.5px;color:var(--gris);margin:10px 0 0;line-height:1.45}
   #bLink,#linkHint{display:none}
 </style>
 </head>
@@ -177,7 +183,7 @@
             <div>
               <p class="ttl-m">Formulario</p>
               <div class="btns-f">
-                <button class="btn borde chico" type="button" id="bEnviarL" data-toast="Formulario enviado por correo.">✉ Enviar</button>
+                <button class="btn borde chico" type="button" id="bEnviarL">✉ Enviar</button>
                 <button class="btn borde chico" type="button" id="bRellenarL">✎ Rellenar en consulta</button>
               </div>
               <div class="sub-st" id="formSt"></div>
@@ -218,6 +224,27 @@
 
 <div hidden id="stubs"><button id="u-con"></button><button id="u-sin"></button><button id="m-presencial"></button><button id="m-online"></button><button id="m-hibrido"></button><button id="bq-perm"></button><button id="bq-bloq"></button><button id="fm-sin"></button><button id="fm-env"></button><button id="fm-rel"></button><button id="fm-pend"></button><button id="fm-cli"></button></div>
 <div class="velo" id="velo" hidden></div>
+
+<!-- Enviar el formulario (único de la cuenta): por correo al usuario o compartiendo el enlace -->
+<div class="modal sm" id="mEnv" hidden role="dialog" aria-modal="true" aria-labelledby="enT">
+  <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="enT">Enviar formulario</h2><p id="enP"></p></div><button type="button" class="cerrar" id="enX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo">
+    <p style="margin:0 0 4px;font-size:13px;color:var(--gris)">Enviar a</p>
+    <p style="margin:0;font-size:15px"><b style="font-family:var(--display);font-weight:500">Lucía Martín</b> · lucia.martin@ejemplo.com</p>
+    <div class="env-comp">
+      <h4>O comparte el enlace del formulario</h4>
+      <div class="env-link"><span>formularios.biotasmart.com/f/centro-demo</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
+      <div class="env-vias">
+        <button type="button" class="btn borde chico" data-sh="whatsapp">WhatsApp</button>
+        <button type="button" class="btn borde chico" data-sh="sms">SMS</button>
+        <button type="button" class="btn borde chico" data-sh="correo">Correo</button>
+        <button type="button" class="btn borde chico" data-sh="mas">Más…</button>
+      </div>
+      <p class="env-nota">Es el formulario único de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
+    </div>
+  </div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="enNo">Cerrar</button><button type="button" class="btn negro" id="enSi">Enviar por correo</button></div></div>
+</div>
 
 <!-- Cambio de sede (F10) -->
 <div class="modal sm" id="mSede" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -386,13 +413,23 @@
       $('bLink2').addEventListener('click', openLink); return;
     }
     var t = TESTS[curTest];
-    if (curTab === 'formulario') { p.innerHTML = panelForm(t); bindToast(); var bf = $('bRellenar'); if (bf) bf.addEventListener('click', abrirForm); return; }
+    if (curTab === 'formulario') { p.innerHTML = panelForm(t); bindToast(); var bf = $('bRellenar'); if (bf) bf.addEventListener('click', abrirForm); var bp = $('bEnviarP'); if (bp) bp.addEventListener('click', abrirEnv); return; }
     if (curTab !== 'informe') { p.innerHTML = '<div class="card vacio-c"><p>Contenido de «' + curTab + '» del test ' + t.code + ' (no incluido en este mockup).</p></div>'; return; }
     if (!t.done) { p.innerHTML = '<div class="card vacio-c"><div class="e">▣</div><h2>Informe pendiente</h2><p>Este test todavía está en proceso. El informe aparecerá aquí cuando esté listo.</p></div>'; return; }
     document.querySelectorAll('.solo-informe').forEach(function (b) { b.hidden = false; });
     p.innerHTML = '<div class="card muestra"><div><h2>La muestra</h2><p>Firmicutes (59,84 %) y Bacteroidota (32,71 %) son los filos principales.</p></div><div class="kp"><div><b>4,07</b><small>Diversidad</small></div><div><b>193</b><small>Riqueza</small></div><div><b>0,77</b><small>Uniformidad</small></div></div></div>' +
       '<div class="card fuera"><div class="t"><span class="n">18</span><div><h3>Fuera del rango</h3><p class="nota">de la población de referencia</p></div></div><div class="f"><span>Alistipes</span><b>15,9 %</b></div></div>';
   }
+  function compartir(v) {
+    var url = 'https://formularios.biotasmart.com/f/centro-demo';
+    if (v === 'copiar') { try { navigator.clipboard.writeText(url); } catch (e) {} Tema.toast('Enlace copiado'); return; }
+    Tema.toast({ whatsapp: 'Se abriría WhatsApp con el enlace del formulario.', sms: 'Se abriría un SMS con el enlace del formulario.', correo: 'Se abriría tu correo con el enlace del formulario.', mas: 'Aquí saldría el menú de compartir del dispositivo.' }[v]);
+  }
+  function abrirEnv() { $('enP').textContent = 'Test ' + TESTS[curTest].code + ': envíale el formulario por correo o comparte el enlace.'; $('velo').hidden = false; $('mEnv').hidden = false; }
+  function cerrarEnv() { $('velo').hidden = true; $('mEnv').hidden = true; }
+  $('enNo').addEventListener('click', cerrarEnv); $('enX').addEventListener('click', cerrarEnv); $('velo').addEventListener('click', function () { if (!$('mEnv').hidden) cerrarEnv(); });
+  $('enSi').addEventListener('click', function () { cerrarEnv(); Tema.toast('Formulario enviado por correo.'); });
+  $('mEnv').addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (b) compartir(b.dataset.sh); });
   function bindToast() { document.querySelectorAll('[data-toast]').forEach(function (b) { if (b._t) return; b._t = 1; b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); }); }
   function renderPago() {
     var sinEnlace = !CON && !conStock();   // online sin ningún test: todavía no se ha enviado enlace
@@ -413,7 +450,7 @@
     else h += '<p>Puedes enviárselo por correo o rellenarlo aquí mismo, con el usuario delante: también lo puede hacer en digital desde la consulta.</p>';
     if (!ok && t.dates['Cuestionario enviado']) return h;   // ya enviado: sin botones
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px">';
-    if (!ok) h += '<button class="btn borde" type="button" data-toast="Formulario enviado por correo.">✉ Enviar por correo</button>';
+    if (!ok) h += '<button class="btn borde" type="button" id="bEnviarP">✉ Enviar formulario</button>';
     if (!ok) h += '<button class="btn negro" type="button" id="bRellenar">✎ Rellenar en consulta</button>';
     return h + '</div></div>';
   }
@@ -637,7 +674,7 @@
     var sin = !tieneTubo(f), be = $('bEnviarL');
     bl.disabled = sin || f.done || formRelleno(); be.disabled = sin || f.done || !!f.dates['Cuestionario enviado'];
     bl.title = be.title = sin ? 'Solo cuando el usuario tiene el test en la mano' : '';
-    bl.onclick = abrirForm;
+    bl.onclick = abrirForm; be.onclick = abrirEnv;
   }
   // Crea el test nuevo y lo deja como el actual: empieza desde el principio del proceso
   function nuevoTest(code, tipoTxt, online) {

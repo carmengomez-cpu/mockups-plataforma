@@ -75,6 +75,14 @@
   .q-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
   .q-opt:hover,.q-opt.on{background:var(--cobalto2)}
   .q-opt small{font-size:11.5px;color:var(--gris);white-space:nowrap}
+  .env-comp{margin-top:16px;padding-top:14px;border-top:1px solid var(--linea)}
+  .env-comp h4{margin:0 0 8px;font-size:14px;font-weight:500;font-family:var(--display)}
+  .env-link{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:999px;background:var(--papel2,#F1F1F1);padding:4px 4px 4px 14px;min-width:0}
+  .env-link span{font-size:13px;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .env-vias{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .env-nota{font-size:12.5px;color:var(--gris);margin:10px 0 0;line-height:1.45}
+  .q-drop.inl{position:static;margin-top:6px;box-shadow:inset 0 0 0 1px var(--linea2);max-height:170px}
+  .q-opt b{font-family:var(--display);font-weight:500;margin-right:8px}
   .q-vacio{padding:12px;text-align:left;color:var(--gris);font-size:13px}
   .quick .card-h{margin-bottom:8px}
   .quick .card-h h2{font-size:17px}
@@ -156,12 +164,24 @@
 </div>
 <div class="velo" id="velo" hidden></div>
 <div class="modal sm" id="ovCu" hidden role="dialog" aria-modal="true" aria-labelledby="cuT">
-  <div class="m-cab"><span class="ico az">✉</span><div><h2 id="cuT">Enviar formulario</h2><p>Al usuario que ya tiene su test. Le llega por correo para que lo rellene.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
+  <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Enviar formulario</h2><p>Elige a quién se lo envías, o comparte el enlace por donde quieras.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
-    <input id="cuEmail" type="email" list="plist" placeholder="Email del usuario" autocomplete="off" aria-label="Email del usuario" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)">
+    <label for="cuEmail" style="display:block;font-size:13px;color:var(--gris);margin:0 0 6px">Enviar a</label>
+    <div class="q-camp"><input id="cuEmail" type="text" placeholder="Elige un usuario de tu cuenta" autocomplete="off" aria-label="Usuario" aria-expanded="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)"><div class="q-drop inl" id="cuDrop" role="listbox" aria-label="Tus usuarios" hidden></div></div>
     <div class="q-who" id="cuWho"></div>
+    <div class="env-comp">
+      <h4>O comparte el enlace del formulario</h4>
+      <div class="env-link"><span>formularios.biotasmart.com/f/centro-demo</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
+      <div class="env-vias">
+        <button type="button" class="btn borde chico" data-sh="whatsapp">WhatsApp</button>
+        <button type="button" class="btn borde chico" data-sh="sms">SMS</button>
+        <button type="button" class="btn borde chico" data-sh="correo">Correo</button>
+        <button type="button" class="btn borde chico" data-sh="mas">Más…</button>
+      </div>
+      <p class="env-nota">Es el formulario único de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
+    </div>
   </div>
-  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cuNo">Cancelar</button><button type="button" class="btn negro" id="cuSi" disabled>Enviar formulario</button></div></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cuNo">Cerrar</button><button type="button" class="btn negro" id="cuSi" disabled>Enviar por correo</button></div></div>
 </div>
 <div class="modal sm" id="ovRec" hidden role="dialog" aria-modal="true" aria-labelledby="rcT">
   <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="rcT">Solicitar la recogida</h2><p>Estas muestras ya están en la clínica. Elige cuáles recoge el mensajero.</p></div><button type="button" class="cerrar" id="rcX" aria-label="Cerrar">×</button></div>
@@ -296,18 +316,32 @@
     setTimeout(function () { location.href = url; }, 900);   // el flujo sigue en Usuarios: ahí aparece el usuario con el enlace pendiente
   });
   qState();
-  // Enviar cuestionario (acción rápida) (acción rápida)
-  function cuEstado() {
-    var email = $('cuEmail').value.trim(), idx = USERS.findIndex(function (u) { return u[1] === email; });
-    $('cuWho').className = 'q-who' + (idx >= 0 ? ' ok' : '');
-    $('cuWho').innerHTML = !email ? '' : idx >= 0 ? '✓ <b>' + USERS[idx][0] + '</b>: el formulario se envía a este correo.' : 'Elige un usuario de tu centro.';
-    $('cuSi').disabled = idx < 0; return idx;
+  // Enviar formulario (acción rápida): a un usuario de la cuenta o compartiendo el enlace
+  var cuSel = -1;
+  function cuPinta() {
+    var q = $('cuEmail').value.trim().toLowerCase(), l = USERS.map(function (u, i) { return [u, i]; }).filter(function (x) { return !q || (x[0][0] + ' ' + x[0][1]).toLowerCase().indexOf(q) >= 0; });
+    $('cuDrop').innerHTML = l.length ? l.map(function (x) { return '<button type="button" class="q-opt" role="option" data-i="' + x[1] + '"><span><b>' + x[0][0] + '</b>' + x[0][1] + '</span></button>'; }).join('') : '<div class="q-vacio">Ningún usuario de tu cuenta coincide.</div>';
   }
-  function cuAbrir() { $('cuEmail').value = ''; cuEstado(); $('velo').hidden = false; $('ovCu').hidden = false; $('cuEmail').focus(); }
+  function cuAbreDrop(v) { $('cuDrop').hidden = !v; $('cuEmail').setAttribute('aria-expanded', String(v)); }
+  function cuEstado() {
+    $('cuWho').className = 'q-who' + (cuSel >= 0 ? ' ok' : '');
+    $('cuWho').innerHTML = cuSel >= 0 ? '✓ Se envía a <b>' + USERS[cuSel][0] + '</b> (' + USERS[cuSel][1] + ').' : '';
+    $('cuSi').disabled = cuSel < 0;
+  }
+  function cuAbrir() { cuSel = -1; $('cuEmail').value = ''; cuAbreDrop(false); cuEstado(); $('velo').hidden = false; $('ovCu').hidden = false; }
   function cuCerrar() { $('velo').hidden = true; $('ovCu').hidden = true; }
+  function compartir(v) {
+    var url = 'https://formularios.biotasmart.com/f/centro-demo';
+    if (v === 'copiar') { try { navigator.clipboard.writeText(url); } catch (e) {} Tema.toast('Enlace copiado'); return; }
+    Tema.toast({ whatsapp: 'Se abriría WhatsApp con el enlace del formulario.', sms: 'Se abriría un SMS con el enlace del formulario.', correo: 'Se abriría tu correo con el enlace del formulario.', mas: 'Aquí saldría el menú de compartir del dispositivo.' }[v]);
+  }
   $('accCuest').addEventListener('click', cuAbrir); $('cuNo').addEventListener('click', cuCerrar); $('cuX').addEventListener('click', cuCerrar);
-  $('velo').addEventListener('click', cuCerrar); $('cuEmail').addEventListener('input', cuEstado);
-  $('cuSi').addEventListener('click', function () { var i = cuEstado(); if (i < 0) return; cuCerrar(); Tema.toast('Formulario enviado a ' + USERS[i][0]); });
+  $('velo').addEventListener('click', cuCerrar);
+  $('cuEmail').addEventListener('focus', function () { cuPinta(); cuAbreDrop(true); });
+  $('cuEmail').addEventListener('input', function () { cuSel = -1; cuEstado(); cuPinta(); cuAbreDrop(true); });
+  $('cuDrop').addEventListener('mousedown', function (e) { var b = e.target.closest('.q-opt'); if (!b) return; e.preventDefault(); cuSel = +b.dataset.i; $('cuEmail').value = USERS[cuSel][0]; cuAbreDrop(false); cuEstado(); });
+  $('ovCu').addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (b) compartir(b.dataset.sh); });
+  $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Formulario enviado a ' + n + ' por correo'); });
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
 </script>
 </body>
