@@ -15,6 +15,10 @@
   .btn-pdf{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer}
   .btn-pdf:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--cobalto);color:var(--cobalto)}
   .btn-pdf:disabled{opacity:.4;cursor:not-allowed}
+  .tabla-us{table-layout:fixed;min-width:940px}
+  .tabla-us th,.tabla-us td{padding-left:10px;padding-right:10px}
+  .tabla-us th:last-child,.tabla-us td:last-child{text-align:center}
+  .tabla-us .sede-sel{width:100%;max-width:130px}
   .sede-sel:hover{box-shadow:inset 0 0 0 1px var(--cobalto)}
   .conf-sede{display:flex;gap:10px;align-items:center;font-size:15px;padding:12px 14px;border-radius:14px;background:var(--papel2);font-family:var(--display)}
   .vacio-f td{text-align:center;color:var(--gris);padding:34px 0}
@@ -47,7 +51,7 @@
         <div class="flt-est" id="est" role="group" aria-label="Estado"></div>
       </div>
       <div class="tabla-wrap">
-        <table class="tabla-min">
+        <table class="tabla-min tabla-us"><colgroup><col style="width:23%"><col style="width:15%"><col style="width:15%"><col style="width:9%"><col style="width:13%"><col style="width:19%"><col style="width:6%"></colgroup>
           <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>

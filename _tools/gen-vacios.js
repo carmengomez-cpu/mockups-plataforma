@@ -102,7 +102,7 @@ escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuar
         <div class="flt-est" role="group" aria-label="Estado"><button type="button" class="on">Todos</button>${ESTADOS.map(e => '<button type="button">' + e + '</button>').join('')}</div>
       </div>
       <div class="tabla-wrap">
-        <table class="tabla-min">
+        <table class="tabla-min tabla-us"><colgroup><col style="width:23%"><col style="width:15%"><col style="width:15%"><col style="width:9%"><col style="width:13%"><col style="width:19%"><col style="width:6%"></colgroup>
           <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
         </table>
       </div>
