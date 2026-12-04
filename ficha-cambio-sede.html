@@ -697,6 +697,19 @@
     document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === curTab); });
     renderAll();
   }
+  // Estados de ejemplo para la autoguía de novedades (guia-novedades.js): dejan la ficha tal como se ve la novedad
+  window.GUIA_DEMO = {
+    pendiente: function () {
+      if (Tema.modo() !== 'online') $('m-online').click();
+      var i = -1; TESTS.forEach(function (t, k) { if (i < 0 && sinNumero(t) && visibles().indexOf(k) >= 0) i = k; });
+      if (i < 0) nuevoTest('#999001097716', 'intestinal', true); else { curTest = i; curTab = 'informe'; document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === curTab); }); renderAll(); }
+    },
+    rellenado: function () {
+      this.pendiente(); var t = TESTS[curTest];
+      if (!t.rellenado) { t.rellenado = true; t.consent = 'confirmado en pantalla'; t.cues = 'Rellenado en consulta el ' + hoy() + ' · aún sin test'; }
+      renderAll();
+    }
+  };
   function renderAll() { if (CON && PRIMERO) { PRIMERO = false; curTest = elegirInicial(); } if (CON && visibles().indexOf(curTest) < 0) curTest = elegirInicial(); aplicarModoFicha(); renderPerfil(); renderProceso(); renderPanel(); renderPago(); renderForm(); renderLink(); bindToast(); $('bLink').onclick = openLink; }
   document.querySelectorAll('.tab-f').forEach(function (t) {
     t.addEventListener('click', function () { document.querySelectorAll('.tab-f').forEach(function (x) { x.classList.toggle('on', x === t); }); curTab = t.dataset.tab; renderPanel(); });

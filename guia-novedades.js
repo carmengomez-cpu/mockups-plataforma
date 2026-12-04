@@ -30,7 +30,7 @@
     '.gn-pp{display:flex;gap:4px;margin:0 0 10px}.gn-pp i{height:4px;flex:1;border-radius:2px;background:rgba(22,22,22,.12)}.gn-pp i.on{background:#396a7f}' +
     '.gn-pill{position:fixed;right:20px;bottom:20px;z-index:110;border:0;border-radius:999px;padding:10px 16px;background:#161616;color:#fff;font:500 13px var(--display,Arial,sans-serif);cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}' +
     '.gn-pill[hidden]{display:none}.gn-pill .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CAF93;margin-right:8px}' +
-    '.gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.58);transition:left .25s,top .25s,width .25s,height .25s}' +
+    '.gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.58)}' +
     '.gn-spot[hidden]{display:none}';
   document.head.appendChild(css);
 
@@ -62,7 +62,7 @@
     card.innerHTML = (items.length > 1 ? '<div class="gn-pp">' + items.map(function (x, k) { return '<i' + (k <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div><p class="gn-ey">Novedad ' + (i + 1) + ' de ' + items.length + '</p>' : '<p class="gn-ey">Novedad de esta pantalla</p>') +
       '<h3>' + it.t + '</h3><p>' + it.d + '</p>' +
       (it.modo && window.Tema && Tema.modo() !== it.modo ? '<p class="gn-modo">Se ve en consulta ' + ({ online: 'online', presencial: 'presencial', hibrido: 'híbrida' })[it.modo] + ': cámbiala en la barra de arriba.</p>' : '') +
-      '<div class="gn-pie">' + (items.length > 1 ? '<button type="button" class="gn-b" data-a="ant"' + (i === 0 ? ' disabled' : '') + '>Anterior</button>' : '') +
+      '<div class="gn-pie">' + (it.demo && window.GUIA_DEMO && window.GUIA_DEMO[it.demo] ? '<button type="button" class="gn-b" data-a="demo" style="flex-basis:100%;margin-bottom:2px">Verlo en la pantalla</button>' : '') + (items.length > 1 ? '<button type="button" class="gn-b" data-a="ant"' + (i === 0 ? ' disabled' : '') + '>Anterior</button>' : '') +
       '<button type="button" class="gn-b neg" data-a="sig">' + (i === items.length - 1 ? 'Entendido' : 'Siguiente') + '</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Cerrar</button></div>';
     card.hidden = false; pill.hidden = true;
     quitaResalte();
@@ -73,6 +73,7 @@
     if (a === 'ini') muestra(0);
     else if (a === 'sig') { if (paso >= items.length - 1) cierra(); else muestra(paso + 1); }
     else if (a === 'ant') muestra(Math.max(0, paso - 1));
+    else if (a === 'demo') { try { window.GUIA_DEMO[items[paso].demo](); } catch (err) {} setTimeout(function () { muestra(paso); }, 300); }
     else cierra();
   });
   pill.addEventListener('click', bienvenida);
