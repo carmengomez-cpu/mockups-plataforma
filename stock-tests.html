@@ -166,14 +166,14 @@
   }
   function updateBar() {
     var n = selected.size;
-    $('bulk').hidden = n === 0;
-    $('selN').textContent = n; $('selTxt').textContent = n === 1 ? 'test seleccionado' : 'tests seleccionados';
+    $('bulk').hidden = false;   // las acciones se ven siempre; se activan al marcar tests
+    $('selN').hidden = n === 0; $('selN').textContent = n; $('selTxt').textContent = n === 0 ? 'Ningún test seleccionado' : n === 1 ? 'test seleccionado' : 'tests seleccionados';
     var sel = Array.from(selected).map(function (c) { return TUBES.filter(function (t) { return t[0] === c; })[0]; });
     var todosLibres = sel.every(function (t) { return !t[4]; });
-    $('aLink').hidden = !todosLibres; $('aMove').hidden = false;
-    $('aLink').disabled = n !== 1;
+    $('aLink').hidden = n > 0 && !todosLibres; $('aMove').hidden = false;
+    $('aLink').disabled = n !== 1; $('aMove').disabled = n === 0; $('aClear').hidden = n === 0;
     $('aFicha').hidden = !(n === 1 && !todosLibres);
-    $('bulkHint').textContent = todosLibres ? '' : (n === 1 ? 'Este tubo ya está con ' + sel[0][4] + ': no se puede vincular otra vez, pero sí moverlo de sede.' : 'Hay tubos que ya están con un usuario: no se pueden vincular, pero sí mover de sede.');
+    $('bulkHint').textContent = n === 0 ? 'Marca uno o varios tests de la lista.' : todosLibres ? '' : (n === 1 ? 'Este tubo ya está con ' + sel[0][4] + ': no se puede vincular otra vez, pero sí moverlo de sede.' : 'Hay tubos que ya están con un usuario: no se pueden vincular, pero sí mover de sede.');
     $('ckAll').checked = n > 0 && n === visible.length;
     $('ckAll').indeterminate = n > 0 && n < visible.length;
   }

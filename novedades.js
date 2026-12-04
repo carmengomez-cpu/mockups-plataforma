@@ -2,7 +2,7 @@
    Para publicar una tanda nueva: cambia `version` (cualquier texto distinto: así la guía vuelve a salir a todos) y reescribe `items`.
    Cada novedad: pagina (ruta desde la raíz), sel (elemento a resaltar, opcional), modo (presencial|online|hibrido, opcional), t (título), d (texto). */
 window.NOVEDADES = {
-  version: '2026-12-04',
+  version: '2026-12-04-2',
   fecha: '4 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
@@ -16,6 +16,8 @@ window.NOVEDADES = {
     { pagina: 'vacios/index.html', sel: '#demobar', t: 'Estados vacíos por tipo de consulta',
       d: 'Inicio, Usuarios, Pedidos y Stock vacíos siguen el diseño actual y cambian según sea presencial, online o híbrido (barra negra de arriba).' },
     { pagina: 'ajustes.html', sel: '#sInf', t: 'Ajustes: quién recibe el informe',
-      d: 'Nuevo apartado que explica que el informe completo llega solo a la clínica y que ella decide qué le entrega al usuario. Además, el texto del formulario de los tests online ocupa todo el ancho.' }
+      d: 'Nuevo apartado que explica que el informe completo llega solo a la clínica y que ella decide qué le entrega al usuario. Además, el texto del formulario de los tests online ocupa todo el ancho.' },
+    { pagina: 'stock-tests.html', sel: '#bulk', t: 'Stock: acciones siempre visibles',
+      d: '«Vincular a un usuario» y «Mover de sede» están siempre en la barra sobre la lista (apagadas hasta que marcas un test). Al mover de sede, la lista de destino ya no incluye la sede en la que están los tubos.' }
   ]
 };
