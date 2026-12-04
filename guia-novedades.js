@@ -30,16 +30,24 @@
     '.gn-pp{display:flex;gap:4px;margin:0 0 10px}.gn-pp i{height:4px;flex:1;border-radius:2px;background:rgba(22,22,22,.12)}.gn-pp i.on{background:#396a7f}' +
     '.gn-pill{position:fixed;right:20px;bottom:20px;z-index:110;border:0;border-radius:999px;padding:10px 16px;background:#161616;color:#fff;font:500 13px var(--display,Arial,sans-serif);cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}' +
     '.gn-pill[hidden]{display:none}.gn-pill .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CAF93;margin-right:8px}' +
-    '.gn-res{outline:3px solid #396a7f!important;outline-offset:4px;border-radius:12px;animation:gnp 1.4s ease-in-out infinite;position:relative;z-index:5}' +
-    '@keyframes gnp{0%,100%{outline-color:#396a7f}50%{outline-color:rgba(57,106,127,.25)}}';
+    '.gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.58);transition:left .25s,top .25s,width .25s,height .25s}' +
+    '.gn-spot[hidden]{display:none}';
   document.head.appendChild(css);
 
   var card = document.createElement('div'); card.className = 'gn-card'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Novedades de esta pantalla');
   var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'gn-pill'; pill.hidden = true;
+  var spot = document.createElement('div'); spot.className = 'gn-spot'; spot.hidden = true; document.body.appendChild(spot);
   document.body.appendChild(card); document.body.appendChild(pill);
+  var objetivo = null;
+  function sigue() {   // el foco acompaña al elemento aunque la página se desplace o cambie de tamaño
+    if (!objetivo) return;
+    var r = objetivo.getBoundingClientRect(), p = 8;
+    spot.style.left = (r.left - p) + 'px'; spot.style.top = (r.top - p) + 'px'; spot.style.width = (r.width + 2 * p) + 'px'; spot.style.height = (r.height + 2 * p) + 'px';
+    requestAnimationFrame(sigue);
+  }
 
   function nuevo() { return get(CLAVE) !== N.version; }
-  function quitaResalte() { document.querySelectorAll('.gn-res').forEach(function (e) { e.classList.remove('gn-res'); }); }
+  function quitaResalte() { objetivo = null; spot.hidden = true; }
   function cierra() { quitaResalte(); card.hidden = true; enCurso = false; set(CLAVE, N.version); pintaPill(); }
   function pintaPill() { pill.innerHTML = (nuevo() ? '<span class="pt"></span>' : '') + 'Novedades'; pill.hidden = !card.hidden; }
   function bienvenida() {
@@ -58,7 +66,7 @@
       '<button type="button" class="gn-b neg" data-a="sig">' + (i === items.length - 1 ? 'Entendido' : 'Siguiente') + '</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Cerrar</button></div>';
     card.hidden = false; pill.hidden = true;
     quitaResalte();
-    if (it.sel) { var el = document.querySelector(it.sel); if (el) { el.classList.add('gn-res'); try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }
+    if (it.sel) { var el = document.querySelector(it.sel); if (el && el.getBoundingClientRect().width) { objetivo = el; try { el.scrollIntoView({ block: 'center' }); } catch (e) {} spot.hidden = false; sigue(); } }
   }
   card.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a;

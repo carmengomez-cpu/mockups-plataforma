@@ -369,7 +369,7 @@
     if (CON) {
       var t = TESTS[curTest];
       $('codeWrap').innerHTML = '<select id="testSel" class="codesel" aria-label="Elegir test">' + visibles().map(function (i) {
-        var x = TESTS[i]; return '<option value="' + i + '"' + (i === curTest ? ' selected' : '') + '>' + x.code + ' · ' + (x.done ? 'Informe listo' : 'Informe pendiente') + '</option>';
+        var x = TESTS[i]; return '<option value="' + i + '"' + (i === curTest ? ' selected' : '') + '>' + (sinNumero(x) ? 'Pendiente de pago · sin número de test' : x.code + ' · ' + (x.done ? 'Informe listo' : 'Informe pendiente')) + '</option>';
       }).join('') + '</select>';
       $('testSel').addEventListener('change', function () { curTest = +this.value; renderAll(); });
       $('estado').className = 'est ' + (t.done ? 'verde' : 'ambar'); $('estado').textContent = t.state;
@@ -392,7 +392,7 @@
     }
     var t = TESTS[curTest], flow = flowOf(t);
     var last = flow.map(function (s) { return !!t.dates[s]; }).lastIndexOf(true);
-    el.innerHTML = '<div class="ph-t"><h2>' + t.type + ' · ' + t.code + '</h2><span class="est ' + (t.done ? 'listo' : 'ambar') + '">' + t.state + '</span></div><p class="modo-t">' + MODO_TXT[t.modo] + '</p>' +
+    el.innerHTML = '<div class="ph-t"><h2>' + t.type + (sinNumero(t) ? '' : ' · ' + t.code) + '</h2><span class="est ' + (t.done ? 'listo' : 'ambar') + '">' + t.state + '</span></div><p class="modo-t">' + MODO_TXT[t.modo] + '</p>' +
       '<ol class="track" style="grid-template-columns:repeat(' + flow.length + ',minmax(0,1fr))">' + flow.map(function (s, k) {
         var d = t.dates[s], extra = (s === 'Recogida solicitada' && d) ? '<small style="color:var(--cobalto)">' + t.recogida.replace('En el ', '').replace('En la ', '') + '</small>' : '';
         return '<li class="' + (d ? (k === last && !t.done ? 'ya' : 'ok') : '') + '">' + s + '<small>' + (d || '') + '</small>' + extra + '</li>';
@@ -407,7 +407,7 @@
     }
     var t = TESTS[curTest];
     if (curTab === 'formulario') { p.innerHTML = panelForm(t); bindToast(); var bf = $('bRellenar'); if (bf) bf.addEventListener('click', abrirForm); var bp = $('bEnviarP'); if (bp) bp.addEventListener('click', abrirEnv); return; }
-    if (curTab !== 'informe') { p.innerHTML = '<div class="card vacio-c"><p>Contenido de «' + curTab + '» del test ' + t.code + ' (no incluido en este mockup).</p></div>'; return; }
+    if (curTab !== 'informe') { p.innerHTML = '<div class="card vacio-c"><p>Contenido de «' + curTab + '» del test ' + (sinNumero(t) ? 'pendiente de pago' : t.code) + ' (no incluido en este mockup).</p></div>'; return; }
     if (!t.done) { p.innerHTML = '<div class="card vacio-c"><div class="e">▣</div><h2>Informe pendiente</h2><p>Este test todavía está en proceso. El informe aparecerá aquí cuando esté listo.</p></div>'; return; }
     document.querySelectorAll('.solo-informe').forEach(function (b) { b.hidden = false; });
     p.innerHTML = '<div class="card muestra"><div><h2>La muestra</h2><p>Firmicutes (59,84 %) y Bacteroidota (32,71 %) son los filos principales.</p></div><div class="kp"><div><b>4,07</b><small>Diversidad</small></div><div><b>193</b><small>Riqueza</small></div><div><b>0,77</b><small>Uniformidad</small></div></div></div>' +
@@ -416,7 +416,7 @@
   function compartir(v) {
     if (v === 'copiar') { try { navigator.clipboard.writeText('https://formularios.biotasmart.com/f/centro-demo'); } catch (e) {} Tema.toast('Enlace copiado'); }
   }
-  function abrirEnv() { $('enP').textContent = 'Test ' + TESTS[curTest].code + ': envíale el formulario por correo o copia el enlace.'; $('velo').hidden = false; $('mEnv').hidden = false; }
+  function abrirEnv() { $('enP').textContent = (sinNumero(TESTS[curTest]) ? 'Test pendiente de pago' : 'Test ' + TESTS[curTest].code) + ': envíale el formulario por correo o copia el enlace.'; $('velo').hidden = false; $('mEnv').hidden = false; }
   function cerrarEnv() { $('velo').hidden = true; $('mEnv').hidden = true; }
   $('enNo').addEventListener('click', cerrarEnv); $('enX').addEventListener('click', cerrarEnv); $('velo').addEventListener('click', function () { if (!$('mEnv').hidden) cerrarEnv(); });
   $('enSi').addEventListener('click', function () { cerrarEnv(); Tema.toast('Formulario enviado por correo.'); });
@@ -433,6 +433,9 @@
   function tieneTubo(t) { return !!t && (t.modo === 'stock' || !!t.dates['Envío del test'] || !!t.dates['Cuestionario enviado']); }
   // Online / híbrido online: el usuario puede rellenar el formulario en consulta aunque todavía no tenga el test (lo comprará después).
   // En presencial no: el test se entrega en el momento (si hay stock) y el formulario va con el tubo en la mano.
+  // Un test online pendiente de pago todavía no tiene número de test: ese número nace cuando se paga y se envía el tubo
+  function sinNumero(t) { return !!t && t.modo === 'online' && !tieneTubo(t); }
+  function codTxt(t) { return sinNumero(t) ? 'Test pendiente de pago' : t.code; }
   function puedeRellenar(t) { return !!t && (tieneTubo(t) || t.modo === 'online'); }
   function sinTestRell(t) { return !!t && t.modo === 'online' && !tieneTubo(t) && !!t.rellenado; }
   function formRelleno() { return CON && (!!TESTS[curTest].rellenado || !!TESTS[curTest].dates['Recogida solicitada']); }   // en consulta presencial el formulario NO solicita la recogida: eso pasa cuando entregan la muestra
@@ -672,7 +675,7 @@
     ['sin', 'env', 'rel', 'pend', 'cli'].forEach(function (e) { $('fm-' + e).classList.toggle('on', fs_ === e); });
     var u = ultimo(), b = $('bLink'), enCurso = !!u && !u.done;
     b.disabled = bloqueo && enCurso;
-    var wrap = $('linkWrap'), txt = u ? (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + u.code + ').' : '';
+    var wrap = $('linkWrap'), txt = u ? (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + (sinNumero(u) ? 'pendiente de pago' : u.code) + ').' : '';
     if (bloqueo && enCurso) wrap.setAttribute('data-tip', txt); else wrap.removeAttribute('data-tip');
     // Formulario en consulta: también para usuarios online (necesita un test al que asociarlo)
     var bl = $('bRellenarL'), f = CON ? TESTS[curTest] : null;
