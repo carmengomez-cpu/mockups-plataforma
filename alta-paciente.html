@@ -75,9 +75,10 @@
 
           <h2 class="sec-t" id="tEnvio" style="margin-top:26px">Envío del test <span class="req">*</span></h2>
           <div class="opc-grid">
-            <button type="button" class="opc-big on" data-addr="clinica"><span><b>A consulta</b><small>Lo recoges tú en el centro</small></span><span class="chk"></span></button>
+            <button type="button" class="opc-big on" data-addr="clinica" id="bClin"><span><b>A consulta</b><small>Lo recoges tú en el centro</small></span><span class="chk"></span></button>
             <button type="button" class="opc-big" data-addr="domicilio"><span><b>A domicilio</b><small>Se lo enviamos a casa</small></span><span class="chk"></span></button>
           </div>
+          <p class="campo-nota" id="nOnl" hidden style="margin:8px 0 0;font-size:13px;color:var(--gris)">Los usuarios online reciben el test siempre a domicilio.</p>
           <div id="clinica" class="dir">
             <span aria-hidden="true">◎</span>
             <div>
@@ -118,8 +119,14 @@
     document.querySelectorAll('#' + grupo + ' [data-' + attr + ']').forEach(function (b) { var on = b.dataset[attr] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   }
   // Solo una clínica híbrida distingue entre usuarios online y presenciales
-  function aplicarModo() { document.getElementById('secTipo').hidden = Tema.modo() !== 'hibrido'; if (Tema.modo() !== 'hibrido') { tipo = ''; marca('gTipo', 'tipo', ''); document.getElementById('eTipo').hidden = true; } }
-  document.querySelectorAll('[data-tipo]').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.tipo; marca('gTipo', 'tipo', tipo); document.getElementById('eTipo').hidden = true; }); });
+  function aplicarEnvio() {   // un usuario online no puede recoger el test en consulta: solo a domicilio
+    var onl = Tema.modo() === 'online' || (Tema.modo() === 'hibrido' && tipo === 'online');
+    var bc = document.getElementById('bClin'); if (!bc) return;
+    bc.hidden = onl; document.getElementById('nOnl').hidden = !onl;
+    if (onl) { var bd = document.querySelector('[data-addr=domicilio]'); if (bd && !bd.classList.contains('on')) bd.click(); }
+  }
+  function aplicarModo() { document.getElementById('secTipo').hidden = Tema.modo() !== 'hibrido'; if (Tema.modo() !== 'hibrido') { tipo = ''; marca('gTipo', 'tipo', ''); document.getElementById('eTipo').hidden = true; } aplicarEnvio(); }
+  document.querySelectorAll('[data-tipo]').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.tipo; marca('gTipo', 'tipo', tipo); document.getElementById('eTipo').hidden = true; aplicarEnvio(); }); });
   document.querySelectorAll('[data-enf]').forEach(function (b) { b.addEventListener('click', function () { enf = b.dataset.enf; marca('gEnf', 'enf', enf); document.getElementById('eEnf').hidden = true; }); });
   aplicarModo();
   var btns = document.querySelectorAll('[data-addr]'), home = false;
@@ -131,6 +138,7 @@
       document.getElementById('domicilio').hidden = !home;
     });
   });
+  aplicarEnvio();
   document.getElementById('ok').addEventListener('change', function () { document.getElementById('eConf').hidden = true; });
   document.getElementById('alta').addEventListener('submit', function (e) {
     e.preventDefault();
