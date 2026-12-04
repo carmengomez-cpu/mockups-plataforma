@@ -368,10 +368,12 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   function renderPerfil() {
     if (CON) {
       var t = TESTS[curTest];
-      $('codeWrap').innerHTML = '<select id="testSel" class="codesel" aria-label="Elegir test">' + visibles().map(function (i) {
+      // Si el único test es uno pendiente de pago (aún sin número), no hay nada que elegir: basta el estado en amarillo
+      var soloPendiente = sinNumero(t) && visibles().length === 1;
+      $('codeWrap').innerHTML = soloPendiente ? '' : '<select id="testSel" class="codesel" aria-label="Elegir test">' + visibles().map(function (i) {
         var x = TESTS[i]; return '<option value="' + i + '"' + (i === curTest ? ' selected' : '') + '>' + (sinNumero(x) ? 'Pendiente de pago · sin número de test' : x.code + ' · ' + (x.done ? 'Informe listo' : 'Informe pendiente')) + '</option>';
       }).join('') + '</select>';
-      $('testSel').addEventListener('change', function () { curTest = +this.value; renderAll(); });
+      if ($('testSel')) $('testSel').addEventListener('change', function () { curTest = +this.value; renderAll(); });
       $('estado').className = 'est ' + (t.done ? 'verde' : 'ambar'); $('estado').textContent = t.state;
       $('bLink').textContent = Tema.modo() === 'online' ? '＋ Enviar enlace de pago' : '＋ Vincular nuevo test';
       $('recogida').textContent = t.recogida; $('recRow').hidden = false; var env = !!t.dates['Cuestionario enviado'] || !!t.rellenado; $('formSt').className = 'sub-st ' + (env ? 'ok' : 'nn'); $('formSt').textContent = sinTestRell(t) ? '✓ Rellenado · sin test' : env ? '✓ ' + t.cues : 'Sin enviar'; $('formSt').title = sinTestRell(t) ? t.cues : '';

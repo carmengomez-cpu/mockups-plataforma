@@ -19,7 +19,7 @@ window.NOVEDADES = {
       d: 'Inicio, Usuarios, Pedidos y Stock vacíos siguen el diseño actual y cambian según sea presencial, online o híbrido (barra negra de arriba).' },
     { pagina: 'ajustes.html', sel: '#sInf', t: 'Quién recibe el informe',
       d: 'Nuevo apartado que explica que el informe completo llega solo a la clínica y que ella decide qué le entrega al usuario. Además, el texto del formulario de los tests online ocupa todo el ancho.' },
-    { pagina: 'ficha-online.html', tambien: FICHAS, modo: 'online', sel: '#testSel', t: 'Pendiente de pago: sin número de test',
+    { pagina: 'ficha-online.html', tambien: FICHAS, modo: 'online', sel: '#estado', t: 'Pendiente de pago: sin número de test',
       d: 'Al enviar un enlace de pago, el test todavía no tiene número: se le asigna cuando paga y se envía el tubo. Mientras tanto la ficha muestra «Pendiente de pago».' },
     { pagina: 'stock-tests.html', sel: '#bulk', t: 'Acciones siempre visibles',
       d: '«Vincular a un usuario» y «Mover de sede» están siempre en la barra sobre la lista (apagadas hasta que marcas un test). Al mover de sede, la lista de destino ya no incluye la sede en la que están los tubos.' }
