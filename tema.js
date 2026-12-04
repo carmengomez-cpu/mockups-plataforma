@@ -102,6 +102,12 @@
     });
   }
 
+  // Autoguía de novedades (novedades.js + guia-novedades.js): sale al abrir el enlace tras una actualización
+  function cargaGuia() {
+    if (document.getElementById('guia-nov-js')) return;
+    var n = document.createElement('script'); n.src = base + 'novedades.js?v=' + Date.now(); n.onload = function () { var g = document.createElement('script'); g.id = 'guia-nov-js'; g.src = base + 'guia-novedades.js?v=' + Date.now(); document.body.appendChild(g); }; document.body.appendChild(n);
+  }
+
   window.Tema = {
     base: base,
     area: function () { return area; },
@@ -112,7 +118,7 @@
     addNotif: function (n) { var ex = lee('tema-notifs-extra'); ex.unshift({ id: 'n' + Date.now(), t: n.t, when: n.when || 'Ahora', href: n.href }); guarda('tema-notifs-extra', ex); },
     markRead: function (id) { var rd = lee('tema-notifs-read'); (id === 'all' ? notifs().map(function (n) { return n.id; }) : [id]).forEach(function (x) { if (rd.indexOf(x) < 0) rd.push(x); }); guarda('tema-notifs-read', rd); },
     resetNotifs: function () { try { localStorage.removeItem('tema-notifs-extra'); localStorage.removeItem('tema-notifs-read'); } catch (e) {} },
-    shell: function (o) { o = o || {}; renderSide(o); renderDemo(o.demo); },
+    shell: function (o) { o = o || {}; renderSide(o); renderDemo(o.demo); cargaGuia(); },
     setStep: function (id) {
       document.querySelectorAll('#demobar [data-step]').forEach(function (b) { b.classList.toggle('on', b.dataset.step === id); });
     },
