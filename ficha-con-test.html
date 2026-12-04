@@ -378,7 +378,7 @@
       $('testSel').addEventListener('change', function () { curTest = +this.value; renderAll(); });
       $('estado').className = 'est ' + (t.done ? 'verde' : 'ambar'); $('estado').textContent = t.state;
       $('bLink').textContent = Tema.modo() === 'online' ? '＋ Enviar enlace de pago' : '＋ Vincular nuevo test';
-      $('recogida').textContent = t.recogida; $('recRow').hidden = false; var env = !!t.dates['Cuestionario enviado']; $('formSt').className = 'sub-st ' + (env ? 'ok' : 'nn'); $('formSt').textContent = env ? '✓ ' + t.cues : 'Sin enviar';
+      $('recogida').textContent = t.recogida; $('recRow').hidden = false; var env = !!t.dates['Cuestionario enviado'] || !!t.rellenado; $('formSt').className = 'sub-st ' + (env ? 'ok' : 'nn'); $('formSt').textContent = sinTestRell(t) ? '✓ Rellenado · sin test' : env ? '✓ ' + t.cues : 'Sin enviar'; $('formSt').title = sinTestRell(t) ? t.cues : '';
     } else {
       $('codeWrap').innerHTML = '';
       $('estado').className = 'est gris'; $('estado').textContent = 'Sin test vinculado';
@@ -400,7 +400,7 @@
       '<ol class="track" style="grid-template-columns:repeat(' + flow.length + ',minmax(0,1fr))">' + flow.map(function (s, k) {
         var d = t.dates[s], extra = (s === 'Recogida solicitada' && d) ? '<small style="color:var(--cobalto)">' + t.recogida.replace('En el ', '').replace('En la ', '') + '</small>' : '';
         return '<li class="' + (d ? (k === last && !t.done ? 'ya' : 'ok') : '') + '">' + s + '<small>' + (d || '') + '</small>' + extra + '</li>';
-      }).join('') + '</ol>' + bannerEntrega(t);
+      }).join('') + '</ol>' + bannerEntrega(t) + bannerSinTubo(t);
   }
   function renderPanel() {
     var p = $('panel'); document.querySelectorAll('.solo-informe').forEach(function (b) { b.hidden = true; });
@@ -437,10 +437,16 @@
   function hoy() { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); }
   // El formulario solo existe cuando el usuario tiene el test en la mano: presencial, al vincular; online, cuando ya se le ha enviado el test
   function tieneTubo(t) { return !!t && (t.modo === 'stock' || !!t.dates['Envío del test'] || !!t.dates['Cuestionario enviado']); }
+  // Online / híbrido online: el usuario puede rellenar el formulario en consulta aunque todavía no tenga el test (lo comprará después).
+  // En presencial no: el test se entrega en el momento (si hay stock) y el formulario va con el tubo en la mano.
+  function puedeRellenar(t) { return !!t && (tieneTubo(t) || t.modo === 'online'); }
+  function sinTestRell(t) { return !!t && t.modo === 'online' && !tieneTubo(t) && !!t.rellenado; }
   function formRelleno() { return CON && (!!TESTS[curTest].rellenado || !!TESTS[curTest].dates['Recogida solicitada']); }   // en consulta presencial el formulario NO solicita la recogida: eso pasa cuando entregan la muestra
   function panelForm(t) {
     var m = Tema.modo(), ok = formRelleno();
-    if (!tieneTubo(t)) return '<div class="card vacio-c"><div class="e">▣</div><h2>El formulario aún no está disponible</h2><p>Solo se puede enviar o rellenar cuando el usuario tiene el test en la mano' + (t.modo === 'online' ? ': en cuanto le llegue el test que le enviamos tras el pago.' : '.') + '</p></div>';
+    if (sinTestRell(t)) return '<div class="card vacio-c"><div class="e">✓</div><h2>Formulario rellenado · pendiente de pago</h2><p>' + t.cues + '. El usuario todavía no tiene el test: está pendiente de pago. Cuando pague y le llegue el test, el formulario ya estará hecho.</p></div>';
+    if (t.modo === 'online' && !tieneTubo(t) && !ok) return '<div class="card vacio-c"><div class="e">✎</div><h2>Puedes rellenarlo ya, aunque aún no tenga el test</h2><p>Está pendiente de pago: lo comprará después. Si lo tienes delante en consulta, rellénalo ahora y quedará guardado para cuando le llegue el test.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="btn negro" type="button" id="bRellenar">✎ Rellenar en consulta</button></div></div>';
+    if (!puedeRellenar(t)) return '<div class="card vacio-c"><div class="e">▣</div><h2>El formulario aún no está disponible</h2><p>Solo se puede enviar o rellenar cuando el usuario tiene el test en la mano' + (t.modo === 'online' ? ': en cuanto le llegue el test que le enviamos tras el pago.' : '.') + '</p></div>';
     var h = '<div class="card vacio-c"><div class="e">' + (ok ? '✓' : '✎') + '</div><h2>' + (ok ? 'Formulario rellenado' : 'Formulario pendiente') + '</h2>';
     if (ok) h += '<p>' + t.cues + '. ' + (t.dates['Recogida solicitada'] ? 'Ya se ha solicitado la recogida de la muestra.' : t.state === 'Muestra en la clínica' ? 'La muestra ya está en la clínica; falta pedir la recogida.' : 'La recogida aún no está solicitada: falta que el usuario entregue la muestra.') + (t.consent ? ' Consentimiento: ' + t.consent.toLowerCase() + '.' : '') + '</p>';
     else if (t.dates['Cuestionario enviado']) h = '<div class="card vacio-c"><div class="e">✉</div><h2>Formulario enviado el ' + t.dates['Cuestionario enviado'] + '</h2><p>El usuario lo tiene en su correo. Si necesita que se lo reenvíen, usa «Enviar» en la columna de la izquierda.</p></div>';
@@ -480,10 +486,10 @@
       { k: 'con', t: '¿Hay alguna condición que el profesional deba saber?', f: 'text' }, { k: 'mol', t: '¿Hay alguna molestia que el profesional deba saber?', f: 'text' },
       { k: 'med', t: '¿Has tomado algún medicamento en los últimos 6 meses que el profesional deba saber?', f: 'text' }, { k: 'otr', t: '¿Hay alguna otra cosa que nos quieras contar?', f: 'text' },
       { k: 'vid', t: 'En general, ¿cómo calificarías tu calidad de vida?', f: 'esc', req: 1 }] },
-    { t: 'Recogida de la muestra', intro: 'Pasamos a recoger el tubo ya sellado. Necesitamos saber dónde.', qs: [
+    { t: 'Recogida de la muestra', intro: 'Pasamos a recoger el tubo ya sellado. Necesitamos saber dónde.', cond: function () { return tieneTubo(TESTS[curTest]); }, qs: [
       { k: 'donde', t: '¿Dónde recogemos tu muestra?', f: 'one', o: ['En mi domicilio', 'En la consulta de Centro Demo · Valencia'], req: 1 },
       { k: 'dirb', t: 'Dirección de recogida', f: 'dir', req: 1, chk: function (a) { return !!(a.dir && a.cp && a.ciu && a.tel); }, show: function (a) { return a.donde === 'En mi domicilio'; } }] },
-    { t: 'Fecha de recogida', intro: 'El mensajero pasará a recoger la muestra el día que elijas. Ese día la muestra ya tiene que estar tomada y el tubo cerrado.', cond: function (a) { return a.donde === 'En mi domicilio'; }, qs: [{ k: 'fecha', t: '¿Qué día quieres que recojamos la muestra?', h: 'desde mañana, de lunes a viernes y hasta 15 días', f: 'fecha', req: 1 }] },
+    { t: 'Fecha de recogida', intro: 'El mensajero pasará a recoger la muestra el día que elijas. Ese día la muestra ya tiene que estar tomada y el tubo cerrado.', cond: function (a) { return tieneTubo(TESTS[curTest]) && a.donde === 'En mi domicilio'; }, qs: [{ k: 'fecha', t: '¿Qué día quieres que recojamos la muestra?', h: 'desde mañana, de lunes a viernes y hasta 15 días', f: 'fecha', req: 1 }] },
     { t: 'Consentimiento del usuario', intro: 'El consentimiento lo da el usuario, no la plataforma. Confirma que lo ha dado: se guardará con tu nombre y la hora.', qs: [{ k: 'cons', t: '', f: 'check', req: 1 }] }
   ];
   var QA = {}, QI = 0, QERR = false;
@@ -581,10 +587,14 @@
   $('fDemo').addEventListener('click', function () {   // atajo para probar: rellena lo obligatorio y salta a la recogida
     var f = diasLab(21)[2];
     QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
-    QI = qpasos().indexOf(QSTEPS[8]); QERR = false; pintarForm();
+    var qi = qpasos().indexOf(QSTEPS[8]); QI = qi < 0 ? qpasos().length - 1 : qi; QERR = false; pintarForm();
   });
   function guardarForm() {
-    var t = TESTS[curTest], d = hoy(), enCons = QA.donde.indexOf('consulta') >= 0;
+    var t = TESTS[curTest], d = hoy(), enCons = (QA.donde || '').indexOf('consulta') >= 0;
+    if (t.modo === 'online' && !tieneTubo(t)) {   // rellenado en consulta antes de comprar el test: queda guardado, sin recogida
+      t.rellenado = true; t.consent = 'confirmado en pantalla'; t.cues = 'Rellenado en consulta el ' + d + ' · aún sin test';
+      cerrarForm(); renderAll(); Tema.toast('Formulario guardado. Queda pendiente de pago: cuando el usuario tenga el test, el formulario ya estará hecho.'); return;
+    }
     t.rellenado = true; t.consent = 'confirmado en pantalla'; t.dates['Cuestionario enviado'] = t.dates['Cuestionario enviado'] || d; t.cues = 'Rellenado en consulta el ' + d;
     delete t.dates['Recogida solicitada']; delete t.pickupAt;
     if (enCons && t.modo === 'stock') {
@@ -600,6 +610,10 @@
 
   // ===== Muestra entregada en la clínica y recogida en lote =====
   // El usuario dice (o el profesional pregunta) cuándo podrá entregar la muestra: de ahí salen los recordatorios
+  function bannerSinTubo(t) {
+    if (!sinTestRell(t)) return '';
+    return '<div class="entrega"><div class="aviso amb"><span><b>Ha rellenado el formulario, pero todavía no tiene el test</b><br>Lo rellenó en consulta y está pendiente de pago. Cuando pague y reciba el test, no tendrá que hacerlo otra vez.</span></div></div>';
+  }
   function bannerEntrega(t) {
     if (!t.enClinica || t.done || t.dates['Recogida solicitada']) return '';
     if (t.state === 'Muestra en la clínica') return '<div class="entrega"><div class="aviso verde"><span><b>Muestra en la clínica</b> · entregada el ' + t.dates['Muestra en la clínica'] + (t.marcada ? ' · marcada por ' + t.marcada : '') + '. Ya puedes pedir el mensajero; si tienes varias, pídelas todas en una sola recogida.</span><span class="bots"><button type="button" class="btn negro chico" data-pedir="1">Solicitar recogida</button></span></div></div>';
@@ -668,9 +682,10 @@
     if (bloqueo && enCurso) wrap.setAttribute('data-tip', txt); else wrap.removeAttribute('data-tip');
     // Formulario en consulta: también para usuarios online (necesita un test al que asociarlo)
     var bl = $('bRellenarL'), f = CON ? TESTS[curTest] : null;
-    var sin = !tieneTubo(f), be = $('bEnviarL');
-    bl.disabled = sin || f.done || formRelleno(); be.disabled = sin || f.done || !!f.dates['Cuestionario enviado'];
-    bl.title = be.title = sin ? 'Solo cuando el usuario tiene el test en la mano' : '';
+    var sin = !puedeRellenar(f), be = $('bEnviarL'), sinTubo = !tieneTubo(f);
+    bl.disabled = sin || f.done || formRelleno(); be.disabled = sinTubo || f.done || !!f.dates['Cuestionario enviado'];
+    bl.title = sin ? 'Solo cuando el usuario tiene el test en la mano' : '';
+    be.title = sinTubo ? 'Solo cuando el usuario tiene el test: aún está pendiente de pago.' : '';
     bl.onclick = abrirForm; be.onclick = abrirEnv;
   }
   // Crea el test nuevo y lo deja como el actual: empieza desde el principio del proceso
