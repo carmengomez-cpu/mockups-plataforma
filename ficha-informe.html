@@ -232,14 +232,8 @@
     <p style="margin:0 0 4px;font-size:13px;color:var(--gris)">Enviar a</p>
     <p style="margin:0;font-size:15px"><b style="font-family:var(--display);font-weight:500">Lucía Martín</b> · lucia.martin@ejemplo.com</p>
     <div class="env-comp">
-      <h4>O comparte el enlace del formulario</h4>
+      <h4>O copia el enlace del formulario</h4>
       <div class="env-link"><span>formularios.biotasmart.com/f/centro-demo</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
-      <div class="env-vias">
-        <button type="button" class="btn borde chico" data-sh="whatsapp">WhatsApp</button>
-        <button type="button" class="btn borde chico" data-sh="sms">SMS</button>
-        <button type="button" class="btn borde chico" data-sh="correo">Correo</button>
-        <button type="button" class="btn borde chico" data-sh="mas">Más…</button>
-      </div>
       <p class="env-nota">Es el formulario único de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
     </div>
   </div>
@@ -421,11 +415,9 @@
       '<div class="card fuera"><div class="t"><span class="n">18</span><div><h3>Fuera del rango</h3><p class="nota">de la población de referencia</p></div></div><div class="f"><span>Alistipes</span><b>15,9 %</b></div></div>';
   }
   function compartir(v) {
-    var url = 'https://formularios.biotasmart.com/f/centro-demo';
-    if (v === 'copiar') { try { navigator.clipboard.writeText(url); } catch (e) {} Tema.toast('Enlace copiado'); return; }
-    Tema.toast({ whatsapp: 'Se abriría WhatsApp con el enlace del formulario.', sms: 'Se abriría un SMS con el enlace del formulario.', correo: 'Se abriría tu correo con el enlace del formulario.', mas: 'Aquí saldría el menú de compartir del dispositivo.' }[v]);
+    if (v === 'copiar') { try { navigator.clipboard.writeText('https://formularios.biotasmart.com/f/centro-demo'); } catch (e) {} Tema.toast('Enlace copiado'); }
   }
-  function abrirEnv() { $('enP').textContent = 'Test ' + TESTS[curTest].code + ': envíale el formulario por correo o comparte el enlace.'; $('velo').hidden = false; $('mEnv').hidden = false; }
+  function abrirEnv() { $('enP').textContent = 'Test ' + TESTS[curTest].code + ': envíale el formulario por correo o copia el enlace.'; $('velo').hidden = false; $('mEnv').hidden = false; }
   function cerrarEnv() { $('velo').hidden = true; $('mEnv').hidden = true; }
   $('enNo').addEventListener('click', cerrarEnv); $('enX').addEventListener('click', cerrarEnv); $('velo').addEventListener('click', function () { if (!$('mEnv').hidden) cerrarEnv(); });
   $('enSi').addEventListener('click', function () { cerrarEnv(); Tema.toast('Formulario enviado por correo.'); });

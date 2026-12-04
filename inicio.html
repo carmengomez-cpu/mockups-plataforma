@@ -164,20 +164,14 @@
 </div>
 <div class="velo" id="velo" hidden></div>
 <div class="modal sm" id="ovCu" hidden role="dialog" aria-modal="true" aria-labelledby="cuT">
-  <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Enviar formulario</h2><p>Elige a quién se lo envías, o comparte el enlace por donde quieras.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
+  <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Enviar formulario</h2><p>Elige a quién se lo envías por correo, o copia el enlace.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
     <label for="cuEmail" style="display:block;font-size:13px;color:var(--gris);margin:0 0 6px">Enviar a</label>
     <div class="q-camp"><input id="cuEmail" type="text" placeholder="Elige un usuario de tu cuenta" autocomplete="off" aria-label="Usuario" aria-expanded="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)"><div class="q-drop inl" id="cuDrop" role="listbox" aria-label="Tus usuarios" hidden></div></div>
     <div class="q-who" id="cuWho"></div>
     <div class="env-comp">
-      <h4>O comparte el enlace del formulario</h4>
+      <h4>O copia el enlace del formulario</h4>
       <div class="env-link"><span>formularios.biotasmart.com/f/centro-demo</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
-      <div class="env-vias">
-        <button type="button" class="btn borde chico" data-sh="whatsapp">WhatsApp</button>
-        <button type="button" class="btn borde chico" data-sh="sms">SMS</button>
-        <button type="button" class="btn borde chico" data-sh="correo">Correo</button>
-        <button type="button" class="btn borde chico" data-sh="mas">Más…</button>
-      </div>
       <p class="env-nota">Es el formulario único de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
     </div>
   </div>
@@ -331,9 +325,7 @@
   function cuAbrir() { cuSel = -1; $('cuEmail').value = ''; cuAbreDrop(false); cuEstado(); $('velo').hidden = false; $('ovCu').hidden = false; }
   function cuCerrar() { $('velo').hidden = true; $('ovCu').hidden = true; }
   function compartir(v) {
-    var url = 'https://formularios.biotasmart.com/f/centro-demo';
-    if (v === 'copiar') { try { navigator.clipboard.writeText(url); } catch (e) {} Tema.toast('Enlace copiado'); return; }
-    Tema.toast({ whatsapp: 'Se abriría WhatsApp con el enlace del formulario.', sms: 'Se abriría un SMS con el enlace del formulario.', correo: 'Se abriría tu correo con el enlace del formulario.', mas: 'Aquí saldría el menú de compartir del dispositivo.' }[v]);
+    if (v === 'copiar') { try { navigator.clipboard.writeText('https://formularios.biotasmart.com/f/centro-demo'); } catch (e) {} Tema.toast('Enlace copiado'); }
   }
   $('accCuest').addEventListener('click', cuAbrir); $('cuNo').addEventListener('click', cuCerrar); $('cuX').addEventListener('click', cuCerrar);
   $('velo').addEventListener('click', cuCerrar);
