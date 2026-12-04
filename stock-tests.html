@@ -236,6 +236,9 @@
     var conUsuario = codes.filter(function (c) { return TUBES.filter(function (t) { return t[0] === c; })[0][4]; });
     $('moveNota').hidden = !conUsuario.length;
     $('moveNota').textContent = conUsuario.length ? (conUsuario.length === 1 ? 'Este tubo ya está con un usuario: se mueve el tubo de sede, el usuario no cambia.' : conUsuario.length + ' de estos tubos ya están con un usuario: se mueven los tubos de sede, los usuarios no cambian.') : '';
+    // La sede de destino no puede ser en la que ya están los tubos (si vienen de varias sedes, se ofrecen todas)
+    var origen = codes.map(function (c) { return TUBES.filter(function (t) { return t[0] === c; })[0][1]; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    $('moveTo').innerHTML = '<option value="">Elige la sede de destino…</option>' + ['Madrid', 'Barcelona', 'Mallorca'].filter(function (x) { return !(origen.length === 1 && origen[0] === x); }).map(function (x) { return '<option>' + x + '</option>'; }).join('');
     $('moveTo').value = ''; $('doMove').disabled = true; openM('mMove');
   });
   $('moveTo').addEventListener('change', function () { $('doMove').disabled = !this.value; });
