@@ -11,11 +11,13 @@ function cabecera(src, titulo) {
   h = h.slice(0, h.indexOf('<main'));
   h = h.replace(/<title>[^<]*<\/title>/, '<title>Mockup · ' + titulo + '</title>')
        .replace('href="tema.css"', 'href="../tema.css"')
-       .replace(/<div id="demobar"><\/div>\n/, '');
+       .replace(/<div id="demobar"><\/div>\n/, '').replace('<body>\n', '<body>\n<div id="demobar"></div>\n');
   return h + '<main class="main">\n';
 }
-function pie(nav) {
-  return '  </main>\n</div>\n<script src="../tema.js"></script>\n<script>Tema.shell({ nav: \'' + nav + '\', links: ' + LINKS + ' });</script>\n</body>\n</html>\n';
+// Cada página vacía se adapta al tipo de consulta (presencial / online / híbrido), igual que las reales; el modo se recuerda entre páginas
+function pie(nav, titulo, aplica) {
+  return '  </main>\n</div>\n<script src="../tema.js"></script>\n<script>\n  var $ = function (id) { return document.getElementById(id); };\n  function aplica(m) {\n' + (aplica || '') + '  }\n' +
+    "  Tema.shell({ nav: '" + nav + "', links: " + LINKS + ",\n    demo: { title: '" + titulo + "', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],\n      onStep: function (m) { Tema.setModo(m); aplica(m); Tema.setStep(m); } } });\n  aplica(Tema.modo());\n</script>\n</body>\n</html>\n";
 }
 function vac(icono, titulo, texto, acciones, pista, extra) {
   return '      <div class="vac"' + (extra || '') + '>\n        <span class="e">' + icono + '</span><h2>' + titulo + '</h2>\n        <p>' + texto + '</p>\n' +
@@ -32,10 +34,10 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
       <a class="acc-st" href="../alta-paciente.html" style="text-decoration:none">
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
-      <button type="button" class="acc-st" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
+      <button type="button" class="acc-st" id="accCuest" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
         <span class="ico ve">✉</span><span><b>Enviar formulario</b><small>Cuando tengas usuarios con test</small></span>
       </button>
-      <a class="acc-st" href="../pedir-tests.html?desde=inicio" style="text-decoration:none">
+      <a class="acc-st" id="accPedir" href="../pedir-tests.html?desde=inicio" style="text-decoration:none">
         <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span>
       </a>
     </div>
@@ -43,7 +45,7 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
     <div class="fila-2" id="fila2">
       <div class="card" id="cardHoy">
         <div class="card-h"><h2>Para hoy</h2><small>0 de 0 hechas</small></div>
-${vac('✓', 'Nada pendiente por ahora', 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.', '', '', ' style="padding:26px 12px 22px"')}      </div>
+${vac('✓', 'Nada pendiente por ahora', '<span id="hoyTxt">Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.</span>', '', '', ' style="padding:26px 12px 22px"')}      </div>
       <div class="card quick" id="quickCard">
         <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
         <div class="q-row">
@@ -55,22 +57,30 @@ ${vac('✓', 'Nada pendiente por ahora', 'Aquí verás los recordatorios del dí
           </div>
           <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
         </div>
-        <p class="q-nota"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
+        <p class="q-nota" id="quickNota"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px">
       <div class="card-h"><h2>Dónde están tus test</h2><small>Todavía no hay ninguno en marcha</small></div>
       <div class="etapas">
-        <a class="etapa" href="mockup-stock-vacio.html"><b>0</b><strong>En tu centro</strong><span>Pide tests para tenerlos aquí</span></a>
+        <a class="etapa" id="etapaStock" href="mockup-stock-vacio.html"><b>0</b><strong>En tu centro</strong><span>Pide tests para tenerlos aquí</span></a>
         <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Cuestionario enviado</strong><span>Pendiente de rellenar</span></a>
-        <a class="etapa verde" href="mockup-pacientes-vacio.html"><b>0</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
+        <a class="etapa verde" id="etapaCli" href="mockup-pacientes-vacio.html"><b>0</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
         <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>En el laboratorio</strong><span>Unos 15 días hasta el informe</span></a>
         <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Informe listo</strong><span>Sin informes nuevos</span></a>
       </div>
     </div>
 
-` + pie('inicio'));
+` + pie('inicio', 'Inicio vacío', `    var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
+    $('quickCard').hidden = presencial;
+    $('fila2').classList.toggle('solo', presencial);          // presencial: sin enlace de pago, «Para hoy» a todo el ancho
+    $('quickNota').hidden = !hibrido;                         // híbrido: aclarar que es solo para compras online
+    $('accPedir').hidden = online;                            // online: sin stock físico, no se piden tests
+    $('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';
+    $('etapaStock').hidden = online; $('etapaCli').hidden = online;
+    $('hoyTxt').textContent = online ? 'Aquí verás los recordatorios del día: cuestionarios sin rellenar y enlaces de pago pendientes.' : 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.';
+`));
 
 // ---------- Usuarios ----------
 const ESTADOS = ['Informe listo', 'En el laboratorio', 'Cuestionario enviado', 'Pendiente de entrega', 'Muestra en la clínica', 'Recogida solicitada', 'Para repetir'];
@@ -78,7 +88,7 @@ escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuar
     <div class="cabecera">
       <div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
       <div class="acciones">
-        <button type="button" class="btn borde" disabled>Vincular test</button>
+        <button type="button" class="btn borde" id="accVincular" disabled>Vincular test</button>
         <a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>
       </div>
     </div>
@@ -96,8 +106,11 @@ escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuar
           <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th></tr></thead>
         </table>
       </div>
-${vac('○', 'Aún no tienes usuarios', 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.', '<a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>', '¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a>')}    </div>
-` + pie('usuarios'));
+${vac('○', 'Aún no tienes usuarios', '<span id="usTxt">Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.</span>', '<a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>', '<span id="usPista">¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a></span>')}    </div>
+` + pie('usuarios', 'Usuarios vacío', `    $('accVincular').hidden = m === 'online';                 // online: no hay tests que vincular, se cobra con enlace de pago
+    $('usTxt').textContent = m === 'online' ? 'Da de alta a tu primer usuario. Después podrás enviarle el enlace de pago de su test desde su ficha o desde Inicio.' : 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.';
+    $('usPista').hidden = m === 'online';
+`));
 
 // ---------- Pedidos ----------
 escribe('mockup-pagos-vacio.html', cabecera('pagos.html', 'Pedidos vacío') + `    <span class="cel cel-doble" aria-hidden="true"></span>
@@ -122,7 +135,7 @@ escribe('mockup-pagos-vacio.html', cabecera('pagos.html', 'Pedidos vacío') + ` 
         </table>
       </div>
 ${vac('▤', 'Aún no tienes pedidos', 'Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas.', '<a class="btn negro" href="../pedir-tests.html?desde=pedidos">Pedir tests</a>')}    </div>
-` + pie('pedidos'));
+` + pie('pedidos', 'Pedidos vacío'));
 
 // ---------- Stock ----------
 escribe('mockup-stock-vacio.html', cabecera('stock-tests.html', 'Stock vacío') + `    <span class="cel cel-capA" aria-hidden="true"></span>
@@ -160,4 +173,5 @@ escribe('mockup-stock-vacio.html', cabecera('stock-tests.html', 'Stock vacío') 
         </table>
       </div>
 ${vac('▣', 'Aún no tienes tests en stock', 'Pide tests para tenerlos en tu centro y vincularlos a tus usuarios. Mientras tanto, puedes dar de alta usuarios igualmente.', '<a class="btn negro" href="../pedir-tests.html?desde=stock">Pedir más tests</a>', '¿Prefieres empezar por los usuarios? <a class="lnk" href="../alta-paciente.html">Nuevo usuario</a>')}    </div>
-` + pie('stock'));
+` + pie('stock', 'Stock vacío', `    if (m === 'online') location.replace('index.html');       // sin consulta física no hay stock de tests
+`));

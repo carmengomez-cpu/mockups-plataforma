@@ -32,6 +32,7 @@
 </style>
 </head>
 <body>
+<div id="demobar"></div>
 <div class="shell">
   <aside class="side" id="side"></aside>
   <main class="main">
@@ -79,6 +80,15 @@
   </main>
 </div>
 <script src="../tema.js"></script>
-<script>Tema.shell({ nav: 'stock', links: {inicio:'index.html',usuarios:'mockup-pacientes-vacio.html',pedidos:'mockup-pagos-vacio.html',stock:'mockup-stock-vacio.html'} });</script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  function aplica(m) {
+    if (m === 'online') location.replace('index.html');       // sin consulta física no hay stock de tests
+  }
+  Tema.shell({ nav: 'stock', links: {inicio:'index.html',usuarios:'mockup-pacientes-vacio.html',pedidos:'mockup-pagos-vacio.html',stock:'mockup-stock-vacio.html'},
+    demo: { title: 'Stock vacío', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],
+      onStep: function (m) { Tema.setModo(m); aplica(m); Tema.setStep(m); } } });
+  aplica(Tema.modo());
+</script>
 </body>
 </html>

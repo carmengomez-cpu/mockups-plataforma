@@ -100,6 +100,7 @@
 </style>
 </head>
 <body>
+<div id="demobar"></div>
 <div class="shell">
   <aside class="side" id="side"></aside>
   <main class="main">
@@ -111,10 +112,10 @@
       <a class="acc-st" href="../alta-paciente.html" style="text-decoration:none">
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
-      <button type="button" class="acc-st" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
+      <button type="button" class="acc-st" id="accCuest" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
         <span class="ico ve">✉</span><span><b>Enviar formulario</b><small>Cuando tengas usuarios con test</small></span>
       </button>
-      <a class="acc-st" href="../pedir-tests.html?desde=inicio" style="text-decoration:none">
+      <a class="acc-st" id="accPedir" href="../pedir-tests.html?desde=inicio" style="text-decoration:none">
         <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span>
       </a>
     </div>
@@ -124,7 +125,7 @@
         <div class="card-h"><h2>Para hoy</h2><small>0 de 0 hechas</small></div>
       <div class="vac" style="padding:26px 12px 22px">
         <span class="e">✓</span><h2>Nada pendiente por ahora</h2>
-        <p>Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.</p>
+        <p><span id="hoyTxt">Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.</span></p>
       </div>
       </div>
       <div class="card quick" id="quickCard">
@@ -138,16 +139,16 @@
           </div>
           <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
         </div>
-        <p class="q-nota"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
+        <p class="q-nota" id="quickNota"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px">
       <div class="card-h"><h2>Dónde están tus test</h2><small>Todavía no hay ninguno en marcha</small></div>
       <div class="etapas">
-        <a class="etapa" href="mockup-stock-vacio.html"><b>0</b><strong>En tu centro</strong><span>Pide tests para tenerlos aquí</span></a>
+        <a class="etapa" id="etapaStock" href="mockup-stock-vacio.html"><b>0</b><strong>En tu centro</strong><span>Pide tests para tenerlos aquí</span></a>
         <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Cuestionario enviado</strong><span>Pendiente de rellenar</span></a>
-        <a class="etapa verde" href="mockup-pacientes-vacio.html"><b>0</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
+        <a class="etapa verde" id="etapaCli" href="mockup-pacientes-vacio.html"><b>0</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
         <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>En el laboratorio</strong><span>Unos 15 días hasta el informe</span></a>
         <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Informe listo</strong><span>Sin informes nuevos</span></a>
       </div>
@@ -156,6 +157,22 @@
   </main>
 </div>
 <script src="../tema.js"></script>
-<script>Tema.shell({ nav: 'inicio', links: {inicio:'index.html',usuarios:'mockup-pacientes-vacio.html',pedidos:'mockup-pagos-vacio.html',stock:'mockup-stock-vacio.html'} });</script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  function aplica(m) {
+    var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
+    $('quickCard').hidden = presencial;
+    $('fila2').classList.toggle('solo', presencial);          // presencial: sin enlace de pago, «Para hoy» a todo el ancho
+    $('quickNota').hidden = !hibrido;                         // híbrido: aclarar que es solo para compras online
+    $('accPedir').hidden = online;                            // online: sin stock físico, no se piden tests
+    $('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';
+    $('etapaStock').hidden = online; $('etapaCli').hidden = online;
+    $('hoyTxt').textContent = online ? 'Aquí verás los recordatorios del día: cuestionarios sin rellenar y enlaces de pago pendientes.' : 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.';
+  }
+  Tema.shell({ nav: 'inicio', links: {inicio:'index.html',usuarios:'mockup-pacientes-vacio.html',pedidos:'mockup-pagos-vacio.html',stock:'mockup-stock-vacio.html'},
+    demo: { title: 'Inicio vacío', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],
+      onStep: function (m) { Tema.setModo(m); aplica(m); Tema.setStep(m); } } });
+  aplica(Tema.modo());
+</script>
 </body>
 </html>
