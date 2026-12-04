@@ -45,7 +45,7 @@
       </div>
       <div class="tabla-wrap">
         <table class="tabla-min">
-          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th></tr></thead>
+          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -135,10 +135,11 @@
         '<td><div class="who"><span class="av' + (d[2] === 'vag' ? ' vag' : '') + '">' + (d.faltan ? '@' : d[0].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase()) + '</span><div><b>' + d[0] + '</b><small>' + (d.faltan ? '<span style="color:var(--ambar-tinta);font-weight:500">Faltan los datos del usuario</span>' : d[1]) + '</small></div></div></td>' +
         '<td>' + badge(d[2]) + '</td>' +
         '<td><span class="est ' + CLS[d[3]] + '">' + LABEL[d[3]] + '</span></td>' +
-        '<td class="gr">' + d[6] + '</td>' +
+        '<td class="gr" style="white-space:nowrap">' + d[6] + '</td>' +
         '<td><select class="sede-sel" data-i="' + d.i + '" aria-label="Sede de ' + d[0] + '">' + SEDES.map(function (x) { return '<option' + (x === d[5] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></td>' +
-        '<td class="gr">' + d[4] + '</td></tr>';
-    }).join('') : '<tr class="vacio-f"><td colspan="6">Ningún usuario con estos filtros.</td></tr>';
+        '<td class="gr">' + d[4] + '</td>' +
+        '<td>' + (d[3] === 'listo' ? '<button type="button" class="btn borde chico" data-pdf="' + d.i + '">Descargar PDF</button>' : '<button type="button" class="btn borde chico" disabled title="Disponible cuando el informe esté listo">Descargar PDF</button>') + '</td></tr>';
+    }).join('') : '<tr class="vacio-f"><td colspan="7">Ningún usuario con estos filtros.</td></tr>';
   }
   $('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); render(); });
   // El tipo de test (Intestinal / Vaginal) se elige arriba del menú lateral
@@ -150,7 +151,8 @@
     this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); render();
   });
   $('rows').addEventListener('click', function (e) {
-    if (e.target.closest('a,select')) return;
+    var pdf = e.target.closest('[data-pdf]'); if (pdf) { Tema.toast('Aquí se descargaría el PDF del informe de ' + D[+pdf.dataset.pdf][0] + '.'); return; }
+    if (e.target.closest('a,select,button')) return;
     var tr = e.target.closest('tr[data-href]'); if (tr) location.href = tr.dataset.href;
   });
   /* ---------- Cambio de sede desde la lista (igual que en la ficha) ---------- */

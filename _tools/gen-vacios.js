@@ -103,7 +103,7 @@ escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuar
       </div>
       <div class="tabla-wrap">
         <table class="tabla-min">
-          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th></tr></thead>
+          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
         </table>
       </div>
 ${vac('○', 'Aún no tienes usuarios', '<span id="usTxt">Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.</span>', '<a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>', '<span id="usPista">¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a></span>')}    </div>
