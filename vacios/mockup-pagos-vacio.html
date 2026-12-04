@@ -6,20 +6,121 @@
 <meta name="robots" content="noindex">
 <title>Mockup · Pedidos vacío</title>
 <link rel="stylesheet" href="../tema.css">
+<style>
+  .f-fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .f-fila label{font-size:12.5px;color:var(--gris);display:flex;align-items:center;gap:6px}
+  .f-fila input[type=date]{font:inherit;font-size:13.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)}
+  .sortb{font-weight:400;font-size:12px;color:var(--gris)}
+  .sortb.on{color:var(--tinta)}
+  .sortb i{font-style:normal;font-size:10px;margin-left:3px}
+  .cx-t{display:block;font-size:12px;color:var(--rojo);margin-top:3px}
+  .pc-t{display:block;font-size:12px;color:var(--ambar-tinta);margin-top:3px}
+  .chips-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--papel2);margin-bottom:10px}
+  .item b{font-family:var(--display);font-weight:500;display:block}
+  .item small{color:var(--gris);font-size:12.5px}
+  .prep{font-size:13px;color:var(--gris);white-space:nowrap}
+  .prep.ok{color:var(--verde-tinta);font-weight:500}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:16px}
+  .ttl-s{font-size:11.5px;letter-spacing:.08em;color:var(--gris);text-transform:uppercase;margin:0 0 8px}
+  .tile{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--linea);margin-bottom:8px}
+  .tile small{display:block;font-size:13px}.tile em{font-style:normal;font-size:12px;color:var(--gris)}
+  .tile b{font:500 22px var(--display)}
+  .tile.disc{background:var(--verde2);color:var(--verde-tinta);box-shadow:none}.tile.disc em{color:var(--verde-tinta)}
+  .ln{display:flex;justify-content:space-between;padding:8px 0;color:#3a3a37}
+  .ln.d{color:var(--verde-tinta);font-weight:500}
+  .ln.sep{border-top:1px solid var(--linea);margin-top:4px}
+  .ln.tot{border-top:2px solid var(--tinta);margin-top:6px;padding-top:12px;font:500 20px var(--display);color:var(--tinta)}
+  .ln .inc{color:var(--verde-tinta)}
+  .sfoot{font-size:13px;color:var(--gris);margin-top:12px}
+  .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .mini{display:flex;gap:12px;align-items:center;background:var(--blanco);border-radius:18px;box-shadow:var(--blk-sombra);padding:14px 16px}
+  .mini .ico{width:36px;height:36px;font-size:15px}
+  .mini small{display:block;font-size:12px;color:var(--gris)}
+  .mini b{font-family:var(--display);font-weight:500}
+  /* Factura */
+  .modal.fac{width:min(900px,100% - 32px);background:var(--blanco)}
+  .doc{padding:30px 34px 10px}
+  .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--linea)}
+  .dh .lg img{height:18px;width:130px;display:block;margin-bottom:6px}
+  .dh .lg small{display:block;color:var(--gris);font-size:12px;max-width:34ch}
+  .dh .num{text-align:right}.dh .num small{display:block;font-size:11px;letter-spacing:.1em;color:var(--gris)}.dh .num b{font:500 24px var(--display);display:block;margin:2px 0 6px}
+  .dmeta{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:36px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:13px;text-align:left}
+  .lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:3px}
+  .parties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:18px 0;border-bottom:1px solid var(--linea)}
+  .party b{font-family:var(--display);font-weight:500;display:block}
+  .party p{font-size:13px;color:var(--gris);line-height:1.55;margin-top:2px}
+  .bk{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  .bk th{font-size:11.5px;font-weight:400;color:var(--gris);text-align:right;padding:12px 8px 8px;border-bottom:1px solid var(--linea2)}
+  .bk th:first-child,.bk td:first-child{text-align:left;padding-left:0}
+  .bk td{padding:12px 8px;border-bottom:1px solid var(--linea);text-align:right;vertical-align:top}
+  .bk td small{display:block;color:var(--gris);font-size:12px;margin-top:2px}
+  .bk td ul{margin:6px 0 0;padding-left:16px;color:var(--gris);font-size:12.5px;text-align:left}
+  .bk .enf{color:var(--gris)}
+  .bkfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:26px;padding:16px 0 6px}
+  .bnote{font-size:12.5px;color:var(--gris);line-height:1.6}
+  .sums .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--linea);font-size:13.5px}
+  .sums .row.save{color:var(--verde-tinta)}
+  .sums .totbox{margin-top:10px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:14px;background:var(--cobalto2)}
+  .sums .totbox span{font-size:12px;letter-spacing:.1em;font-family:var(--display);font-weight:500}.sums .totbox b{font:500 24px var(--display)}
+  .paidline{margin-top:10px;font-size:13px;padding:8px 12px;border-radius:12px;text-align:center}
+  .paidline.ok{background:var(--verde2);color:var(--verde-tinta)}.paidline.pend{background:var(--ambar2);color:var(--ambar-tinta)}.paidline.cx{background:var(--rojo2);color:var(--rojo)}
+  .dfoot{font-size:12px;color:var(--gris);padding:10px 0 16px;border-top:1px solid var(--linea)}
+  .inv-a{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--linea);background:var(--blanco);border-radius:0 0 24px 24px;position:sticky;bottom:0}
+  #vDetail .minis+.card{margin-top:16px}
+  @media (max-width:900px){.two,.bkfoot,.parties,.minis{grid-template-columns:minmax(0,1fr)}.dmeta{grid-template-columns:repeat(2,auto)}}
+  /* La célula va en el plano de atrás: los bloques se pintan por encima */
+  #vList>*:not(.cel),#vDetail>*:not(.cel){position:relative;z-index:1}
+  .f-una{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+  .f-una .f-fila{margin-top:0;gap:10px}
+  .f-una .btn.negro{margin-left:auto}
+  .f-una{gap:10px 8px}
+  .f-una .f-fila{gap:8px;flex-wrap:nowrap}
+  .f-una .f-fila input[type=date]{padding:6px 10px;font-size:13px;width:112px;padding:6px 6px 6px 8px;font-size:12.5px}
+  .f-una .flt-est button{padding:5px 10px;font-size:12.5px}
+  .f-una .flt-est{gap:5px}
+  .f-una .flt-seg button{padding:5px 9px;font-size:12.5px}
+  .f-una .f-fila .flt-k,.f-una .f-fila label{white-space:nowrap}
+  .f-una{gap:8px 6px}.f-una .flt-est button{padding:5px 8px;font-size:12px}.f-una .flt-seg button{padding:5px 7px;font-size:12px}
+  .f-una .f-fila input[type=date]{width:100px;font-size:12px;padding:6px 4px 6px 6px}
+  .flt{position:relative}
+  .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
+  .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
+  .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
+  .lnk-del:hover{text-decoration:underline}
+</style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" id="side"></aside>
   <main class="main">
-
     <span class="cel cel-doble" aria-hidden="true"></span>
-    <div class="cabecera"><div><h1>Pedidos</h1><p class="meta">Lo que llega a tu centro, lo que sale al laboratorio y tus facturas.</p></div>
-      <div class="acciones"><a class="btn negro" href="../pedir-tests.html">Nuevo pedido</a></div></div>
-    <div class="card"><div class="vac">
+    <div class="cabecera">
+      <div><h1>Pedidos</h1><p class="meta">Los pedidos de tu centro, los pendientes de pago primero.</p></div>
+    </div>
+    <div class="card">
+      <div class="flt">
+        <div class="f-una">
+          <div class="flt-est" style="margin-top:0" role="group" aria-label="Estado">
+            <button type="button" class="on">Todos</button><button type="button">Pendiente de pago</button><button type="button">Pagado</button><button type="button">Solicitud cancelada</button></div>
+          <div class="f-fila">
+            <span class="flt-seg" role="group" aria-label="Filtrar por"><button type="button" class="on">Fecha de solicitud</button><button type="button">Fecha de pago</button></span>
+            <input type="date" title="Desde" aria-label="Desde" disabled><span aria-hidden="true" style="color:var(--gris)">–</span><input type="date" title="Hasta" aria-label="Hasta" disabled>
+          </div>
+          <a class="btn negro chico" href="../pedir-tests.html?desde=pedidos" style="margin-left:auto">Nuevo pedido</a>
+        </div>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla-min">
+          <thead><tr><th><span class="sortb">Estado</span></th><th><span class="sortb">Fecha de solicitud</span></th><th><span class="sortb">Fecha de pago</span></th><th class="r"><span class="sortb">Total</span></th><th></th></tr></thead>
+        </table>
+      </div>
+      <div class="vac">
         <span class="e">▤</span><h2>Aún no tienes pedidos</h2>
         <p>Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas.</p>
-        <div class="acciones"><a class="btn negro" href="../pedir-tests.html">Pedir tests</a></div>
-    </div></div>
+        <div class="acciones"><a class="btn negro" href="../pedir-tests.html?desde=pedidos">Pedir tests</a></div>
+      </div>
+    </div>
   </main>
 </div>
 <script src="../tema.js"></script>

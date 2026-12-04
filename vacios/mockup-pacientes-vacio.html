@@ -6,23 +6,46 @@
 <meta name="robots" content="noindex">
 <title>Mockup · Usuarios vacío</title>
 <link rel="stylesheet" href="../tema.css">
+<style>
+  .who{display:flex;gap:12px;align-items:center}
+  .who b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}
+  .who small{display:block;font-size:12.5px;color:var(--gris)}
+  td .ba{margin:1px 4px 1px 0}
+  .sede-sel{font:inherit;font-size:13px;border:0;border-radius:999px;padding:6px 12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer}
+  .sede-sel:hover{box-shadow:inset 0 0 0 1px var(--cobalto)}
+  .conf-sede{display:flex;gap:10px;align-items:center;font-size:15px;padding:12px 14px;border-radius:14px;background:var(--papel2);font-family:var(--display)}
+  .vacio-f td{text-align:center;color:var(--gris);padding:34px 0}
+</style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" id="side"></aside>
   <main class="main">
-
     <span class="cel cel-racimo" aria-hidden="true"></span><span class="cel cel-flor2" aria-hidden="true"></span>
-    <div class="cabecera"><div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
-      <div class="acciones"><button class="btn borde" disabled>Vincular test</button><a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a></div></div>
+    <div class="cabecera">
+      <div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
+      <div class="acciones">
+        <button type="button" class="btn borde" disabled>Vincular test</button>
+        <a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>
+      </div>
+    </div>
+
     <div class="card">
       <div class="flt">
-        <div class="flt-r"><label class="flt-q"><input type="search" placeholder="Busca por nombre, correo o código de tubo" disabled></label></div>
-        <div class="flt-est"><button class="on">Todos</button><button>Informe listo · 0</button><button>En el laboratorio · 0</button><button>Cuestionario enviado · 0</button></div>
+        <div class="flt-r">
+          <label class="flt-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar en la tabla" disabled></label>
+          <select class="flt-sel" aria-label="Fecha" disabled><option>Cualquier fecha</option></select>
+        </div>
+        <div class="flt-est" role="group" aria-label="Estado"><button type="button" class="on">Todos</button><button type="button">Informe listo</button><button type="button">En el laboratorio</button><button type="button">Cuestionario enviado</button><button type="button">Pendiente de entrega</button><button type="button">Muestra en la clínica</button><button type="button">Recogida solicitada</button><button type="button">Para repetir</button></div>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla-min">
+          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th></tr></thead>
+        </table>
       </div>
       <div class="vac">
         <span class="e">○</span><h2>Aún no tienes usuarios</h2>
-        <p>Da de alta a tu primer usuario. No necesitas tener tests: podrás asignarle uno más adelante desde su ficha.</p>
+        <p>Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.</p>
         <div class="acciones"><a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a></div>
         <p class="pista">¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a></p>
       </div>

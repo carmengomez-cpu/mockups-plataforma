@@ -1,0 +1,163 @@
+// Genera los estados vacíos (vacios/*.html) a partir de las páginas reales:
+// misma cabecera, mismos estilos y misma estructura de cada módulo; solo cambia el contenido (todo a cero).
+// Uso: node _tools/gen-vacios.js   (volver a ejecutar cada vez que cambie el diseño de Inicio, Usuarios, Pedidos o Stock)
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..');
+const LINKS = "{inicio:'index.html',usuarios:'mockup-pacientes-vacio.html',pedidos:'mockup-pagos-vacio.html',stock:'mockup-stock-vacio.html'}";
+const LUPA = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+function cabecera(src, titulo) {
+  let h = fs.readFileSync(path.join(root, src), 'utf8');
+  h = h.slice(0, h.indexOf('<main'));
+  h = h.replace(/<title>[^<]*<\/title>/, '<title>Mockup · ' + titulo + '</title>')
+       .replace('href="tema.css"', 'href="../tema.css"')
+       .replace(/<div id="demobar"><\/div>\n/, '');
+  return h + '<main class="main">\n';
+}
+function pie(nav) {
+  return '  </main>\n</div>\n<script src="../tema.js"></script>\n<script>Tema.shell({ nav: \'' + nav + '\', links: ' + LINKS + ' });</script>\n</body>\n</html>\n';
+}
+function vac(icono, titulo, texto, acciones, pista, extra) {
+  return '      <div class="vac"' + (extra || '') + '>\n        <span class="e">' + icono + '</span><h2>' + titulo + '</h2>\n        <p>' + texto + '</p>\n' +
+    (acciones ? '        <div class="acciones">' + acciones + '</div>\n' : '') + (pista ? '        <p class="pista">' + pista + '</p>\n' : '') + '      </div>\n';
+}
+function escribe(nombre, html) { fs.writeFileSync(path.join(root, 'vacios', nombre), html); console.log('vacios/' + nombre); }
+
+// ---------- Inicio ----------
+escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class="celulas" src="../assets/img/celulas-inicio.jpeg" alt="">
+    <p class="migas">Miércoles, 25 de noviembre · Centro Demo</p>
+    <h1 class="titular">Hola, Marta</h1>
+
+    <div class="acciones-st" id="accRow">
+      <a class="acc-st" href="../alta-paciente.html" style="text-decoration:none">
+        <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
+      </a>
+      <button type="button" class="acc-st" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
+        <span class="ico ve">✉</span><span><b>Enviar formulario</b><small>Cuando tengas usuarios con test</small></span>
+      </button>
+      <a class="acc-st" href="../pedir-tests.html?desde=inicio" style="text-decoration:none">
+        <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span>
+      </a>
+    </div>
+
+    <div class="fila-2" id="fila2">
+      <div class="card" id="cardHoy">
+        <div class="card-h"><h2>Para hoy</h2><small>0 de 0 hechas</small></div>
+${vac('✓', 'Nada pendiente por ahora', 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.', '', '', ' style="padding:26px 12px 22px"')}      </div>
+      <div class="card quick" id="quickCard">
+        <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
+        <div class="q-row">
+          <div class="q-camp"><input id="qEmail" type="text" inputmode="email" placeholder="Escribe un email o busca entre tus usuarios" autocomplete="off" aria-label="Email del usuario"></div>
+          <div class="chips-e" role="group" aria-label="Enfoque del test">
+            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button>
+            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button>
+            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--coral)"></i>Vaginal</button>
+          </div>
+          <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
+        </div>
+        <p class="q-nota"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-h"><h2>Dónde están tus test</h2><small>Todavía no hay ninguno en marcha</small></div>
+      <div class="etapas">
+        <a class="etapa" href="mockup-stock-vacio.html"><b>0</b><strong>En tu centro</strong><span>Pide tests para tenerlos aquí</span></a>
+        <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Cuestionario enviado</strong><span>Pendiente de rellenar</span></a>
+        <a class="etapa verde" href="mockup-pacientes-vacio.html"><b>0</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
+        <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>En el laboratorio</strong><span>Unos 15 días hasta el informe</span></a>
+        <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Informe listo</strong><span>Sin informes nuevos</span></a>
+      </div>
+    </div>
+
+` + pie('inicio'));
+
+// ---------- Usuarios ----------
+const ESTADOS = ['Informe listo', 'En el laboratorio', 'Cuestionario enviado', 'Pendiente de entrega', 'Muestra en la clínica', 'Recogida solicitada', 'Para repetir'];
+escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuarios vacío') + `    <span class="cel cel-racimo" aria-hidden="true"></span><span class="cel cel-flor2" aria-hidden="true"></span>
+    <div class="cabecera">
+      <div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
+      <div class="acciones">
+        <button type="button" class="btn borde" disabled>Vincular test</button>
+        <a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flt">
+        <div class="flt-r">
+          <label class="flt-q">${LUPA}<input type="search" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar en la tabla" disabled></label>
+          <select class="flt-sel" aria-label="Fecha" disabled><option>Cualquier fecha</option></select>
+        </div>
+        <div class="flt-est" role="group" aria-label="Estado"><button type="button" class="on">Todos</button>${ESTADOS.map(e => '<button type="button">' + e + '</button>').join('')}</div>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla-min">
+          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th></tr></thead>
+        </table>
+      </div>
+${vac('○', 'Aún no tienes usuarios', 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.', '<a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>', '¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a>')}    </div>
+` + pie('usuarios'));
+
+// ---------- Pedidos ----------
+escribe('mockup-pagos-vacio.html', cabecera('pagos.html', 'Pedidos vacío') + `    <span class="cel cel-doble" aria-hidden="true"></span>
+    <div class="cabecera">
+      <div><h1>Pedidos</h1><p class="meta">Los pedidos de tu centro, los pendientes de pago primero.</p></div>
+    </div>
+    <div class="card">
+      <div class="flt">
+        <div class="f-una">
+          <div class="flt-est" style="margin-top:0" role="group" aria-label="Estado">
+            <button type="button" class="on">Todos</button><button type="button">Pendiente de pago</button><button type="button">Pagado</button><button type="button">Solicitud cancelada</button></div>
+          <div class="f-fila">
+            <span class="flt-seg" role="group" aria-label="Filtrar por"><button type="button" class="on">Fecha de solicitud</button><button type="button">Fecha de pago</button></span>
+            <input type="date" title="Desde" aria-label="Desde" disabled><span aria-hidden="true" style="color:var(--gris)">–</span><input type="date" title="Hasta" aria-label="Hasta" disabled>
+          </div>
+          <a class="btn negro chico" href="../pedir-tests.html?desde=pedidos" style="margin-left:auto">Nuevo pedido</a>
+        </div>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla-min">
+          <thead><tr><th><span class="sortb">Estado</span></th><th><span class="sortb">Fecha de solicitud</span></th><th><span class="sortb">Fecha de pago</span></th><th class="r"><span class="sortb">Total</span></th><th></th></tr></thead>
+        </table>
+      </div>
+${vac('▤', 'Aún no tienes pedidos', 'Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas.', '<a class="btn negro" href="../pedir-tests.html?desde=pedidos">Pedir tests</a>')}    </div>
+` + pie('pedidos'));
+
+// ---------- Stock ----------
+escribe('mockup-stock-vacio.html', cabecera('stock-tests.html', 'Stock vacío') + `    <span class="cel cel-capA" aria-hidden="true"></span>
+    <div class="cabecera">
+      <div><h1>Stock</h1><p class="meta">Cada tubo, del cajón del centro al laboratorio.</p></div>
+    </div>
+
+    <div class="acciones-st">
+      <button type="button" class="acc-st" disabled style="opacity:.55">
+        <span class="ico ve">⇢</span><span><b>Vincular a un usuario</b><small>Sale del stock en cuanto lo das</small></span>
+      </button>
+      <a class="acc-st" href="../pedir-tests.html?desde=stock" style="text-decoration:none">
+        <span class="ico os">＋</span><span><b>Pedir más</b><small>Sin mínimo · llega en 3-4 días laborables</small></span>
+      </a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>0</b><span>Libres en el centro</span></div>
+      <div class="kpi"><b>0</b><span>Vinculados a usuarios</span></div>
+      <div class="kpi"><b>0</b><span>En camino</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Tus tubos</h2><small>0 de 0</small></div>
+      <div class="flt">
+        <div class="flt-r">
+          <label class="flt-q">${LUPA}<input type="search" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar tubo" disabled></label>
+          <select class="flt-sel" aria-label="Sede" disabled><option>Todas las sedes</option></select>
+        </div>
+        <div class="flt-est" role="group" aria-label="Estado"><button type="button" class="on">Todos</button><button type="button">Libres</button><button type="button">Con un usuario</button></div>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla-min">
+          <thead><tr><th class="ck"><input type="checkbox" aria-label="Seleccionar todos" disabled></th><th>Código del tubo</th><th>Test</th><th>Estado</th><th>Sede</th><th>Desde</th></tr></thead>
+        </table>
+      </div>
+${vac('▣', 'Aún no tienes tests en stock', 'Pide tests para tenerlos en tu centro y vincularlos a tus usuarios. Mientras tanto, puedes dar de alta usuarios igualmente.', '<a class="btn negro" href="../pedir-tests.html?desde=stock">Pedir más tests</a>', '¿Prefieres empezar por los usuarios? <a class="lnk" href="../alta-paciente.html">Nuevo usuario</a>')}    </div>
+` + pie('stock'));

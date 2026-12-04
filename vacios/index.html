@@ -6,24 +6,153 @@
 <meta name="robots" content="noindex">
 <title>Mockup · Inicio vacío</title>
 <link rel="stylesheet" href="../tema.css">
+<style>
+  .etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .etapa{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--linea);text-decoration:none;transition:box-shadow .15s,transform .15s}
+  .etapa:hover{box-shadow:inset 0 0 0 1.5px var(--cobalto),0 8px 22px rgba(22,22,22,.06);transform:translateY(-1px)}
+  .etapa b{font:500 42px/1 var(--display)}.etapa:hover b{color:var(--cobalto)}
+  .etapa strong{font-family:var(--display);font-weight:500;font-size:14.5px;margin-top:6px}
+  .etapa span{font-size:12.5px;color:var(--gris)}
+  .etapa.ambar{background:var(--ambar2);box-shadow:none}.etapa.ambar b{color:var(--ambar-tinta)}
+  @media (max-width:1100px){.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .quick{box-shadow:0 0 0 2px var(--cobalto),var(--blk-sombra)}
+  .q-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .q-row input{flex:1 1 260px;min-width:0;font:inherit;font-size:15px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)}
+  .q-row input:focus{outline:2px solid var(--cobalto);outline-offset:1px}
+  .chips-e{display:flex;gap:8px;flex-wrap:wrap}
+  .chip-e{min-height:48px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea2);background:var(--blanco);font-size:14px;display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:500;text-align:center}
+  .chip-e i{width:8px;height:8px;border-radius:50%}
+  .chip-e[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--cobalto);background:var(--menta2)}
+  .q-who{font-size:13.5px;color:var(--gris);min-height:20px;margin-top:10px}
+  .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
+  .etapa.verde{background:var(--verde2);box-shadow:none}.etapa.verde b{color:var(--verde-tinta)}
+  .etapa.azul{background:var(--cobalto2);box-shadow:none}.etapa.azul b{color:var(--cobalto)}
+  /* Acciones: tarjetas sueltas como en Stock */
+  .acciones-st{margin:6px 0 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:760px){.acciones-st{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.acciones-st{grid-template-columns:minmax(0,1fr)}}
+  .acciones-st .acc-st{flex-direction:row;align-items:center;gap:12px;padding:18px 16px;min-height:0;box-sizing:border-box}
+  .acciones-st .acc-st b{font-size:15px;line-height:1.25}
+  .acciones-st .acc-st small{display:block;margin-top:3px;font-size:12px;line-height:1.3}
+  .acciones-st .acc-st .ico{flex:none}
+  .acciones-st .acc-st[hidden]{display:none}
+  .acciones-st .acc-st b .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 8px;font:500 12px/20px var(--display);margin-left:6px;vertical-align:1px}
+  /* (estilo anterior de las acciones rápidas, ya sin uso) */
+  .acc-fila{gap:10px;align-items:center}
+  .acc-fila h2{font-size:15px;margin:0 8px 0 0!important}
+  .acc-fila .btn.negro{flex:none;width:168px;height:40px;padding:0 14px;box-sizing:border-box;justify-content:center;gap:8px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea2)}
+  .acc-fila .btn.negro:hover{background:var(--blanco);color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
+  .acc-fila .btn.negro[hidden]{display:none}
+  .acc-fila .btn.negro .cuenta{background:var(--cobalto2);color:var(--cobalto);border-radius:999px;padding:0 8px;font:500 12px/20px var(--display)}
+  @media (max-width:700px){.acc-fila h2{flex:1 1 100%}.acc-fila .btn.negro{flex:1 1 calc(50% - 5px);width:auto;min-width:0;padding:0 8px}}
+  .btn .cuenta{background:var(--cobalto);color:#fff;border-radius:999px;padding:0 7px;font:500 11.5px/18px var(--display);margin-left:2px}
+  .rec-it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--papel);margin-bottom:6px;font-size:14px;cursor:pointer}
+  .rec-it small{color:var(--gris);margin-left:auto}
+  .cal{max-width:330px;background:var(--papel);border-radius:16px;padding:12px 12px 10px;margin:8px 0}
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--display);font-weight:500;text-transform:capitalize}
+  .cal-h button{width:30px;height:30px;border-radius:50%;background:var(--blanco);font-size:16px;line-height:1;text-align:center}
+  .cal-h button:disabled{opacity:.3;cursor:not-allowed}
+  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-g span{font-size:11.5px;color:var(--gris);padding:2px 0}
+  .cal-d{height:36px;border-radius:50%;font-size:13.5px;background:none;text-align:center;position:relative}
+  .cal-d:disabled{color:var(--gris2);opacity:.45;cursor:not-allowed}
+  .cal-d:not(:disabled):hover{background:var(--cobalto2)}
+  .cal-d.hoy,.cal-d.hoy:disabled{box-shadow:inset 0 0 0 1.5px var(--cobalto);opacity:1;color:var(--tinta);border-radius:10px}
+  .cal-d.on{background:var(--cobalto);color:#fff}
+  .cal-d.prop:not(.on)::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cobalto)}
+  .cal-n{font-size:12.5px;color:var(--gris);margin:6px 2px 0}
+  .fila-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+  .fila-2.solo{grid-template-columns:minmax(0,1fr)}
+  .fila-2>.card{margin:0}
+  @media (max-width:1100px){.fila-2{grid-template-columns:minmax(0,1fr)}}
+  /* Enlace de pago: tarjeta estrecha, a una columna */
+  .quick{box-shadow:var(--blk-sombra);display:flex;flex-direction:column}
+  .quick .q-row{flex:1 1 auto;min-height:0}
+  .q-camp{position:relative}
+  .q-camp input{width:100%;box-sizing:border-box}
+  .q-drop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--blanco);border-radius:16px;box-shadow:0 0 0 1px var(--linea2),0 14px 34px rgba(22,22,22,.14);padding:6px;max-height:210px;overflow:auto}
+  .q-drop[hidden]{display:none}
+  .q-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  .q-opt:hover,.q-opt.on{background:var(--cobalto2)}
+  .q-opt small{font-size:11.5px;color:var(--gris);white-space:nowrap}
+  .env-comp{margin-top:16px;padding-top:14px;border-top:1px solid var(--linea)}
+  .env-comp h4{margin:0 0 8px;font-size:14px;font-weight:500;font-family:var(--display)}
+  .env-link{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:999px;background:var(--papel2,#F1F1F1);padding:4px 4px 4px 14px;min-width:0}
+  .env-link span{font-size:13px;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .env-vias{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .env-nota{font-size:12.5px;color:var(--gris);margin:10px 0 0;line-height:1.45}
+  .q-drop.inl{position:static;margin-top:6px;box-shadow:inset 0 0 0 1px var(--linea2);max-height:170px}
+  .q-opt b{font-family:var(--display);font-weight:500;margin-right:8px}
+  .q-vacio{padding:12px;text-align:left;color:var(--gris);font-size:13px}
+  .quick .card-h{margin-bottom:8px}
+  .quick .card-h h2{font-size:17px}
+  .q-nota{font-size:12.5px;line-height:1.5;color:var(--gris);margin:6px 0 0}
+  .q-nota b{color:var(--tinta);font-weight:500}
+  .q-row{flex-direction:column;align-items:stretch;gap:8px}
+  .q-row input{flex:none;min-height:42px;font-size:14.5px}
+  .q-row .btn.grande{padding:11px 20px;font-size:14.5px}
+  .chip-e{min-height:36px;padding:0 12px;font-size:13px}
+  .q-who{margin-top:8px;font-size:12.5px;min-height:0}
+  /* Avisos en fila (se reparten el ancho) */
+  #avisos{display:flex;flex-direction:column;gap:10px;margin:14px 0 16px}
+  #avisos[hidden]{display:none}
+  #avisos .aviso{margin:0}
+</style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" id="side"></aside>
   <main class="main">
-
-    <span class="cel cel-doble" aria-hidden="true"></span>
+    <img class="celulas" src="../assets/img/celulas-inicio.jpeg" alt="">
     <p class="migas">Miércoles, 25 de noviembre · Centro Demo</p>
-    <h1 class="titular">Hola, Marta.<span>Empieza a usar la plataforma.</span></h1>
-    <div class="kpis cuatro"><div class="kpi"><b>0</b><span>Tests en stock</span></div><div class="kpi"><b>0</b><span>Tests en laboratorio</span></div><div class="kpi"><b>0</b><span>Informes sin ver</span></div><div class="kpi"><b>0</b><span>Usuarios activos</span></div></div>
-    <div class="card">
-      <div class="card-h"><h2>Acciones rápidas</h2></div>
-      <div class="vac">
-        <span class="e">＋</span><h2>Todavía no hay nada que mostrar</h2>
-        <p>Da de alta a tu primer usuario o pide tests para tener stock en tu centro. Puedes hacerlo en el orden que prefieras.</p>
-        <div class="acciones"><a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a><a class="btn borde" href="../pedir-tests.html">Pedir tests</a></div>
+    <h1 class="titular">Hola, Marta</h1>
+
+    <div class="acciones-st" id="accRow">
+      <a class="acc-st" href="../alta-paciente.html" style="text-decoration:none">
+        <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
+      </a>
+      <button type="button" class="acc-st" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
+        <span class="ico ve">✉</span><span><b>Enviar formulario</b><small>Cuando tengas usuarios con test</small></span>
+      </button>
+      <a class="acc-st" href="../pedir-tests.html?desde=inicio" style="text-decoration:none">
+        <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span>
+      </a>
+    </div>
+
+    <div class="fila-2" id="fila2">
+      <div class="card" id="cardHoy">
+        <div class="card-h"><h2>Para hoy</h2><small>0 de 0 hechas</small></div>
+      <div class="vac" style="padding:26px 12px 22px">
+        <span class="e">✓</span><h2>Nada pendiente por ahora</h2>
+        <p>Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.</p>
+      </div>
+      </div>
+      <div class="card quick" id="quickCard">
+        <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
+        <div class="q-row">
+          <div class="q-camp"><input id="qEmail" type="text" inputmode="email" placeholder="Escribe un email o busca entre tus usuarios" autocomplete="off" aria-label="Email del usuario"></div>
+          <div class="chips-e" role="group" aria-label="Enfoque del test">
+            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button>
+            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button>
+            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--coral)"></i>Vaginal</button>
+          </div>
+          <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
+        </div>
+        <p class="q-nota"><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
       </div>
     </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-h"><h2>Dónde están tus test</h2><small>Todavía no hay ninguno en marcha</small></div>
+      <div class="etapas">
+        <a class="etapa" href="mockup-stock-vacio.html"><b>0</b><strong>En tu centro</strong><span>Pide tests para tenerlos aquí</span></a>
+        <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Cuestionario enviado</strong><span>Pendiente de rellenar</span></a>
+        <a class="etapa verde" href="mockup-pacientes-vacio.html"><b>0</b><strong>Listos para recoger</strong><span>Ya en la clínica: pide el mensajero</span></a>
+        <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>En el laboratorio</strong><span>Unos 15 días hasta el informe</span></a>
+        <a class="etapa" href="mockup-pacientes-vacio.html"><b>0</b><strong>Informe listo</strong><span>Sin informes nuevos</span></a>
+      </div>
+    </div>
+
   </main>
 </div>
 <script src="../tema.js"></script>
