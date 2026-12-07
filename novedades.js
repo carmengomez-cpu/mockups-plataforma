@@ -4,13 +4,13 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-04-5',
-  fecha: '4 dic',
+  version: '2026-12-07-1',
+  fecha: '7 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
       d: 'Elige al usuario y se lo mandas por correo, o copia el enlace del formulario. Es un formulario único para toda la cuenta.' },
-    { pagina: 'alta-paciente.html', modo: 'online', sel: '#tEnvio', t: 'Nuevo usuario online: solo a domicilio',
-      d: 'Un usuario online (o híbrido marcado como online) ya no puede recibir el test «a consulta»: solo a domicilio.' },
+    { pagina: 'alta-paciente.html', sel: '#demobar', t: 'Nuevo usuario: cuenta presencial u online',
+      d: 'Este mockup ya no contempla cuentas híbridas: solo puedes elegir consulta presencial u online (barra negra de arriba). En online, el test va solo a domicilio.' },
     { pagina: 'listado-pacientes.html', sel: '.tabla-us td:last-child .btn-pdf', t: 'Columna Informe',
       d: 'Nueva columna con el icono de descarga del PDF: activo si el informe está listo, apagado si no. Las columnas están además repartidas con el mismo espacio.' },
     { pagina: 'vacios/index.html', tambien: ['vacios/mockup-pacientes-vacio.html', 'vacios/mockup-pagos-vacio.html', 'vacios/mockup-stock-vacio.html'], sel: '#demobar', t: 'Estados vacíos por tipo de consulta',

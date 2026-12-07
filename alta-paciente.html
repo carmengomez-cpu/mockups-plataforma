@@ -111,8 +111,9 @@
 </div>
 <script src="tema.js"></script>
 <script>
+  if (Tema.modo() === 'hibrido') Tema.setModo('presencial');   // en este mockup la cuenta no es híbrida: solo presencial u online
   Tema.shell({ nav: 'usuarios', badges: { usuarios: 2 },
-    demo: { title: 'Nuevo usuario', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']],
+    demo: { title: 'Nuevo usuario', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online']],
       onStep: function (m) { Tema.setModo(m); Tema.setStep(m); aplicarModo(); } } });
   var tipo = '', enf = '';
   function marca(grupo, attr, val) {
