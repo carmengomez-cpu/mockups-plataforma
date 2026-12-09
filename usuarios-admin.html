@@ -115,6 +115,19 @@
   .tl li .d{text-align:right;font-size:13px;color:var(--gris);white-space:nowrap}.tl li.now .d{color:var(--tinta);font-weight:500}
   .tl li small{grid-column:1 / 2;font-size:12px;color:var(--gris)}
   .tl .ea{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--cobalto2);color:var(--cobalto);margin-left:8px;font-family:var(--display);font-weight:500}
+  .grp td{background:var(--papel);border-bottom:0!important}
+  .grp .tw{border:0;background:none;width:26px;height:26px;border-radius:50%;cursor:pointer;color:var(--gris);font-size:11px;margin:0 6px 0 -6px;transition:transform .15s}
+  .grp .tw:hover{background:var(--cobalto2);color:var(--cobalto)}
+  .grp.cerr .tw{transform:rotate(-90deg)}
+  .grp .rs{font-size:13px;color:var(--gris)}
+  .grp-u{display:flex;align-items:center}
+  .tub td{background:var(--papel)}
+  .tub td:first-child{position:relative;padding-left:62px}
+  .tub td:first-child:before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:1.5px solid var(--linea2)}
+  .tub td:first-child:after{content:"";position:absolute;left:34px;top:50%;width:18px;border-top:1.5px solid var(--linea2)}
+  .tub.ult td:first-child:before{bottom:50%}
+  .tub .nt2{font-size:12.5px;color:var(--gris)}
+  .tub td.cod{font-size:14px}
 </style>
 </head>
 <body>
@@ -224,6 +237,7 @@
   function trk(d) { return '6330003' + d[0].slice(-7); }
   function pack(d) { return 'ES2026PRO000' + d[0].slice(-7); }
   var nTubos = function (u) { return u ? D.filter(function (x) { return x[4] === u; }).length : 0; };
+  var COLAPSADOS = {};
   var EST = '', dir = -1, openMenu = null, AREA = '';   // el tipo de test se filtra desde el menú de la izquierda (Todo / Intestinal / Vaginal)
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   var CLI = []; D.forEach(function (d) { if (CLI.indexOf(d[5]) < 0) CLI.push(d[5]); });
@@ -252,21 +266,31 @@
     if (!Cols.active()) rows.sort(function (a, b) { return (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0) * dir; });
     rows = Cols.apply(rows);
     var h = Cols.head() + '<tbody>';
-    rows.forEach(function (d) {
+    var vistos = {};
+    function fila(d, modo, i, tot) {
       var n = next(d[7]);
       var cl = CLIN[d[5]], k = cl ? cl.sedes.indexOf(d[6]) : -1, ii = ST.indexOf(d[7]), nt = nTubos(d[4]);
       var lin = '';
       if (d[7] === 'Recogida solicitada') lin = '<span class="l">Pagada · se recoge el ' + fmt(mas(d[8], 1)).slice(0, 5) + '</span>';
       else if (ii >= 6 && ii <= 9) lin = '<span class="l">Etiqueta de recogida enviada el ' + fmt(mas(d[8], -3)) + '</span><span class="l">Seguimiento del transportista: <a href="#" data-trk="' + trk(d) + '">' + trk(d) + ' ↗</a></span>';
-      var n = next(d[7]);
-      h += '<tr class="click" data-h="' + d[0] + '">' +
-        '<td>' + (d[4] ? '<div class="who"><span class="av' + (d[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + d[4].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + d[4] + (nt > 1 ? '<span class="nt">' + nt + ' tubos</span>' : '') + '</b><small>' + mail(d[4]) + '</small></div></div>' : '<span style="color:var(--gris2)">Sin usuario · tubo en stock</span>') + '</td>' +
-        '<td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>' +
-        '<td><span class="tg">' + d[3] + '</span></td>' +
-        '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + lin + (n ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>' +
-        '<td class="cen"><b>' + d[5] + '</b>' + (d[6] && d[6] !== d[5] ? '<span class="sd"><i style="background:' + COL[Math.max(k, 0) % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</td>' +
-        '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>' +
-        '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" aria-label="Acciones del tubo ' + d[0] + '" aria-haspopup="menu">⋮</button></td></tr>';
+      var u = d[4] ? '<div class="who"><span class="av' + (d[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + d[4].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + d[4] + '</b><small>' + mail(d[4]) + '</small></div></div>' : '<span style="color:var(--gris2)">Sin usuario · tubo en stock</span>';
+      var sede = '<td class="cen"><b>' + d[5] + '</b>' + (d[6] && d[6] !== d[5] ? '<span class="sd"><i style="background:' + COL[Math.max(k, 0) % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</td>';
+      var cod = '<td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>';
+      var pdf = '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>';
+      var kb = function (kk) { return '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" data-k="' + kk + '" aria-label="Acciones" aria-haspopup="menu">⋮</button></td>'; };
+      var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + lin + (n ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>';
+      if (modo === 'sub') return '<tr class="click tub' + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td><span class="nt2">Tubo ' + (i + 1) + ' de ' + tot + '</span></td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + est + '<td></td>' + pdf + kb('t') + '</tr>';
+      return '<tr class="click" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + est + sede + pdf + kb('all') + '</tr>';
+    }
+    rows.forEach(function (d) {
+      var u = d[4];
+      if (!u || nTubos(u) < 2) { h += fila(d, 'solo'); return; }
+      if (vistos[u]) return; vistos[u] = 1;
+      var subs = rows.filter(function (x) { return x[4] === u; }), cerr = COLAPSADOS[u], f = subs[0], cl = CLIN[f[5]], kk = cl ? cl.sedes.indexOf(f[6]) : -1;
+      h += '<tr class="grp' + (cerr ? ' cerr' : '') + '" data-u="' + u + '"><td><div class="grp-u"><button type="button" class="tw" data-tw="' + u + '" aria-expanded="' + (!cerr) + '" aria-label="Mostrar u ocultar los tubos de ' + u + '">▼</button><div class="who"><span class="av' + (f[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + u.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + u + '</b><small>' + mail(u) + '</small></div></div></div></td>' +
+        '<td class="rs">' + nTubos(u) + ' tubos</td><td></td><td></td><td class="cen"><b>' + f[5] + '</b>' + (f[6] && f[6] !== f[5] ? '<span class="sd"><i style="background:' + COL[Math.max(kk, 0) % COL.length] + '"></i>' + f[6] + '</span>' : '') + '</td><td></td>' +
+        '<td class="acc-c"><button type="button" class="mas" data-m="' + f[0] + '" data-k="u" aria-label="Acciones de ' + u + '" aria-haspopup="menu">⋮</button></td></tr>';
+      if (!cerr) subs.forEach(function (x, i) { h += fila(x, 'sub', i, subs.length); });
     });
     if (!rows.length) h += '<tr><td colspan="7" class="vacio">Ningún usuario ni tubo coincide con los filtros.</td></tr>';
     $('list').innerHTML = h + '</tbody>';
@@ -274,6 +298,10 @@
   }
   function cerrarMenu() { var m = document.querySelector('.menu-a'); if (m) m.remove(); openMenu = null; }
   $('list').addEventListener('click', function (e) {
+    var tw = e.target.closest('[data-tw]');
+    if (tw) { e.stopPropagation(); COLAPSADOS[tw.dataset.tw] = !COLAPSADOS[tw.dataset.tw]; render(); return; }
+    var gr = e.target.closest('tr.grp');
+    if (gr && !e.target.closest('.acc-c')) { COLAPSADOS[gr.dataset.u] = !COLAPSADOS[gr.dataset.u]; render(); return; }
     var t = e.target.closest('button'), tr = e.target.closest('tr[data-h]');
     if (t && t.dataset.a) { e.stopPropagation(); cerrarMenu(); avanzar(t.dataset.a); return; }
     if (t && t.dataset.m) {
@@ -281,9 +309,10 @@
       var d2 = D.filter(function (x) { return x[0] === t.dataset.m; })[0], puede = !d2[4] ? false : ST.indexOf(d2[7]) <= 2;
       var m = document.createElement('div'); m.className = 'menu-a'; m.setAttribute('role', 'menu');
       var sig = next(d2[7]);
-      m.innerHTML = '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
-        '<button type="button" data-x="quitar"' + (puede ? '' : ' disabled') + '>✕ Quitar usuario del tubo</button>' + (CLIN[d2[5]] && d2[4] ? '<hr><button type="button" data-x="sede">⇄ Mover de sede</button><button type="button" data-x="pro">⇄ Mover de profesional</button><button type="button" class="peli" data-x="del">✕ Eliminar usuario</button>' : '') +
-        (!d2[4] ? '<p class="nota">Este tubo no tiene usuario.</p>' : puede ? '' : '<p class="nota">El usuario ya no se puede quitar: el tubo pasó del estado «Tubo asignado».</p>');
+      var kind = t.dataset.k || 'all';
+      var bTubo = '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr><button type="button" data-x="quitar"' + (puede ? '' : ' disabled') + '>✕ Quitar usuario del tubo</button>' + (!d2[4] ? '<p class="nota">Este tubo no tiene usuario.</p>' : puede ? '' : '<p class="nota">El usuario ya no se puede quitar: el tubo pasó del estado «Tubo asignado».</p>');
+      var bUsu = (CLIN[d2[5]] && d2[4] ? '<button type="button" data-x="sede">⇄ Mover de sede</button><button type="button" data-x="pro">⇄ Mover de profesional</button>' : '') + (d2[4] ? '<button type="button" class="peli" data-x="del">✕ Eliminar usuario' + (nTubos(d2[4]) > 1 ? ' y sus ' + nTubos(d2[4]) + ' tubos' : '') + '</button>' : '');
+      m.innerHTML = kind === 'u' ? bUsu : kind === 't' ? bTubo : bTubo + (bUsu ? '<hr>' + bUsu : '');
       t.closest('td').appendChild(m); openMenu = t.dataset.m; m.dataset.c = t.dataset.m; return;
     }
     var x = e.target.closest('[data-x]');
