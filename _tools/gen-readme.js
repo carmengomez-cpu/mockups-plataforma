@@ -31,11 +31,10 @@ const MODULOS = [
     ['Correo «Formulario recibido»: etiquetas en negrita, sin repetir el tubo y con botón a la ficha', 'email-formulario-recibido.html', ''],
   ] },
   { t: 'Mockup de Administración', main: null, flujos: [
-    ['Usuarios: clínica y sede en una columna, y acciones en un menú de tres puntos (mover de sede, mover de profesional, eliminar)', 'usuarios-admin.html', ''],
+    ['Usuarios y tests (unificado): una sola tabla con usuarios y tubos, clínica · sede, estado de un clic con deshacer, e informe y acciones en tres puntos', 'usuarios-admin.html', ''],
     ['Profesionales: métricas con desglose y una tarjeta por profesional', 'profesionales-admin.html', ''],
     ['Pedidos: filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
     ['Nueva solicitud de pago: los errores ya no se repiten', 'pedido-nuevo-admin.html', ''],
-    ['Gestión de tests: avanzar el estado de un clic con deshacer', 'gestion-tests-admin.html', ''],
   ] },
 ];
 const hoy = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });

@@ -13,80 +13,86 @@
   .adm-top .av{width:34px;height:34px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12.5px var(--display)}
   .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
   #vList>*{position:relative;z-index:1}
-  /* Acciones rápidas */
-  .acciones-st.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
-  .acciones-st.tres .acc-st{width:100%;padding:8px 16px;gap:12px;border-radius:16px}
-  .acciones-st.tres .acc-st .ico{width:28px;height:28px;font-size:13px}
-  .acciones-st.tres .acc-st b{font-size:13.5px}
-  .acciones-st.tres .acc-st small{font-size:11.5px}
-  .acciones-st .acc-st{padding:12px 16px;gap:12px;border-radius:16px;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font:inherit}
-    .acciones-st .acc-st b{font-size:14.5px}
-  .acciones-st .acc-st small{font-size:12px;display:block}
-  .acc-st.girando .ico{animation:gira .8s linear infinite}
-  @keyframes gira{to{transform:rotate(360deg)}}
-  /* Filtros sobre el fondo gris, a dos niveles */
   .filtros{margin-bottom:10px}
-  .f-niv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
-  .f-niv+.f-niv{margin-top:10px}
-  .f-c{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris);min-width:0}
-  .f-c.grande{flex:1 1 180px}
-  .f-c .flt-q{flex:none;width:100%}
-  .f-c select,.f-c input[type=date]{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:0;width:150px}
-  .f-c input[type=date]{min-width:0;width:150px;padding:0 14px}
-  .flt-sel:disabled{opacity:.5}
   .flt-r .chip{height:40px;padding:0 14px}
   .flt-r .flt-sel{flex:0 0 148px;width:148px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
-  .flt-r .flt-q{flex:1 1 200px;min-width:180px;height:40px;box-sizing:border-box}
+  .flt-r .flt-q{flex:1 1 240px;min-width:200px;height:40px;box-sizing:border-box}
   .flt-r .flt-q input{padding:0}
-  .f-sep{width:1px;height:22px;background:var(--linea2);margin:0 6px}
-  .flt-est input[type=date]{font:inherit;font-size:13px;border:0;border-radius:999px;padding:5px 10px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);width:122px}
-  .flt-est .flt-seg button{padding:5px 12px;font-size:13px}
-  .f-fin{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:8px}
-  .f-fin label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tinta);cursor:pointer}
-  .f-guion{padding-bottom:10px;color:var(--gris)}
-  /* Tabla */
+  .flt-est{row-gap:8px}
+  .barra{display:flex;justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 4px 12px;font-size:13px;color:var(--gris)}
+  .barra .ord{display:flex;align-items:center;gap:8px}
+  .barra select{font:inherit;font-size:13px;border:0;border-radius:999px;padding:6px 28px 6px 12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
   .tabla-wrap{overflow-x:auto}
-  .tabla-min td .pr{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
-  .cpy{color:var(--gris2);font-size:13px;margin-left:6px;cursor:pointer}
-  .cpy:hover{color:var(--cobalto)}
-  .acc-c{text-align:right;white-space:nowrap}
-  .acc-c .lnk{margin-left:14px}
-  .acc-c .lnk.peli{color:var(--rojo);font-size:13px}
-  .tabla-min td.cod,.tabla-min td.r,.tabla-min td.gr.nw{white-space:nowrap}
-  .tabla-min td.gr{min-width:96px}
-  .f-c select,.f-c input[type=date],.f-c .flt-q,.f-c .flt-seg{height:40px;box-sizing:border-box}
-  .f-c .flt-seg{align-items:center}
-  .f-c .flt-q input{padding:0}
-  .f-c select{padding-right:34px}
-  .f-fin{padding-bottom:10px}
-  .res-n{font-size:12.5px;color:var(--gris);margin:12px 6px 4px}
+  .tabla-min{min-width:900px}
+  .tabla-min td{vertical-align:middle}
+  .tabla-min tr.click{cursor:pointer}
+  .pr{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
+  .tg{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--papel2);white-space:nowrap}
+  .est-c b{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:500;font-size:14px}
+  .est-c b i{width:9px;height:9px;border-radius:50%;background:var(--cobalto);flex:none}
+  .est-c b i.v{background:var(--verde)}.est-c b i.a{background:#E0A93B}.est-c b i.g{background:var(--gris2)}.est-c b i.r{background:var(--rojo)}
+  .est-c small{display:block;font-size:12px;color:var(--gris);margin:2px 0 0 17px}
+  /* Columna de acciones: un botón claro + menú */
+  .acc-c{text-align:right;white-space:nowrap;position:relative;width:1%}
+  .acc-c .go{display:inline-flex;align-items:center;gap:6px;font:500 13px var(--display);padding:7px 14px;border-radius:999px;background:var(--cobalto);color:#fff}
+  .acc-c .go:hover{background:var(--hover)}
+  .acc-c .go.off{background:none;color:var(--gris2);box-shadow:inset 0 0 0 1px var(--linea2);cursor:default}
+  .acc-c .mas{width:30px;height:34px;border-radius:8px;background:none;font-size:22px;line-height:1;color:var(--gris);box-shadow:none}
+  .acc-c .mas:hover,.acc-c .mas[aria-expanded=true]{background:var(--papel2);color:var(--tinta)}
+  .menu-a .sig{background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;justify-content:center;margin-bottom:4px}
+  .menu-a .sig:hover:not([disabled]){background:var(--hover)}
+  .menu-a{position:absolute;right:12px;top:calc(100% - 8px);z-index:30;width:270px;text-align:left;white-space:normal;background:var(--blanco);border-radius:16px;box-shadow:0 12px 34px rgba(22,22,22,.16),0 0 0 1px var(--linea);padding:6px}
+  .menu-a button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px}
+  .menu-a button:hover:not([disabled]){background:var(--papel)}
+  .menu-a button[disabled]{color:var(--gris2);cursor:not-allowed}
+  .menu-a hr{border:0;border-top:1px solid var(--linea);margin:4px 6px}
+  .menu-a .nota{font-size:12px;color:var(--gris);padding:2px 12px 8px;line-height:1.45}
+  .hist{list-style:none;margin:0;padding:0}
+  .hist li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:14px}
+  .hist li small{margin-left:auto;color:var(--gris);white-space:nowrap}
+  .undo{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:18px;background:var(--tinta);color:#fff;padding:12px 14px 12px 20px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px rgba(22,22,22,.28)}
+  .undo[hidden]{display:none}
+  .undo button{font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
   .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
-  @media (max-width:900px){.acciones-st.tres{grid-template-columns:minmax(0,1fr)}.f-fin{margin-left:0}}
   .flt{position:relative}
   .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
   .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
   .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
   .lnk-del:hover{text-decoration:underline}
-
-  /* Usuarios (administración) */
-  .who{display:flex;gap:12px;align-items:center}
-  .who b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}
-  .who small{display:block;font-size:12.5px;color:var(--gris)}
-  .tabla-us{table-layout:fixed;min-width:1100px}
-  .tabla-us th,.tabla-us td{padding-left:10px;padding-right:10px;text-align:left}
-  .tabla-us td{vertical-align:middle}
+  /* Móvil: cada tubo es una tarjeta, sin scroll horizontal */
+  @media (max-width:700px){
+    .tabla-wrap{overflow:visible}
+    .tabla-min{min-width:0}
+    .tabla-min thead{display:none}
+    .tabla-min,.tabla-min tbody{display:block}
+    .tabla-min tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cod acc" "est acc" "usu usu" "cli cli" "tst tst";gap:6px 10px;padding:14px 2px;border-bottom:1px solid var(--linea);position:relative}
+    .tabla-min tbody td{display:block;padding:0;border:0;min-width:0;width:auto}
+    .tabla-min tbody tr:hover td{background:none}
+    .tabla-min td:nth-child(1){grid-area:cod;font-size:15px}
+    .tabla-min td:nth-child(2){grid-area:tst}
+    .tabla-min td:nth-child(3){grid-area:usu}
+    .tabla-min td:nth-child(4){grid-area:cli}
+    .tabla-min td:nth-child(5){grid-area:est}
+    .tabla-min td.acc-c{grid-area:acc;align-self:start;width:auto}
+    .tabla-min td:nth-child(3)::before{content:"Usuario · ";color:var(--gris);font-size:12.5px}
+    .tabla-min td:nth-child(4)::before{content:"Clínica · ";color:var(--gris);font-size:12.5px}
+    .tabla-min td:nth-child(4) .sub{display:inline;margin-left:6px}
+    .barra{padding-bottom:6px}
+    .barra .ord{flex-wrap:wrap}
+    .menu-a{right:0;width:min(270px,calc(100vw - 48px))}
+    .flt-r .flt-sel,.flt-r .flt-q{flex:1 1 100%;width:100%}
+    .undo{width:calc(100% - 32px);justify-content:space-between;border-radius:18px}
+  }
   .cen b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}
   .cen .sd{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:13px;color:var(--tinta)}
   .cen .sd i{width:8px;height:8px;border-radius:50%;flex:none}
+  .who{display:flex;gap:12px;align-items:center}.who b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}.who small{display:block;font-size:12.5px;color:var(--gris)}
   .btn-pdf{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer;border:0}
   .btn-pdf:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--cobalto);color:var(--cobalto)}
   .btn-pdf:disabled{opacity:.4;cursor:not-allowed}
-  .kebab{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;margin-left:-8px}.kebab:hover{background:var(--cobalto2)}
-  .kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:190px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
-  .kmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover{background:var(--cobalto2)}
-  .kmenu button.peli{color:var(--rojo)}
-  .m-sel{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:11px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);margin-top:6px}
-  .ck-p{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:0 0 12px;color:var(--tinta)}
+  .acc-c{text-align:left!important}
+  .menu-a .peli{color:var(--rojo)}
+  .m-sel{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:11px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
 </style>
 </head>
 <body>
@@ -97,10 +103,9 @@
     <div class="adm-org">biotasmart · operaciones</div>
     <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
     <a class="nav-it" href="#">Inicio</a>
-    <a class="nav-it on" href="#">Usuarios</a>
+    <a class="nav-it on" href="usuarios-admin.html">Usuarios</a>
     <a class="nav-it" href="profesionales-admin.html">Profesionales</a>
     <a class="nav-it" href="pedidos-admin.html">Pedidos</a>
-    <a class="nav-it" href="gestion-tests-admin.html">Gestión de tests</a>
     <a class="nav-it" href="#">Métricas</a>
     <a class="nav-it" href="#">Formularios sin tubo</a>
     <a class="nav-it" href="#">Automatizaciones</a>
@@ -113,32 +118,36 @@
         <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
       </div>
       <div class="cabecera">
-        <div><h1>Usuarios</h1><p class="meta" id="meta"></p></div>
-        <div class="acciones"><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
+        <div><h1>Usuarios</h1><p class="meta">308 usuarios · 3 sin formulario. Incluye todos los tubos, de la lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial.</p></div>
+        <div class="acciones"><button type="button" class="btn borde" id="bQR">▦ Etiquetas QR</button><button type="button" class="btn borde" id="bStock">＋ Añadir stock</button><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
       </div>
-      <label class="ck-p"><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
+
       <div class="card">
         <div class="flt filtros">
           <div class="flt-r">
-            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="q" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar" autocomplete="off"></label>
-            <select class="flt-sel" id="fCen" aria-label="Centro"><option value="">Centro</option></select>
-            <select class="flt-sel" id="fSed" aria-label="Sede" disabled><option value="">Sede</option></select>
+            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar" autocomplete="off"></label>
+            <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
+            <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
           </div>
-          <div class="flt-est" id="est" role="group" aria-label="Estado"></div>
+          <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
+          <div class="flt-pie"><button type="button" class="lnk-del" id="fClear">Eliminar filtros</button></div>
         </div>
-        <div class="tabla-wrap">
-          <table class="tabla-min tabla-us">
-            <colgroup><col style="width:21%"><col style="width:8%"><col style="width:13%"><col style="width:7%"><col style="width:22%"><col style="width:15%"><col style="width:7%"><col style="width:7%"></colgroup>
-            <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Clínica · Sede</th><th>Última novedad</th><th>Informe</th><th>Acciones</th></tr></thead>
-            <tbody id="rows"></tbody>
-          </table>
+
+        <div class="barra">
+          <span class="ord">Ordenar por <select id="fOrd"><option value="cambio">Último cambio de estado</option><option value="alta">Fecha de alta</option><option value="cod">Código</option></select><button type="button" class="chip" id="fDir">↓ Más reciente primero</button></span>
         </div>
+        <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
       </div>
     </section>
   </main>
 </div>
 
 <div class="velo" id="velo" hidden></div>
+<div class="undo" id="undo" hidden role="status"></div>
+<div class="modal sm" id="mQ" hidden role="alertdialog" aria-modal="true" aria-labelledby="qT">
+  <div class="m-cab"><span class="ico os">!</span><div><h2 id="qT">¿Quitar el usuario de este tubo?</h2><p id="qP"></p></div></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="qNo">No</button><button type="button" class="btn negro" id="qSi">Sí, quitar usuario</button></div></div>
+</div>
 <div class="modal sm" id="mMov" hidden role="dialog" aria-modal="true" aria-labelledby="mvT">
   <div class="m-cab"><span class="ico az">⇄</span><div><h2 id="mvT"></h2><p id="mvP"></p></div></div>
   <div style="padding:0 24px 8px"><select class="m-sel" id="mvSel" aria-label="Destino"></select></div>
@@ -148,100 +157,151 @@
   <div class="m-cab"><span class="ico os">!</span><div><h2 id="dT">¿Eliminar este usuario?</h2><p id="dP"></p></div></div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="dNo">No</button><button type="button" class="btn negro" id="dSi">Sí, eliminar</button></div></div>
 </div>
+<div class="modal sm" id="mHist" hidden role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="m-cab"><span class="ico os">↺</span><div><h2 id="hT">Historial de estados</h2><p id="hP"></p></div><button type="button" class="cerrar" id="hX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo"><ul class="hist" id="hL"></ul></div>
+</div>
 
 <script src="tema.js"></script>
+<script src="cols.js"></script>
 <script>
   var $ = function (id) { return document.getElementById(id); };
-  // Centros y sedes (datos de ejemplo). Columna «Clínica · Sede»: la clínica arriba y debajo la sede con su punto de color; si no tiene sede, solo la clínica.
-  var CENTROS = {
-    'Clínica Demo Biotasmart': { sedes: ['Principal', 'H Riverside', 'Oeste'], pros: ['Pruebas Demo', 'Olga Pons', 'Hugo Salas'] },
-    'Centro Salud Integral': { sedes: ['Madrid', 'Barcelona'], pros: ['Ana Ríos', 'Marcos Gil'] },
-    'Nutrición Valle': { sedes: [], pros: ['Iria Costa'] }
-  };
-  var LABEL = { rec: 'Recogida solicitada', usu: 'Cuestionario recibido', listo: 'Informe listo', lab: 'En el laboratorio', rep: 'Para repetir' };
-  var CLS = { rec: 'ambar', usu: 'usu', listo: 'listo', lab: 'lab', rep: 'rep' };
-  // nombre, correo, tipo, estado, fecha, centro, sede, profesional, novedad, prueba
+  // Ciclo de vida de un tubo (el último paso no avanza; «Código inválido» queda aparte)
+  var ST = ['Stock (lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Enviado', 'Cuestionario recibido', 'Recogida solicitada', 'De camino al laboratorio', 'Recibida en el laboratorio', 'Analizando', 'Informe listo', 'Código inválido'];
+  var DOT = { 'Informe listo': 'v', 'Código inválido': 'r', 'Stock (lanzadera)': 'g', 'Stock (clínicas)': 'g', 'Recogida solicitada': 'a' };
+  // [código, prueba, alta, test, usuario, clínica, sede, estado, fecha cambio, quién]
   var D = [
-    ['David Demo', 'david.demo@ejemplo.com', 'int', 'rec', '9 dic', 'Clínica Demo Biotasmart', 'Principal', 'Pruebas Demo', 'Recogida solicitada · hace 3 h', 1],
-    ['Clara Demo', 'clara.demo@ejemplo.com', 'int', 'usu', '9 dic', 'Clínica Demo Biotasmart', 'H Riverside', 'Pruebas Demo', 'Cuestionario recibido · hace 3 h', 1],
-    ['Nuria Demo', 'nuria.demo@ejemplo.com', 'int', 'listo', '9 dic', 'Clínica Demo Biotasmart', 'Oeste', 'Olga Pons', 'Informe listo · hace 4 h', 1],
-    ['Marcos Demo', 'marcos.demo@ejemplo.com', 'int', 'listo', '9 dic', 'Clínica Demo Biotasmart', 'H Riverside', 'Olga Pons', 'Informe listo · hace 4 h', 1],
-    ['Lucía Martín', 'lucia.martin@ejemplo.com', 'vag', 'listo', '8 dic', 'Centro Salud Integral', 'Madrid', 'Ana Ríos', 'Informe listo · hace 1 día', 0],
-    ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com', 'int', 'lab', '7 dic', 'Centro Salud Integral', 'Barcelona', 'Marcos Gil', 'Muestra recibida en el laboratorio', 0],
-    ['Elena Torres', 'elena.torres@ejemplo.com', 'int', 'rep', '2 jun', 'Nutrición Valle', '', 'Iria Costa', 'Test hecho hace 6 meses', 0],
-    ['Sergio Demo', 'sergio.demo@ejemplo.com', 'int', 'listo', '9 dic', 'Clínica Demo Biotasmart', 'Principal', 'Hugo Salas', 'Informe listo · hace 4 h', 1]
+    ['999926112501', 1, '2026-11-25', 'Intestinal · Nutrición', 'Guía Pro 1020 Estado tubo', 'ZZ Prueba · Híbrida (2 sedes)', 'Sede Barcelona', 'Enviado', '2026-11-30', 'Carmen Gómez'],
+    ['273156000533', 0, '2026-11-30', 'Intestinal · Nutrición', 'María Gómez', 'BS Clinic', 'BS Clinic', 'Tubo asignado', '2026-11-30', 'Olga'],
+    ['273156001135', 0, '2026-10-19', 'Intestinal · Nutrición', '', 'Saúl Sánchez', 'Saúl Sánchez', 'Stock (clínicas)', '2026-11-30', 'Olga'],
+    ['268929002163', 0, '2026-11-22', 'Vaginal', 'Mireia Francisco', 'Angel Lopez', 'Angel', 'Recogida solicitada', '2026-11-30', 'Sistema'],
+    ['268929002170', 0, '2026-11-20', 'Vaginal', 'Lucía Martín', 'Clínica Aurora', 'Clínica Aurora', 'Cuestionario recibido', '2026-11-29', 'Sistema'],
+    ['273156000991', 0, '2026-11-12', 'Intestinal · Nutrición', 'Pablo Ortega', 'Centro Mediterráneo', 'Centro Mediterráneo', 'De camino al laboratorio', '2026-11-28', 'Sistema'],
+    ['273156000874', 0, '2026-11-08', 'Intestinal · Nutrición', 'Irene Vidal', 'Clínica Aurora', 'Clínica Aurora', 'Recibida en el laboratorio', '2026-11-27', 'Laboratorio'],
+    ['273156000650', 0, '2026-11-05', 'Intestinal · Nutrición', 'Marta Roca', 'BS Clinic', 'BS Clinic', 'Analizando', '2026-11-26', 'Laboratorio'],
+    ['268929001988', 0, '2026-10-28', 'Vaginal', 'Ana Beltrán', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Informe listo', '2026-11-24', 'Laboratorio'],
+    ['100000000012', 0, '2026-11-01', 'Intestinal · Nutrición', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
+    ['273156000111', 0, '2026-10-02', 'Intestinal · Nutrición', 'Raúl Gil', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
   ];
-  D.forEach(function (d, i) { d.i = i; });
-  var tipo = '', est = '', q = '', cen = '', sed = '', sinPrueba = false, accion = null;
-  var ESTADOS = [['', 'Todos']].concat(Object.keys(LABEL).map(function (k) { return [k, LABEL[k]]; }));
-  var ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
-  $('fCen').insertAdjacentHTML('beforeend', Object.keys(CENTROS).map(function (c) { return '<option>' + c + '</option>'; }).join(''));
-  function pintaEst() {
-    $('est').innerHTML = ESTADOS.map(function (e) { var c = e[0] ? D.filter(function (d) { return d[3] === e[0]; }).length : D.length; return '<button type="button" data-e="' + e[0] + '"' + (e[0] === est ? ' class="on"' : '') + '>' + e[1] + ' · ' + c + '</button>'; }).join('');
-  }
+  // Sedes y profesionales de cada clínica (datos de ejemplo)
+  var CLIN = {
+    'ZZ Prueba · Híbrida (2 sedes)': { sedes: ['Sede Barcelona', 'Sede Madrid'], pros: ['Pruebas Demo', 'Olga Pons'] },
+    'BS Clinic': { sedes: ['BS Clinic', 'BS Clinic Norte'], pros: ['Ana Ríos', 'Marcos Gil'] },
+    'Clínica Aurora': { sedes: ['Clínica Aurora', 'Aurora Norte'], pros: ['Iria Costa', 'Hugo Salas'] },
+    'Centro Mediterráneo': { sedes: ['Centro Mediterráneo', 'Mediterráneo Sur'], pros: ['Laia Vidal', 'Pau Serra'] }
+  };
   var COL = ['#396a7f', '#D49A8E', '#98BED1', '#4CAF93'];
-  function centro(d) { var k = CENTROS[d[5]].sedes.indexOf(d[6]); return '<span class="cen"><b>' + d[5] + '</b>' + (d[6] ? '<span class="sd"><i style="background:' + COL[k % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</span>'; }
-  function render() {
-    var rows = D.filter(function (d) {
-      return (!tipo || d[2] === tipo) && (!est || d[3] === est) && (!cen || d[5] === cen) && (!sed || d[6] === sed) && (!sinPrueba || !d[9]) && (!q || (d[0] + ' ' + d[1]).toLowerCase().indexOf(q) !== -1);
-    });
-    $('meta').textContent = '308 usuarios · 3 sin formulario';
-    pintaEst();
-    $('rows').innerHTML = rows.length ? rows.map(function (d) {
-      return '<tr data-i="' + d.i + '"><td><div class="who"><span class="av' + (d[2] === 'vag' ? ' vag' : '') + '">' + d[0].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('') + '</span><div><b>' + d[0] + '</b><small>' + d[1] + '</small></div></div></td>' +
-        '<td><span class="ba ' + d[2] + '">' + (d[2] === 'int' ? 'Avanzado' : 'Vaginal') + '</span></td>' +
-        '<td><span class="est ' + CLS[d[3]] + '">' + LABEL[d[3]] + '</span></td>' +
-        '<td class="gr nw">' + d[4] + '</td>' +
-        '<td>' + centro(d) + '</td>' +
-        '<td class="gr">' + d[8] + '</td>' +
-        '<td><button type="button" class="btn-pdf" data-pdf="' + d.i + '"' + (d[3] === 'listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe de ' + d[0] + '"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>' +
-        '<td><button type="button" class="kebab" data-menu="' + d.i + '" aria-label="Acciones de ' + d[0] + '" aria-haspopup="menu">⋮</button></td></tr>';
-    }).join('') : '<tr><td colspan="8" class="vacio">Ningún usuario con estos filtros.</td></tr>';
-  }
-  $('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); render(); });
-  $('fPrueba').addEventListener('change', function () { sinPrueba = this.checked; render(); });
-  $('est').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; est = b.dataset.e; render(); });
-  $('fCen').addEventListener('change', function () {
-    cen = this.value; sed = ''; var s = cen ? CENTROS[cen].sedes : [];
-    $('fSed').innerHTML = '<option value="">Sede</option>' + s.map(function (x) { return '<option>' + x + '</option>'; }).join(''); $('fSed').disabled = !s.length; render();
-  });
-  $('fSed').addEventListener('change', function () { sed = this.value; render(); });
-  document.addEventListener('tema-area', function (e) { tipo = e.detail === 'int' || e.detail === 'vag' ? e.detail : ''; render(); });
-  $('rows').addEventListener('click', function (e) { var p = e.target.closest('[data-pdf]'); if (p && !p.disabled) Tema.toast('Aquí se descargaría el PDF del informe de ' + D[+p.dataset.pdf][0] + '.'); });
-  $('bNuevo').addEventListener('click', function () { location.href = 'alta-paciente.html'; });
+  D.forEach(function (d) { var c = CLIN[d[5]]; d[10] = c ? c.pros[0] : ''; });
+  var ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+  var mail = function (n) { return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, '').replace(/ +/g, '.') + '@ejemplo.com'; };
+  var EST = '', dir = -1, openMenu = null, AREA = '';   // el tipo de test se filtra desde el menú de la izquierda (Todo / Intestinal / Vaginal)
+  var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+  var CLI = []; D.forEach(function (d) { if (CLI.indexOf(d[5]) < 0) CLI.push(d[5]); });
+  Cols.init({ data: function () { return D; }, onChange: function () { render(); }, extra: '<th>Informe</th><th>Acciones</th>', cols: [
+    { id: 'usu', label: 'Usuario', val: function (r) { return r[4] || '—'; }, filter: true },
+    { id: 'test', label: 'Test', val: function (r) { return r[3]; }, filter: true },
+    { id: 'est', label: 'Estado', val: function (r) { return r[7]; }, filter: true },
+    { id: 'cli', label: 'Clínica · Sede', val: function (r) { return r[5] + (r[6] && r[6] !== r[5] ? ' · ' + r[6] : ''); }, filter: true },
+    { id: 'cod', label: 'Código del tubo', val: function (r) { return r[0]; } }
+  ] });
+  CLI.forEach(function (c) { $('fCli').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
+  function next(e) { var i = ST.indexOf(e); return i < 0 || i >= ST.indexOf('Informe listo') ? null : ST[i + 1]; }
 
-  /* ---------- Menú de acciones (tres puntos) ---------- */
-  var menu = document.createElement('div'); menu.className = 'kmenu'; menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
-  var mi = -1;
-  function cierraMenu() { menu.hidden = true; }
-  $('rows').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-menu]'); if (!b) return; var i = +b.dataset.menu;
-    if (!menu.hidden && mi === i) { cierraMenu(); return; }
-    mi = i; var d = D[i];
-    menu.innerHTML = (d[5] && CENTROS[d[5]].sedes.length ? '<button type="button" role="menuitem" data-m="sede">Mover de sede</button>' : '') + '<button type="button" role="menuitem" data-m="pro">Mover de profesional</button><button type="button" role="menuitem" class="peli" data-m="del">Eliminar usuario</button>';
-    var r = b.getBoundingClientRect(); menu.hidden = false; menu.style.top = (r.bottom + 4) + 'px'; menu.style.left = Math.max(8, r.right - menu.offsetWidth) + 'px';
+  function chips() {
+    var h = '<button type="button" data-e="" class="' + (EST === '' ? 'on' : '') + '">Todos (' + D.length + ')</button>';
+    ST.forEach(function (s) { var n = D.filter(function (d) { return d[7] === s; }).length; if (n) h += '<button type="button" data-e="' + s + '" class="' + (EST === s ? 'on' : '') + '">' + s + ' (' + n + ')</button>'; });
+    $('fEstado').innerHTML = h;
+  }
+  function render() {
+    var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = AREA, oc = $('fPrueba').classList.contains('on'), ord = $('fOrd').value;
+    var rows = D.filter(function (d) {
+      if (q && (d[0] + ' ' + d[4] + ' ' + d[5] + ' ' + d[6]).toLowerCase().indexOf(q) < 0) return false;
+      if (c && d[5] !== c) return false; if (t && d[3].indexOf(t) !== 0) return false; if (oc && d[1]) return false; if (EST && d[7] !== EST) return false; return true;
+    });
+    var k = ord === 'alta' ? 2 : ord === 'cod' ? 0 : 8;
+    if (!Cols.active()) rows.sort(function (a, b) { return (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0) * dir; });
+    rows = Cols.apply(rows);
+    var h = Cols.head() + '<tbody>';
+    rows.forEach(function (d) {
+      var n = next(d[7]);
+      var cl = CLIN[d[5]], k = cl ? cl.sedes.indexOf(d[6]) : -1;
+      h += '<tr class="click" data-h="' + d[0] + '">' +
+        '<td>' + (d[4] ? '<div class="who"><span class="av' + (d[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + d[4].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + d[4] + '</b><small>' + mail(d[4]) + '</small></div></div>' : '<span style="color:var(--gris2)">Sin usuario · tubo en stock</span>') + '</td>' +
+        '<td><span class="tg">' + d[3] + '</span></td>' +
+        '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b><small>' + fmt(d[8]) + ' · por ' + d[9] + '</small></td>' +
+        '<td class="cen"><b>' + d[5] + '</b>' + (d[6] && d[6] !== d[5] ? '<span class="sd"><i style="background:' + COL[Math.max(k, 0) % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</td>' +
+        '<td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>' +
+        '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>' +
+        '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" aria-label="Acciones del tubo ' + d[0] + '" aria-haspopup="menu">⋮</button></td></tr>';
+    });
+    if (!rows.length) h += '<tr><td colspan="7" class="vacio">Ningún usuario ni tubo coincide con los filtros.</td></tr>';
+    $('list').innerHTML = h + '</tbody>';
+    chips();
+  }
+  function cerrarMenu() { var m = document.querySelector('.menu-a'); if (m) m.remove(); openMenu = null; }
+  $('list').addEventListener('click', function (e) {
+    var t = e.target.closest('button'), tr = e.target.closest('tr[data-h]');
+    if (t && t.dataset.a) { e.stopPropagation(); cerrarMenu(); avanzar(t.dataset.a); return; }
+    if (t && t.dataset.m) {
+      e.stopPropagation(); var abierto = openMenu === t.dataset.m; cerrarMenu(); if (abierto) return;
+      var d2 = D.filter(function (x) { return x[0] === t.dataset.m; })[0], puede = !d2[4] ? false : ST.indexOf(d2[7]) <= 2;
+      var m = document.createElement('div'); m.className = 'menu-a'; m.setAttribute('role', 'menu');
+      var sig = next(d2[7]);
+      m.innerHTML = (sig ? '<button type="button" class="sig" data-x="sig">Pasar a «' + sig + '»</button>' : '') + '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
+        '<button type="button" data-x="quitar"' + (puede ? '' : ' disabled') + '>✕ Quitar usuario del tubo</button>' + (CLIN[d2[5]] && d2[4] ? '<hr><button type="button" data-x="sede">⇄ Mover de sede</button><button type="button" data-x="pro">⇄ Mover de profesional</button><button type="button" class="peli" data-x="del">✕ Eliminar usuario</button>' : '') +
+        (!d2[4] ? '<p class="nota">Este tubo no tiene usuario.</p>' : puede ? '' : '<p class="nota">El usuario ya no se puede quitar: el tubo pasó del estado «Tubo asignado».</p>');
+      t.closest('td').appendChild(m); openMenu = t.dataset.m; m.dataset.c = t.dataset.m; return;
+    }
+    var x = e.target.closest('[data-x]');
+    if (x) { var c = x.closest('.menu-a').dataset.c; cerrarMenu(); if (x.dataset.x === 'sede' || x.dataset.x === 'pro' || x.dataset.x === 'del') nuevaAccion(x.dataset.x, c); else if (x.dataset.x === 'sig') avanzar(c); else if (x.dataset.x === 'hist') hist(c); else if (x.dataset.x === 'etq') Tema.toast('Etiqueta del tubo ' + c + ' enviada a imprimir'); else { quitarU = c; var d3 = D.filter(function (y) { return y[0] === c; })[0]; $('qP').innerHTML = 'El tubo <b>' + c + '</b> vuelve a «Stock (clínicas)» y <b>' + d3[4] + '</b> deja de tenerlo asignado.'; $('velo').hidden = false; $('mQ').hidden = false; } return; }
+    if (tr && !e.target.closest('.acc-c')) hist(tr.dataset.h);
   });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.kmenu') && !e.target.closest('[data-menu]')) cierraMenu(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cierraMenu(); cierraM(); } });
-  window.addEventListener('scroll', cierraMenu, true);
-  function cierraM() { $('velo').hidden = true; $('mMov').hidden = true; $('mDel').hidden = true; accion = null; }
-  menu.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-m]'); if (!b) return; var d = D[mi], a = b.dataset.m; cierraMenu();
-    $('velo').hidden = false;
-    if (a === 'del') { $('dP').textContent = d[0] + ' (' + d[1] + ') dejará de aparecer en la lista.'; $('mDel').hidden = false; accion = { a: a, i: mi }; return; }
-    var op = a === 'sede' ? CENTROS[d[5]].sedes.filter(function (x) { return x !== d[6]; }) : CENTROS[d[5]].pros.filter(function (x) { return x !== d[7]; });
+  // Un clic avanza el estado; para evitar errores se dice a dónde ha pasado y se puede deshacer unos segundos
+  var undoT;
+  function avanzar(cod) {
+    var d = D.filter(function (x) { return x[0] === cod; })[0], antes = d.slice(), n = next(d[7]);
+    d[7] = n; d[8] = '2026-11-30'; d[9] = 'Carmen Gómez'; render();
+    var tt = $('undo'); tt.innerHTML = '<span>Tubo <b>' + cod + '</b> → <b>' + n + '</b></span><button type="button" id="undoB">Deshacer</button>'; tt.hidden = false;
+    $('undoB').addEventListener('click', function () { for (var i = 0; i < antes.length; i++) d[i] = antes[i]; tt.hidden = true; render(); Tema.toast('Cambio deshecho'); });
+    clearTimeout(undoT); undoT = setTimeout(function () { tt.hidden = true; }, 8000);
+  }
+  function hist(c) {
+    var d = D.filter(function (x) { return x[0] === c; })[0], i = ST.indexOf(d[7]), h = '';
+    var fin = i === 10 ? ['Stock (clínicas)', 'Tubo asignado', 'Código inválido'] : ST.slice(0, i + 1);
+    fin.forEach(function (s, k) { var dia = new Date(d[8] + 'T12:00:00'); dia.setDate(dia.getDate() - (fin.length - 1 - k) * 2); h += '<li><b style="font-weight:500">' + s + '</b><small>' + fmt(dia.toISOString().slice(0, 10)) + '</small></li>'; });
+    $('hT').textContent = 'Historial del tubo ' + c; $('hP').textContent = d[4] ? 'Usuario: ' + d[4] : 'Sin usuario asignado'; $('hL').innerHTML = h; $('velo').hidden = false; $('mHist').hidden = false;
+  }
+  var quitarU = null, acc = null;
+  function nuevaAccion(a, c) {
+    var d = D.filter(function (y) { return y[0] === c; })[0]; acc = { a: a, d: d }; $('velo').hidden = false;
+    if (a === 'del') { $('dP').textContent = d[4] + ' (' + mail(d[4]) + ') dejará de aparecer en la lista y el tubo ' + c + ' volverá al stock de la clínica.'; $('mDel').hidden = false; return; }
+    var op = a === 'sede' ? CLIN[d[5]].sedes.filter(function (x) { return x !== d[6]; }) : CLIN[d[5]].pros.filter(function (x) { return x !== d[10]; });
     $('mvT').textContent = a === 'sede' ? 'Mover de sede' : 'Mover de profesional';
-    $('mvP').textContent = d[0] + ' está ahora en ' + (a === 'sede' ? d[6] : d[7]) + '.';
+    $('mvP').textContent = d[4] + ' está ahora en ' + (a === 'sede' ? d[6] : d[10]) + '.';
     $('mvSel').innerHTML = '<option value="">' + (a === 'sede' ? 'Elige la sede de destino…' : 'Elige el profesional de destino…') + '</option>' + op.map(function (x) { return '<option>' + x + '</option>'; }).join('');
-    $('mvSi').disabled = true; $('mMov').hidden = false; accion = { a: a, i: mi };
-  });
+    $('mvSi').disabled = true; $('mMov').hidden = false;
+  }
   $('mvSel').addEventListener('change', function () { $('mvSi').disabled = !this.value; });
-  $('mvNo').addEventListener('click', cierraM); $('dNo').addEventListener('click', cierraM); $('velo').addEventListener('click', cierraM);
-  $('mvSi').addEventListener('click', function () {
-    var d = D[accion.i], v = $('mvSel').value; if (accion.a === 'sede') d[6] = v; else d[7] = v;
-    var n = d[0], t = accion.a === 'sede' ? ' movido a la sede ' : ' movido al profesional '; cierraM(); render(); Tema.toast(n + t + v);
-  });
-  $('dSi').addEventListener('click', function () { var n = D[accion.i][0]; D.splice(accion.i, 1); D.forEach(function (d, i) { d.i = i; }); cierraM(); render(); Tema.toast(n + ' eliminado'); });
+  $('mvNo').addEventListener('click', function () { cerrar(); }); $('dNo').addEventListener('click', function () { cerrar(); });
+  $('mvSi').addEventListener('click', function () { var v = $('mvSel').value, d = acc.d, n = d[4]; if (acc.a === 'sede') d[6] = v; else d[10] = v; cerrar(); render(); Tema.toast(n + (acc.a === 'sede' ? ' movido a la sede ' : ' movido al profesional ') + v); });
+  $('dSi').addEventListener('click', function () { var d = acc.d, n = d[4]; d[4] = ''; d[7] = 'Stock (clínicas)'; cerrar(); render(); Tema.toast(n + ' eliminado'); });
+  $('list').addEventListener('click', function (e) { var p = e.target.closest('[data-pdf]'); if (p) { e.stopImmediatePropagation(); if (!p.disabled) { var d = D.filter(function (y) { return y[0] === p.dataset.pdf; })[0]; Tema.toast('Aquí se descargaría el PDF del informe de ' + d[4] + '.'); } } }, true);
+  $('bNuevo').addEventListener('click', function () { location.href = 'alta-paciente.html'; });
+  function cerrar() { $('velo').hidden = true; $('mQ').hidden = true; $('mHist').hidden = true; $('mMov').hidden = true; $('mDel').hidden = true; }
+  $('qNo').addEventListener('click', cerrar);
+  $('qSi').addEventListener('click', function () { var d = D.filter(function (y) { return y[0] === quitarU; })[0]; d[4] = ''; d[7] = 'Stock (clínicas)'; cerrar(); render(); Tema.toast('Usuario quitado del tubo ' + quitarU); });
+  $('velo').addEventListener('click', cerrar); $('hX').addEventListener('click', cerrar);
+  document.addEventListener('click', cerrarMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrarMenu(); cerrar(); } });
+  $('fEstado').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; EST = b.dataset.e; render(); });
+  $('fQ').addEventListener('input', render); ['fCli', 'fOrd'].forEach(function (i) { $(i).addEventListener('change', function () { Cols.clearSort(); render(); }); });
+  $('fPrueba').addEventListener('click', function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); this.setAttribute('aria-pressed', on); render(); });
+  $('fDir').addEventListener('click', function () { Cols.clearSort(); dir = -dir; this.textContent = dir < 0 ? '↓ Más reciente primero' : '↑ Más antiguo primero'; render(); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fCli'].forEach(function (i) { $(i).value = ''; }); EST = ''; Cols.clearAll(); $('fPrueba').classList.remove('on'); render(); });
+  $('bQR').addEventListener('click', function () { Tema.toast('Las etiquetas QR no están en este mockup.'); });
+  $('bStock').addEventListener('click', function () { Tema.toast('Añadir stock no está en este mockup.'); });
+  document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); AREA = b.dataset.a === 'int' ? 'Intestinal' : b.dataset.a === 'vag' ? 'Vaginal' : ''; render(); }); });
+  document.querySelectorAll('#side .nav-it:not(.on)').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
   render();
 </script>
 </body>

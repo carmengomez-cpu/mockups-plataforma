@@ -4,7 +4,7 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-09-4',
+  version: '2026-12-09-5',
   fecha: '9 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
@@ -23,8 +23,8 @@ window.NOVEDADES = {
       d: 'En online puedes rellenar el formulario en consulta aunque el usuario aún no tenga el test. «Rellenar en consulta» está activo; «Enviar» sigue apagado hasta que tenga el test.' },
     { pagina: 'ficha-online.html', tambien: FICHAS, demo: 'rellenado', sel: '.entrega .aviso', t: '3 · Aviso: formulario hecho, test pendiente',
       d: 'Después de guardar el formulario, el estado sigue siendo «Pendiente de pago» y aparece este aviso: ha rellenado el formulario, pero todavía no tiene el test. Cuando pague, no tendrá que rellenarlo otra vez.' },
-    { pagina: 'usuarios-admin.html', sel: '.tabla-us th:nth-child(5)', t: 'Usuarios (administración)',
-      d: 'Nueva pantalla: la columna «Clínica · Sede» muestra la clínica y debajo la sede con su punto de color, y la última columna «Acciones» (tres puntos) permite mover de sede, mover de profesional o eliminar.' },
+    { pagina: 'usuarios-admin.html', sel: '.tabla-min th:nth-child(4)', t: 'Usuarios y tests, en una sola pantalla',
+      d: 'Gestión de tests y Usuarios (administración) se han unificado: una sola tabla con el usuario, su test, el estado (se puede avanzar de un clic con deshacer), clínica y sede, el informe y las acciones en tres puntos.' },
     { pagina: 'stock-tests.html', sel: '.tabla-min th:last-child', t: 'Columna Acciones',
       d: 'Cada tubo tiene un menú de tres puntos al final de la fila con sus acciones: Vincular (si está libre) o Quitar usuario (si está con alguien), y Mover de sede.' }
   ]

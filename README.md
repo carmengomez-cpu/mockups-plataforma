@@ -91,25 +91,21 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Administración
 
-### Usuarios: clínica y sede en una columna, y acciones en un menú de tres puntos (mover de sede, mover de profesional, eliminar)
+### Usuarios y tests (unificado): una sola tabla con usuarios y tubos, clínica · sede, estado de un clic con deshacer, e informe y acciones en tres puntos
 
 [Abrir mockup](usuarios-admin.html) · _actualizado 09/12/2026_
 
 ### Profesionales: métricas con desglose y una tarjeta por profesional
 
-[Abrir mockup](profesionales-admin.html) · _actualizado 01/12/2026_
+[Abrir mockup](profesionales-admin.html) · _actualizado 09/12/2026_
 
 ### Pedidos: filtros a dos niveles y acciones rápidas
 
-[Abrir mockup](pedidos-admin.html) · _actualizado 03/12/2026_
+[Abrir mockup](pedidos-admin.html) · _actualizado 09/12/2026_
 
 ### Nueva solicitud de pago: los errores ya no se repiten
 
-[Abrir mockup](pedido-nuevo-admin.html) · _actualizado 03/12/2026_
-
-### Gestión de tests: avanzar el estado de un clic con deshacer
-
-[Abrir mockup](gestion-tests-admin.html) · _actualizado 01/12/2026_
+[Abrir mockup](pedido-nuevo-admin.html) · _actualizado 09/12/2026_
 
 ---
 
