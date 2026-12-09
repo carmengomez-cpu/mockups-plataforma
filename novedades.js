@@ -4,8 +4,8 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-07-1',
-  fecha: '7 dic',
+  version: '2026-12-09-1',
+  fecha: '9 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
       d: 'Elige al usuario y se lo mandas por correo, o copia el enlace del formulario. Es un formulario único para toda la cuenta.' },
@@ -14,7 +14,7 @@ window.NOVEDADES = {
     { pagina: 'listado-pacientes.html', sel: '.tabla-us td:last-child .btn-pdf', t: 'Columna Informe',
       d: 'Nueva columna con el icono de descarga del PDF: activo si el informe está listo, apagado si no. Las columnas están además repartidas con el mismo espacio.' },
     { pagina: 'vacios/index.html', tambien: ['vacios/mockup-pacientes-vacio.html', 'vacios/mockup-pagos-vacio.html', 'vacios/mockup-stock-vacio.html'], sel: '#demobar', t: 'Estados vacíos por tipo de consulta',
-      d: 'Inicio, Usuarios, Pedidos y Stock vacíos siguen el diseño actual y cambian según sea presencial, online o híbrido (barra negra de arriba).' },
+      d: 'Inicio, Usuarios, Pedidos y Stock vacíos siguen el diseño actual y cambian según sea presencial, online o híbrido (barra negra de arriba). En Inicio, «Para hoy» ya no deja un hueco blanco cuando no hay nada pendiente.' },
     { pagina: 'ajustes.html', sel: '#sInf', t: 'Quién recibe el informe',
       d: 'Nuevo apartado que explica que el informe completo llega solo a la clínica y que ella decide qué le entrega al usuario. Además, el texto del formulario de los tests online ocupa todo el ancho.' },
     { pagina: 'ficha-online.html', tambien: FICHAS, demo: 'pendiente', sel: '#estado', t: '1 · Test pendiente de pago: aún sin número',

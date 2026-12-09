@@ -45,7 +45,11 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
     <div class="fila-2" id="fila2">
       <div class="card" id="cardHoy">
         <div class="card-h"><h2>Para hoy</h2><small>0 de 0 hechas</small></div>
-${vac('✓', 'Nada pendiente por ahora', '<span id="hoyTxt">Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.</span>', '', '', ' style="padding:26px 12px 22px"')}      </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:4px 2px 2px">
+          <span class="e" style="flex:none;width:36px;height:36px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:grid;place-items:center;font-size:16px">✓</span>
+          <div><b style="font-size:15px">Nada pendiente por ahora</b><p style="margin:2px 0 0;font-size:13px;color:var(--gris)"><span id="hoyTxt">Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.</span></p></div>
+        </div>
+      </div>
       <div class="card quick" id="quickCard">
         <div class="card-h"><h2>Nuevo enlace de pago</h2></div>
         <div class="q-row">

@@ -3,7 +3,7 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los flujos concretos que se han diseñado dentro de él.
 
-**Última actualización de la página:** 07/12/2026
+**Última actualización de la página:** 09/12/2026
 
 ## Mockup de Inicio
 
@@ -73,7 +73,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Estados vacíos
 
-**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 04/12/2026_**
+**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 09/12/2026_**
 
 ## Mockup de Correos
 
