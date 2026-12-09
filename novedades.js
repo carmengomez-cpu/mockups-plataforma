@@ -4,7 +4,7 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-09-1',
+  version: '2026-12-09-2',
   fecha: '9 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
@@ -23,7 +23,7 @@ window.NOVEDADES = {
       d: 'En online puedes rellenar el formulario en consulta aunque el usuario aún no tenga el test. «Rellenar en consulta» está activo; «Enviar» sigue apagado hasta que tenga el test.' },
     { pagina: 'ficha-online.html', tambien: FICHAS, demo: 'rellenado', sel: '.entrega .aviso', t: '3 · Aviso: formulario hecho, test pendiente',
       d: 'Después de guardar el formulario, el estado sigue siendo «Pendiente de pago» y aparece este aviso: ha rellenado el formulario, pero todavía no tiene el test. Cuando pague, no tendrá que rellenarlo otra vez.' },
-    { pagina: 'stock-tests.html', sel: '#bulk', t: 'Acciones siempre visibles',
-      d: '«Vincular a un usuario» y «Mover de sede» están siempre en la barra sobre la lista (apagadas hasta que marcas un test). Al mover de sede, la lista de destino ya no incluye la sede en la que están los tubos.' }
+    { pagina: 'stock-tests.html', sel: '.tabla-min th:last-child', t: 'Columna Acciones',
+      d: 'Cada tubo tiene sus acciones al final de la fila: Vincular (si está libre) o Quitar usuario (si está con alguien), y Mover de sede. Siguen también las de la barra de arriba.' }
   ]
 };
