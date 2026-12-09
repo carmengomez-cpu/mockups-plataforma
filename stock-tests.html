@@ -29,7 +29,10 @@
   .kpis .kpi{display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px}
   .kpis .kpi b{font-size:28px}
   .kpis .kpi span{margin:0;font-size:13px}
-.acc-f{white-space:nowrap}.acc-f .btn{margin-right:6px}.acc-f .btn:last-child{margin-right:0}
+.acc-f{width:1%;white-space:nowrap}
+.kebab{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;margin-left:-8px}.kebab:hover{background:var(--cobalto2)}
+.kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:190px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
+.kmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover{background:var(--cobalto2)}
 </style>
 </head>
 <body>
@@ -156,7 +159,7 @@
     $('tbody').innerHTML = rows.length ? rows.map(function (t) {
       var libre = !t[4], on = selected.has(t[0]);
       return '<tr data-code="' + t[0] + '" class="click' + (on ? ' sel' : '') + '"><td class="ck"><input type="checkbox" ' + (on ? 'checked' : '') + ' aria-label="Seleccionar ' + t[0] + '"></td>' +
-        '<td class="cod">' + t[0] + '</td><td>' + badge(t[2]) + '</td><td>' + (libre ? 'Libre' : 'Con ' + t[4]) + '</td><td class="gr">' + t[1] + '</td><td class="gr">' + t[3] + '</td><td class="acc-f">' + (libre ? '<button type="button" class="btn borde chico" data-ac="vin">Vincular</button>' : '<button type="button" class="btn borde chico" data-ac="quitar">Quitar usuario</button>') + '<button type="button" class="btn borde chico" data-ac="mover">Mover de sede</button></td></tr>';
+        '<td class="cod">' + t[0] + '</td><td>' + badge(t[2]) + '</td><td>' + (libre ? 'Libre' : 'Con ' + t[4]) + '</td><td class="gr">' + t[1] + '</td><td class="gr">' + t[3] + '</td><td class="acc-f"><button type="button" class="kebab" data-ac="menu" aria-label="Acciones de ' + t[0] + '" aria-haspopup="menu">⋮</button</td></tr>';
     }).join('') : '<tr><td colspan="7" class="gr" style="text-align:center;padding:30px 0">No hay tubos con estos filtros.</td></tr>';
     var libres = TUBES.filter(function (t) { return !t[4] && (s === 'all' || t[1] === s); }).length;
     var ent = TUBES.filter(function (t) { return t[4] && (s === 'all' || t[1] === s); }).length;
@@ -248,15 +251,32 @@
     TUBES.forEach(function (t) { if (selected.has(t[0])) t[1] = to; });
     selected.clear(); closeM(); render(); Tema.toast((n === 1 ? '1 test movido' : n + ' tests movidos') + ' a ' + to);
   });
-  // Acciones por fila: vincular (tubo libre), quitar usuario (tubo con usuario) y mover de sede
+  // Acciones por fila, en un menú de tres puntos: vincular (tubo libre), quitar usuario (tubo con usuario) y mover de sede
+  var menu = document.createElement('div'); menu.className = 'kmenu'; menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
+  var menuCode = '';
+  function cierraMenu() { menu.hidden = true; }
+  function abreMenu(btn, code) {
+    var t = TUBES.filter(function (x) { return x[0] === code; })[0]; menuCode = code;
+    menu.innerHTML = (t[4] ? '<button type="button" role="menuitem" data-m="quitar">Quitar usuario</button>' : '<button type="button" role="menuitem" data-m="vin">Vincular a un usuario</button>') + '<button type="button" role="menuitem" data-m="mover">Mover de sede</button>';
+    var r = btn.getBoundingClientRect(); menu.hidden = false;
+    menu.style.top = (r.bottom + 4) + 'px'; menu.style.left = Math.max(8, r.left) + 'px';
+  }
   $('tbody').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-ac]'); if (!b) return;
+    var b = e.target.closest('[data-ac="menu"]'); if (!b) return;
     e.stopImmediatePropagation();
-    var tr = b.closest('tr'), code = tr.dataset.code, t = TUBES.filter(function (x) { return x[0] === code; })[0], ac = b.dataset.ac;
+    var code = b.closest('tr').dataset.code;
+    if (!menu.hidden && menuCode === code) cierraMenu(); else abreMenu(b, code);
+  }, true);
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-m]'); if (!b) return; var code = menuCode, ac = b.dataset.m; cierraMenu();
+    var t = TUBES.filter(function (x) { return x[0] === code; })[0];
     if (ac === 'quitar') { var u = t[4]; t[4] = null; t[3] = 'hoy'; render(); Tema.toast('Tubo ' + code + ' liberado: ya no está con ' + u); return; }
     selected = new Set([code]); render();
     if (ac === 'vin') startLink(code); else $('aMove').click();
-  }, true);
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.kmenu') && !e.target.closest('[data-ac="menu"]')) cierraMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierraMenu(); });
+  window.addEventListener('scroll', cierraMenu, true);
   render();
 </script>
 </body>
