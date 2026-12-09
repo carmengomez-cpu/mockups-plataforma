@@ -31,6 +31,7 @@ const MODULOS = [
     ['Correo «Formulario recibido»: etiquetas en negrita, sin repetir el tubo y con botón a la ficha', 'email-formulario-recibido.html', ''],
   ] },
   { t: 'Mockup de Administración', main: null, flujos: [
+    ['Usuarios: clínica y sede en una columna, y acciones en un menú de tres puntos (mover de sede, mover de profesional, eliminar)', 'usuarios-admin.html', ''],
     ['Profesionales: métricas con desglose y una tarjeta por profesional', 'profesionales-admin.html', ''],
     ['Pedidos: filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
     ['Nueva solicitud de pago: los errores ya no se repiten', 'pedido-nuevo-admin.html', ''],

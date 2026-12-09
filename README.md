@@ -43,7 +43,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Stock
 
-**[Stock de tests](stock-tests.html) · _actualizado 04/12/2026_**
+**[Stock de tests](stock-tests.html) · _actualizado 09/12/2026_**
 
 ### Vincular test, con pedir tests si no hay stock
 
@@ -90,6 +90,10 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 [Abrir mockup](email-formulario-recibido.html) · _actualizado 03/12/2026_
 
 ## Mockup de Administración
+
+### Usuarios: clínica y sede en una columna, y acciones en un menú de tres puntos (mover de sede, mover de profesional, eliminar)
+
+[Abrir mockup](usuarios-admin.html) · _actualizado 09/12/2026_
 
 ### Profesionales: métricas con desglose y una tarjeta por profesional
 

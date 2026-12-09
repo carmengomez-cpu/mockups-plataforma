@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Usuarios (administración)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  .adm-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:10px;position:relative;z-index:1;font-size:13px;color:var(--gris)}
+  .adm-top .yo{display:flex;align-items:center;gap:10px;text-align:right;line-height:1.25}
+  .adm-top .yo b{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:13.5px}
+  .adm-top .av{width:34px;height:34px;border-radius:50%;background:var(--cobalto2);color:var(--cobalto);display:flex;align-items:center;justify-content:center;font:500 12.5px var(--display)}
+  .side .adm-org{font-size:12.5px;color:var(--gris);margin:2px 6px 14px}
+  #vList>*{position:relative;z-index:1}
+  /* Acciones rápidas */
+  .acciones-st.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .acciones-st.tres .acc-st{width:100%;padding:8px 16px;gap:12px;border-radius:16px}
+  .acciones-st.tres .acc-st .ico{width:28px;height:28px;font-size:13px}
+  .acciones-st.tres .acc-st b{font-size:13.5px}
+  .acciones-st.tres .acc-st small{font-size:11.5px}
+  .acciones-st .acc-st{padding:12px 16px;gap:12px;border-radius:16px;text-align:left;cursor:pointer;text-decoration:none;color:inherit;font:inherit}
+    .acciones-st .acc-st b{font-size:14.5px}
+  .acciones-st .acc-st small{font-size:12px;display:block}
+  .acc-st.girando .ico{animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  /* Filtros sobre el fondo gris, a dos niveles */
+  .filtros{margin-bottom:10px}
+  .f-niv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+  .f-niv+.f-niv{margin-top:10px}
+  .f-c{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--gris);min-width:0}
+  .f-c.grande{flex:1 1 180px}
+  .f-c .flt-q{flex:none;width:100%}
+  .f-c select,.f-c input[type=date]{font:inherit;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);min-width:0;width:150px}
+  .f-c input[type=date]{min-width:0;width:150px;padding:0 14px}
+  .flt-sel:disabled{opacity:.5}
+  .flt-r .chip{height:40px;padding:0 14px}
+  .flt-r .flt-sel{flex:0 0 148px;width:148px;height:40px;padding:0 30px 0 14px;box-sizing:border-box}
+  .flt-r .flt-q{flex:1 1 200px;min-width:180px;height:40px;box-sizing:border-box}
+  .flt-r .flt-q input{padding:0}
+  .f-sep{width:1px;height:22px;background:var(--linea2);margin:0 6px}
+  .flt-est input[type=date]{font:inherit;font-size:13px;border:0;border-radius:999px;padding:5px 10px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);width:122px}
+  .flt-est .flt-seg button{padding:5px 12px;font-size:13px}
+  .f-fin{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:8px}
+  .f-fin label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tinta);cursor:pointer}
+  .f-guion{padding-bottom:10px;color:var(--gris)}
+  /* Tabla */
+  .tabla-wrap{overflow-x:auto}
+  .tabla-min td .pr{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
+  .cpy{color:var(--gris2);font-size:13px;margin-left:6px;cursor:pointer}
+  .cpy:hover{color:var(--cobalto)}
+  .acc-c{text-align:right;white-space:nowrap}
+  .acc-c .lnk{margin-left:14px}
+  .acc-c .lnk.peli{color:var(--rojo);font-size:13px}
+  .tabla-min td.cod,.tabla-min td.r,.tabla-min td.gr.nw{white-space:nowrap}
+  .tabla-min td.gr{min-width:96px}
+  .f-c select,.f-c input[type=date],.f-c .flt-q,.f-c .flt-seg{height:40px;box-sizing:border-box}
+  .f-c .flt-seg{align-items:center}
+  .f-c .flt-q input{padding:0}
+  .f-c select{padding-right:34px}
+  .f-fin{padding-bottom:10px}
+  .res-n{font-size:12.5px;color:var(--gris);margin:12px 6px 4px}
+  .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
+  @media (max-width:900px){.acciones-st.tres{grid-template-columns:minmax(0,1fr)}.f-fin{margin-left:0}}
+  .flt{position:relative}
+  .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
+  .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
+  .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
+  .lnk-del:hover{text-decoration:underline}
+
+  /* Usuarios (administración) */
+  .who{display:flex;gap:12px;align-items:center}
+  .who b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}
+  .who small{display:block;font-size:12.5px;color:var(--gris)}
+  .tabla-us{table-layout:fixed;min-width:1100px}
+  .tabla-us th,.tabla-us td{padding-left:10px;padding-right:10px;text-align:left}
+  .tabla-us td{vertical-align:middle}
+  .cen b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}
+  .cen .sd{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:13px;color:var(--tinta)}
+  .cen .sd i{width:8px;height:8px;border-radius:50%;flex:none}
+  .btn-pdf{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer;border:0}
+  .btn-pdf:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--cobalto);color:var(--cobalto)}
+  .btn-pdf:disabled{opacity:.4;cursor:not-allowed}
+  .kebab{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;margin-left:-8px}.kebab:hover{background:var(--cobalto2)}
+  .kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:190px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
+  .kmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover{background:var(--cobalto2)}
+  .kmenu button.peli{color:var(--rojo)}
+  .m-sel{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:11px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);margin-top:6px}
+  .ck-p{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:0 0 12px;color:var(--tinta)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+    <button type="button" class="menu-btn" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="adm-org">biotasmart · operaciones</div>
+    <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
+    <a class="nav-it" href="#">Inicio</a>
+    <a class="nav-it on" href="#">Usuarios</a>
+    <a class="nav-it" href="profesionales-admin.html">Profesionales</a>
+    <a class="nav-it" href="pedidos-admin.html">Pedidos</a>
+    <a class="nav-it" href="gestion-tests-admin.html">Gestión de tests</a>
+    <a class="nav-it" href="#">Métricas</a>
+    <a class="nav-it" href="#">Formularios sin tubo</a>
+    <a class="nav-it" href="#">Automatizaciones</a>
+  </aside>
+  <main class="main">
+    <section id="vList">
+      <span class="cel cel-doble" aria-hidden="true"></span>
+      <div class="adm-top">
+        <span>Español</span>
+        <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
+      </div>
+      <div class="cabecera">
+        <div><h1>Usuarios</h1><p class="meta" id="meta"></p></div>
+        <div class="acciones"><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
+      </div>
+      <label class="ck-p"><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
+      <div class="card">
+        <div class="flt filtros">
+          <div class="flt-r">
+            <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="q" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar" autocomplete="off"></label>
+            <select class="flt-sel" id="fCen" aria-label="Centro"><option value="">Centro</option></select>
+            <select class="flt-sel" id="fSed" aria-label="Sede" disabled><option value="">Sede</option></select>
+          </div>
+          <div class="flt-est" id="est" role="group" aria-label="Estado"></div>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla-min tabla-us">
+            <colgroup><col style="width:21%"><col style="width:8%"><col style="width:13%"><col style="width:7%"><col style="width:22%"><col style="width:15%"><col style="width:7%"><col style="width:7%"></colgroup>
+            <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Clínica · Sede</th><th>Última novedad</th><th>Informe</th><th>Acciones</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="velo" id="velo" hidden></div>
+<div class="modal sm" id="mMov" hidden role="dialog" aria-modal="true" aria-labelledby="mvT">
+  <div class="m-cab"><span class="ico az">⇄</span><div><h2 id="mvT"></h2><p id="mvP"></p></div></div>
+  <div style="padding:0 24px 8px"><select class="m-sel" id="mvSel" aria-label="Destino"></select></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="mvNo">Cancelar</button><button type="button" class="btn negro" id="mvSi" disabled>Mover</button></div></div>
+</div>
+<div class="modal sm" id="mDel" hidden role="alertdialog" aria-modal="true" aria-labelledby="dT">
+  <div class="m-cab"><span class="ico os">!</span><div><h2 id="dT">¿Eliminar este usuario?</h2><p id="dP"></p></div></div>
+  <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="dNo">No</button><button type="button" class="btn negro" id="dSi">Sí, eliminar</button></div></div>
+</div>
+
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  // Centros y sedes (datos de ejemplo). Columna «Clínica · Sede»: la clínica arriba y debajo la sede con su punto de color; si no tiene sede, solo la clínica.
+  var CENTROS = {
+    'Clínica Demo Biotasmart': { sedes: ['Principal', 'H Riverside', 'Oeste'], pros: ['Pruebas Demo', 'Olga Pons', 'Hugo Salas'] },
+    'Centro Salud Integral': { sedes: ['Madrid', 'Barcelona'], pros: ['Ana Ríos', 'Marcos Gil'] },
+    'Nutrición Valle': { sedes: [], pros: ['Iria Costa'] }
+  };
+  var LABEL = { rec: 'Recogida solicitada', usu: 'Cuestionario recibido', listo: 'Informe listo', lab: 'En el laboratorio', rep: 'Para repetir' };
+  var CLS = { rec: 'ambar', usu: 'usu', listo: 'listo', lab: 'lab', rep: 'rep' };
+  // nombre, correo, tipo, estado, fecha, centro, sede, profesional, novedad, prueba
+  var D = [
+    ['David Demo', 'david.demo@ejemplo.com', 'int', 'rec', '9 dic', 'Clínica Demo Biotasmart', 'Principal', 'Pruebas Demo', 'Recogida solicitada · hace 3 h', 1],
+    ['Clara Demo', 'clara.demo@ejemplo.com', 'int', 'usu', '9 dic', 'Clínica Demo Biotasmart', 'H Riverside', 'Pruebas Demo', 'Cuestionario recibido · hace 3 h', 1],
+    ['Nuria Demo', 'nuria.demo@ejemplo.com', 'int', 'listo', '9 dic', 'Clínica Demo Biotasmart', 'Oeste', 'Olga Pons', 'Informe listo · hace 4 h', 1],
+    ['Marcos Demo', 'marcos.demo@ejemplo.com', 'int', 'listo', '9 dic', 'Clínica Demo Biotasmart', 'H Riverside', 'Olga Pons', 'Informe listo · hace 4 h', 1],
+    ['Lucía Martín', 'lucia.martin@ejemplo.com', 'vag', 'listo', '8 dic', 'Centro Salud Integral', 'Madrid', 'Ana Ríos', 'Informe listo · hace 1 día', 0],
+    ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com', 'int', 'lab', '7 dic', 'Centro Salud Integral', 'Barcelona', 'Marcos Gil', 'Muestra recibida en el laboratorio', 0],
+    ['Elena Torres', 'elena.torres@ejemplo.com', 'int', 'rep', '2 jun', 'Nutrición Valle', '', 'Iria Costa', 'Test hecho hace 6 meses', 0],
+    ['Sergio Demo', 'sergio.demo@ejemplo.com', 'int', 'listo', '9 dic', 'Clínica Demo Biotasmart', 'Principal', 'Hugo Salas', 'Informe listo · hace 4 h', 1]
+  ];
+  D.forEach(function (d, i) { d.i = i; });
+  var tipo = '', est = '', q = '', cen = '', sed = '', sinPrueba = false, accion = null;
+  var ESTADOS = [['', 'Todos']].concat(Object.keys(LABEL).map(function (k) { return [k, LABEL[k]]; }));
+  var ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+  $('fCen').insertAdjacentHTML('beforeend', Object.keys(CENTROS).map(function (c) { return '<option>' + c + '</option>'; }).join(''));
+  function pintaEst() {
+    $('est').innerHTML = ESTADOS.map(function (e) { var c = e[0] ? D.filter(function (d) { return d[3] === e[0]; }).length : D.length; return '<button type="button" data-e="' + e[0] + '"' + (e[0] === est ? ' class="on"' : '') + '>' + e[1] + ' · ' + c + '</button>'; }).join('');
+  }
+  var COL = ['#396a7f', '#D49A8E', '#98BED1', '#4CAF93'];
+  function centro(d) { var k = CENTROS[d[5]].sedes.indexOf(d[6]); return '<span class="cen"><b>' + d[5] + '</b>' + (d[6] ? '<span class="sd"><i style="background:' + COL[k % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</span>'; }
+  function render() {
+    var rows = D.filter(function (d) {
+      return (!tipo || d[2] === tipo) && (!est || d[3] === est) && (!cen || d[5] === cen) && (!sed || d[6] === sed) && (!sinPrueba || !d[9]) && (!q || (d[0] + ' ' + d[1]).toLowerCase().indexOf(q) !== -1);
+    });
+    $('meta').textContent = '308 usuarios · 3 sin formulario';
+    pintaEst();
+    $('rows').innerHTML = rows.length ? rows.map(function (d) {
+      return '<tr data-i="' + d.i + '"><td><div class="who"><span class="av' + (d[2] === 'vag' ? ' vag' : '') + '">' + d[0].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('') + '</span><div><b>' + d[0] + '</b><small>' + d[1] + '</small></div></div></td>' +
+        '<td><span class="ba ' + d[2] + '">' + (d[2] === 'int' ? 'Avanzado' : 'Vaginal') + '</span></td>' +
+        '<td><span class="est ' + CLS[d[3]] + '">' + LABEL[d[3]] + '</span></td>' +
+        '<td class="gr nw">' + d[4] + '</td>' +
+        '<td>' + centro(d) + '</td>' +
+        '<td class="gr">' + d[8] + '</td>' +
+        '<td><button type="button" class="btn-pdf" data-pdf="' + d.i + '"' + (d[3] === 'listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe de ' + d[0] + '"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>' +
+        '<td><button type="button" class="kebab" data-menu="' + d.i + '" aria-label="Acciones de ' + d[0] + '" aria-haspopup="menu">⋮</button></td></tr>';
+    }).join('') : '<tr><td colspan="8" class="vacio">Ningún usuario con estos filtros.</td></tr>';
+  }
+  $('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); render(); });
+  $('fPrueba').addEventListener('change', function () { sinPrueba = this.checked; render(); });
+  $('est').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; est = b.dataset.e; render(); });
+  $('fCen').addEventListener('change', function () {
+    cen = this.value; sed = ''; var s = cen ? CENTROS[cen].sedes : [];
+    $('fSed').innerHTML = '<option value="">Sede</option>' + s.map(function (x) { return '<option>' + x + '</option>'; }).join(''); $('fSed').disabled = !s.length; render();
+  });
+  $('fSed').addEventListener('change', function () { sed = this.value; render(); });
+  document.addEventListener('tema-area', function (e) { tipo = e.detail === 'int' || e.detail === 'vag' ? e.detail : ''; render(); });
+  $('rows').addEventListener('click', function (e) { var p = e.target.closest('[data-pdf]'); if (p && !p.disabled) Tema.toast('Aquí se descargaría el PDF del informe de ' + D[+p.dataset.pdf][0] + '.'); });
+  $('bNuevo').addEventListener('click', function () { location.href = 'alta-paciente.html'; });
+
+  /* ---------- Menú de acciones (tres puntos) ---------- */
+  var menu = document.createElement('div'); menu.className = 'kmenu'; menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
+  var mi = -1;
+  function cierraMenu() { menu.hidden = true; }
+  $('rows').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-menu]'); if (!b) return; var i = +b.dataset.menu;
+    if (!menu.hidden && mi === i) { cierraMenu(); return; }
+    mi = i; var d = D[i];
+    menu.innerHTML = (d[5] && CENTROS[d[5]].sedes.length ? '<button type="button" role="menuitem" data-m="sede">Mover de sede</button>' : '') + '<button type="button" role="menuitem" data-m="pro">Mover de profesional</button><button type="button" role="menuitem" class="peli" data-m="del">Eliminar usuario</button>';
+    var r = b.getBoundingClientRect(); menu.hidden = false; menu.style.top = (r.bottom + 4) + 'px'; menu.style.left = Math.max(8, r.right - menu.offsetWidth) + 'px';
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.kmenu') && !e.target.closest('[data-menu]')) cierraMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cierraMenu(); cierraM(); } });
+  window.addEventListener('scroll', cierraMenu, true);
+  function cierraM() { $('velo').hidden = true; $('mMov').hidden = true; $('mDel').hidden = true; accion = null; }
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-m]'); if (!b) return; var d = D[mi], a = b.dataset.m; cierraMenu();
+    $('velo').hidden = false;
+    if (a === 'del') { $('dP').textContent = d[0] + ' (' + d[1] + ') dejará de aparecer en la lista.'; $('mDel').hidden = false; accion = { a: a, i: mi }; return; }
+    var op = a === 'sede' ? CENTROS[d[5]].sedes.filter(function (x) { return x !== d[6]; }) : CENTROS[d[5]].pros.filter(function (x) { return x !== d[7]; });
+    $('mvT').textContent = a === 'sede' ? 'Mover de sede' : 'Mover de profesional';
+    $('mvP').textContent = d[0] + ' está ahora en ' + (a === 'sede' ? d[6] : d[7]) + '.';
+    $('mvSel').innerHTML = '<option value="">' + (a === 'sede' ? 'Elige la sede de destino…' : 'Elige el profesional de destino…') + '</option>' + op.map(function (x) { return '<option>' + x + '</option>'; }).join('');
+    $('mvSi').disabled = true; $('mMov').hidden = false; accion = { a: a, i: mi };
+  });
+  $('mvSel').addEventListener('change', function () { $('mvSi').disabled = !this.value; });
+  $('mvNo').addEventListener('click', cierraM); $('dNo').addEventListener('click', cierraM); $('velo').addEventListener('click', cierraM);
+  $('mvSi').addEventListener('click', function () {
+    var d = D[accion.i], v = $('mvSel').value; if (accion.a === 'sede') d[6] = v; else d[7] = v;
+    var n = d[0], t = accion.a === 'sede' ? ' movido a la sede ' : ' movido al profesional '; cierraM(); render(); Tema.toast(n + t + v);
+  });
+  $('dSi').addEventListener('click', function () { var n = D[accion.i][0]; D.splice(accion.i, 1); D.forEach(function (d, i) { d.i = i; }); cierraM(); render(); Tema.toast(n + ' eliminado'); });
+  render();
+</script>
+</body>
+</html>
