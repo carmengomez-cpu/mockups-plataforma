@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mockup · Usuarios (administración)</title>
+<title>Mockup · Stock y usuarios (administración)</title>
 <link rel="stylesheet" href="tema.css">
 <style>
   .adm-top{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:10px;position:relative;z-index:1;font-size:13px;color:var(--gris)}
@@ -93,6 +93,28 @@
   .acc-c{text-align:left!important}
   .menu-a .peli{color:var(--rojo)}
   .m-sel{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:11px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
+  .est-c .l{display:block;font-size:12.5px;color:var(--gris);margin:3px 0 0 17px;line-height:1.45}
+  .est-c .l a{color:var(--cobalto);font-weight:500;text-decoration:none}.est-c .l a:hover{text-decoration:underline}
+  .avz{margin:8px 0 0 17px;display:inline-flex;align-items:center;gap:7px;font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer;border:0}
+  .avz:hover{box-shadow:inset 0 0 0 1px var(--cobalto);color:var(--cobalto)}
+  .avz i{font-style:normal;font-size:9px;color:var(--gris)}
+  .nt{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--cobalto2);color:var(--cobalto);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
+  #mHist{width:min(560px,94vw)}
+  .h-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px}
+  .h-top .tg2{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--papel2)}
+  .h-ref{font-size:13.5px;margin:8px 0 0;color:var(--tinta)}.h-ref b{font-weight:500}.h-ref a{color:var(--cobalto);text-decoration:none;font-weight:500}
+  .h-ult{margin:14px 0 14px;font-size:14px;color:var(--tinta)}
+  .h-t{font:500 11.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:0 0 10px}
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:0 0 14px 28px}
+  .tl li:before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:1px;background:var(--linea2)}
+  .tl li:last-child:before{display:none}
+  .tl li:after{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 1.5px var(--gris2)}
+  .tl li.now:after{background:var(--cobalto);box-shadow:none}
+  .tl li b{font-weight:400;font-size:14px}.tl li.now b{font-family:var(--display);font-weight:500;font-size:15px}
+  .tl li .d{text-align:right;font-size:13px;color:var(--gris);white-space:nowrap}.tl li.now .d{color:var(--tinta);font-weight:500}
+  .tl li small{grid-column:1 / 2;font-size:12px;color:var(--gris)}
+  .tl .ea{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--cobalto2);color:var(--cobalto);margin-left:8px;font-family:var(--display);font-weight:500}
 </style>
 </head>
 <body>
@@ -103,7 +125,7 @@
     <div class="adm-org">biotasmart · operaciones</div>
     <div class="area-sel" role="group" aria-label="Qué test ver"><button type="button" data-a="todo" class="on">Todo</button><button type="button" data-a="int"><i style="background:#396a7f"></i>Intestinal</button><button type="button" data-a="vag"><i style="background:#D49A8E"></i>Vaginal</button></div>
     <a class="nav-it" href="#">Inicio</a>
-    <a class="nav-it on" href="usuarios-admin.html">Usuarios</a>
+    <a class="nav-it on" href="usuarios-admin.html">Stock y usuarios</a>
     <a class="nav-it" href="profesionales-admin.html">Profesionales</a>
     <a class="nav-it" href="pedidos-admin.html">Pedidos</a>
     <a class="nav-it" href="#">Métricas</a>
@@ -118,7 +140,7 @@
         <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
       </div>
       <div class="cabecera">
-        <div><h1>Usuarios</h1><p class="meta">308 usuarios · 3 sin formulario. Incluye todos los tubos, de la lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial.</p></div>
+        <div><h1>Stock y usuarios</h1><p class="meta">308 usuarios · 3 sin formulario. Todos los tubos, de la lanzadera y de las clínicas, en cualquier estado. Un usuario puede tener más de un tubo. Pulsa una fila para ver su historial.</p></div>
         <div class="acciones"><button type="button" class="btn borde" id="bQR">▦ Etiquetas QR</button><button type="button" class="btn borde" id="bStock">＋ Añadir stock</button><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
       </div>
 
@@ -159,7 +181,7 @@
 </div>
 <div class="modal sm" id="mHist" hidden role="dialog" aria-modal="true" aria-labelledby="hT">
   <div class="m-cab"><span class="ico os">↺</span><div><h2 id="hT">Historial de estados</h2><p id="hP"></p></div><button type="button" class="cerrar" id="hX" aria-label="Cerrar">×</button></div>
-  <div class="m-cuerpo"><ul class="hist" id="hL"></ul></div>
+  <div class="m-cuerpo"><div id="hB"></div></div>
 </div>
 
 <script src="tema.js"></script>
@@ -181,6 +203,8 @@
     ['273156000650', 0, '2026-11-05', 'Intestinal · Nutrición', 'Marta Roca', 'BS Clinic', 'BS Clinic', 'Analizando', '2026-11-26', 'Laboratorio'],
     ['268929001988', 0, '2026-10-28', 'Vaginal', 'Ana Beltrán', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Informe listo', '2026-11-24', 'Laboratorio'],
     ['100000000012', 0, '2026-11-01', 'Intestinal · Nutrición', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
+    ['273156000540', 0, '2026-11-18', 'Vaginal', 'María Gómez', 'BS Clinic', 'BS Clinic', 'Informe listo', '2026-11-26', 'Laboratorio'],
+    ['268929002171', 0, '2026-11-21', 'Vaginal', 'Pablo Ortega', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Cuestionario recibido', '2026-11-29', 'Sistema'],
     ['273156000111', 0, '2026-10-02', 'Intestinal · Nutrición', 'Raúl Gil', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
   ];
   // Sedes y profesionales de cada clínica (datos de ejemplo)
@@ -194,15 +218,21 @@
   D.forEach(function (d) { var c = CLIN[d[5]]; d[10] = c ? c.pros[0] : ''; });
   var ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
   var mail = function (n) { return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, '').replace(/ +/g, '.') + '@ejemplo.com'; };
+  // Seguimiento del transportista (datos de ejemplo): desde «Recogida solicitada» el tubo tiene recogida; desde «De camino al laboratorio», etiqueta y seguimiento
+  function mas(iso, n) { var t = new Date(iso + 'T12:00:00'); t.setDate(t.getDate() + n); return t.toISOString().slice(0, 10); }
+  function recoge(d) { var i = ST.indexOf(d[7]); return i >= 5 && i <= 9; }
+  function trk(d) { return '6330003' + d[0].slice(-7); }
+  function pack(d) { return 'ES2026PRO000' + d[0].slice(-7); }
+  var nTubos = function (u) { return u ? D.filter(function (x) { return x[4] === u; }).length : 0; };
   var EST = '', dir = -1, openMenu = null, AREA = '';   // el tipo de test se filtra desde el menú de la izquierda (Todo / Intestinal / Vaginal)
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   var CLI = []; D.forEach(function (d) { if (CLI.indexOf(d[5]) < 0) CLI.push(d[5]); });
   Cols.init({ data: function () { return D; }, onChange: function () { render(); }, extra: '<th>Informe</th><th>Acciones</th>', cols: [
     { id: 'usu', label: 'Usuario', val: function (r) { return r[4] || '—'; }, filter: true },
+    { id: 'cod', label: 'Código del tubo', val: function (r) { return r[0]; } },
     { id: 'test', label: 'Test', val: function (r) { return r[3]; }, filter: true },
     { id: 'est', label: 'Estado', val: function (r) { return r[7]; }, filter: true },
-    { id: 'cli', label: 'Clínica · Sede', val: function (r) { return r[5] + (r[6] && r[6] !== r[5] ? ' · ' + r[6] : ''); }, filter: true },
-    { id: 'cod', label: 'Código del tubo', val: function (r) { return r[0]; } }
+    { id: 'cli', label: 'Clínica · Sede', val: function (r) { return r[5] + (r[6] && r[6] !== r[5] ? ' · ' + r[6] : ''); }, filter: true }
   ] });
   CLI.forEach(function (c) { $('fCli').insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
   function next(e) { var i = ST.indexOf(e); return i < 0 || i >= ST.indexOf('Informe listo') ? null : ST[i + 1]; }
@@ -224,13 +254,17 @@
     var h = Cols.head() + '<tbody>';
     rows.forEach(function (d) {
       var n = next(d[7]);
-      var cl = CLIN[d[5]], k = cl ? cl.sedes.indexOf(d[6]) : -1;
+      var cl = CLIN[d[5]], k = cl ? cl.sedes.indexOf(d[6]) : -1, ii = ST.indexOf(d[7]), nt = nTubos(d[4]);
+      var lin = '';
+      if (d[7] === 'Recogida solicitada') lin = '<span class="l">Pagada · se recoge el ' + fmt(mas(d[8], 1)).slice(0, 5) + '</span>';
+      else if (ii >= 6 && ii <= 9) lin = '<span class="l">Etiqueta de recogida enviada el ' + fmt(mas(d[8], -3)) + '</span><span class="l">Seguimiento del transportista: <a href="#" data-trk="' + trk(d) + '">' + trk(d) + ' ↗</a></span>';
+      var n = next(d[7]);
       h += '<tr class="click" data-h="' + d[0] + '">' +
-        '<td>' + (d[4] ? '<div class="who"><span class="av' + (d[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + d[4].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + d[4] + '</b><small>' + mail(d[4]) + '</small></div></div>' : '<span style="color:var(--gris2)">Sin usuario · tubo en stock</span>') + '</td>' +
-        '<td><span class="tg">' + d[3] + '</span></td>' +
-        '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b><small>' + fmt(d[8]) + ' · por ' + d[9] + '</small></td>' +
-        '<td class="cen"><b>' + d[5] + '</b>' + (d[6] && d[6] !== d[5] ? '<span class="sd"><i style="background:' + COL[Math.max(k, 0) % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</td>' +
+        '<td>' + (d[4] ? '<div class="who"><span class="av' + (d[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + d[4].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + d[4] + (nt > 1 ? '<span class="nt">' + nt + ' tubos</span>' : '') + '</b><small>' + mail(d[4]) + '</small></div></div>' : '<span style="color:var(--gris2)">Sin usuario · tubo en stock</span>') + '</td>' +
         '<td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>' +
+        '<td><span class="tg">' + d[3] + '</span></td>' +
+        '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + lin + (n ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>' +
+        '<td class="cen"><b>' + d[5] + '</b>' + (d[6] && d[6] !== d[5] ? '<span class="sd"><i style="background:' + COL[Math.max(k, 0) % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</td>' +
         '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>' +
         '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" aria-label="Acciones del tubo ' + d[0] + '" aria-haspopup="menu">⋮</button></td></tr>';
     });
@@ -247,7 +281,7 @@
       var d2 = D.filter(function (x) { return x[0] === t.dataset.m; })[0], puede = !d2[4] ? false : ST.indexOf(d2[7]) <= 2;
       var m = document.createElement('div'); m.className = 'menu-a'; m.setAttribute('role', 'menu');
       var sig = next(d2[7]);
-      m.innerHTML = (sig ? '<button type="button" class="sig" data-x="sig">Pasar a «' + sig + '»</button>' : '') + '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
+      m.innerHTML = '<button type="button" data-x="hist">↺ Ver historial de estados</button><button type="button" data-x="etq">⎙ Imprimir etiqueta de la muestra</button><hr>' +
         '<button type="button" data-x="quitar"' + (puede ? '' : ' disabled') + '>✕ Quitar usuario del tubo</button>' + (CLIN[d2[5]] && d2[4] ? '<hr><button type="button" data-x="sede">⇄ Mover de sede</button><button type="button" data-x="pro">⇄ Mover de profesional</button><button type="button" class="peli" data-x="del">✕ Eliminar usuario</button>' : '') +
         (!d2[4] ? '<p class="nota">Este tubo no tiene usuario.</p>' : puede ? '' : '<p class="nota">El usuario ya no se puede quitar: el tubo pasó del estado «Tubo asignado».</p>');
       t.closest('td').appendChild(m); openMenu = t.dataset.m; m.dataset.c = t.dataset.m; return;
@@ -266,15 +300,27 @@
     clearTimeout(undoT); undoT = setTimeout(function () { tt.hidden = true; }, 8000);
   }
   function hist(c) {
-    var d = D.filter(function (x) { return x[0] === c; })[0], i = ST.indexOf(d[7]), h = '';
-    var fin = i === 10 ? ['Stock (clínicas)', 'Tubo asignado', 'Código inválido'] : ST.slice(0, i + 1);
-    fin.forEach(function (s, k) { var dia = new Date(d[8] + 'T12:00:00'); dia.setDate(dia.getDate() - (fin.length - 1 - k) * 2); h += '<li><b style="font-weight:500">' + s + '</b><small>' + fmt(dia.toISOString().slice(0, 10)) + '</small></li>'; });
-    $('hT').textContent = 'Historial del tubo ' + c; $('hP').textContent = d[4] ? 'Usuario: ' + d[4] : 'Sin usuario asignado'; $('hL').innerHTML = h; $('velo').hidden = false; $('mHist').hidden = false;
+    var d = D.filter(function (x) { return x[0] === c; })[0], i = ST.indexOf(d[7]), h = '', top = '';
+    var fin = i === 10 ? ['Stock (lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Código inválido'] : ST.slice(0, i + 1);
+    var base = new Date(d[8] + 'T12:00:00');
+    fin.slice().reverse().forEach(function (st, k) {
+      var cur = k === 0, dia = new Date(base.getTime()); dia.setDate(dia.getDate() - k * 2);
+      var iso = dia.toISOString().slice(0, 10), stock = st.indexOf('Stock') === 0;
+      h += '<li' + (cur ? ' class="now"' : '') + '><b>' + st + (cur ? '<span class="ea">Estado actual</span>' : '') + '</b><span class="d">' + (stock ? fmt(d[2]) : fmt(iso)) + '</span><small>' + (cur ? 'Último cambio por ' + d[9] : 'Por ' + (stock ? 'Olga' : 'Sistema')) + '</small></li>';
+    });
+    if (recoge(d)) {
+      top = '<div class="h-top"><span class="tg2">Pagada</span><span>Se recoge el ' + fmt(mas(d[8], 1)) + '</span></div><p class="h-ref">Seguimiento del transportista: <b>' + trk(d) + '</b></p><p class="h-ref">Referencia de Packlink: <a href="#">' + pack(d) + ' ↗</a></p>';
+    }
+    var cuando = new Date(d[8] + 'T09:38:00').toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '');
+    $('hT').textContent = 'Tubo ' + c; $('hP').textContent = d[4] ? 'Usuario: ' + d[4] + (nTubos(d[4]) > 1 ? ' · ' + nTubos(d[4]) + ' tubos' : '') : 'Sin usuario asignado';
+    $('hB').innerHTML = top + '<p class="h-ult">Último cambio: ' + d[9] + ' · ' + cuando + ', 09:38 · Estado cambiado a ' + d[7] + '</p><h3 class="h-t">Historial de estados</h3><ul class="tl">' + h + '</ul>';
+    $('velo').hidden = false; $('mHist').hidden = false;
   }
+  $('list').addEventListener('click', function (e) { if (e.target.closest('[data-trk]')) { e.preventDefault(); e.stopImmediatePropagation(); Tema.toast('Aquí se abriría el seguimiento del transportista ' + e.target.closest('[data-trk]').dataset.trk + '.'); } }, true);
   var quitarU = null, acc = null;
   function nuevaAccion(a, c) {
     var d = D.filter(function (y) { return y[0] === c; })[0]; acc = { a: a, d: d }; $('velo').hidden = false;
-    if (a === 'del') { $('dP').textContent = d[4] + ' (' + mail(d[4]) + ') dejará de aparecer en la lista y el tubo ' + c + ' volverá al stock de la clínica.'; $('mDel').hidden = false; return; }
+    if (a === 'del') { var nn = nTubos(d[4]); $('dP').textContent = d[4] + ' (' + mail(d[4]) + ') dejará de aparecer en la lista y ' + (nn > 1 ? 'sus ' + nn + ' tubos volverán' : 'su tubo volverá') + ' al stock de la clínica.'; $('mDel').hidden = false; return; }
     var op = a === 'sede' ? CLIN[d[5]].sedes.filter(function (x) { return x !== d[6]; }) : CLIN[d[5]].pros.filter(function (x) { return x !== d[10]; });
     $('mvT').textContent = a === 'sede' ? 'Mover de sede' : 'Mover de profesional';
     $('mvP').textContent = d[4] + ' está ahora en ' + (a === 'sede' ? d[6] : d[10]) + '.';
@@ -283,8 +329,8 @@
   }
   $('mvSel').addEventListener('change', function () { $('mvSi').disabled = !this.value; });
   $('mvNo').addEventListener('click', function () { cerrar(); }); $('dNo').addEventListener('click', function () { cerrar(); });
-  $('mvSi').addEventListener('click', function () { var v = $('mvSel').value, d = acc.d, n = d[4]; if (acc.a === 'sede') d[6] = v; else d[10] = v; cerrar(); render(); Tema.toast(n + (acc.a === 'sede' ? ' movido a la sede ' : ' movido al profesional ') + v); });
-  $('dSi').addEventListener('click', function () { var d = acc.d, n = d[4]; d[4] = ''; d[7] = 'Stock (clínicas)'; cerrar(); render(); Tema.toast(n + ' eliminado'); });
+  $('mvSi').addEventListener('click', function () { var v = $('mvSel').value, d = acc.d, n = d[4]; D.forEach(function (x) { if (x[4] === n) { if (acc.a === 'sede') x[6] = v; else x[10] = v; } }); cerrar(); render(); Tema.toast(n + (acc.a === 'sede' ? ' movido a la sede ' : ' movido al profesional ') + v); });
+  $('dSi').addEventListener('click', function () { var u = acc.d[4]; D.forEach(function (x) { if (x[4] === u) { x[4] = ''; x[7] = 'Stock (clínicas)'; } }); cerrar(); render(); Tema.toast(u + ' eliminado'); });
   $('list').addEventListener('click', function (e) { var p = e.target.closest('[data-pdf]'); if (p) { e.stopImmediatePropagation(); if (!p.disabled) { var d = D.filter(function (y) { return y[0] === p.dataset.pdf; })[0]; Tema.toast('Aquí se descargaría el PDF del informe de ' + d[4] + '.'); } } }, true);
   $('bNuevo').addEventListener('click', function () { location.href = 'alta-paciente.html'; });
   function cerrar() { $('velo').hidden = true; $('mQ').hidden = true; $('mHist').hidden = true; $('mMov').hidden = true; $('mDel').hidden = true; }

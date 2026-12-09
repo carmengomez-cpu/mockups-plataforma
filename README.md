@@ -91,7 +91,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Administración
 
-### Usuarios y tests (unificado): una sola tabla con usuarios y tubos, clínica · sede, estado de un clic con deshacer, e informe y acciones en tres puntos
+### Stock y usuarios: una sola tabla con usuarios y tubos (un usuario puede tener varios), código del tubo, estado con «Avanzar», seguimiento del transportista e historial
 
 [Abrir mockup](usuarios-admin.html) · _actualizado 09/12/2026_
 

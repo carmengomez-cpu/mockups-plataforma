@@ -31,7 +31,7 @@ const MODULOS = [
     ['Correo «Formulario recibido»: etiquetas en negrita, sin repetir el tubo y con botón a la ficha', 'email-formulario-recibido.html', ''],
   ] },
   { t: 'Mockup de Administración', main: null, flujos: [
-    ['Usuarios y tests (unificado): una sola tabla con usuarios y tubos, clínica · sede, estado de un clic con deshacer, e informe y acciones en tres puntos', 'usuarios-admin.html', ''],
+    ['Stock y usuarios: una sola tabla con usuarios y tubos (un usuario puede tener varios), código del tubo, estado con «Avanzar», seguimiento del transportista e historial', 'usuarios-admin.html', ''],
     ['Profesionales: métricas con desglose y una tarjeta por profesional', 'profesionales-admin.html', ''],
     ['Pedidos: filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
     ['Nueva solicitud de pago: los errores ya no se repiten', 'pedido-nuevo-admin.html', ''],
