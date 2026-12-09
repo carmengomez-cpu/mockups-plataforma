@@ -279,18 +279,18 @@
       var pdf = '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>';
       var kb = function (kk) { return '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" data-k="' + kk + '" aria-label="Acciones" aria-haspopup="menu">⋮</button></td>'; };
       var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + lin + (n ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>';
-      if (modo === 'sub') return '<tr class="click tub' + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td><span class="nt2">Tubo ' + (i + 1) + ' de ' + tot + '</span></td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + est + '<td></td>' + pdf + kb('t') + '</tr>';
+      if (modo === 'sub') return '<tr class="click tub' + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td></td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + est + '<td></td>' + pdf + kb('t') + '</tr>';
       return '<tr class="click" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + est + sede + pdf + kb('all') + '</tr>';
     }
     rows.forEach(function (d) {
       var u = d[4];
       if (!u || nTubos(u) < 2) { h += fila(d, 'solo'); return; }
       if (vistos[u]) return; vistos[u] = 1;
-      var subs = rows.filter(function (x) { return x[4] === u; }), cerr = COLAPSADOS[u], f = subs[0], cl = CLIN[f[5]], kk = cl ? cl.sedes.indexOf(f[6]) : -1;
-      h += '<tr class="grp' + (cerr ? ' cerr' : '') + '" data-u="' + u + '"><td><div class="grp-u"><button type="button" class="tw" data-tw="' + u + '" aria-expanded="' + (!cerr) + '" aria-label="Mostrar u ocultar los tubos de ' + u + '">▼</button><div class="who"><span class="av' + (f[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + u.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + u + '</b><small>' + mail(u) + '</small></div></div></div></td>' +
+      var subs = rows.filter(function (x) { return x[4] === u; }), f = subs[0], cl = CLIN[f[5]], kk = cl ? cl.sedes.indexOf(f[6]) : -1;
+      h += '<tr class="grp" data-u="' + u + '"><td><div class="grp-u"><div class="who"><span class="av' + (f[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + u.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + u + '</b><small>' + mail(u) + '</small></div></div></div></td>' +
         '<td class="rs">' + nTubos(u) + ' tubos</td><td></td><td></td><td class="cen"><b>' + f[5] + '</b>' + (f[6] && f[6] !== f[5] ? '<span class="sd"><i style="background:' + COL[Math.max(kk, 0) % COL.length] + '"></i>' + f[6] + '</span>' : '') + '</td><td></td>' +
         '<td class="acc-c"><button type="button" class="mas" data-m="' + f[0] + '" data-k="u" aria-label="Acciones de ' + u + '" aria-haspopup="menu">⋮</button></td></tr>';
-      if (!cerr) subs.forEach(function (x, i) { h += fila(x, 'sub', i, subs.length); });
+      subs.forEach(function (x, i) { h += fila(x, 'sub', i, subs.length); });
     });
     if (!rows.length) h += '<tr><td colspan="7" class="vacio">Ningún usuario ni tubo coincide con los filtros.</td></tr>';
     $('list').innerHTML = h + '</tbody>';
@@ -298,10 +298,6 @@
   }
   function cerrarMenu() { var m = document.querySelector('.menu-a'); if (m) m.remove(); openMenu = null; }
   $('list').addEventListener('click', function (e) {
-    var tw = e.target.closest('[data-tw]');
-    if (tw) { e.stopPropagation(); COLAPSADOS[tw.dataset.tw] = !COLAPSADOS[tw.dataset.tw]; render(); return; }
-    var gr = e.target.closest('tr.grp');
-    if (gr && !e.target.closest('.acc-c')) { COLAPSADOS[gr.dataset.u] = !COLAPSADOS[gr.dataset.u]; render(); return; }
     var t = e.target.closest('button'), tr = e.target.closest('tr[data-h]');
     if (t && t.dataset.a) { e.stopPropagation(); cerrarMenu(); avanzar(t.dataset.a); return; }
     if (t && t.dataset.m) {
