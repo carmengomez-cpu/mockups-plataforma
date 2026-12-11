@@ -29,10 +29,11 @@
   .kpis .kpi{display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px}
   .kpis .kpi b{font-size:28px}
   .kpis .kpi span{margin:0;font-size:13px}
-.acc-f{width:1%;white-space:nowrap}
-.kebab{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;margin-left:-8px}.kebab:hover{background:var(--cobalto2)}
-.kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:190px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
-.kmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover{background:var(--cobalto2)}
+.acc-f{width:1%;white-space:nowrap;text-align:center}
+thead th:last-child{text-align:center}
+.kebab{border:0;background:none;width:32px;height:32px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;vertical-align:middle}.kebab:hover{background:var(--cobalto2)}
+.kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:190px;width:max-content;max-width:calc(100vw - 16px);box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
+.kmenu button{display:block;width:100%;white-space:nowrap;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover{background:var(--cobalto2)}
 </style>
 </head>
 <body>
@@ -259,7 +260,9 @@
     var t = TUBES.filter(function (x) { return x[0] === code; })[0]; menuCode = code;
     menu.innerHTML = (t[4] ? '<button type="button" role="menuitem" data-m="quitar">Quitar usuario</button>' : '<button type="button" role="menuitem" data-m="vin">Vincular a un usuario</button>') + '<button type="button" role="menuitem" data-m="mover">Mover de sede</button>';
     var r = btn.getBoundingClientRect(); menu.hidden = false;
-    menu.style.top = (r.bottom + 4) + 'px'; menu.style.left = Math.max(8, r.left) + 'px';
+    var w = menu.offsetWidth, h = menu.offsetHeight, top = r.bottom + 4;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);   // sin sitio debajo: se abre hacia arriba
+    menu.style.top = top + 'px'; menu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';   // alineado a la derecha del botón y siempre dentro de la pantalla
   }
   $('tbody').addEventListener('click', function (e) {
     var b = e.target.closest('[data-ac="menu"]'); if (!b) return;
