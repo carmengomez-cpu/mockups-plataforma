@@ -3,7 +3,7 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los flujos concretos que se han diseñado dentro de él.
 
-**Última actualización de la página:** 09/12/2026
+**Última actualización de la página:** 11/12/2026
 
 ## Mockup de Inicio
 
@@ -55,7 +55,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Pedidos
 
-**[Pedidos, factura y cancelar solicitud (F16)](pagos.html) · [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) · _actualizado 30/11/2026_**
+**[Pedidos, factura y cancelar solicitud (F16)](pagos.html) · [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) · _actualizado 11/12/2026_**
 
 ## Mockup de Notificaciones
 

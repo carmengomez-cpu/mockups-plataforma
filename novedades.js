@@ -4,8 +4,8 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-09-9',
-  fecha: '9 dic',
+  version: '2026-12-11-1',
+  fecha: '11 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
       d: 'Elige al usuario y se lo mandas por correo, o copia el enlace del formulario. Es un formulario único para toda la cuenta.' },
@@ -25,6 +25,8 @@ window.NOVEDADES = {
       d: 'Después de guardar el formulario, el estado sigue siendo «Pendiente de pago» y aparece este aviso: ha rellenado el formulario, pero todavía no tiene el test. Cuando pague, no tendrá que rellenarlo otra vez.' },
     { pagina: 'usuarios-admin.html', sel: '.tabla-min th:nth-child(4)', t: 'Stock y usuarios: estados de los tubos',
       d: 'La pantalla se llama ahora «Stock y usuarios». El código del tubo va en la segunda columna; cada estado muestra el seguimiento del transportista y un botón «Avanzar» al siguiente estado; al pulsar la fila se ve el historial con la referencia de Packlink. Si un usuario tiene más de un tubo (María Gómez y Pablo Ortega), sale una fila con su nombre y debajo cada tubo como subfila; pulsa al usuario para ocultarlos o volver a mostrarlos.' },
+    { pagina: 'pagos.html', sel: '.tabla-min th:last-child', t: 'Pedidos: columna Acciones',
+      d: 'Los pedidos pendientes de pago tienen un menú de tres puntos con Copiar enlace, Anular enlace y Renovar enlace. Si anulas el enlace, el pedido lo indica y solo se puede renovar.' },
     { pagina: 'stock-tests.html', sel: '.tabla-min th:last-child', t: 'Columna Acciones',
       d: 'Cada tubo tiene un menú de tres puntos al final de la fila con sus acciones: Vincular (si está libre) o Quitar usuario (si está con alguien), y Mover de sede.' }
   ]

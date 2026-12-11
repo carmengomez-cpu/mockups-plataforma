@@ -88,6 +88,11 @@
   .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
   .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
   .lnk-del:hover{text-decoration:underline}
+  .acc-c{white-space:nowrap}
+  .kebab{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;margin-left:-8px}.kebab:hover{background:var(--cobalto2)}
+  .kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:200px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
+  .kmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover:not(:disabled){background:var(--cobalto2)}
+  .kmenu button:disabled{color:var(--gris2);cursor:not-allowed}.kmenu button.peli{color:var(--rojo)}
 </style>
 </head>
 <body>
@@ -250,15 +255,37 @@
       if (sortKey === 'default') { var ga = a.o.paid || !!a.o.cancelled, gb = b.o.paid || !!b.o.cancelled; if (ga !== gb) return ga ? 1 : -1; return iso(b.o.id).localeCompare(iso(a.o.id)); }
       var x = val(a.o, sortKey), y = val(b.o, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
     });
-    var head = '<thead><tr>' + COLS.map(function (c) { return '<th class="' + c[2] + '"><button class="sortb ' + (sortKey === c[0] ? 'on' : '') + '" data-sort="' + c[0] + '" type="button">' + c[1] + ' <i>' + (sortKey === c[0] ? (sortDir > 0 ? '▲' : '▼') : '↕') + '</i></button></th>'; }).join('') + '<th></th></tr></thead>';
+    var head = '<thead><tr>' + COLS.map(function (c) { return '<th class="' + c[2] + '"><button class="sortb ' + (sortKey === c[0] ? 'on' : '') + '" data-sort="' + c[0] + '" type="button">' + c[1] + ' <i>' + (sortKey === c[0] ? (sortDir > 0 ? '▲' : '▼') : '↕') + '</i></button></th>'; }).join('') + '<th></th><th>Acciones</th></tr></thead>';
     $('list').innerHTML = head + '<tbody>' + (rows.length ? rows.map(function (r) {
       var o = r.o, est = o.cancelled ? '<span class="est rojo">Solicitud cancelada</span><span class="cx-t">Cancelada el ' + o.cancelled + '</span>'
         : o.paid ? '<span class="est verde">Pagado</span>'
-        : o.ship === 'Entregado' ? '<span class="est verde">Entregado</span><span class="pc-t">Pendiente de pago</span>' : '<span class="est ambar">Pendiente de pago</span>';
-      return '<tr class="click" data-i="' + r.i + '"><td>' + est + '</td><td>' + o.id + '</td><td>' + (o.paidOn || '<span class="gr">—</span>') + '</td><td class="r">' + eur(o.total) + '<span class="sub">' + o.tests + ' test' + (o.tests > 1 ? 's' : '') + '</span></td><td class="r"><span class="lnk">Ver →</span></td></tr>';
-    }).join('') : '<tr><td colspan="5" class="gr" style="text-align:center;padding:30px 0">Ningún pedido coincide con los filtros.</td></tr>') + '</tbody>';
+        : o.ship === 'Entregado' ? '<span class="est verde">Entregado</span><span class="pc-t">Pendiente de pago</span>' : '<span class="est ambar">Pendiente de pago</span>' + (o.linkAnulado ? '<span class="pc-t">Enlace anulado</span>' : '');
+      return '<tr class="click" data-i="' + r.i + '"><td>' + est + '</td><td>' + o.id + '</td><td>' + (o.paidOn || '<span class="gr">—</span>') + '</td><td class="r">' + eur(o.total) + '<span class="sub">' + o.tests + ' test' + (o.tests > 1 ? 's' : '') + '</span></td><td class="r"><span class="lnk">Ver →</span></td><td class="acc-c">' + (!o.paid && !o.cancelled ? '<button type="button" class="kebab" data-menu="' + r.i + '" aria-label="Acciones del enlace de pago" aria-haspopup="menu">⋮</button>' : '<span class="gr" title="Este pedido ya no tiene un enlace de pago activo">—</span>') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="gr" style="text-align:center;padding:30px 0">Ningún pedido coincide con los filtros.</td></tr>') + '</tbody>';
   }
+  var menuK = document.createElement('div'); menuK.className = 'kmenu'; menuK.hidden = true; menuK.setAttribute('role', 'menu'); document.body.appendChild(menuK);
+  var menuI = -1;
+  function cierraMenuK() { menuK.hidden = true; }
+  function enlaceDe(o) { return 'https://pagos.biotasmart.com/p/' + o.num.toLowerCase().replace('ped-', ''); }
+  document.addEventListener('click', function (e) { if (!e.target.closest('.kmenu') && !e.target.closest('[data-menu]')) cierraMenuK(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierraMenuK(); });
+  window.addEventListener('scroll', cierraMenuK, true);
+  menuK.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]'); if (!b || b.disabled) return; var o = ORDERS[menuI], a = b.dataset.k; cierraMenuK();
+    if (a === 'copiar') { try { navigator.clipboard.writeText(enlaceDe(o)); } catch (x) {} Tema.toast('Enlace de pago copiado'); }
+    else if (a === 'anular') { o.linkAnulado = true; renderList(); Tema.toast('Enlace anulado: ya no se puede pagar con él'); }
+    else if (a === 'renovar') { o.linkAnulado = false; renderList(); Tema.toast('Enlace renovado: el anterior deja de valer y el nuevo caduca en 7 días'); }
+  });
   $('list').addEventListener('click', function (e) {
+    var km = e.target.closest('[data-menu]');
+    if (km) {
+      e.stopPropagation(); var i = +km.dataset.menu;
+      if (!menuK.hidden && menuI === i) { cierraMenuK(); return; }
+      menuI = i; var o = ORDERS[i];
+      menuK.innerHTML = '<button type="button" role="menuitem" data-k="copiar"' + (o.linkAnulado ? ' disabled' : '') + '>Copiar enlace</button><button type="button" role="menuitem" data-k="anular"' + (o.linkAnulado ? ' disabled' : '') + '>Anular enlace</button><button type="button" role="menuitem" data-k="renovar">Renovar enlace</button>';
+      var r = km.getBoundingClientRect(); menuK.hidden = false; menuK.style.top = (r.bottom + 4) + 'px'; menuK.style.left = Math.max(8, r.right - menuK.offsetWidth) + 'px';
+      return;
+    }
     var s = e.target.closest('[data-sort]');
     if (s) { var k = s.dataset.sort; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'estado' ? 1 : -1; } renderList(); return; }
     var tr = e.target.closest('tr[data-i]'); if (tr) showDetail(+tr.dataset.i);
