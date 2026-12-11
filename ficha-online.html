@@ -237,7 +237,7 @@
     <p style="margin:0;font-size:15px"><b style="font-family:var(--display);font-weight:500">Lucía Martín</b> · lucia.martin@ejemplo.com</p>
     <div class="env-comp">
       <h4>O copia el enlace del formulario</h4>
-      <div class="env-link"><span>formularios.biotasmart.com/f/centro-demo</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
+      <div class="env-link"><span>carmengomez-cpu.github.io/mockups-plataforma/formulario-usuario.html</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
       <p class="env-nota">Es el formulario único de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
     </div>
   </div>
@@ -421,7 +421,7 @@
       '<div class="card fuera"><div class="t"><span class="n">18</span><div><h3>Fuera del rango</h3><p class="nota">de la población de referencia</p></div></div><div class="f"><span>Alistipes</span><b>15,9 %</b></div></div>';
   }
   function compartir(v) {
-    if (v === 'copiar') { try { navigator.clipboard.writeText('https://formularios.biotasmart.com/f/centro-demo'); } catch (e) {} Tema.toast('Enlace copiado'); }
+    if (v === 'copiar') { try { navigator.clipboard.writeText('https://carmengomez-cpu.github.io/mockups-plataforma/formulario-usuario.html'); } catch (e) {} Tema.toast('Enlace copiado'); }
   }
   function abrirEnv() { $('enP').textContent = (sinNumero(TESTS[curTest]) ? 'Test pendiente de pago' : 'Test ' + TESTS[curTest].code) + ': envíale el formulario por correo o copia el enlace.'; $('velo').hidden = false; $('mEnv').hidden = false; }
   function cerrarEnv() { $('velo').hidden = true; $('mEnv').hidden = true; }

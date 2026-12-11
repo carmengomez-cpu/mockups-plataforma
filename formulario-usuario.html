@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Cuestionario (lo que ve el usuario)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  body{min-height:100vh}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+  .marca{display:flex;align-items:center;gap:10px;font-family:var(--display);letter-spacing:.14em;font-size:14px;margin-bottom:6px}
+  .de{color:var(--gris);font-size:13.5px;margin:0 0 18px}
+  .caja{background:var(--blanco);border-radius:22px;box-shadow:0 0 0 1px var(--linea),0 10px 30px rgba(22,22,22,.06);padding:22px 0 0;overflow:hidden}
+  .caja h1{font-size:22px;padding:0 24px;margin:0 0 4px}
+  .caja .sub{padding:0 24px 14px;color:var(--gris);font-size:14px;margin:0}
+  #fBody{padding:16px 24px 8px}
+  .pie{display:flex;justify-content:flex-end;gap:8px;padding:14px 24px 20px;border-top:1px solid var(--linea)}
+  .gracias{text-align:center;padding:30px 24px 38px}
+  .gracias .e{font-size:34px;color:var(--cobalto)}
+  .gracias h2{margin:8px 0}.gracias p{color:var(--gris);margin:0 auto;max-width:44ch}
+  /* Cuestionario en consulta (11 pasos) */
+  .fprog{height:4px;background:var(--papel2);border-radius:4px;margin:0 24px}
+  .fprog i{display:block;height:100%;background:var(--cobalto);border-radius:4px;transition:width .2s}
+  .fstep-n{font-size:12px;color:var(--gris);padding:6px 24px 0}
+  #fBody h3{font-size:18px;margin:0 0 14px}
+  .fq{margin-bottom:18px}
+  .fq>b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px}
+  .fq>b .req{color:var(--rojo)}
+  .fq>small{display:block;color:var(--gris);font-size:12.5px;margin:2px 0 8px}
+  .fo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#ECEEF2;margin-bottom:6px;font-size:14px;box-shadow:inset 0 0 0 1px #DCE0E7}
+  .fo i{font-style:normal;font-size:11px;width:20px;height:20px;border-radius:6px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);display:flex;align-items:center;justify-content:center;color:var(--gris);flex:none}
+  .fo.on{background:var(--cobalto2);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
+  .fo.on i{background:var(--cobalto);color:#fff;box-shadow:none}
+  .foto-b{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 16px;border-radius:14px;background:#ECEEF2;box-shadow:inset 0 0 0 1.5px #C7CDD8;border:0;cursor:pointer;font:inherit}
+  .foto-b>span:first-child{font-size:26px;line-height:1}
+  .foto-b b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px}
+  .foto-b small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px}
+  .foto-b.on{background:var(--menta2);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
+  .ej-foto{border-radius:14px;overflow:hidden;background:var(--papel2);box-shadow:inset 0 0 0 1px var(--linea);max-width:260px;margin-bottom:6px}
+  .ej-foto svg{display:block;width:100%;height:auto}
+  .ej-cap{font-size:12px;color:var(--gris);margin:0 0 10px}
+  .fi{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:12px;padding:11px 14px;background:#ECEEF2;box-shadow:inset 0 0 0 1px #DCE0E7}
+  .fi:focus{outline:2px solid var(--cobalto);background:var(--blanco);box-shadow:none}
+  .fi[readonly]{color:var(--gris);background:#E4E7EC}
+  .fesc{display:flex;gap:6px;flex-wrap:wrap}
+  .fesc button{width:34px;height:34px;border-radius:50%;background:#ECEEF2;box-shadow:inset 0 0 0 1px #DCE0E7;font-size:13px;text-align:center}
+  .fesc button.on{background:var(--cobalto);color:#fff}
+  .ferr{color:var(--rojo);font-size:12.5px;margin-top:4px}
+  .nota-f{padding:10px 12px;border-radius:12px;background:var(--cobalto2);font-size:13px;margin-top:6px}
+  .lnk-demo{font-size:12.5px;color:var(--cobalto)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marca">BIOTASMART</div>
+  <p class="de">Centro Demo · Valencia te manda este cuestionario</p>
+  <div class="caja" id="caja">
+    <h1>Cuestionario de tu test de microbiota</h1>
+    <p class="sub">Tarda unos minutos. Puedes ir hacia atrás para cambiar una respuesta.</p>
+    <div class="fprog"><i id="fBar"></i></div><div class="fstep-n" id="fN"></div>
+    <div id="fBody"></div>
+    <div class="pie"><button type="button" class="btn borde" id="fAtras" hidden>Atrás</button><button type="button" class="btn negro" id="fSig">Siguiente</button></div>
+  </div>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  // Foto de ejemplo: la etiqueta del tubo con el número resaltado
+  function etiquetaSvg(real) {
+    return '<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Etiqueta del tubo"><rect width="260" height="150" fill="#EEF1F3"/><rect x="14" y="30" width="232" height="90" rx="10" fill="#fff" stroke="#C9D0D6"/><rect x="14" y="30" width="46" height="90" rx="10" fill="#396a7f"/><text x="37" y="82" font-family="sans-serif" font-size="11" fill="#fff" text-anchor="middle" transform="rotate(-90 37 78)">BIOTASMART</text><g fill="#161616">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(function (i) { return '<rect x="' + (74 + i * 4.4) + '" y="42" width="' + (i % 3 === 0 ? 3 : 1.6) + '" height="24"/>'; }).join('') + '</g><rect x="68" y="76" width="168" height="28" rx="6" fill="none" stroke="#c8473a" stroke-width="2.5" stroke-dasharray="6 3"/><text x="152" y="96" font-family="monospace" font-size="17" font-weight="700" fill="#161616" text-anchor="middle">#999001009001</text>' + (real ? '' : '<text x="152" y="118" font-family="sans-serif" font-size="9.5" fill="#c8473a" text-anchor="middle">este es el número que se tiene que ver</text>') + '</svg>';
+  }
+
+  var NIVEL = ['Nunca o casi nunca', 'Algunas veces al mes', 'Varias veces a la semana', 'A diario'];
+  var QSTEPS = [
+    { t: 'Foto de la etiqueta del tubo', intro: 'Antes de empezar, sube una foto de la etiqueta del tubo que te han dado, para saber a qué test corresponde este cuestionario.', qs: [{ k: 'foto', t: 'Foto de la etiqueta del tubo', h: 'solo tiene que verse bien el número', f: 'foto', req: 1 }] },
+    { t: 'Datos del usuario', qs: [
+      { k: 'nom', t: 'Nombre', f: 'text', req: 1, ro: 1, v: 'Lucía' }, { k: 'ape', t: 'Apellidos', f: 'text', req: 1, ro: 1, v: 'Martín' },
+      { k: 'nac', t: 'Fecha de nacimiento', f: 'text', ph: 'dd/mm/aaaa', req: 1 }, { k: 'mail', t: 'Correo electrónico', f: 'text', req: 1, v: 'lucia.martin@ejemplo.com' },
+      { k: 'gen', t: '¿Cuál es tu género?', f: 'one', o: ['Mujer', 'Hombre'], req: 1 },
+      { k: 'emb', t: '¿Estás embarazada o en periodo de lactancia?', f: 'one', o: ['No', 'Sí, estoy embarazada', 'Sí, estoy en periodo de lactancia'], req: 1, show: function (a) { return a.gen === 'Mujer'; } }] },
+    { t: 'Hábitos', qs: [{ k: 'fum', t: '¿Fumas?', f: 'one', o: ['Sí', 'No'], req: 1 }, { k: 'alc', t: '¿Consumes alcohol?', f: 'one', o: NIVEL, req: 1 }] },
+    { t: 'Ubicación', qs: [{ k: 'pn', t: 'País de nacimiento', f: 'text', req: 1 }, { k: 'pr', t: 'País de residencia', f: 'text', req: 1 }] },
+    { t: 'Descanso', qs: [{ k: 'sue', t: '¿Cuántas horas duermes en promedio?', f: 'one', o: ['Menos de 5 h', '5-6 h', '6-7 h', '7-8 h', 'Más de 8 h'], req: 1 }] },
+    { t: 'Actividad física', qs: [{ k: 'eje', t: '¿Haces ejercicio?', f: 'one', o: ['Sí', 'No'], req: 1 },
+      { k: 'tej', t: '¿Qué tipo de ejercicio practicas?', h: 'puedes seleccionar varias', f: 'multi', o: ['Fuerza', 'Cardio', 'Otros'], show: function (a) { return a.eje === 'Sí'; } },
+      { k: 'dej', t: '¿Cuántos días a la semana practicas ejercicio?', f: 'text', req: 1, show: function (a) { return a.eje === 'Sí'; } }] },
+    { t: 'Alimentación', qs: [{ k: 'obj', t: '¿Qué objetivo tienes con tu alimentación?', h: 'puedes seleccionar varios', f: 'multi', o: ['Perder peso', 'Mejorar mi rendimiento deportivo', 'Mejorar mi bienestar intestinal', 'Comer de forma más variada', 'Otro', 'No tengo un objetivo concreto'], req: 1 },
+      { k: 'die', t: '¿Sigues alguna dieta?', f: 'one', o: ['Omnívora', 'Vegetariana', 'Vegana', 'Otra'], req: 1 }] },
+    { t: 'Qué comes habitualmente', qs: [{ k: 'fru', t: '¿Cuántas piezas de fruta y verdura comes al día?', h: 'una pieza o ración pequeña cuenta como una', f: 'one', o: ['0-1', '2-3', '4-5', 'Más de 5'], req: 1 },
+      { k: 'leg', t: '¿Cuántas veces a la semana comes legumbres?', h: 'garbanzos, lentejas, judías…', f: 'one', o: ['Nunca o casi nunca', '1 vez', '2-3 veces', '4 o más veces'], req: 1 },
+      { k: 'fer', t: '¿Con qué frecuencia tomas alimentos fermentados?', h: 'yogur, kéfir, chucrut…', f: 'one', o: NIVEL, req: 1 }] },
+    { t: 'A tener en cuenta', qs: [{ k: 'int', t: '¿Tienes intolerancia a algún alimento?', h: 'por ejemplo, a la lactosa de la leche, al gluten del trigo o a la histamina', f: 'text' },
+      { k: 'sen', t: '¿Tienes sensibilidad a algún alimento?', h: 'por ejemplo, a los huevos, al picante, al café, a las legumbres o a la cebolla', f: 'text' },
+      { k: 'con', t: '¿Hay alguna condición que el profesional deba saber?', f: 'text' }, { k: 'mol', t: '¿Hay alguna molestia que el profesional deba saber?', f: 'text' },
+      { k: 'med', t: '¿Has tomado algún medicamento en los últimos 6 meses que el profesional deba saber?', f: 'text' }, { k: 'otr', t: '¿Hay alguna otra cosa que nos quieras contar?', f: 'text' },
+      { k: 'vid', t: 'En general, ¿cómo calificarías tu calidad de vida?', f: 'esc', req: 1 }] },
+    { t: 'Consentimiento del usuario', intro: 'Para analizar tu microbiota y generar tu informe necesitamos tu consentimiento.', qs: [{ k: 'cons', t: '', f: 'check', req: 1 }] }
+  ];
+
+  var QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com' }, QI = 0, QERR = false;
+  function qOK(q) { var v = QA[q.k]; if (q.show && !q.show(QA)) return true; return !q.req || (Array.isArray(v) ? v.length : !!v); }
+  function pintarForm() {
+    var s = QSTEPS[QI], h = '<h3>' + s.t + '</h3>' + (s.intro ? '<p class="nota" style="margin:-6px 0 14px">' + s.intro + '</p>' : '');
+    s.qs.forEach(function (q) {
+      if (q.show && !q.show(QA)) return;
+      var v = QA[q.k], bad = QERR && !qOK(q);
+      h += '<div class="fq">' + (q.t ? '<b>' + q.t + (q.req ? ' <span class="req">*</span>' : '') + '</b>' : '') + (q.h ? '<small>(' + q.h + ')</small>' : '');
+      if (q.f === 'one' || q.f === 'multi') q.o.forEach(function (o, i) { var on = q.f === 'multi' ? (v || []).indexOf(o) >= 0 : v === o; h += '<button type="button" class="fo' + (on ? ' on' : '') + '" data-k="' + q.k + '" data-o="' + o + '" data-m="' + (q.f === 'multi' ? 1 : 0) + '"><i>' + 'ABCDEFGH'[i] + '</i>' + o + '</button>'; });
+      else if (q.f === 'esc') { h += '<div class="fesc">'; for (var n = 0; n <= 10; n++) h += '<button type="button" data-k="' + q.k + '" data-o="' + n + '" class="' + (String(v) === String(n) ? 'on' : '') + '">' + n + '</button>'; h += '</div>'; }
+      else if (q.f === 'foto') h += '<div class="ej-foto">' + etiquetaSvg(!!v) + '</div><p class="ej-cap">' + (v ? 'Foto subida' : 'Foto de ejemplo: así tiene que verse el número del tubo') + '</p><button type="button" class="foto-b' + (v ? ' on' : '') + '" data-foto="' + q.k + '"><span aria-hidden="true">' + (v ? '✓' : '📷') + '</span><span><b>' + (v ? 'etiqueta-tubo.jpg' : 'Hacer o subir la foto de la etiqueta') + '</b><small>' + (v ? 'Foto añadida · pulsa para cambiarla' : 'Obligatoria para poder contestar') + '</small></span></button>';
+      else if (q.f === 'check') h += '<button type="button" class="fo' + (v ? ' on' : '') + '" data-ck="' + q.k + '" role="checkbox" aria-checked="' + (v ? 'true' : 'false') + '"><i>' + (v ? '✓' : '') + '</i>He leído y acepto el tratamiento de mis datos</button>';
+      else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + (q.k === 'nac' ? 'inputmode="numeric" maxlength="10" autocomplete="off" ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
+      h += (bad ? '<div class="ferr">' + (q.f === 'foto' ? 'Sube la foto de la etiqueta del tubo para continuar.' : 'Este campo es obligatorio.') + '</div>' : '') + '</div>';
+    });
+    $('fBody').innerHTML = h;
+    $('fN').textContent = 'Paso ' + (QI + 1) + ' de ' + QSTEPS.length; $('fBar').style.width = ((QI + 1) / QSTEPS.length * 100) + '%';
+    $('fAtras').hidden = QI === 0; $('fSig').textContent = QI === QSTEPS.length - 1 ? 'Enviar cuestionario' : 'Siguiente';
+  }
+  $('fBody').addEventListener('click', function (e) {
+    var ft = e.target.closest('button[data-foto]'); if (ft) { QA[ft.dataset.foto] = true; QERR = false; pintarForm(); return; }
+    var ck = e.target.closest('button[data-ck]'); if (ck) { QA[ck.dataset.ck] = !QA[ck.dataset.ck]; QERR = false; pintarForm(); return; }
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    var k = b.dataset.k, o = b.dataset.o;
+    if (b.dataset.m === '1') { var a = QA[k] || []; var i = a.indexOf(o); if (i >= 0) a.splice(i, 1); else a.push(o); QA[k] = a; } else QA[k] = o;
+    QERR = false; pintarForm();
+  });
+  function mascaraFecha(v, borrando) {
+    var d = String(v).replace(/\D/g, '').slice(0, 8), o = d.slice(0, 2);
+    if (d.length > 2) o += '/' + d.slice(2, 4); if (d.length > 4) o += '/' + d.slice(4);
+    if (!borrando && (d.length === 2 || d.length === 4)) o += '/';
+    return o;
+  }
+  $('fBody').addEventListener('input', function (e) {
+    var i = e.target.closest('[data-k]'); if (!i || i.tagName !== 'INPUT') return;
+    if (i.dataset.k === 'nac') i.value = mascaraFecha(i.value, /^delete/.test(e.inputType || ''));
+    QA[i.dataset.k] = i.value;
+  });
+  $('fAtras').addEventListener('click', function () { QI = Math.max(0, QI - 1); QERR = false; pintarForm(); window.scrollTo(0, 0); });
+  $('fSig').addEventListener('click', function () {
+    if (!QSTEPS[QI].qs.every(qOK)) { QERR = true; pintarForm(); return; }
+    QERR = false;
+    if (QI < QSTEPS.length - 1) { QI++; pintarForm(); window.scrollTo(0, 0); return; }
+    $('caja').innerHTML = '<div class="gracias"><div class="e">✓</div><h2>¡Gracias, Lucía!</h2><p>Hemos recibido tu cuestionario. Centro Demo · Valencia te dirá cuándo entregar la muestra.</p></div>';
+  });
+  pintarForm();
+</script>
+</body>
+</html>
