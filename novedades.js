@@ -4,11 +4,13 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-11-1',
+  version: '2026-12-11-2',
   fecha: '11 dic',
   items: [
-    { pagina: 'inicio.html', sel: '#accCuest', t: 'Enviar formulario desde Inicio',
-      d: 'Elige al usuario y se lo mandas por correo, o copia el enlace del formulario. Es un formulario único para toda la cuenta.' },
+    { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario desde Inicio',
+      d: 'Elige al usuario y se lo mandas por correo, o copia el enlace. Es un cuestionario general para toda la cuenta. Solo aparece en presencial e híbrido: en online no está.' },
+    { pagina: 'ficha-formulario.html', sel: '.tab-f:nth-child(3)', t: 'Cuestionario: la primera pregunta es la foto del tubo',
+      d: 'Al rellenar el cuestionario en consulta, lo primero es hacer o subir una foto del tubo. Es obligatoria: sin ella no se puede pasar a las demás preguntas.' },
     { pagina: 'alta-paciente.html', sel: '#demobar', t: 'Nuevo usuario: cuenta presencial u online',
       d: 'Este mockup ya no contempla cuentas híbridas: solo puedes elegir consulta presencial u online (barra negra de arriba). En online, el test va solo a domicilio.' },
     { pagina: 'listado-pacientes.html', sel: '.tabla-us td:last-child .btn-pdf', t: 'Columna Informe',

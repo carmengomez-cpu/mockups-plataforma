@@ -101,6 +101,11 @@
   .fo i{font-style:normal;font-size:11px;width:20px;height:20px;border-radius:6px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);display:flex;align-items:center;justify-content:center;color:var(--gris);flex:none}
   .fo.on{background:var(--cobalto2);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
   .fo.on i{background:var(--cobalto);color:#fff;box-shadow:none}
+  .foto-b{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 16px;border-radius:14px;background:#ECEEF2;box-shadow:inset 0 0 0 1.5px #C7CDD8;border:0;cursor:pointer;font:inherit}
+  .foto-b>span:first-child{font-size:26px;line-height:1}
+  .foto-b b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px}
+  .foto-b small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px}
+  .foto-b.on{background:var(--menta2);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
   .fi{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:12px;padding:11px 14px;background:#ECEEF2;box-shadow:inset 0 0 0 1px #DCE0E7}
   .fi:focus{outline:2px solid var(--cobalto);background:var(--blanco);box-shadow:none}
   .fi[readonly]{color:var(--gris);background:#E4E7EC}
@@ -464,6 +469,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   // ===== Cuestionario en consulta (mismas preguntas que la plataforma) =====
   var NIVEL = ['Nunca o casi nunca', 'Algunas veces al mes', 'Varias veces a la semana', 'A diario'];
   var QSTEPS = [
+    { t: 'Foto del tubo', intro: 'Antes de empezar, haz una foto al tubo para saber a qué test corresponde este cuestionario.', qs: [{ k: 'foto', t: 'Foto del tubo', h: 'que se vea bien el número de la etiqueta', f: 'foto', req: 1 }] },
     { t: 'Datos del usuario', qs: [
       { k: 'nom', t: 'Nombre', f: 'text', req: 1, ro: 1, v: 'Lucía' }, { k: 'ape', t: 'Apellidos', f: 'text', req: 1, ro: 1, v: 'Martín' },
       { k: 'nac', t: 'Fecha de nacimiento', f: 'text', ph: 'dd/mm/aaaa', req: 1 }, { k: 'mail', t: 'Correo electrónico', f: 'text', req: 1, v: 'lucia.martin@ejemplo.com' },
@@ -534,6 +540,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
         '<a class="lnk" data-vercons="1" style="font-size:13px;color:var(--cobalto);cursor:pointer">' + (QA._vc ? 'Ocultar el consentimiento' : 'Revisar el consentimiento') + '</a>' +
         (QA._vc ? '<div class="nota-f">Centro Demo · Valencia trata tus datos como responsable, y Biotasmart como encargado, para analizar tu microbiota y generar tu informe. Puedes ejercer tus derechos escribiendo a hola@centro-demo.es. <i>(Texto de ejemplo, pendiente de revisar.)</i></div>' : '');
       else if (q.f === 'fecha') h += calHtml(q, v);
+      else if (q.f === 'foto') h += '<button type="button" class="foto-b' + (v ? ' on' : '') + '" data-foto="' + q.k + '"><span aria-hidden="true">' + (v ? '✓' : '📷') + '</span><span><b>' + (v ? 'foto-tubo.jpg' : 'Hacer o subir una foto') + '</b><small>' + (v ? 'Foto añadida · pulsa para cambiarla' : 'Obligatoria para poder contestar') + '</small></span></button>';
       else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + (q.k === 'nac' ? 'inputmode="numeric" maxlength="10" autocomplete="off" ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
       if (q.k === 'donde' && v && v.indexOf('consulta') >= 0) h += '<div class="nota-f">Esta muestra no se recoge en tu domicilio: llévala tú a Centro Demo · Valencia con el tubo cerrado. La clínica la enviará al laboratorio.</div>';
       h += (bad ? '<div class="ferr">Este campo es obligatorio.</div>' : '') + '</div>';
@@ -551,6 +558,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   $('fBody').addEventListener('click', function (e) {
     var c = e.target.closest('button[data-cal]'); if (c) { QA[c.dataset.cal] = c.dataset.v; QERR = false; pintarForm(); return; }
     var nv = e.target.closest('button[data-cm]'); if (nv) { QA._cm = (QA._cm || 0) + (+nv.dataset.cm); pintarForm(); return; }
+    var ft = e.target.closest('button[data-foto]'); if (ft) { QA[ft.dataset.foto] = true; QERR = false; pintarForm(); return; }
     var ck = e.target.closest('button[data-ck]'); if (ck) { QA[ck.dataset.ck] = !QA[ck.dataset.ck]; QERR = false; pintarForm(); return; }
     if (e.target.closest('[data-vercons]')) { QA._vc = !QA._vc; pintarForm(); return; }
     var b = e.target.closest('button[data-d]'); if (!b) return;
@@ -572,7 +580,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
     QA[i.dataset.k] = i.value;
   });
   $('fBody').addEventListener('change', function (e) { var i = e.target.closest('select[data-k]'); if (i) QA[i.dataset.k] = i.value; });
-  function abrirForm() { QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false }; QI = 0; QERR = false; $('fmP').textContent = 'Muestra ' + TESTS[curTest].code + '. Quedará registrado que lo has rellenado tú en nombre del usuario.'; pintarForm(); $('velo').hidden = false; $('mForm').hidden = false; }
+  function abrirForm() { QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false }; QI = 0; QERR = false; $('fmP').textContent = 'Cuestionario general de la cuenta. Quedará registrado que lo has rellenado tú en nombre del usuario.'; pintarForm(); $('velo').hidden = false; $('mForm').hidden = false; }
   function cerrarForm() { $('mForm').hidden = true; $('velo').hidden = true; }
   $('formCancel').addEventListener('click', cerrarForm);
   $('fAtras').addEventListener('click', function () { QI = Math.max(0, QI - 1); QERR = false; pintarForm(); });
@@ -585,8 +593,8 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   });
   $('fDemo').addEventListener('click', function () {   // atajo para probar: rellena lo obligatorio y salta a la recogida
     var f = diasLab(21)[2];
-    QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
-    var qi = qpasos().indexOf(QSTEPS[8]); QI = qi < 0 ? qpasos().length - 1 : qi; QERR = false; pintarForm();
+    QA = { foto: true, nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com', nac: '08/10/1990', gen: 'Mujer', emb: 'No', fum: 'No', alc: NIVEL[0], pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: NIVEL[1], vid: '8', dir: 'C/ Ejemplo 8, 2ºB', cp: '28010', ciu: 'Madrid', tel: '+34 600 123 456', dirModo: 'ficha', dirEdit: false };
+    var qi = qpasos().indexOf(QSTEPS[9]); QI = qi < 0 ? qpasos().length - 1 : qi; QERR = false; pintarForm();
   });
   function guardarForm() {
     var t = TESTS[curTest], d = hoy(), enCons = (QA.donde || '').indexOf('consulta') >= 0;

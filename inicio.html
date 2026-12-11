@@ -113,7 +113,7 @@
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
       <button type="button" class="acc-st" id="accCuest" style="text-align:left;cursor:pointer;font:inherit;border:0">
-        <span class="ico ve">✉</span><span><b>Enviar formulario</b><small>Al usuario que ya tiene su test</small></span>
+        <span class="ico ve">✉</span><span><b>Mandar cuestionario</b><small>Cuestionario general de tu cuenta</small></span>
       </button>
       <a class="acc-st" id="accPedir" href="pedir-tests.html?desde=inicio" style="text-decoration:none">
         <span class="ico os">▣</span><span><b>Pedir más tests</b><small>Llega en 3-4 días laborables</small></span>
@@ -164,15 +164,15 @@
 </div>
 <div class="velo" id="velo" hidden></div>
 <div class="modal sm" id="ovCu" hidden role="dialog" aria-modal="true" aria-labelledby="cuT">
-  <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Enviar formulario</h2><p>Elige a quién se lo envías por correo, o copia el enlace.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
+  <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Mandar cuestionario</h2><p>Elige a quién se lo mandas por correo, o copia el enlace.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
     <label for="cuEmail" style="display:block;font-size:13px;color:var(--gris);margin:0 0 6px">Enviar a</label>
     <div class="q-camp"><input id="cuEmail" type="text" placeholder="Elige un usuario de tu cuenta" autocomplete="off" aria-label="Usuario" aria-expanded="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2)"><div class="q-drop inl" id="cuDrop" role="listbox" aria-label="Tus usuarios" hidden></div></div>
     <div class="q-who" id="cuWho"></div>
     <div class="env-comp">
-      <h4>O copia el enlace del formulario</h4>
+      <h4>O copia el enlace del cuestionario</h4>
       <div class="env-link"><span>formularios.biotasmart.com/f/centro-demo</span><button type="button" class="btn borde chico" data-sh="copiar">⧉ Copiar enlace</button></div>
-      <p class="env-nota">Es el formulario único de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
+      <p class="env-nota">Es el cuestionario general de tu cuenta: el mismo enlace sirve para todos tus usuarios.</p>
     </div>
   </div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cuNo">Cerrar</button><button type="button" class="btn negro" id="cuSi" disabled>Enviar por correo</button></div></div>
@@ -197,7 +197,8 @@
     document.getElementById('fila2').classList.toggle('solo', presencial);   // presencial: sin enlace de pago, «Para hoy» ocupa todo el ancho
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accPedir').hidden = online;
-    document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: dos acciones, que ocupen todo el ancho
+    document.getElementById('accCuest').style.display = online ? 'none' : '';   // «Mandar cuestionario» solo en presencial e híbrido
+    document.getElementById('accRow').style.gridTemplateColumns = online ? 'minmax(0,1fr)' : '';   // online: solo «Nuevo usuario», a todo el ancho
     document.getElementById('avCamino').hidden = online || avisosSin();           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
     document.getElementById('etapaCli').hidden = online;   // entregar la muestra en la consulta solo existe con consulta física
@@ -333,7 +334,7 @@
   $('cuEmail').addEventListener('input', function () { cuSel = -1; cuEstado(); cuPinta(); cuAbreDrop(true); });
   $('cuDrop').addEventListener('mousedown', function (e) { var b = e.target.closest('.q-opt'); if (!b) return; e.preventDefault(); cuSel = +b.dataset.i; $('cuEmail').value = USERS[cuSel][0]; cuAbreDrop(false); cuEstado(); });
   $('ovCu').addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (b) compartir(b.dataset.sh); });
-  $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Formulario enviado a ' + n + ' por correo'); });
+  $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Cuestionario enviado a ' + n + ' por correo'); });
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
 </script>
 </body>

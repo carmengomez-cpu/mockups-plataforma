@@ -7,7 +7,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Inicio
 
-**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 04/12/2026_**
+**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 11/12/2026_**
 
 ## Mockup de Usuarios
 
@@ -19,23 +19,23 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · informe del test
 
-[Abrir mockup](ficha-informe.html) · _actualizado 04/12/2026_
+[Abrir mockup](ficha-informe.html) · _actualizado 11/12/2026_
 
 ### Ficha del usuario · vincular un test (con y sin stock, con un test en curso)
 
-[Abrir mockup](ficha-vincular.html) · _actualizado 04/12/2026_
+[Abrir mockup](ficha-vincular.html) · _actualizado 11/12/2026_
 
 ### Ficha del usuario · clínica online: enlace de pago y cuestionario
 
-[Abrir mockup](ficha-online.html) · _actualizado 04/12/2026_
+[Abrir mockup](ficha-online.html) · _actualizado 11/12/2026_
 
 ### Ficha del usuario · cuestionario en consulta, entrega de la muestra y recogida
 
-[Abrir mockup](ficha-formulario.html) · _actualizado 04/12/2026_
+[Abrir mockup](ficha-formulario.html) · _actualizado 11/12/2026_
 
 ### Ficha del usuario · cambio de sede con la recogida ya solicitada (F19)
 
-[Abrir mockup](ficha-cambio-sede.html) · [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) · _actualizado 04/12/2026_
+[Abrir mockup](ficha-cambio-sede.html) · [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) · _actualizado 11/12/2026_
 
 ### Cambio de profesional con consentimiento: ficha, correo donde el usuario acepta e Inicio de los dos profesionales
 
