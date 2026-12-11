@@ -197,8 +197,7 @@
     document.getElementById('fila2').classList.toggle('solo', presencial);   // presencial: sin enlace de pago, «Para hoy» ocupa todo el ancho
     document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
     document.getElementById('accPedir').hidden = online;
-    document.getElementById('accCuest').style.display = online ? 'none' : '';   // «Mandar cuestionario» solo en presencial e híbrido
-    document.getElementById('accRow').style.gridTemplateColumns = online ? 'minmax(0,1fr)' : '';   // online: solo «Nuevo usuario», a todo el ancho
+    document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: dos acciones (Nuevo usuario y Mandar cuestionario), a todo el ancho
     document.getElementById('avCamino').hidden = online || avisosSin();           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
     document.getElementById('etapaCli').hidden = online;   // entregar la muestra en la consulta solo existe con consulta física

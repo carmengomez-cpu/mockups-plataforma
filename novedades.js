@@ -4,11 +4,11 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
 window.NOVEDADES = {
-  version: '2026-12-11-2',
+  version: '2026-12-11-3',
   fecha: '11 dic',
   items: [
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario desde Inicio',
-      d: 'Elige al usuario y se lo mandas por correo, o copia el enlace. Es un cuestionario general para toda la cuenta. Solo aparece en presencial e híbrido: en online no está.' },
+      d: 'Elige al usuario y se lo mandas por correo, o copia el enlace. Es un cuestionario general para toda la cuenta. Está en todos los tipos de consulta, también en online.' },
     { pagina: 'ficha-formulario.html', sel: '.tab-f:nth-child(3)', t: 'Cuestionario: la primera pregunta es la foto del tubo',
       d: 'Al rellenar el cuestionario en consulta, lo primero es hacer o subir una foto del tubo. Es obligatoria: sin ella no se puede pasar a las demás preguntas.' },
     { pagina: 'alta-paciente.html', sel: '#demobar', t: 'Nuevo usuario: cuenta presencial u online',
