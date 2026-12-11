@@ -29,7 +29,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 [Abrir mockup](ficha-online.html) · _actualizado 11/12/2026_
 
-### Ficha del usuario · cuestionario en consulta, entrega de la muestra y recogida
+### Ficha del usuario · enviar el cuestionario o rellenarlo en consulta (con foto de la etiqueta del tubo)
 
 [Abrir mockup](ficha-formulario.html) · _actualizado 11/12/2026_
 

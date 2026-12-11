@@ -10,7 +10,7 @@ const MODULOS = [
     ['Ficha del usuario · informe del test', 'ficha-informe.html', ''],
     ['Ficha del usuario · vincular un test (con y sin stock, con un test en curso)', 'ficha-vincular.html', ''],
     ['Ficha del usuario · clínica online: enlace de pago y cuestionario', 'ficha-online.html', ''],
-    ['Ficha del usuario · cuestionario en consulta, entrega de la muestra y recogida', 'ficha-formulario.html', ''],
+    ['Ficha del usuario · enviar el cuestionario o rellenarlo en consulta (con foto de la etiqueta del tubo)', 'ficha-formulario.html', ''],
     ['Ficha del usuario · cambio de sede con la recogida ya solicitada (F19)', 'ficha-cambio-sede.html', T('BTV-42')],
     ['Cambio de profesional con consentimiento: ficha, correo donde el usuario acepta e Inicio de los dos profesionales', 'cambio-profesional.html', ''],
   ] },
