@@ -91,6 +91,7 @@
   .ped-f b{font-family:var(--display);font-weight:500}
   .emb body{background:transparent;min-height:0}.emb main{padding:14px 16px 6px}.emb .logo,.emb h1,.emb main>.sub,.emb .sec-c>h2,.emb .sec-c>.sub{display:none}.emb .sec-c{margin:0}
   .ped-exp{background:var(--papel);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#3a3a37}
+  .emb .cols{grid-template-columns:minmax(0,560px)}
 </style>
 </head>
 <body>
@@ -103,21 +104,21 @@
     <h2>1 · Pago recibido</h2>
     <p class="sub">Se manda a la clínica en cuanto se confirma el pago de un pedido.</p>
     <div class="nota-dev"><b>Para desarrollo:</b> este correo se manda cuando la clínica paga el pedido pendiente del correo 2 («Tienes un pedido de biotasmart»): en cuanto lo paga, le llega esta confirmación. En «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica. El asunto pasa de «Pago recibido · {nº pedido}» a «¡Recibido! Estamos preparando tu pedido {nº pedido}».</div>
-    <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox"></div></div>
+    <div class="cols"><div id="mailBox"></div></div>
   </section>
 
   <section class="sec-c">
     <h2>2 · Tienes un pedido de biotasmart</h2>
     <p class="sub">Se manda a la clínica cuando se le crea un pedido y tiene que pagarlo.</p>
     <div class="nota-dev"><b>Para desarrollo:</b> cuando la clínica paga este pedido, le tiene que llegar el correo de confirmación «¡Recibido! Estamos preparando tu pedido» (el correo 1 de esta página). En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. La fecha límite de pago (marcada en el correo) es la caducidad del enlace de pago. Cambios: asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y «Pedidos y pagos» en vez de «zona privada».</div>
-    <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox2"></div></div>
+    <div class="cols"><div id="mailBox2"></div></div>
   </section>
 
   <section class="sec-c">
     <h2>3 · Pedido recibido · pago por transferencia</h2>
     <p class="sub">Se manda a la clínica cuando elige pagar el pedido por transferencia (o cuando lo emite el admin por ella).</p>
     <div class="nota-dev"><b>Para desarrollo:</b> mismo formato que el correo de pago recibido (sección 1), con el asunto indicando que es por transferencia. En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. Se añade el detalle del pedido, se quita la frase «Te enviamos los tests sin que tengas que pagar nada ahora», se explica mejor el proceso (los 30 días cuentan desde que se envían los tests) y «zona privada» pasa a «Pedidos y pagos».</div>
-    <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox3"></div></div>
+    <div class="cols"><div id="mailBox3"></div></div>
   </section>
 </main>
 <script>
