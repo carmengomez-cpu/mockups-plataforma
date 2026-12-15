@@ -152,6 +152,13 @@
     <div class="nota-dev"><b>Para desarrollo:</b> se manda <b>a la vez</b> que el correo 4 a la clínica («Un usuario ha pagado»). No lleva botón: el usuario final no tiene acceso a la plataforma.</div>
     <div class="cols"><div id="mailBox5"></div></div>
   </section>
+
+  <section class="sec-c">
+    <h2>6 · Enlace de pago (al usuario)</h2>
+    <p class="sub">Se manda al usuario cuando la clínica le envía el enlace de pago de su test.</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> correo nuevo. Sale a nombre de Biotasmart y lleva el nombre de la clínica que envía el enlace. Cuando el usuario paga, le llega el correo 5.</div>
+    <div class="cols"><div id="mailBox6"></div></div>
+  </section>
 </main>
 <script>
   var NOM = 'Marta', MAIL = 'hola@centro-demo.es', PED = 'PED-00131';
@@ -169,6 +176,17 @@
       '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
   render(0);
+
+  document.getElementById('mailBox6').innerHTML =
+    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Tu enlace de pago del test de Biotasmart · Centro Demo</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<h3>Hola, <span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del usuario">Lucía</span></h3>' +
+    '<p><b>Centro Demo</b> te envía el enlace para pagar tu test de Biotasmart.</p>' +
+    '<a class="em-btn">Ir al pago</a>' +
+    '<div class="em-lab">CÓMO FUNCIONA</div>' +
+    '<ol class="em-pasos"><li>Paga tu test con el botón de arriba.</li><li>Rellena el formulario con tus datos.</li><li>Pide que recojan tu test.</li><li>Toma la muestra siguiendo las instrucciones.</li><li>Recibe tus resultados en una visita a <b>Centro Demo</b>.</li></ol>' +
+    '<p class="em-peq">¿Tienes alguna duda? Responde a este correo y te ayudamos.</p></div>' +
+    '<div class="em-pie">biotasmart · Recibes este correo porque Centro Demo te ha enviado un enlace de pago.</div></div></div></div>';
 
   document.getElementById('mailBox5').innerHTML =
     '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00133</span></div>' +
