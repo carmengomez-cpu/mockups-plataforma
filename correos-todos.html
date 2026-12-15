@@ -57,7 +57,7 @@
   .gn-pp{display:flex;gap:4px;margin:0 0 10px}.gn-pp i{height:4px;flex:1;border-radius:2px;background:rgba(22,22,22,.12)}.gn-pp i.on{background:#396a7f}
   .gn-pill{position:fixed;right:20px;bottom:20px;z-index:110;border:0;border-radius:999px;padding:10px 16px;background:#161616;color:#fff;font:500 13px var(--display);cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}
   .gn-pill .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CAF93;margin-right:8px}
-  .gn-card h3{font-size:16px}.gn-card p.gn-co{font-size:12.5px;color:#396a7f;background:#E2ECF2;border-radius:8px;padding:5px 9px;margin:0 0 9px}.gn-co b{font-weight:600}.gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:20px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.5)}
+  .gn-card h3{font-size:16px}.gn-solo .em-card2{display:none}.gn-solo .em-card2.gn-actual{display:block}.gn-solo .gdesc{display:none}.gn-card p.gn-co{font-size:12.5px;color:#396a7f;background:#E2ECF2;border-radius:8px;padding:5px 9px;margin:0 0 9px}.gn-co b{font-weight:600}.gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:20px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.5)}
 </style>
 </head>
 <body>
@@ -201,7 +201,7 @@
     l.innerHTML = (g ? '<p class="gdesc">' + g[2] + ' · ' + sel.length + ' correo' + (sel.length > 1 ? 's' : '') + '</p>' : '<p class="gdesc">Los correos nuevos o modificados, de todos los tipos.</p>') +
       (sel.length ? sel.map(function (i) { return card(E[i], i); }).join('') : '<p class="vacio">No hay correos.</p>');
   }
-  function fit(fr) { try { var d = fr.contentDocument; if (d && d.documentElement) fr.style.height = Math.max(300, d.documentElement.scrollHeight) + 'px'; } catch (x) {} }
+  function fit(fr) { try { var d = fr.contentDocument; if (d && d.body) { var hh = d.body.scrollHeight; if (hh > 50) fr.style.height = Math.max(200, hh + 8) + 'px'; } } catch (x) {} }
   document.addEventListener('load', function (ev) { if (ev.target.tagName === 'IFRAME' && ev.target.dataset.fit) { fit(ev.target); setTimeout(function () { fit(ev.target); }, 400); } }, true);
   document.getElementById('tabs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; tab = b.dataset.t; pinta(); window.scrollTo(0, 0); });
   document.getElementById('lista').addEventListener('click', function (ev) {
@@ -213,7 +213,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-16-4', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-16-5', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
@@ -262,12 +262,14 @@
       requestAnimationFrame(sigue);
     }
     function quita() { obj = null; spot.hidden = true; }
-    function cierra() { quita(); card2.hidden = true; card2.classList.remove('flota'); set(); pintaPill(); }
+    function todos() { var l = document.getElementById('lista'); l.classList.remove('gn-solo'); l.querySelectorAll('.gn-actual').forEach(function (x) { x.classList.remove('gn-actual'); }); }
+    function cierra() { quita(); todos(); card2.hidden = true; card2.classList.remove('flota'); set(); pintaPill(); }
     function pintaPill() { pill.innerHTML = (get() !== VERSION ? '<span class="pt"></span>' : '') + 'Novedades'; pill.hidden = !card2.hidden; }
-    function bienvenida() { quita(); card2.classList.remove('flota'); card2.style.cssText = ''; card2.innerHTML = '<p class="gn-ey">Novedades · ' + FECHA + '</p><h3>' + P.length + ' novedades en esta pantalla</h3><p>Te las señalo una a una.</p><div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Ver novedades</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>'; card2.hidden = false; pill.hidden = true; }
+    function bienvenida() { quita(); todos(); card2.classList.remove('flota'); card2.style.cssText = ''; card2.innerHTML = '<p class="gn-ey">Novedades · ' + FECHA + '</p><h3>' + P.length + ' novedades en esta pantalla</h3><p>Te las señalo una a una.</p><div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Ver novedades</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>'; card2.hidden = false; pill.hidden = true; }
     function visible(doc, sel) { var l = doc.querySelectorAll(sel); for (var i = 0; i < l.length; i++) { var r = l[i].getBoundingClientRect(); if (r.width && r.height) return l[i]; } return null; }
     function busca(p, intentos) {
       var art = document.getElementById('c-' + p[0]); if (!art) return;
+      var l = document.getElementById('lista'); l.classList.add('gn-solo'); l.querySelectorAll('.gn-actual').forEach(function (x) { x.classList.remove('gn-actual'); }); art.classList.add('gn-actual'); var fi = art.querySelector('iframe'); if (fi && fi.dataset.fit) setTimeout(function () { fit(fi); }, 150);
       var fr = art.querySelector('iframe'), el = null, f2 = null;
       if (p[1] && fr) { try { el = visible(fr.contentDocument, p[1]); } catch (x) {} if (el) f2 = fr; }
       if (!el && p[1] && intentos > 0) { tmr = setTimeout(function () { busca(p, intentos - 1); }, 250); return; }
