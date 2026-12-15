@@ -167,7 +167,7 @@
     var cols = '';
     if (!mostrar.length) cols = '<div class="vacio-t">Este correo <b>no se manda a cuentas presenciales</b>: no cobran con Stripe.</div>';
     else if (s.cols) cols = '<div class="cols">' + s.cols.map(function (k) { return '<section class="lado"><h2>' + k.h + '</h2><p>' + k.sub + '</p>' + correo(Object.assign({}, s.mail, { pasosL: k.pasos }), 'oh') + '</section>'; }).join('') + '</div>';
-    else cols = '<div class="cols" style="' + (mostrar.length === 1 && SOLO ? 'grid-template-columns:minmax(0,560px)' : '') + '">' + mostrar.map(function (t) {
+    else cols = '<div class="cols" style="' + (mostrar.length === 1 ? 'grid-template-columns:minmax(0,624px)' : '') + '">' + mostrar.map(function (t) {
       return '<section class="lado"><h2>' + ETQ[t] + '</h2>' + (s.sub1 ? '<p>' + s.sub1[t] + '</p>' : '<p>Un solo formato: no lleva pasos.</p>') + correo(s.mail, t) + '</section>';
     }).join('') + '</div>';
     return '<section class="sec-c"><h2>' + s.n + ' · ' + s.t + (s.nuevo ? ' <span class="em-chip" style="background:var(--cobalto2);color:var(--cobalto);vertical-align:3px">Nuevo</span>' : '') + '</h2><p class="sub">' + s.sub + '</p>' +
