@@ -176,6 +176,20 @@
     <div class="ctrls ctrls7"><div><label>Forma de pago</label><span class="seg" id="segFac"><button class="on" data-t="t">Transferencia</button><button data-t="p">Ya pagada</button></span></div></div>
     <div class="cols"><div id="mailBox8"></div></div>
   </section>
+
+  <section class="sec-c">
+    <h2>9 · Factura rectificativa</h2>
+    <p class="sub">Se manda a la clínica cuando se anula una factura porque el pedido se reembolsó antes de enviar los tests.</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> el texto no cambia; solo el formato, «Hola, …» con el <b>nombre de contacto de la cuenta</b> y «Pedidos y pagos» en vez de «zona privada».</div>
+    <div class="cols"><div id="mailBox9"></div></div>
+  </section>
+
+  <section class="sec-c">
+    <h2>10 · Factura vencida</h2>
+    <p class="sub">Se manda a la clínica cuando pasa la fecha de pago de una factura y no consta el pago.</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> el texto no cambia; solo el formato, «Hola, …» con el <b>nombre de contacto de la cuenta</b> y «Pedidos y pagos» en vez de «zona privada». El correo dice que la plataforma no deja hacer pedidos nuevos, pero ese bloqueo está apagado en producción.</div>
+    <div class="cols"><div id="mailBox10"></div></div>
+  </section>
 </main>
 <script>
   var NOM = 'Marta', MAIL = 'hola@centro-demo.es', PED = 'PED-00131';
@@ -225,6 +239,32 @@
       '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
   renderFac('t');
+
+  (function () {
+    var fila = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
+    var cab = function (asu) { return '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div><div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">'; };
+    var pie = '</div><div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+    var firma = '<p class="em-peq">Si algo no te cuadra, responde a este correo y lo revisamos contigo.<br>Un saludo, El equipo de biotasmart</p>';
+    document.getElementById('mailBox9').innerHTML = cab('Tu factura rectificativa BTS-R-2026-0003') +
+      '<h3>Hola, ' + HOLA + '</h3>' +
+      '<p>Te adjuntamos la factura rectificativa BTS-R-2026-0003. Anula la factura BTS-2026-0001 de tu pedido PED-00131, que se reembolsó antes de enviar los tests.</p>' +
+      '<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #D9DEE0;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:14px"><span style="background:#C0392B;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:3px 5px">PDF</span><b>Factura-BTS-R-2026-0003.pdf</b></div>' +
+      '<div class="ped"><div class="ped-h"><span>Factura rectificativa BTS-R-2026-0003</span><span class="em-chip">Anulada</span></div>' +
+      fila('Factura que anula', 'BTS-2026-0001') + fila('Pedido', 'PED-00131') + fila('Fecha', '03/11/2026') +
+      '<div class="ped-t"><span>Importe que anula (IVA incluido)</span><b>190,00 €</b></div></div>' +
+      '<p class="hola" style="margin-top:16px">La factura anulada queda sin importe pendiente: no tienes que pagarla. También puedes verla o descargarla de nuevo en ' + PEDPAGOS + ':</p>' +
+      '<a class="em-btn">Ver Pedidos y pagos</a>' + firma + pie;
+    document.getElementById('mailBox10').innerHTML = cab('Factura BTS-2026-0001 pendiente de pago | biotasmart') +
+      '<h3>Hola, ' + HOLA + '</h3>' +
+      '<p>La factura BTS-2026-0001, de 249,00 €, venció el 02/12/2026 y todavía no nos consta el pago.</p>' +
+      '<p>Si ya has hecho la transferencia, no tienes que hacer nada: puede tardar unos días en reflejarse. Mientras la factura siga pendiente, la plataforma no permite hacer pedidos nuevos. En cuanto registremos el pago, vuelven a estar disponibles. Datos para la transferencia:</p>' +
+      '<div class="ped"><div class="ped-h"><span>Factura BTS-2026-0001</span><span class="em-chip" style="background:#F6DCD8;color:#8E2B1F">Vencida</span></div>' +
+      fila('Venció el', '02/12/2026') + fila('Cuenta (IBAN)', 'ES00 0000 0000 0000 0000 0000') + fila('Concepto', 'BTS-2026-0001') +
+      '<div class="ped-t"><span>Importe pendiente</span><b>249,00 €</b></div></div>' +
+      '<p class="hola" style="margin-top:16px">Pon el número de la factura en el concepto: así sabemos qué factura estás pagando. Puedes ver la factura en ' + PEDPAGOS + '. Para cualquier duda, responde a este correo.</p>' +
+      '<a class="em-btn">Ver la factura</a>' +
+      '<p class="em-peq">Un saludo, El equipo de biotasmart</p>' + pie;
+  })();
   document.querySelectorAll('#segFac button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segFac button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderFac(b.dataset.t); }; });
 
   var PASO3 = {
