@@ -336,5 +336,6 @@
   $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Cuestionario enviado a ' + n + ' por correo'); });
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
 </script>
+<script src="actualizar.js"></script>
 </body>
 </html>

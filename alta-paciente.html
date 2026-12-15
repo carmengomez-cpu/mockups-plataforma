@@ -156,5 +156,6 @@
     if (ok) { try { localStorage.setItem('tema-tipo-usuario', tipo || (Tema.modo() === 'online' ? 'online' : 'presencial')); } catch (e) {} Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
   });
 </script>
+<script src="actualizar.js"></script>
 </body>
 </html>

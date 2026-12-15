@@ -786,5 +786,6 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   ['pres', 'onl'].forEach(function (k) { $('tu-' + k).addEventListener('click', function () { TIPO_U = k === 'onl' ? 'online' : 'presencial'; try { localStorage.setItem('tema-tipo-usuario', TIPO_U); } catch (e) {} pintarTU(); renderAll(); }); });
   pintarTU();
 </script>
+<script src="actualizar.js"></script>
 </body>
 </html>
