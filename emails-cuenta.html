@@ -68,53 +68,85 @@
   .em-pasos{margin:0;padding-left:22px;font-size:15px;line-height:1.55;color:#3a3a37}
   .em-pasos li{margin:0 0 9px}
   .em-card p.em-peq{margin:22px 0 0;font-size:12.5px;line-height:1.6;color:var(--gris)}
-  .em-card p.hola{margin:0 0 22px}
+  .em-card p.hola{margin:0 0 14px}
   .em-card .em-btn{margin-bottom:2px}
+  .sec-c{margin:40px 0 0}
+  .sec-c>h2{font-size:22px;margin:0 0 4px}
+  .sec-c>.sub{margin-bottom:14px}
+  .ficha-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:13.5px;line-height:1.5}
+  .ficha-c b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:400;margin-bottom:2px}
+  .nota-dev{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.55;max-width:900px}
+  .nota-dev b{font-weight:500}
+  .nota-dev.nuevo{background:var(--cobalto2)}
+  .vacio-t{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:18px 20px;color:var(--gris);font-size:14px;line-height:1.55}
 </style>
 </head>
 <body>
 <main>
   <img class="logo" src="assets/logo.svg" alt="Biotasmart">
   <h1>Emails de creación de cuenta</h1>
-  <p class="sub">Los correos que recibe la clínica cuando se crea su cuenta. El contenido cambia según el tipo de cuenta: las cuentas online e híbridas tienen un paso más (activar Stripe para cobrar). Todos los datos son de ejemplo.</p>
+  <p class="sub">Los correos que recibe la clínica desde que se crea su cuenta hasta que puede cobrar con Stripe. El contenido cambia según el tipo de cuenta: las cuentas online e híbridas tienen un paso más (activar Stripe para cobrar). Todos los datos son de ejemplo.</p>
 
   <div class="ctrls">
     <div><label>Tipo de cuenta</label>
       <span class="seg" id="segTipo"><button data-t="oh">Online / Híbrida</button><button data-t="pres">Presencial</button><button class="on" data-t="ambas">Ver las dos</button></span></div>
   </div>
 
-  <h2 style="font-size:22px;margin:0 0 4px">1 · Invitación: tu consulta ya está en biotasmart</h2>
-  <p class="sub" style="margin-bottom:18px">Se manda cuando se da de alta la cuenta de la clínica (o cuando se reenvía la invitación).</p>
-  <div class="cols" id="cols"></div>
-  <div class="foot" id="foot"></div>
+  <div id="secs"></div>
 </main>
 <script>
-  var CLI = 'Centro Demo', MAIL = 'hola@centro-demo.es';
+  var CLI = 'Centro Demo', MAIL = 'hola@centro-demo.es', NOM = 'Marta';
   var PASOS = {
     oh: ['Elige cómo quieres acceder a Biotasmart: con tu cuenta de Google o creando una contraseña.', 'Si accedes con contraseña, créala y acepta las condiciones de uso.', 'Activa tu cuenta de Stripe para cobrar los tests a tus usuarios.'],
     pres: ['Elige cómo quieres acceder a Biotasmart: con tu cuenta de Google o creando una contraseña.', 'Si accedes con contraseña, créala y acepta las condiciones de uso.']
   };
-  function correo(tipo) {
-    var p = PASOS[tipo];
-    var h = '<div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + CLI + ' &lt;' + MAIL + '&gt;<span class="asu">' + CLI + ', tu consulta ya está en biotasmart</span></div>';
-    return '<div class="mail">' + h + '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span>' + (tipo === 'oh' ? 'Cuenta online / híbrida' : 'Cuenta presencial') + '</span></div><div class="em-card">' +
-      '<h3>Te damos la bienvenida, ' + CLI + '</h3>' +
-      '<p class="hola">Hemos dado de alta ' + CLI + '. Desde la plataforma verás a tus usuarios, el estado de cada muestra y los informes en cuanto estén listos.</p>' +
-      '<a class="em-btn">Activar mi cuenta</a>' +
-      '<div class="em-lab">EN ' + p.length + ' PASOS</div>' +
-      '<ol class="em-pasos">' + p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
-      '<p class="em-peq">El enlace de activación caduca en 7 días y solo se puede usar una vez.</p>' +
+  var ETQ = { oh: 'Cuenta online / híbrida', pres: 'Cuenta presencial' };
+  // Un correo: cabecera, tarjeta con título, párrafos, botón, pasos opcionales y letra pequeña
+  function correo(o, tipo) {
+    var h = '<div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + o.asunto + '</span></div>';
+    var pasos = o.pasos ? PASOS[tipo] : null;
+    return '<div class="mail">' + h + '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span>' + ETQ[tipo] + '</span></div><div class="em-card">' +
+      '<h3>' + o.titulo + '</h3>' + o.parrafos.map(function (p, i) { return '<p' + (i === o.parrafos.length - 1 ? ' class="hola"' : '') + '>' + p + '</p>'; }).join('') +
+      '<a class="em-btn">' + o.boton + '</a>' +
+      (pasos ? '<div class="em-lab">EN ' + pasos.length + ' PASOS</div><ol class="em-pasos">' + pasos.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') +
+      '<p class="em-peq">' + o.peq + '</p>' +
       '</div><div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
+  var HOLA = '<span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Aquí sale el nombre de contacto de la cuenta">' + NOM + '</span>';
+  var SECS = [
+    { n: 1, t: 'Invitación: tu consulta ya está en biotasmart', sub: 'Se manda cuando se da de alta la cuenta de la clínica (o cuando se reenvía la invitación).',
+      ficha: [['Quién lo recibe', 'El correo de la cuenta que se invita'], ['Cuándo sale', 'Al dar de alta la cuenta o pulsar «Reenviar invitación»'], ['Tipos de cuenta', 'Online / híbrida (3 pasos) y presencial (2 pasos)']],
+      mail: { asunto: CLI + ', tu consulta ya está en biotasmart', titulo: 'Te damos la bienvenida, ' + CLI, parrafos: ['Hemos dado de alta ' + CLI + '. Desde la plataforma verás a tus usuarios, el estado de cada muestra y los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
+      tipos: ['oh', 'pres'], sub1: { oh: '3 pasos: incluye activar Stripe para los cobros.', pres: '2 pasos: no cobra online, así que no lleva Stripe.' } },
+    { n: 2, t: 'Recordatorio de activación: tu cuenta en biotasmart te está esperando', sub: 'Si pasadas 48 h la clínica sigue sin activar su cuenta. Mismo formato que la invitación: pasos y letra pequeña, según el tipo de cuenta.',
+      ficha: [['Quién lo recibe', 'La cuenta invitada que todavía no ha entrado'], ['Cuándo sale', 'Un único recordatorio entre 48 y 72 h después de la invitación, con un enlace nuevo'], ['Tipos de cuenta', 'Online / híbrida (3 pasos) y presencial (2 pasos)']],
+      dev: '<b>Para desarrollo:</b> en «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b> (la persona que recibe la invitación), no el nombre de la clínica. En el HTML de referencia de producción ese «Hola» lleva el nombre de la clínica; hay que confirmar si ya está así establecido y, si no, cambiarlo.',
+      mail: { asunto: 'Recordatorio · activa tu cuenta en biotasmart', titulo: 'Tu cuenta en Biotasmart te está esperando', parrafos: ['Hola, ' + HOLA + ': hace un par de días te invitamos a entrar en Biotasmart para gestionar ' + CLI + '. Todavía no has activado tu cuenta.', 'Desde la plataforma podrás gestionar a tus usuarios, seguir el estado de cada test y consultar los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
+      tipos: ['oh', 'pres'], sub1: { oh: '3 pasos: incluye activar Stripe para los cobros.', pres: '2 pasos: no cobra online, así que no lleva Stripe.' } },
+    { n: 3, t: 'Recordatorio de Stripe: tu cuenta de Stripe en biotasmart te está esperando', nuevo: true, sub: 'Para quien ya ha activado su cuenta pero no ha empezado el alta de Stripe. Solo cuentas online e híbridas.',
+      ficha: [['Quién lo recibe', 'La cuenta que ya ha entrado en Biotasmart y no ha empezado el alta de Stripe'], ['Cuándo sale', 'Propuesta: un único recordatorio, unas 48 h después de activar la cuenta (a confirmar)'], ['Tipos de cuenta', 'Solo online / híbrida. Las presenciales no cobran con Stripe']],
+      dev: '<b>Correo nuevo, no existe hoy.</b> Para desarrollo: mismo nombre de contacto en «Hola, …». El botón lleva directamente a la creación de la cuenta de Stripe. No se manda si ya se ha empezado el alta (en ese caso sale el correo siguiente).',
+      mail: { asunto: 'Recordatorio · activa tu cuenta de Stripe en biotasmart', titulo: 'Tu cuenta de Stripe en Biotasmart te está esperando', parrafos: ['Hola, ' + HOLA + ': hace un par de días activaste tu cuenta en Biotasmart para gestionar ' + CLI + '. Todavía no has activado tu cuenta de Stripe para los cobros de tests online.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios.'], boton: 'Activar cuenta de Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
+      tipos: ['oh'] },
+    { n: 4, t: 'Recordatorio de alta de Stripe: termina el alta para cobrar a tus usuarios', sub: 'Para quien empezó el alta de Stripe y no la terminó. Se queda como está hoy. Solo cuentas online e híbridas.',
+      ficha: [['Quién lo recibe', 'La cuenta que empezó el alta de Stripe y no la ha terminado'], ['Cuándo sale', 'Entre 48 y 72 h después de empezar el alta, si sigue incompleta'], ['Tipos de cuenta', 'Solo online / híbrida']],
+      dev: '<b>Para desarrollo:</b> el texto no cambia. En «Hola, …» pongo aquí también el nombre de contacto, para que los tres recordatorios coincidan.',
+      mail: { asunto: 'Recordatorio · termina el alta de cobros en biotasmart', titulo: 'Termina el alta de Stripe para cobrar a tus usuarios', parrafos: ['Hola, ' + HOLA + ': empezaste a configurar los cobros con Stripe en Biotasmart, pero el alta todavía no está terminada.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios. Puedes retomarlo exactamente donde lo dejaste.'], boton: 'Terminar el alta en Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
+      tipos: ['oh'] }
+  ];
   var sel = 'ambas';
-  function render() {
-    var h = '';
-    if (sel !== 'pres') h += '<section class="lado"><h2>Cuenta online / híbrida</h2><p>3 pasos: incluye activar Stripe para los cobros.</p>' + correo('oh') + '</section>';
-    if (sel !== 'oh') h += '<section class="lado"><h2>Cuenta presencial</h2><p>2 pasos: no cobra online, así que no lleva Stripe.</p>' + correo('pres') + '</section>';
-    document.getElementById('cols').innerHTML = h;
-    document.getElementById('cols').style.gridTemplateColumns = sel === 'ambas' ? '' : 'minmax(0,560px)';
-    document.getElementById('foot').innerHTML = '<b>En los dos tipos:</b> el texto de bienvenida y el botón son iguales. El plazo de 7 días va al final, en letra pequeña, y ya no se repite que se elige cómo entrar ni se avisa de que no se mandan contraseñas por correo.';
+  function seccion(s) {
+    var mostrar = s.tipos.filter(function (t) { return sel === 'ambas' || sel === t || (sel === 'oh' && t === 'oh'); });
+    var cols = '';
+    if (!mostrar.length) cols = '<div class="vacio-t">Este correo <b>no se manda a cuentas presenciales</b>: no cobran con Stripe.</div>';
+    else cols = '<div class="cols" style="' + (mostrar.length === 1 ? 'grid-template-columns:minmax(0,560px)' : '') + '">' + mostrar.map(function (t) {
+      return '<section class="lado"><h2>' + ETQ[t] + '</h2>' + (s.sub1 ? '<p>' + s.sub1[t] + '</p>' : '<p>Un solo formato: no lleva pasos.</p>') + correo(s.mail, t) + '</section>';
+    }).join('') + '</div>';
+    return '<section class="sec-c"><h2>' + s.n + ' · ' + s.t + (s.nuevo ? ' <span class="em-chip" style="background:var(--cobalto2);color:var(--cobalto);vertical-align:3px">Nuevo</span>' : '') + '</h2><p class="sub">' + s.sub + '</p>' +
+      '<div class="ficha-c">' + s.ficha.map(function (f) { return '<div><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('') + '</div>' +
+      (s.dev ? '<div class="nota-dev' + (s.nuevo ? ' nuevo' : '') + '">' + s.dev + '</div>' : '') + cols + '</section>';
   }
+  function render() { document.getElementById('secs').innerHTML = SECS.map(seccion).join(''); }
   document.querySelectorAll('#segTipo button').forEach(function (b) { b.onclick = function () { sel = b.dataset.t; document.querySelectorAll('#segTipo button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
   render();
 </script>

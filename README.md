@@ -77,7 +77,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Correos
 
-### Emails de creación de cuenta: invitación (online / híbrida con 3 pasos, presencial con 2)
+### Emails de creación de cuenta: invitación y recordatorios de activación y de Stripe (online / híbrida y presencial)
 
 [Abrir mockup](emails-cuenta.html) · _actualizado 15/12/2026_
 
