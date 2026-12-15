@@ -116,7 +116,7 @@
   <section class="sec-c">
     <h2>3 · Pedido recibido · pago por transferencia</h2>
     <p class="sub">Se manda a la clínica cuando elige pagar el pedido por transferencia (o cuando lo emite el admin por ella).</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> mismo formato que el correo de pago recibido (sección 1), con el asunto indicando que es por transferencia. En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. Se quita la frase «Te enviamos los tests sin que tengas que pagar nada ahora», se explica mejor el proceso y «zona privada» pasa a «Pedidos y pagos».</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> mismo formato que el correo de pago recibido (sección 1), con el asunto indicando que es por transferencia. En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. Se añade el detalle del pedido, se quita la frase «Te enviamos los tests sin que tengas que pagar nada ahora», se explica mejor el proceso (los 30 días cuentan desde que se envían los tests) y «zona privada» pasa a «Pedidos y pagos».</div>
     <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox3"></div></div>
   </section>
 </main>
@@ -141,9 +141,12 @@
     '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia</span></div>' +
     '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
-    '<p>Hemos recibido tu pedido de 4 tests por importe de 997,00 € (IVA incluido). Ya estamos preparando tu pedido y llegará lo antes posible.</p>' +
-    '<div class="em-filas"><div><span>Pedido</span><b>PED-00132</b></div><div><span>Forma de pago</span><b>Transferencia a 30 días</b></div><div><span>Importe</span><b>997,00 €</b></div></div>' +
-    '<p class="ped-exp">Podrás pagar el pedido en cuanto salgan los tests hacia tu clínica, en los próximos 30 días. Te mandaremos la factura al correo, junto con los datos para hacer la transferencia.</p>' +
+    '<p>Hemos recibido tu pedido PED-00132 por importe de 997,00 € (IVA incluido). Ya estamos preparando tu pedido y llegará lo antes posible.</p>' +
+    '<div class="ped"><div class="ped-h"><span>Pedido PED-00132</span><span class="em-chip">Pago por transferencia</span></div>' +
+    [['int','Intestinal','Test microbiota intestinal · Avanzado',3,675],['vag','Vaginal','Test microbiota vaginal · Avanzado',2,322]].map(function(l){return '<div class="ped-l"><div class="n"><span class="ba '+l[0]+'">'+l[1]+'</span><b>'+l[2]+'</b><small>'+l[3]+' × '+eur(l[4]/l[3])+'</small></div><div class="imp"><b>'+eur(l[4])+'</b></div></div>';}).join('') +
+    '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Forma de pago</span><b style="font-family:var(--display);font-weight:500">Transferencia a 30 días</b></div>' +
+    '<div class="ped-t"><span>Total</span><b>' + eur(997) + '</b></div></div>' +
+    '<p class="ped-exp">Cuando enviemos los tests a tu clínica, te mandaremos la factura al correo, junto con los datos para hacer la transferencia. Tendrás 30 días desde entonces para pagarla.</p>' +
     '<p class="hola">Puedes seguir el envío y consultar la factura en ' + PEDPAGOS + '.</p>' +
     '<a class="em-btn">Ver mi pedido</a>' +
     '<p class="em-peq">¿Tienes alguna duda sobre tu pedido? Responde a este correo y te ayudamos.</p></div>' +

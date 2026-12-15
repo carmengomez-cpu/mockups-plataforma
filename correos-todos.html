@@ -103,7 +103,7 @@
       guia: ['«Tienes un pedido de biotasmart»', 'Asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y fecha límite de pago marcada.'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00131»', 'c', 'mod', null, { id: 'pag', emb: 'emails-pedidos.html?solo=1&embed=1', h: 720, antes: ['payment-received', 'Pago recibido'], abrir: 'emails-pedidos.html',
       guia: ['«Pago recibido»', 'Asunto nuevo, «Hola» con el nombre de contacto, sin las iniciales del usuario y la factura en «Pedidos y pagos».'] }],
-    ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia»', 'c', 'mod', null, { id: 'trf', emb: 'emails-pedidos.html?solo=3&embed=1', h: 900, antes: ['order-issued-by-transfer', 'Transferencia'], abrir: 'emails-pedidos.html' }],
+    ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia»', 'c', 'mod', null, { id: 'trf', emb: 'emails-pedidos.html?solo=3&embed=1', h: 1100, antes: ['order-issued-by-transfer', 'Transferencia'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Tus enlaces de pago ya se pueden pagar · biotasmart»', 'c', 'igual', [['patient-links-activated', 'Enlaces activos']]],
     ['pedidos', '«Activa tu cuenta de Stripe · enlaces de pago pendientes» y «Enlaces de pago cancelados»', 'c', 'igual', [['patient-link-drafts-reminder', 'Aviso antes de cancelar'], ['patient-link-drafts-cancelled', 'Enlaces cancelados']]],
     ['pedidos', '«Un usuario ha pagado · {nº pedido}»', 'c', 'igual', [['patient-link-paid', 'Usuario ha pagado']]],
@@ -213,7 +213,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-16-5', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-16-6', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
@@ -231,7 +231,8 @@
       ['pag', '.em-card p', 'Sin iniciales del usuario', 'Y llegará lo antes posible.'],
       ['pag', 'span[title^="Nombre"]', 'Factura en «Pedidos y pagos»', 'Ya no dice «zona privada».'],
       ['trf', '.mh .asu', 'Asunto: por transferencia', 'Igual que el pago recibido, indicando la transferencia.'],
-      ['trf', '.ped-exp', 'Proceso mejor explicado', 'Cuándo se paga, la factura y los datos de la transferencia.'],
+      ['trf', '.ped', 'Detalle del pedido', 'Qué se ha pedido, aunque aún no esté pagado.'],
+      ['trf', '.ped-exp', 'Proceso mejor explicado', 'Los 30 días cuentan desde que se envían los tests.'],
       ['trf', 'span[title^="Nombre"]', '«Pedidos y pagos»', 'Ya no dice «zona privada».'],
       ['frm', null, '«Formulario recibido» rehecho', 'A la izquierda el de ahora, a la derecha el nuevo.'],
       ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
