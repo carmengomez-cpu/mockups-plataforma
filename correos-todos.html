@@ -38,6 +38,7 @@
   .vt button{font:13px var(--text);border:0;border-radius:999px;padding:5px 12px;background:var(--papel);color:var(--tinta);cursor:pointer;box-shadow:inset 0 0 0 1px var(--linea2)}
   .vt button.on{background:var(--cobalto2);color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
   .vt .antes{margin-left:auto}
+  .dev{background:var(--azul2,#E8F0F4);border-radius:12px;padding:8px 14px;font-size:13px;line-height:1.5;margin:0 0 10px}.dev a{color:inherit}
   .nota{background:var(--ambar2);border-radius:12px;padding:9px 14px;font-size:13.5px;line-height:1.5;margin:0 0 10px}
   .inbox{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linea2)}
   .inbox.chico{max-width:640px;background:#F0F0F0}
@@ -193,10 +194,33 @@
     if (vs.length > 1) h += '<div class="vt">' + vs.map(function (x, k) { return '<button data-i="' + i + '" data-k="' + k + '" class="' + (k === v.k ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
     return h + '<div class="inbox chico"><iframe loading="lazy" data-fit="1" src="correos/' + vs[v.k || 0][0] + '.html"></iframe></div>';
   }
+
+  // Dependencias con desarrollo (issues abiertas de Jira BIOT/BTV, cruzadas por título, 15/12/2026). B = bloqueado · A = afectado · S = nuevo sin issue
+  var DEPC = {
+    inv: { A: ['BIOT-672', 'BIOT-1000'] }, rec: { A: ['BIOT-672', 'BIOT-1000'] }, alt: { A: ['BIOT-672', 'BIOT-1000'] },
+    str: { S: 1, A: ['BIOT-679', 'BIOT-880'] }, sti: { S: 1, A: ['BIOT-880'] },
+    ped: { A: ['BIOT-786', 'BIOT-672', 'BIOT-1000'] }, pag: { A: ['BIOT-786', 'BIOT-672', 'BIOT-1000'] }, trf: { A: ['BIOT-786', 'BIOT-672', 'BIOT-1000'] },
+    bja: { S: 2 }, bja2: { S: 2 },
+    upg: { B: ['BIOT-880'], A: ['BIOT-786'] }, upu: { S: 1, A: ['BIOT-880'] },
+    enl: { B: ['BIOT-1083', 'BIOT-892'] }, frt: { B: ['BIOT-1076'], A: ['BIOT-1036'] },
+    fac: { A: ['BIOT-1075', 'BIOT-786'] }, rct: { A: ['BIOT-786'] }, vnc: { A: ['BIOT-786'] },
+    frm: { B: ['BTV-51'], A: ['BIOT-655'] }, ent: { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] }, f13: { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] }
+  };
+  function jl(k) { return '<a href="https://biotasmart.atlassian.net/browse/' + k + '" target="_blank">' + k + '</a>'; }
+  function depl(o) {
+    var d = DEPC[o.id]; if (!d) return '';
+    var t = [];
+    if (d.B) t.push('<b>🔒 Bloqueado hasta que se haga</b> ' + d.B.map(jl).join(', '));
+    else if (d.S === 2) t.push('<b>Sin issue para retirarlo</b>: hay que crearla');
+    else if (d.S) t.push('<b>Correo nuevo sin issue de desarrollo</b>: hay que crearla');
+    else t.push('<b>No bloqueado</b>');
+    if (d.A) t.push('afectado por ' + d.A.map(jl).join(', '));
+    return '<div class="dev">' + t.join(' · ') + '</div>';
+  }
   function card(e, i) {
     var o = e[5] || {};
     return '<article class="em-card2 ' + e[3] + '" id="c-' + (o.id || 'e' + i) + '"><div class="cab"><div><h3>' + e[1] + '</h3><div class="tags"><span class="tg ' + e[3] + '">' + ETQ[e[3]] + '</span><span class="tg">' + PARA[e[2]] + '</span></div></div></div>' +
-      (o.nota ? '<div class="nota">' + o.nota + '</div>' : '') + inbox(e, i) +
+      depl(o) + (o.nota ? '<div class="nota">' + o.nota + '</div>' : '') + inbox(e, i) +
       (o.abrir ? '<a class="abrir" href="' + o.abrir + '" target="_blank">Abrir el mockup a pantalla completa</a>' : '') + '</article>';
   }
   function pinta() {
@@ -219,7 +243,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-17-9', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-1', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
