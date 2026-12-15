@@ -110,6 +110,7 @@
   .mail .em-pie{font-size:12px;line-height:18px;color:#596369;text-align:left;margin:16px 8px 0}
   .mail .ped-h,.mail .ped-l .n b,.mail .ped-l .imp b,.mail .ped-t,.mail .em-chip,.mail .ba,.mail .em-filas b{font-family:Helvetica,Arial,sans-serif}
   .mail .ped-h,.mail .ped-l .n b,.mail .ped-l .imp b,.mail .ped-t,.mail .em-chip,.mail .em-filas b{font-weight:700}
+  .ctrls7{margin-bottom:16px}.emb .ctrls7{display:flex}.emb .ctrls7 label{display:none}
 </style>
 </head>
 <body>
@@ -159,6 +160,14 @@
     <div class="nota-dev"><b>Para desarrollo:</b> correo nuevo. Sale a nombre de Biotasmart y lleva el nombre de la clínica que envía el enlace. Cuando el usuario paga, le llega el correo 5.</div>
     <div class="cols"><div id="mailBox6"></div></div>
   </section>
+
+  <section class="sec-c">
+    <h2>7 · Ya tienes tu test: rellena el formulario (al usuario)</h2>
+    <p class="sub">Se manda al usuario cuando tiene el test con él: al recibirlo online o cuando la clínica se lo vincula en consulta.</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> los pasos 1 y 2 son siempre los mismos; el paso 3 depende de la recogida que permita la cuenta. <b>Híbrida:</b> en el formulario elige entre domicilio y clínica, y la fecha. <b>Presencial:</b> el formulario no deja solicitar recogida; entrega en la clínica. <b>Online:</b> solo aparece la dirección de su casa, con día y hora.</div>
+    <div class="ctrls ctrls7"><div><label>Tipo de cuenta</label><span class="seg" id="segF"><button class="on" data-t="h">Híbrida</button><button data-t="p">Presencial</button><button data-t="o">Online</button></span></div></div>
+    <div class="cols"><div id="mailBox7"></div></div>
+  </section>
 </main>
 <script>
   var NOM = 'Marta', MAIL = 'hola@centro-demo.es', PED = 'PED-00131';
@@ -176,6 +185,26 @@
       '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
   render(0);
+
+  var PASO3 = {
+    h: 'Pide la recogida donde te venga mejor: en tu domicilio o en <b>Centro Demo</b>, y elige la fecha.',
+    p: 'Entrega la muestra en <b>Centro Demo</b> en las próximas 48 horas.',
+    o: 'Elige el día y la hora para que recojan tu muestra en casa.'
+  };
+  function renderF(t) {
+    document.getElementById('mailBox7').innerHTML =
+      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Ya tienes tu test contigo: rellena el formulario</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<h3>Hola, <span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del usuario">Lucía</span></h3>' +
+      '<p>Ya tienes tu test de Biotasmart contigo. Ahora toca rellenar el formulario.</p>' +
+      '<a class="em-btn">Abrir el formulario</a>' +
+      '<div class="em-lab">LOS PASOS</div>' +
+      '<ol class="em-pasos"><li>Abre el enlace de arriba.</li><li>Completa el formulario con tus datos.</li><li>' + PASO3[t] + '</li></ol>' +
+      '<p class="em-peq">¿Tienes alguna duda? Responde a este correo y te ayudamos.</p></div>' +
+      '<div class="em-pie">biotasmart · Recibes este correo porque Centro Demo te ha entregado un test de Biotasmart.</div></div></div></div>';
+  }
+  renderF('h');
+  document.querySelectorAll('#segF button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segF button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderF(b.dataset.t); }; });
 
   document.getElementById('mailBox6').innerHTML =
     '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Tu enlace de pago del test de Biotasmart · Centro Demo</span></div>' +
