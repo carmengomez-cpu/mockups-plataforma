@@ -112,7 +112,7 @@
     ['pedidos', '«Ya tienes tu test contigo: rellena el formulario» (al usuario)', 'u', 'nuevo', null, { id: 'frt', emb: 'emails-pedidos.html?solo=7&embed=1', h: 1050, abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Tu enlace de pago del test de Biotasmart» (al usuario)', 'u', 'nuevo', null, { id: 'enl', emb: 'emails-pedidos.html?solo=6&embed=1', h: 1000, abrir: 'emails-pedidos.html' }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00133» (al usuario)', 'u', 'nuevo', null, { id: 'upu', emb: 'emails-pedidos.html?solo=5&embed=1', h: 1000, abrir: 'emails-pedidos.html' }],
-    ['pedidos', '«¡Un usuario ha pagado el pedido PED-00133!»', 'c', 'mod', null, { id: 'upg', emb: 'emails-pedidos.html?solo=4&embed=1', h: 1100, antes: ['patient-link-paid', 'Usuario ha pagado'], abrir: 'emails-pedidos.html' }],
+    ['pedidos', '«¡El usuario ha pagado el pedido PED-00133!»', 'c', 'mod', null, { id: 'upg', emb: 'emails-pedidos.html?solo=4&embed=1', h: 1100, antes: ['patient-link-paid', 'Usuario ha pagado'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
 
     ['factura', '«Tu factura de biotasmart {nº}»', 'c', 'igual', [['invoice', 'Factura por pagar'], ['invoice-already-paid', 'Factura ya pagada']]],
@@ -219,7 +219,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-17-4', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-17-5', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
@@ -244,7 +244,7 @@
       ['trf', '.ped', 'Detalle del pedido', 'Qué se ha pedido, aunque aún no esté pagado.'],
       ['trf', '.ped-exp', 'Proceso mejor explicado', 'Los 30 días cuentan desde que se envían los tests.'],
       ['trf', 'span[title^="Nombre"]', '«Pedidos y pagos»', 'Ya no dice «zona privada».'],
-      ['upg', '.mh .asu', 'Asunto más llamativo', '«¡Un usuario ha pagado el pedido…!»'],
+      ['upg', '.mh .asu', 'Asunto más llamativo', '«¡El usuario ha pagado el pedido…!»'],
       ['upg', '.ped', 'Detalle y reparto del dinero', 'Total del pedido, Parte Biotasmart y Tu ganancia.'],
       ['frt', '.mh .asu', 'Correo nuevo: rellena el formulario', 'Le llega al usuario cuando ya tiene el test con él.'],
       ['frt', '.em-pasos', 'Pasos según la cuenta', 'Híbrida, presencial u online: cambia el último paso.'],
@@ -257,7 +257,7 @@
       ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'Un usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);

@@ -141,8 +141,8 @@
   </section>
 
   <section class="sec-c">
-    <h2>4 · Un usuario ha pagado</h2>
-    <p class="sub">Se manda a la clínica cuando un usuario paga un enlace de pago.</p>
+    <h2>4 · El usuario ha pagado</h2>
+    <p class="sub">Se manda a la clínica cuando su usuario paga un enlace de pago.</p>
     <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» sale siempre el <b>nombre de contacto de la cuenta</b>. El detalle del pedido usa el mismo estilo que el resto de correos. «Cobrado» pasa a «Total del pedido», «Parte de biotasmart» a «Parte Biotasmart» y «Te queda» a «Tu ganancia». Se explica mejor el reparto del dinero y se quita la frase de que cada persona aparecerá en la lista de usuarios.</div>
     <div class="cols"><div id="mailBox4"></div></div>
   </section>
@@ -150,7 +150,7 @@
   <section class="sec-c">
     <h2>5 · Pedido pagado (al usuario)</h2>
     <p class="sub">Se manda al usuario cuando paga su enlace de pago.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> se manda <b>a la vez</b> que el correo 4 a la clínica («Un usuario ha pagado»). No lleva botón: el usuario final no tiene acceso a la plataforma.</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> se manda <b>a la vez</b> que el correo 4 a la clínica («El usuario ha pagado»). No lleva botón: el usuario final no tiene acceso a la plataforma.</div>
     <div class="cols"><div id="mailBox5"></div></div>
   </section>
 
@@ -234,10 +234,10 @@
     '<div class="em-pie">biotasmart · Recibes este correo porque has hecho un pedido con biotasmart.</div></div></div></div>';
 
   document.getElementById('mailBox4').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡Un usuario ha pagado el pedido PED-00133!</span></div>' +
+    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡El usuario ha pagado el pedido PED-00133!</span></div>' +
     '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
-    '<p>Un usuario ha pagado 2 tests a través de tu enlace de pago (pedido PED-00133).</p>' +
+    '<p>Tu usuario ha pagado 2 tests a través de tu enlace de pago (pedido PED-00133).</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagado</span></div>' +
     '<div class="ped-l"><div class="n"><span class="ba int">Intestinal</span><b>Test microbiota intestinal · Avanzado</b><small>2 × ' + eur(200) + '</small></div><div class="imp"><b>' + eur(400) + '</b></div></div>' +
     '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Total del pedido</span><b>' + eur(400) + '</b></div>' +
