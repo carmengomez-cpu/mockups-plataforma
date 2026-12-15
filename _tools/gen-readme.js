@@ -40,6 +40,45 @@ const MODULOS = [
     ['Nueva solicitud de pago: los errores ya no se repiten', 'pedido-nuevo-admin.html', ''],
   ] },
 ];
+
+// Dependencias con desarrollo (issues abiertas de Jira BIOT y BTV, cruzadas por título; revisadas el 15/12/2026).
+// B = bloqueado hasta que se haga la issue · A = afectado (la pantalla puede cambiar) · lista vacía = aislado.
+const DEP = {
+  'inicio.html': { B: ['BIOT-1083', 'BIOT-1060', 'BTV-68'], A: ['BTV-4', 'BTV-53', 'BIOT-1082', 'BTV-71', 'BIOT-961', 'BIOT-1071'] },
+  'listado-pacientes.html': { A: ['BTV-22', 'BIOT-776', 'BIOT-1079', 'BIOT-1071'] },
+  'alta-paciente.html': { B: ['BTV-25', 'BTV-26', 'BTV-27', 'BTV-28', 'BIOT-1078'], A: ['BIOT-1024', 'BTV-21', 'BIOT-784'] },
+  'ficha-informe.html': { B: ['BTV-30', 'BTV-34', 'BIOT-644'], A: ['BTV-23', 'BTV-44', 'BIOT-1074', 'BIOT-891'] },
+  'ficha-vincular.html': { B: ['BTV-31', 'BTV-35', 'BIOT-645', 'BIOT-1078'], A: ['BIOT-473', 'BIOT-1076', 'BTV-32'] },
+  'ficha-online.html': { B: ['BTV-43', 'BIOT-892', 'BIOT-1083', 'BIOT-880'], A: ['BTV-32', 'BTV-58', 'BTV-48', 'BIOT-1062', 'BIOT-1082'] },
+  'ficha-formulario.html': { B: ['BIOT-1063', 'BIOT-784', 'BIOT-1036'], A: ['BTV-48', 'BTV-56', 'BTV-63', 'BTV-64', 'BTV-66', 'BIOT-1069', 'BIOT-976'] },
+  'ficha-cambio-sede.html': { B: ['BTV-42', 'BTV-33'], A: ['BIOT-941', 'BIOT-942'] },
+  'cambio-profesional.html': { A: ['BTV-59', 'BIOT-412', 'BIOT-942'] },
+  'stock-tests.html': { B: ['BTV-38', 'BIOT-1077', 'BIOT-1078'], A: ['BTV-54', 'BTV-55', 'BTV-47', 'BIOT-759', 'BIOT-448'] },
+  'activar-test.html': { B: ['BTV-31', 'BTV-40', 'BIOT-792'], A: ['BIOT-1078'] },
+  'pedir-tests.html': { B: ['BTV-40', 'BTV-41'], A: ['BTV-3', 'BIOT-924', 'BIOT-792'] },
+  'pagos.html': { B: ['BTV-39'], A: ['BTV-67', 'BIOT-932'] },
+  'notificaciones.html': { B: ['BIOT-1051', 'BTV-37'], A: ['BTV-45', 'BIOT-786', 'BIOT-1035', 'BIOT-1071'] },
+  'cuenta.html': { A: ['BTV-2', 'BTV-3', 'BIOT-924'] },
+  'ajustes.html': { A: ['BTV-45', 'BIOT-880', 'BIOT-941'] },
+  'vacios/index.html': {},
+  'correos-todos.html': { A: ['BIOT-786', 'BIOT-1000', 'BIOT-672'] },
+  'emails-cuenta.html': { B: ['BIOT-1083', 'BTV-68'], A: ['BIOT-1000', 'BIOT-672'] },
+  'emails-pedidos.html': { B: ['BIOT-1083', 'BIOT-1076', 'BIOT-880', 'BIOT-892'], A: ['BIOT-786', 'BIOT-1000', 'BIOT-672', 'BIOT-1054'] },
+  'emails-recordatorio.html': { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] },
+  'emails-entrega.html': { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] },
+  'email-formulario-recibido.html': { B: ['BTV-51'], A: ['BIOT-655'] },
+  'usuarios-admin.html': { B: ['BIOT-1079'], A: ['BIOT-1032', 'BIOT-1080', 'BIOT-1081', 'BTV-57', 'BTV-60', 'BTV-61', 'BTV-62'] },
+  'profesionales-admin.html': { B: ['BIOT-1052'], A: ['BTV-5', 'BTV-6', 'BTV-69', 'BIOT-916'] },
+  'pedidos-admin.html': { B: ['BIOT-1053'], A: ['BIOT-960', 'BIOT-959', 'BIOT-1047'] },
+  'pedido-nuevo-admin.html': { B: ['BTV-52'], A: [] },
+};
+const J = k => '[' + k + '](https://biotasmart.atlassian.net/browse/' + k + ')';
+function dependencias(f) {
+  const d = DEP[f]; if (!d) return '';
+  const B = d.B || [], A = d.A || [];
+  if (!B.length && !A.length) return '\n\n**Desarrollo:** aislado, sin issues pendientes.';
+  return '\n\n**Desarrollo:** ' + (B.length ? '🔒 bloqueado hasta que se hagan ' + B.map(J).join(', ') : 'no bloqueado') + (A.length ? ' · afectado por ' + A.map(J).join(', ') : '');
+}
 const hoy = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const sh = c => cp.execSync(c, { encoding: 'utf8' }).trim();
 function fecha(f) {
@@ -52,8 +91,8 @@ const linea = ([n, f, t]) => '[' + n + '](' + f + ')' + (t ? ' · ' + t : '') + 
 let total = 0;
 const filas = MODULOS.map(m => {
   let o = '## ' + m.t + '\n\n';
-  if (m.main) { o += '**' + linea(m.main) + '**\n\n'; total++; }
-  m.flujos.forEach(fl => { o += '### ' + fl[0] + '\n\n' + linea(['Abrir mockup', fl[1], fl[2]]) + '\n\n'; total++; });
+  if (m.main) { o += '**' + linea(m.main) + '**' + dependencias(m.main[1]) + '\n\n'; total++; }
+  m.flujos.forEach(fl => { o += '### ' + fl[0] + '\n\n' + linea(['Abrir mockup', fl[1], fl[2]]) + dependencias(fl[1]) + '\n\n'; total++; });
   return o;
 }).join('');
 
