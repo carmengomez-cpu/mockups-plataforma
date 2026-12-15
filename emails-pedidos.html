@@ -79,6 +79,16 @@
   .nota-dev b{font-weight:500}
   .nota-dev.nuevo{background:var(--cobalto2)}
   .vacio-t{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:18px 20px;color:var(--gris);font-size:14px;line-height:1.55}
+  .ped{border-radius:18px;box-shadow:inset 0 0 0 1px var(--linea2);margin:16px 0;overflow:hidden}
+  .ped-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;background:var(--papel);font-family:var(--display);font-weight:500;font-size:14.5px}
+  .ped-l{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--linea)}
+  .ped-l .n{flex:1;min-width:0}.ped-l .n b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px;margin-top:5px}
+  .ped-l .n small{color:var(--gris);font-size:12.5px}
+  .ped-l .imp{text-align:right;white-space:nowrap}.ped-l .imp b{font-family:var(--display);font-weight:500;font-size:15px;display:block}.ped-l .imp small{color:var(--gris);font-size:12px}
+  .ped-t{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-top:1px solid var(--linea2);font-family:var(--display);font-weight:500}
+  .ped-t b{font-size:22px}
+  .ped-f{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--ambar-tinta)}
+  .ped-f b{font-family:var(--display);font-weight:500}
 </style>
 </head>
 <body>
@@ -92,6 +102,13 @@
     <p class="sub">Se manda a la clínica en cuanto se confirma el pago de un pedido.</p>
     <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica. El asunto pasa de «Pago recibido · {nº pedido}» a «¡Recibido! Estamos preparando tu pedido {nº pedido}».</div>
     <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox"></div></div>
+  </section>
+
+  <section class="sec-c">
+    <h2>2 · Tienes un pedido de biotasmart</h2>
+    <p class="sub">Se manda a la clínica cuando se le crea un pedido y tiene que pagarlo.</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. La fecha límite de pago (marcada en el correo) es la caducidad del enlace de pago. Cambios: asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y «Pedidos y pagos» en vez de «zona privada».</div>
+    <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox2"></div></div>
   </section>
 </main>
 <script>
@@ -110,6 +127,19 @@
       '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
   render(0);
+  var LIN = [['int','Intestinal','Test microbiota intestinal · Avanzado',2,120],['vag','Vaginal','Test microbiota vaginal · Avanzado',1,60]];
+  function eur(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2})+' €';}
+  document.getElementById('mailBox2').innerHTML =
+    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<h3>Hola, ' + HOLA + '</h3>' +
+    '<p>Tienes un pedido de biotasmart pendiente de pago. Lo tienes esperándote en ' + PEDPAGOS + '.</p>' +
+    '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip">Pendiente de pago</span></div>' +
+    LIN.map(function(l){return '<div class="ped-l"><div class="n"><span class="ba '+l[0]+'">'+l[1]+'</span><b>'+l[2]+'</b><small>'+l[3]+' × '+eur(l[4]/l[3])+'</small></div><div class="imp"><b>'+eur(l[4])+'</b></div></div>';}).join('') +
+    '<div class="ped-t"><span>Total</span><b>' + eur(180) + '</b></div></div>' +
+    '<div class="ped-f">Puedes revisarlo y pagarlo hasta el <b>22 de diciembre de 2026</b>.</div>' +
+    '<a class="em-btn">Revisar y pagar</a></div>' +
+    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
 </script>
 </body>
 </html>
