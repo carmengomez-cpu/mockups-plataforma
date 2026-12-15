@@ -4,11 +4,13 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-15-3',
+  version: '2026-12-15-4',
   fecha: '15 dic',
   items: [
     { pagina: 'emails-cuenta.html', sel: '#segTipo', t: 'Emails de creación de cuenta: invitación y recordatorios',
       d: 'Invitación y recordatorio de activación (3 pasos en online / híbrida, 2 en presencial) y dos recordatorios de Stripe: el nuevo «Tu cuenta de Stripe en Biotasmart te está esperando» y el de terminar el alta.' },
+    { pagina: 'emails-pedidos.html', sel: '#segAsu', t: 'Email de pago recibido',
+      d: 'Tres propuestas de asunto más llamativas, «Hola» con el nombre de contacto, texto de preparación del pedido sin iniciales y la factura en «Pedidos y pagos».' },
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario desde Inicio',
       d: 'Elige al usuario y se lo mandas por correo, o copia el enlace. Es un cuestionario general para toda la cuenta. Está en todos los tipos de consulta, también en online.' },
     { pagina: 'ficha-formulario.html', sel: '#bRellenarL', t: 'Cuestionario: foto de la etiqueta del tubo',

@@ -81,6 +81,10 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 [Abrir mockup](emails-cuenta.html) · _actualizado 15/12/2026_
 
+### Emails de pedidos y pagos: pago recibido
+
+[Abrir mockup](emails-pedidos.html) · _actualizado 15/12/2026_
+
 ### Emails de entrega de la muestra (F13)
 
 [Abrir mockup](emails-recordatorio.html) · [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) · _actualizado 25/11/2026_
