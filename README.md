@@ -81,7 +81,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 [Abrir mockup](correos-todos.html) · _actualizado 15/12/2026_
 
-### Emails de creación de cuenta: invitación y recordatorios de activación y de Stripe (online / híbrida y presencial)
+### Emails de creación de cuenta: invitación, recordatorios de activación y de Stripe y confirmación de Stripe activo (online / híbrida y presencial)
 
 [Abrir mockup](emails-cuenta.html) · _actualizado 15/12/2026_
 

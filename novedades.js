@@ -4,11 +4,11 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-16-2',
+  version: '2026-12-16-3',
   fecha: '16 dic',
   items: [
     { pagina: 'emails-cuenta.html', sel: '#segTipo', t: 'Emails de creación de cuenta: invitación y recordatorios',
-      d: 'Invitación y recordatorio de activación (3 pasos en online / híbrida, 2 en presencial) y dos recordatorios de Stripe: el nuevo «Tu cuenta de Stripe en Biotasmart te está esperando» y el de terminar el alta.' },
+      d: 'Invitación y recordatorio de activación (3 pasos en online / híbrida, 2 en presencial) dos recordatorios de Stripe y el correo nuevo «Tu cuenta de Stripe está lista», con los pasos para enviar un enlace de pago.' },
     { pagina: 'emails-pedidos.html', sel: '#mailBox', t: 'Email de pago recibido',
       d: 'Asunto nuevo «¡Recibido! Estamos preparando tu pedido», «Hola» con el nombre de contacto, texto de preparación del pedido sin iniciales y la factura en «Pedidos y pagos».' },
     { pagina: 'emails-pedidos.html', sel: '#mailBox2', t: 'Email «Tienes un pedido de biotasmart»',

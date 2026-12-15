@@ -31,6 +31,8 @@
   .tg{font:500 12px var(--display);border-radius:999px;padding:2px 10px;background:var(--papel);color:var(--gris)}
   .tg.nuevo{background:var(--cobalto);color:#fff}
   .tg.mod{background:var(--ambar2);color:var(--ambar-tinta)}
+  .tg.baja{background:#F6DADA;color:#8A2E2E}
+  .em-card2.baja{box-shadow:0 0 0 2px #D99A9A,var(--blk-sombra)}
   .tg.igual{background:var(--papel);color:var(--gris)}
   .vt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
   .vt button{font:13px var(--text);border:0;border-radius:999px;padding:5px 12px;background:var(--papel);color:var(--tinta);cursor:pointer;box-shadow:inset 0 0 0 1px var(--linea2)}
@@ -94,6 +96,7 @@
       guia: ['Correo nuevo: activar Stripe', 'Para quien ya activó su cuenta pero no ha empezado el alta de Stripe. Hoy no existe. Solo online / híbrida.'] }],
     ['cuentas', '«Recordatorio · termina el alta de cobros en biotasmart»', 'c', 'mod', null, { id: 'alt', emb: 'emails-cuenta.html?solo=4&embed=1', h: 760, antes: ['stripe-onboarding-reminder', 'Recordatorio'], abrir: 'emails-cuenta.html', nota: 'Solo cambia el «Hola»: lleva el nombre de contacto. El resto se queda como está.',
       guia: ['Terminar el alta de Stripe', 'Se queda como está, solo con el nombre de contacto en «Hola».'] }],
+    ['cuentas', '«Tu cuenta de Stripe está activa: ya puedes enviar enlaces de pago»', 'c', 'nuevo', null, { id: 'sti', emb: 'emails-cuenta.html?solo=5&embed=1', h: 900, abrir: 'emails-cuenta.html' }],
     ['cuentas', '«Tu enlace para entrar en biotasmart»', 'c', 'igual', [['sign-in-link', 'Enlace']]],
     ['cuentas', '«Cambia tu contraseña de biotasmart»', 'c', 'igual', [['password-reset-link', 'Cambiar contraseña']]],
     ['cuentas', '«Te damos la bienvenida a biotasmart · tus credenciales de acceso»', 'c', 'igual', [['new-user-password', 'Credenciales (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
@@ -104,7 +107,7 @@
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00131»', 'c', 'mod', null, { id: 'pag', emb: 'emails-pedidos.html?solo=1&embed=1', h: 720, antes: ['payment-received', 'Pago recibido'], abrir: 'emails-pedidos.html',
       guia: ['«Pago recibido»', 'Asunto nuevo, «Hola» con el nombre de contacto, sin las iniciales del usuario y la factura en «Pedidos y pagos».'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia»', 'c', 'mod', null, { id: 'trf', emb: 'emails-pedidos.html?solo=3&embed=1', h: 1100, antes: ['order-issued-by-transfer', 'Transferencia'], abrir: 'emails-pedidos.html' }],
-    ['pedidos', '«Tus enlaces de pago ya se pueden pagar · biotasmart»', 'c', 'igual', [['patient-links-activated', 'Enlaces activos']]],
+    ['pedidos', '«Tus enlaces de pago ya se pueden pagar · biotasmart»', 'c', 'baja', [['patient-links-activated', 'Enlaces activos']], { id: 'bja', nota: 'En desuso: este correo se va a eliminar. Lo sustituye el correo nuevo «Tu cuenta de Stripe está lista», en Cuentas y acceso.' }],
     ['pedidos', '«Activa tu cuenta de Stripe · enlaces de pago pendientes» y «Enlaces de pago cancelados»', 'c', 'igual', [['patient-link-drafts-reminder', 'Aviso antes de cancelar'], ['patient-link-drafts-cancelled', 'Enlaces cancelados']]],
     ['pedidos', '«Un usuario ha pagado · {nº pedido}»', 'c', 'igual', [['patient-link-paid', 'Usuario ha pagado']]],
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
@@ -164,12 +167,12 @@
     ['ops', '«[biotasmart] Tests pendientes de gestión – {fecha}»', 'e', 'igual', null, { nota: 'Este resumen diario usa su propio HTML, fuera de la plantilla de marca: no tiene vista previa.' }],
     ['ops', '«Solicitud de reposición de stock»', 'e', 'igual', [['pickup-request', 'Plantilla de texto (ejemplo genérico)']]]
   ];
-  var ETQ = { nuevo: 'Nuevo / propuesta', mod: 'Modificado', igual: 'Sin cambios' };
+  var ETQ = { nuevo: 'Nuevo / propuesta', mod: 'Modificado', baja: 'En desuso · se elimina', igual: 'Sin cambios' };
   var tab = 'cambios', ver = {};
   function cuentaG(k) { return E.filter(function (e) { return e[0] === k; }); }
   function cambios() { return E.filter(function (e) { return e[3] !== 'igual'; }); }
-  var nNuevo = E.filter(function (e) { return e[3] === 'nuevo'; }).length, nMod = E.filter(function (e) { return e[3] === 'mod'; }).length;
-  document.getElementById('resumen').innerHTML = '<span><b>' + nNuevo + '</b> nuevos o propuestos</span><span><b>' + nMod + '</b> modificados</span><span><b>' + (E.length - nNuevo - nMod) + '</b> sin cambios</span>';
+  var nNuevo = E.filter(function (e) { return e[3] === 'nuevo'; }).length, nMod = E.filter(function (e) { return e[3] === 'mod'; }).length, nBaja = E.filter(function (e) { return e[3] === 'baja'; }).length;
+  document.getElementById('resumen').innerHTML = '<span><b>' + nNuevo + '</b> nuevos o propuestos</span><span><b>' + nMod + '</b> modificados</span><span><b>' + nBaja + '</b> en desuso</span><span><b>' + (E.length - nNuevo - nMod - nBaja) + '</b> sin cambios</span>';
   function pintaTabs() {
     var h = '<button data-t="cambios" class="' + (tab === 'cambios' ? 'on' : '') + '">Cambios <i>' + cambios().length + '</i></button><span class="sep"></span>';
     h += G.map(function (g) { var n = cuentaG(g[0]), c = n.filter(function (e) { return e[3] !== 'igual'; }).length; return '<button data-t="' + g[0] + '" class="' + (tab === g[0] ? 'on' : '') + '">' + g[1] + (c ? ' <i>' + c + '</i>' : '') + '</button>'; }).join('');
@@ -213,12 +216,15 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-16-7', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-16-8', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
       ['inv', '.em-peq', '7 días, en letra pequeña', 'Pasa al final y se quita la última frase.'],
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
+      ['sti', 'h3', 'Correo nuevo: Stripe activado', 'Confirma que ya puede enviar enlaces de pago.'],
+      ['sti', '.em-pasos', 'Pasos para enviar el enlace', 'Los de ahora y los del ticket 1083.'],
+      ['bja', null, 'Se elimina este correo', 'Está en desuso: lo sustituye el de Stripe activado.'],
       ['rec', H, '«Hola» con el nombre de contacto', 'No el nombre de la clínica.'],
       ['rec', '.em-pasos', 'Vuelven los pasos', 'Los mismos que la invitación.'],
       ['str', 'h3', 'Correo nuevo', 'Para quien activó la cuenta pero no Stripe.'],
@@ -238,7 +244,7 @@
       ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', trf: 'Pedido por transferencia', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', trf: 'Pedido por transferencia', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);

@@ -105,11 +105,11 @@
   // Un correo: cabecera, tarjeta con título, párrafos, botón, pasos opcionales y letra pequeña
   function correo(o, tipo) {
     var h = '<div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + o.asunto + '</span></div>';
-    var pasos = o.pasos ? PASOS[tipo] : null;
+    var pasos = o.pasosL || (o.pasos ? PASOS[tipo] : null);
     return '<div class="mail">' + h + '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span>' + ETQ[tipo] + '</span></div><div class="em-card">' +
       '<h3>' + o.titulo + '</h3>' + o.parrafos.map(function (p, i) { return '<p' + (i === o.parrafos.length - 1 ? ' class="hola"' : '') + '>' + p + '</p>'; }).join('') +
       '<a class="em-btn">' + o.boton + '</a>' +
-      (pasos ? '<div class="em-lab">EN ' + pasos.length + ' PASOS</div><ol class="em-pasos">' + pasos.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') +
+      (pasos ? '<div class="em-lab">' + (o.lab || 'EN ' + pasos.length + ' PASOS') + '</div><ol class="em-pasos">' + pasos.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') +
       '<p class="em-peq">' + o.peq + '</p>' +
       '</div><div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
@@ -134,6 +134,14 @@
       ficha: [['Quién lo recibe', 'La cuenta que empezó el alta de Stripe y no la ha terminado'], ['Cuándo sale', 'Entre 48 y 72 h después de empezar el alta, si sigue incompleta'], ['Tipos de cuenta', 'Solo online / híbrida']],
       dev: '<b>Para desarrollo:</b> el texto no cambia. En «Hola, …» pongo aquí también el nombre de contacto, para que los tres recordatorios coincidan.',
       mail: { asunto: 'Recordatorio · termina el alta de cobros en biotasmart', titulo: 'Termina el alta de Stripe para cobrar a tus usuarios', parrafos: ['Hola, ' + HOLA + ': empezaste a configurar los cobros con Stripe en Biotasmart, pero el alta todavía no está terminada.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios. Puedes retomarlo exactamente donde lo dejaste.'], boton: 'Terminar el alta en Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
+      tipos: ['oh'] },
+    { n: 5, t: 'Stripe activado: tu cuenta de Stripe está lista', nuevo: true, sub: 'Confirma a la clínica que su cuenta de Stripe está activa y ya puede enviar enlaces de pago. Solo cuentas online e híbridas.',
+      dev: '<b>Correo nuevo, no existe hoy.</b> Para desarrollo: se manda cuando se confirma que la cuenta de Stripe de la clínica está activa y puede cobrar. En «Hola, …» sale el nombre de contacto. Los pasos de la izquierda son los de ahora; los de la derecha se usarán cuando esté hecho el ticket 1083.',
+      mail: { asunto: 'Tu cuenta de Stripe está activa: ya puedes enviar enlaces de pago', titulo: 'Tu cuenta de Stripe está lista', parrafos: ['Hola, ' + HOLA + ': hemos confirmado que tu cuenta de Stripe en Biotasmart está activa. Ya puedes enviar enlaces de pago a tus usuarios para que abonen sus tests online.'], boton: 'Crear un enlace de pago', pasos: false, lab: 'ENVIAR UN ENLACE DE PAGO, EN 3 PASOS', peq: 'Cuando tu usuario pague, te lo avisaremos por correo.' },
+      cols: [
+        { h: 'Ahora', sub: 'Los pasos de hoy.', pasos: ['Elige el enfoque del test: Nutrición o Mujer.', 'Crea el enlace de pago.', 'Cópialo y envíaselo a tu usuario.'] },
+        { h: 'Cuando esté hecho el ticket 1083', sub: 'Biotasmart enviará el enlace por ti.', pasos: ['Elige el enfoque del test: Nutrición o Mujer.', 'Escribe el correo del usuario al que quieres enviar el enlace.', 'Envía el enlace.'] }
+      ],
       tipos: ['oh'] }
   ];
   var sel = 'ambas';
@@ -141,6 +149,7 @@
     var mostrar = s.tipos.filter(function (t) { return sel === 'ambas' || sel === t || (sel === 'oh' && t === 'oh'); });
     var cols = '';
     if (!mostrar.length) cols = '<div class="vacio-t">Este correo <b>no se manda a cuentas presenciales</b>: no cobran con Stripe.</div>';
+    else if (s.cols) cols = '<div class="cols">' + s.cols.map(function (k) { return '<section class="lado"><h2>' + k.h + '</h2><p>' + k.sub + '</p>' + correo(Object.assign({}, s.mail, { pasosL: k.pasos }), 'oh') + '</section>'; }).join('') + '</div>';
     else cols = '<div class="cols" style="' + (mostrar.length === 1 ? 'grid-template-columns:minmax(0,560px)' : '') + '">' + mostrar.map(function (t) {
       return '<section class="lado"><h2>' + ETQ[t] + '</h2>' + (s.sub1 ? '<p>' + s.sub1[t] + '</p>' : '<p>Un solo formato: no lleva pasos.</p>') + correo(s.mail, t) + '</section>';
     }).join('') + '</div>';
