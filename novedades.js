@@ -4,7 +4,7 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-15-2',
+  version: '2026-12-15-3',
   fecha: '15 dic',
   items: [
     { pagina: 'emails-cuenta.html', sel: '#segTipo', t: 'Emails de creación de cuenta: invitación y recordatorios',

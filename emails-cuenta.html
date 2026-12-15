@@ -143,8 +143,7 @@
       return '<section class="lado"><h2>' + ETQ[t] + '</h2>' + (s.sub1 ? '<p>' + s.sub1[t] + '</p>' : '<p>Un solo formato: no lleva pasos.</p>') + correo(s.mail, t) + '</section>';
     }).join('') + '</div>';
     return '<section class="sec-c"><h2>' + s.n + ' · ' + s.t + (s.nuevo ? ' <span class="em-chip" style="background:var(--cobalto2);color:var(--cobalto);vertical-align:3px">Nuevo</span>' : '') + '</h2><p class="sub">' + s.sub + '</p>' +
-      '<div class="ficha-c">' + s.ficha.map(function (f) { return '<div><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('') + '</div>' +
-      (s.dev ? '<div class="nota-dev' + (s.nuevo ? ' nuevo' : '') + '">' + s.dev + '</div>' : '') + cols + '</section>';
+            (s.dev ? '<div class="nota-dev' + (s.nuevo ? ' nuevo' : '') + '">' + s.dev + '</div>' : '') + cols + '</section>';
   }
   function render() { document.getElementById('secs').innerHTML = SECS.map(seccion).join(''); }
   document.querySelectorAll('#segTipo button').forEach(function (b) { b.onclick = function () { sel = b.dataset.t; document.querySelectorAll('#segTipo button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
