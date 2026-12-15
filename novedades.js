@@ -4,9 +4,11 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-11-7',
-  fecha: '11 dic',
+  version: '2026-12-15-1',
+  fecha: '15 dic',
   items: [
+    { pagina: 'emails-cuenta.html', sel: '#segTipo', t: 'Nuevo: emails de creación de cuenta',
+      d: 'La invitación cambia según el tipo de cuenta: online o híbrida (3 pasos, con Stripe) y presencial (2 pasos). El plazo de 7 días pasa a letra pequeña al final. Los demás correos de cuenta se irán añadiendo aquí.' },
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario desde Inicio',
       d: 'Elige al usuario y se lo mandas por correo, o copia el enlace. Es un cuestionario general para toda la cuenta. Está en todos los tipos de consulta, también en online.' },
     { pagina: 'ficha-formulario.html', sel: '#bRellenarL', t: 'Cuestionario: foto de la etiqueta del tubo',

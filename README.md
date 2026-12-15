@@ -3,7 +3,7 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los flujos concretos que se han diseñado dentro de él.
 
-**Última actualización de la página:** 11/12/2026
+**Última actualización de la página:** 15/12/2026
 
 ## Mockup de Inicio
 
@@ -43,7 +43,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Stock
 
-**[Stock de tests](stock-tests.html) · _actualizado 09/12/2026_**
+**[Stock de tests](stock-tests.html) · _actualizado 11/12/2026_**
 
 ### Vincular test, con pedir tests si no hay stock
 
@@ -76,6 +76,10 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 **[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 09/12/2026_**
 
 ## Mockup de Correos
+
+### Emails de creación de cuenta: invitación (online / híbrida con 3 pasos, presencial con 2)
+
+[Abrir mockup](emails-cuenta.html) · _actualizado 15/12/2026_
 
 ### Emails de entrega de la muestra (F13)
 
