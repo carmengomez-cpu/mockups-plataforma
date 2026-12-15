@@ -172,7 +172,7 @@
   <section class="sec-c">
     <h2>8 · Tests en camino + factura</h2>
     <p class="sub">Se manda a la clínica en cuanto los tests salen hacia su centro, con la factura adjunta.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> sustituye a «Tu factura de biotasmart {nº}». Sale cuando los tests salen hacia la clínica, después del correo de confirmación del pedido. El asunto lleva «Factura» y que los tests están en camino. <b>Transferencia:</b> factura pendiente, con los datos para pagar y el plazo de 30 días. <b>Ya pagada:</b> misma factura, sin nada que pagar. En «Hola, …» va el nombre de contacto de la cuenta.</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> sustituye a «Tu factura de biotasmart {nº}». Sale cuando los tests salen hacia la clínica, después del correo de confirmación del pedido. El asunto lleva «Factura» y que los tests están en camino. <b>Transferencia:</b> factura pendiente, con los datos para pagar y el plazo de 30 días. <b>Ya pagada:</b> misma factura, sin nada que pagar. La factura va adjunta en PDF. En «Hola, …» va el nombre de contacto de la cuenta.</div>
     <div class="ctrls ctrls7"><div><label>Forma de pago</label><span class="seg" id="segFac"><button class="on" data-t="t">Transferencia</button><button data-t="p">Ya pagada</button></span></div></div>
     <div class="cols"><div id="mailBox8"></div></div>
   </section>
@@ -212,13 +212,14 @@
       '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div>' +
       '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
       '<h3>Hola, ' + HOLA + '</h3>' +
-      '<p>Tus tests ya están en camino a tu clínica. Te adjuntamos la factura de tu pedido ' + (tr ? 'PED-00132' : 'PED-00131') + '.</p>' +
+      '<p>Tus tests ya están en camino a tu clínica. Te adjuntamos la factura en PDF de tu pedido ' + (tr ? 'PED-00132' : 'PED-00131') + '.</p>' +
+      '<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #D9DEE0;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:14px"><span style="background:#C0392B;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:3px 5px">PDF</span><b>Factura-' + (tr ? 'BTS-2026-0001' : 'BTS-2026-0002') + '.pdf</b></div>' +
       '<div class="ped"><div class="ped-h"><span>Factura ' + (tr ? 'BTS-2026-0001' : 'BTS-2026-0002') + '</span>' + (tr ? '<span class="em-chip">Pendiente de pago</span>' : '<span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagada</span>') + '</div>' +
       lineas +
       (tr ? fila('Pagar antes del', '16 de enero de 2027') : '') +
       '<div class="ped-t"><span>' + (tr ? 'Total a pagar' : 'Total pagado') + '</span><b>' + (tr ? '997,00 €' : '1.020,00 €') + '</b></div></div>' +
       datos +
-      '<p class="hola" style="margin-top:16px">' + (tr ? 'Pon el número de la factura en el concepto para que sepamos qué estás pagando. ' : 'No tienes que hacer nada más: esta factura ya está pagada. ') + 'También la tienes en ' + PEDPAGOS + '.</p>' +
+      '<p class="hola" style="margin-top:16px">' + (tr ? 'Pon el número de la factura en el concepto para que sepamos qué estás pagando. ' : 'No tienes que hacer nada más: esta factura ya está pagada. ') + 'También puedes descargarla en ' + PEDPAGOS + '.</p>' +
       '<a class="em-btn">Ver mi pedido</a>' +
       '<p class="em-peq">¿Tienes alguna duda sobre tu pedido o la factura? Responde a este correo y te ayudamos.</p></div>' +
       '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
