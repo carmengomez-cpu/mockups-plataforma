@@ -90,6 +90,7 @@
   .ped-f{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--ambar-tinta)}
   .ped-f b{font-family:var(--display);font-weight:500}
   .emb body{background:transparent;min-height:0}.emb main{padding:14px 16px 6px}.emb .logo,.emb h1,.emb main>.sub,.emb .sec-c>h2,.emb .sec-c>.sub{display:none}.emb .sec-c{margin:0}
+  .ped-exp{background:var(--papel);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#3a3a37}
 </style>
 </head>
 <body>
@@ -111,6 +112,13 @@
     <div class="nota-dev"><b>Para desarrollo:</b> cuando la clínica paga este pedido, le tiene que llegar el correo de confirmación «¡Recibido! Estamos preparando tu pedido» (el correo 1 de esta página). En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. La fecha límite de pago (marcada en el correo) es la caducidad del enlace de pago. Cambios: asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y «Pedidos y pagos» en vez de «zona privada».</div>
     <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox2"></div></div>
   </section>
+
+  <section class="sec-c">
+    <h2>3 · Pedido recibido · pago por transferencia</h2>
+    <p class="sub">Se manda a la clínica cuando elige pagar el pedido por transferencia (o cuando lo emite el admin por ella).</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> mismo formato que el correo de pago recibido (sección 1), con el asunto indicando que es por transferencia. En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. Se quita la frase «Te enviamos los tests sin que tengas que pagar nada ahora», se explica mejor el proceso y «zona privada» pasa a «Pedidos y pagos».</div>
+    <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox3"></div></div>
+  </section>
 </main>
 <script>
   var NOM = 'Marta', MAIL = 'hola@centro-demo.es', PED = 'PED-00131';
@@ -128,6 +136,18 @@
       '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   }
   render(0);
+
+  document.getElementById('mailBox3').innerHTML =
+    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<h3>Hola, ' + HOLA + '</h3>' +
+    '<p>Hemos recibido tu pedido de 4 tests por importe de 997,00 € (IVA incluido). Ya estamos preparando tu pedido y llegará lo antes posible.</p>' +
+    '<div class="em-filas"><div><span>Pedido</span><b>PED-00132</b></div><div><span>Forma de pago</span><b>Transferencia a 30 días</b></div><div><span>Importe</span><b>997,00 €</b></div></div>' +
+    '<p class="ped-exp">Podrás pagar el pedido en cuanto salgan los tests hacia tu clínica, en los próximos 30 días. Te mandaremos la factura al correo, junto con los datos para hacer la transferencia.</p>' +
+    '<p class="hola">Puedes seguir el envío y consultar la factura en ' + PEDPAGOS + '.</p>' +
+    '<a class="em-btn">Ver mi pedido</a>' +
+    '<p class="em-peq">¿Tienes alguna duda sobre tu pedido? Responde a este correo y te ayudamos.</p></div>' +
+    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
   var LIN = [['int','Intestinal','Test microbiota intestinal · Avanzado',2,120],['vag','Vaginal','Test microbiota vaginal · Avanzado',1,60]];
   function eur(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2})+' €';}
   document.getElementById('mailBox2').innerHTML =
