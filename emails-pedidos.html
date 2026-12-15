@@ -90,19 +90,13 @@
   <section class="sec-c" style="margin-top:0">
     <h2>1 · Pago recibido</h2>
     <p class="sub">Se manda a la clínica en cuanto se confirma el pago de un pedido.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica. El asunto actual es «Pago recibido · {nº pedido}»: abajo hay tres propuestas más llamativas.</div>
-    <div class="ctrls"><div><label>Asunto</label>
-      <span class="seg" id="segAsu"><button class="on" data-a="0">Opción A</button><button data-a="1">Opción B</button><button data-a="2">Opción C</button></span></div></div>
+    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica. El asunto pasa de «Pago recibido · {nº pedido}» a «¡Recibido! Estamos preparando tu pedido {nº pedido}».</div>
     <div class="cols" style="grid-template-columns:minmax(0,560px)"><div id="mailBox"></div></div>
   </section>
 </main>
 <script>
   var NOM = 'Marta', MAIL = 'hola@centro-demo.es', PED = 'PED-00131';
-  var ASUNTOS = [
-    'Pago confirmado: ya estamos preparando tu pedido ' + PED,
-    'Tu pedido ' + PED + ' está en marcha',
-    '¡Recibido! Ya preparamos tus tests'
-  ];
+  var ASUNTOS = ['¡Recibido! Estamos preparando tu pedido ' + PED];
   var HOLA = '<span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Aquí sale el nombre de contacto de la cuenta">' + NOM + '</span>';
   var PEDPAGOS = '<span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del módulo en la plataforma">Pedidos y pagos</span>';
   function render(i) {
