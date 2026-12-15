@@ -117,7 +117,8 @@
   var SECS = [
     { n: 1, t: 'Invitación: tu consulta ya está en biotasmart', sub: 'Se manda cuando se da de alta la cuenta de la clínica (o cuando se reenvía la invitación).',
       ficha: [['Quién lo recibe', 'El correo de la cuenta que se invita'], ['Cuándo sale', 'Al dar de alta la cuenta o pulsar «Reenviar invitación»'], ['Tipos de cuenta', 'Online / híbrida (3 pasos) y presencial (2 pasos)']],
-      mail: { asunto: CLI + ', tu consulta ya está en biotasmart', titulo: 'Te damos la bienvenida, ' + CLI, parrafos: ['Hemos dado de alta ' + CLI + '. Desde la plataforma verás a tus usuarios, el estado de cada muestra y los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
+      dev: '<b>Para desarrollo:</b> en «Bienvenida/o, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica.',
+      mail: { asunto: CLI + ', tu consulta ya está en biotasmart', titulo: 'Bienvenida/o, ' + HOLA, parrafos: ['Hemos dado de alta ' + CLI + '. Desde la plataforma verás a tus usuarios, el estado de cada muestra y los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
       tipos: ['oh', 'pres'], sub1: { oh: '3 pasos: incluye activar Stripe para los cobros.', pres: '2 pasos: no cobra online, así que no lleva Stripe.' } },
     { n: 2, t: 'Recordatorio de activación: tu cuenta en biotasmart te está esperando', sub: 'Si pasadas 48 h la clínica sigue sin activar su cuenta. Mismo formato que la invitación: pasos y letra pequeña, según el tipo de cuenta.',
       ficha: [['Quién lo recibe', 'La cuenta invitada que todavía no ha entrado'], ['Cuándo sale', 'Un único recordatorio entre 48 y 72 h después de la invitación, con un enlace nuevo'], ['Tipos de cuenta', 'Online / híbrida (3 pasos) y presencial (2 pasos)']],

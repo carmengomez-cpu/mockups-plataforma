@@ -213,12 +213,12 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-16-6', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-16-7', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
       ['inv', '.em-peq', '7 días, en letra pequeña', 'Pasa al final y se quita la última frase.'],
-      ['inv', 'h3', 'Título de bienvenida', '«Te damos la bienvenida, Centro Demo».'],
+      ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
       ['rec', H, '«Hola» con el nombre de contacto', 'No el nombre de la clínica.'],
       ['rec', '.em-pasos', 'Vuelven los pasos', 'Los mismos que la invitación.'],
       ['str', 'h3', 'Correo nuevo', 'Para quien activó la cuenta pero no Stripe.'],
