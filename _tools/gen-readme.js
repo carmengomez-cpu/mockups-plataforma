@@ -26,6 +26,7 @@ const MODULOS = [
   ] },
   { t: 'Mockup de Estados vacíos', main: ['Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta', 'vacios/index.html', ''], flujos: [] },
   { t: 'Mockup de Correos', main: null, flujos: [
+    ['Todos los correos de la plataforma, por tipo: los nuevos y modificados con el diseño nuevo y el resto tal como salen hoy (con autoguía)', 'correos-todos.html', ''],
     ['Emails de creación de cuenta: invitación y recordatorios de activación y de Stripe (online / híbrida y presencial)', 'emails-cuenta.html', ''],
     ['Emails de pedidos y pagos: pago recibido', 'emails-pedidos.html', ''],
     ['Emails de entrega de la muestra (F13)', 'emails-recordatorio.html', T('BTV-36')],

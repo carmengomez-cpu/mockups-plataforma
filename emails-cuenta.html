@@ -79,6 +79,7 @@
   .nota-dev b{font-weight:500}
   .nota-dev.nuevo{background:var(--cobalto2)}
   .vacio-t{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:18px 20px;color:var(--gris);font-size:14px;line-height:1.55}
+  .emb body{background:transparent;min-height:0}.emb main{padding:14px 16px 6px}.emb .logo,.emb h1,.emb main>.sub,.emb .ctrls,.emb .sec-c>h2,.emb .sec-c>.sub{display:none}.emb .sec-c{margin:0}
 </style>
 </head>
 <body>
@@ -145,7 +146,10 @@
     return '<section class="sec-c"><h2>' + s.n + ' · ' + s.t + (s.nuevo ? ' <span class="em-chip" style="background:var(--cobalto2);color:var(--cobalto);vertical-align:3px">Nuevo</span>' : '') + '</h2><p class="sub">' + s.sub + '</p>' +
             (s.dev ? '<div class="nota-dev' + (s.nuevo ? ' nuevo' : '') + '">' + s.dev + '</div>' : '') + cols + '</section>';
   }
-  function render() { document.getElementById('secs').innerHTML = SECS.map(seccion).join(''); }
+  var QS = new URLSearchParams(location.search), SOLO = +QS.get('solo') || 0;
+  if (SOLO) document.documentElement.classList.add('emb');
+  if (QS.get('tipo')) sel = QS.get('tipo');
+  function render() { document.getElementById('secs').innerHTML = SECS.filter(function (s) { return !SOLO || s.n === SOLO; }).map(seccion).join(''); }
   document.querySelectorAll('#segTipo button').forEach(function (b) { b.onclick = function () { sel = b.dataset.t; document.querySelectorAll('#segTipo button').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; });
   render();
 </script>

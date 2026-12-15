@@ -77,6 +77,10 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Correos
 
+### Todos los correos de la plataforma, por tipo: los nuevos y modificados con el diseño nuevo y el resto tal como salen hoy (con autoguía)
+
+[Abrir mockup](correos-todos.html) · _actualizado 15/12/2026_
+
 ### Emails de creación de cuenta: invitación y recordatorios de activación y de Stripe (online / híbrida y presencial)
 
 [Abrir mockup](emails-cuenta.html) · _actualizado 15/12/2026_
@@ -87,15 +91,15 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Emails de entrega de la muestra (F13)
 
-[Abrir mockup](emails-recordatorio.html) · [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) · _actualizado 25/11/2026_
+[Abrir mockup](emails-recordatorio.html) · [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) · _actualizado 15/12/2026_
 
 ### Emails de la entrega de la muestra: lo que recibe el usuario y la clínica (consulta o domicilio)
 
-[Abrir mockup](emails-entrega.html) · [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) · _actualizado 01/12/2026_
+[Abrir mockup](emails-entrega.html) · [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36) · _actualizado 15/12/2026_
 
 ### Correo «Formulario recibido»: etiquetas en negrita, sin repetir el tubo y con botón a la ficha
 
-[Abrir mockup](email-formulario-recibido.html) · _actualizado 03/12/2026_
+[Abrir mockup](email-formulario-recibido.html) · _actualizado 15/12/2026_
 
 ## Mockup de Administración
 

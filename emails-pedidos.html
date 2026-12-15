@@ -89,6 +89,7 @@
   .ped-t b{font-size:22px}
   .ped-f{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--ambar-tinta)}
   .ped-f b{font-family:var(--display);font-weight:500}
+  .emb body{background:transparent;min-height:0}.emb main{padding:14px 16px 6px}.emb .logo,.emb h1,.emb main>.sub,.emb .sec-c>h2,.emb .sec-c>.sub{display:none}.emb .sec-c{margin:0}
 </style>
 </head>
 <body>
@@ -140,6 +141,7 @@
     '<div class="ped-f">Puedes revisarlo y pagarlo hasta el <b>22 de diciembre de 2026</b>.</div>' +
     '<a class="em-btn">Revisar y pagar</a></div>' +
     '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+  (function () { var q = new URLSearchParams(location.search), so = +q.get('solo') || 0; if (!so) return; document.documentElement.classList.add('emb'); document.querySelectorAll('.sec-c').forEach(function (s, k) { s.style.display = (k + 1 === so) ? '' : 'none'; }); })();
 </script>
 </body>
 </html>
