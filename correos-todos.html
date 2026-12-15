@@ -45,7 +45,7 @@
   .abrir{font-size:13px;margin-top:8px;display:inline-block;color:var(--cobalto)}
   .vacio{padding:30px;text-align:center;color:var(--gris)}
   /* autoguía */
-  .gn-card{position:fixed;right:20px;bottom:20px;z-index:120;width:370px;max-width:calc(100vw - 32px);background:#fff;border-radius:20px;padding:18px 20px 16px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 18px 48px rgba(22,22,22,.22)}
+  .gn-card{position:fixed;right:20px;bottom:20px;z-index:120;width:300px;transition:left .35s ease,top .35s ease;max-width:calc(100vw - 32px);background:#fff;border-radius:20px;padding:18px 20px 16px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 18px 48px rgba(22,22,22,.22)}
   .gn-card[hidden],.gn-pill[hidden],.gn-spot[hidden]{display:none}
   .gn-ey{font-size:12px;color:#57585A;margin:0 0 6px}
   .gn-card h3{margin:0 0 6px;font:500 17px/1.3 var(--display)}
@@ -57,7 +57,7 @@
   .gn-pp{display:flex;gap:4px;margin:0 0 10px}.gn-pp i{height:4px;flex:1;border-radius:2px;background:rgba(22,22,22,.12)}.gn-pp i.on{background:#396a7f}
   .gn-pill{position:fixed;right:20px;bottom:20px;z-index:110;border:0;border-radius:999px;padding:10px 16px;background:#161616;color:#fff;font:500 13px var(--display);cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}
   .gn-pill .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CAF93;margin-right:8px}
-  .gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:20px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.5)}
+  .gn-card h3{font-size:16px}.gn-spot{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;position:fixed;z-index:100;pointer-events:none;border-radius:20px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.5)}
 </style>
 </head>
 <body>
@@ -211,29 +211,76 @@
   });
   pinta();
 
-  // Autoguía de novedades de esta pantalla
+  // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-15-1', FECHA = '15 dic', CLAVE = 'guia-correos-todos';
-    var pasos = E.map(function (e, i) { return { e: e, i: i }; }).filter(function (x) { return x.e[5] && x.e[5].guia; });
-    var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), objetivo = null, paso = 0;
+    var VERSION = '2026-12-16-1', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var H = 'span[title^="Aquí"]';
+    var P = [
+      ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
+      ['inv', '.em-peq', '7 días, en letra pequeña', 'Pasa al final y se quita la última frase.'],
+      ['inv', 'h3', 'Título de bienvenida', '«Te damos la bienvenida, Centro Demo».'],
+      ['rec', H, '«Hola» con el nombre de contacto', 'No el nombre de la clínica.'],
+      ['rec', '.em-pasos', 'Vuelven los pasos', 'Los mismos que la invitación.'],
+      ['str', 'h3', 'Correo nuevo', 'Para quien activó la cuenta pero no Stripe.'],
+      ['str', '.em-btn', 'Lleva directo a Stripe', 'El botón crea la cuenta de Stripe.'],
+      ['alt', H, 'Solo cambia el «Hola»', 'Nombre de contacto. El resto, igual.'],
+      ['ped', '.mh .asu', 'Asunto: pendiente de pago', 'Con la fecha límite.'],
+      ['ped', '.ped', 'Detalle del pedido', 'Con el diseño de Pedidos y pagos.'],
+      ['ped', '.ped-f', 'Fecha límite marcada', 'Hasta cuándo se puede pagar.'],
+      ['pag', '.mh .asu', 'Asunto nuevo', '«¡Recibido! Estamos preparando tu pedido».'],
+      ['pag', '.em-card p', 'Sin iniciales del usuario', 'Y llegará lo antes posible.'],
+      ['pag', 'span[title^="Nombre"]', 'Factura en «Pedidos y pagos»', 'Ya no dice «zona privada».'],
+      ['frm', null, '«Formulario recibido» rehecho', 'A la izquierda el de ahora, a la derecha el nuevo.'],
+      ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
+      ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
+    ];
+    var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);
     function get() { try { return localStorage.getItem(CLAVE); } catch (x) { return null; } }
     function set() { try { localStorage.setItem(CLAVE, VERSION); } catch (x) {} }
-    function sigue() { if (!objetivo) return; var r = objetivo.getBoundingClientRect(), p = 8; spot.style.left = (r.left - p) + 'px'; spot.style.top = (r.top - p) + 'px'; spot.style.width = (r.width + 2 * p) + 'px'; spot.style.height = Math.min(r.height + 2 * p, innerHeight - 20) + 'px'; requestAnimationFrame(sigue); }
-    function quita() { objetivo = null; spot.hidden = true; }
-    function cierra() { quita(); card2.hidden = true; set(); pintaPill(); }
-    function pintaPill() { pill.innerHTML = (get() !== VERSION ? '<span class="pt"></span>' : '') + 'Novedades'; pill.hidden = !card2.hidden; }
-    function bienvenida() { quita(); card2.innerHTML = '<p class="gn-ey">Novedades · ' + FECHA + '</p><h3>Hay ' + pasos.length + ' novedades en esta pantalla</h3><p>Te enseño los correos nuevos y los que hemos modificado, uno a uno.</p><div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Ver novedades</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>'; card2.hidden = false; pill.hidden = true; }
-    function muestra(k) {
-      var p = pasos[k]; paso = k; var o = p.e[5];
-      var g = p.e[0]; tab = 'cambios'; pinta();
-      card2.innerHTML = '<div class="gn-pp">' + pasos.map(function (x, j) { return '<i' + (j <= k ? ' class="on"' : '') + '></i>'; }).join('') + '</div><p class="gn-ey">Novedad ' + (k + 1) + ' de ' + pasos.length + ' · ' + ETQ[p.e[3]] + '</p><h3>' + o.guia[0] + '</h3><p>' + o.guia[1] + '</p>' +
-        '<div class="gn-pie"><button type="button" class="gn-b" data-a="ant"' + (k === 0 ? ' disabled' : '') + '>Anterior</button><button type="button" class="gn-b neg" data-a="sig">' + (k === pasos.length - 1 ? 'Entendido' : 'Siguiente') + '</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Cerrar</button></div>';
-      card2.hidden = false; pill.hidden = true; quita();
-      var el = document.getElementById('c-' + o.id); if (el) { objetivo = el; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); spot.hidden = false; sigue(); }
+    function rect() {   // rectángulo del elemento en la ventana, también si está dentro de un iframe (mismo origen)
+      if (!obj) return null;
+      var r = obj.el.getBoundingClientRect();
+      if (obj.fr) { var f = obj.fr.getBoundingClientRect(); return { left: f.left + r.left, top: f.top + r.top, width: r.width, height: r.height }; }
+      return { left: r.left, top: r.top, width: r.width, height: r.height };
     }
-    card2.addEventListener('click', function (ev) { var b = ev.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a; if (a === 'ini') muestra(0); else if (a === 'sig') { if (paso >= pasos.length - 1) cierra(); else muestra(paso + 1); } else if (a === 'ant') muestra(Math.max(0, paso - 1)); else cierra(); });
+    function sigue() {
+      if (!obj) return; var r = rect(), p = 7;
+      var x = Math.max(4, r.left - p), y = Math.max(4, r.top - p), w = Math.min(r.width + 2 * p, innerWidth - x - 4), h = Math.min(r.height + 2 * p, innerHeight - y - 4);
+      spot.style.left = x + 'px'; spot.style.top = y + 'px'; spot.style.width = w + 'px'; spot.style.height = h + 'px';
+      var cw = card2.offsetWidth, ch = card2.offsetHeight, gap = 16, L, T;
+      if (x + w + gap + cw < innerWidth - 8) { L = x + w + gap; T = y; }
+      else if (x - gap - cw > 8) { L = x - gap - cw; T = y; }
+      else { L = x; T = (y + h + gap + ch < innerHeight - 8) ? y + h + gap : y - gap - ch; }
+      L = Math.max(8, Math.min(L, innerWidth - cw - 8)); T = Math.max(8, Math.min(T, innerHeight - ch - 8));
+      card2.style.left = L + 'px'; card2.style.top = T + 'px'; card2.style.right = 'auto'; card2.style.bottom = 'auto';
+      requestAnimationFrame(sigue);
+    }
+    function quita() { obj = null; spot.hidden = true; }
+    function cierra() { quita(); card2.hidden = true; card2.classList.remove('flota'); set(); pintaPill(); }
+    function pintaPill() { pill.innerHTML = (get() !== VERSION ? '<span class="pt"></span>' : '') + 'Novedades'; pill.hidden = !card2.hidden; }
+    function bienvenida() { quita(); card2.classList.remove('flota'); card2.style.cssText = ''; card2.innerHTML = '<p class="gn-ey">Novedades · ' + FECHA + '</p><h3>' + P.length + ' novedades en esta pantalla</h3><p>Te las señalo una a una.</p><div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Ver novedades</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>'; card2.hidden = false; pill.hidden = true; }
+    function visible(doc, sel) { var l = doc.querySelectorAll(sel); for (var i = 0; i < l.length; i++) { var r = l[i].getBoundingClientRect(); if (r.width && r.height) return l[i]; } return null; }
+    function busca(p, intentos) {
+      var art = document.getElementById('c-' + p[0]); if (!art) return;
+      var fr = art.querySelector('iframe'), el = null, f2 = null;
+      if (p[1] && fr) { try { el = visible(fr.contentDocument, p[1]); } catch (x) {} if (el) f2 = fr; }
+      if (!el && p[1] && intentos > 0) { tmr = setTimeout(function () { busca(p, intentos - 1); }, 250); return; }
+      if (!el) el = fr || art;
+      var r0 = el.getBoundingClientRect(), off = f2 ? f2.getBoundingClientRect().top : 0, y = window.scrollY + off + r0.top;
+      window.scrollTo({ top: Math.max(0, y - Math.min(innerHeight * 0.38, 260)), behavior: 'smooth' });
+      card2.classList.add('flota'); obj = { el: el, fr: f2 }; spot.hidden = false; sigue();
+    }
+    function muestra(k) {
+      var p = P[k]; paso = k; clearTimeout(tmr); quita();
+      if (tab !== 'cambios' || !document.getElementById('c-' + p[0])) { tab = 'cambios'; pinta(); }
+      card2.innerHTML = '<div class="gn-pp">' + P.map(function (x, j) { return '<i' + (j <= k ? ' class="on"' : '') + '></i>'; }).join('') + '</div><h3>' + p[2] + '</h3><p>' + p[3] + '</p>' +
+        '<div class="gn-pie"><button type="button" class="gn-b" data-a="ant"' + (k === 0 ? ' disabled' : '') + '>←</button><button type="button" class="gn-b neg" data-a="sig">' + (k === P.length - 1 ? 'Entendido' : 'Siguiente') + '</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Cerrar</button></div>';
+      card2.hidden = false; pill.hidden = true;
+      tmr = setTimeout(function () { busca(p, 12); }, 60);
+    }
+    card2.addEventListener('click', function (ev) { var b = ev.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a; if (a === 'ini') muestra(0); else if (a === 'sig') { if (paso >= P.length - 1) cierra(); else muestra(paso + 1); } else if (a === 'ant') muestra(Math.max(0, paso - 1)); else cierra(); });
     pill.addEventListener('click', bienvenida);
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !card2.hidden) cierra(); });
     window.GUIA = { muestra: muestra, bienvenida: bienvenida };
