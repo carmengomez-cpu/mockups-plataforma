@@ -164,8 +164,8 @@
   <section class="sec-c">
     <h2>7 · Ya tienes tu test: rellena el formulario (al usuario)</h2>
     <p class="sub">Se manda al usuario cuando tiene el test con él: al recibirlo online o cuando la clínica se lo vincula en consulta.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> sale siempre que el usuario recibe el test, sea por entrega online o porque la clínica se lo vincula en consulta (es lo mismo que entregárselo). Se manda aunque la clínica vaya a rellenar el formulario en consulta: así el usuario puede hacerlo también desde su móvil, en casa. Los pasos 1 y 2 son siempre los mismos; el paso 3 depende de la recogida que permita la cuenta. <b>Híbrida:</b> en el formulario elige entre domicilio y clínica, y la fecha. <b>Presencial:</b> el formulario no deja solicitar recogida; entrega en la clínica. <b>Online:</b> solo aparece la dirección de su casa, con día y hora.</div>
-    <div class="ctrls ctrls7"><div><label>Tipo de cuenta</label><span class="seg" id="segF"><button class="on" data-t="h">Híbrida</button><button data-t="p">Presencial</button><button data-t="o">Online</button></span></div></div>
+    <div class="nota-dev"><b>Para desarrollo:</b> sale siempre que el usuario recibe el test, sea por entrega online o porque la clínica se lo vincula en consulta (es lo mismo que entregárselo). Se manda aunque la clínica vaya a rellenar el formulario en consulta: así el usuario puede hacerlo también desde su móvil, en casa. Los pasos 1 y 2 son siempre los mismos; el paso 3 depende de dónde puede entregar la muestra el usuario. <b>Cuenta híbrida:</b> la clínica decide si cada usuario es online o presencial (pendiente de hablar con el equipo en la value review del jueves). <b>Usuario online</b> (cuenta online o híbrida): solo puede pedir la recogida en su domicilio; no puede entregarla en la clínica. <b>Usuario presencial</b> (cuenta presencial o híbrida): entrega la muestra en la clínica, no puede solicitar recogida.</div>
+    <div class="ctrls ctrls7"><div><label>Tipo de cuenta y de usuario</label><span class="seg" id="segF"><button class="on" data-t="p">Cuenta presencial</button><button data-t="o">Cuenta online</button><button data-t="hp">Híbrida · usuario presencial</button><button data-t="ho">Híbrida · usuario online</button></span></div></div>
     <div class="cols"><div id="mailBox7"></div></div>
   </section>
 
@@ -288,10 +288,10 @@
   document.querySelectorAll('#segFac button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segFac button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderFac(b.dataset.t); }; });
 
   var PASO3 = {
-    h: 'Pide la recogida donde te venga mejor: en tu domicilio o en <b>Centro Demo</b>, y elige la fecha.',
     p: 'Entrega la muestra en <b>Centro Demo</b> en las próximas 48 horas.',
     o: 'Elige el día y la hora para que recojan tu muestra en casa.'
   };
+  PASO3.hp = PASO3.p; PASO3.ho = PASO3.o;
   function renderF(t) {
     document.getElementById('mailBox7').innerHTML =
       '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Ya tienes tu test contigo: rellena el formulario</span></div>' +
@@ -304,7 +304,7 @@
       '<p class="em-peq">¿Tienes alguna duda? Responde a este correo y te ayudamos.</p></div>' +
       '<div class="em-pie">biotasmart · Recibes este correo porque Centro Demo te ha entregado un test de Biotasmart.</div></div></div></div>';
   }
-  renderF('h');
+  renderF('p');
   document.querySelectorAll('#segF button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segF button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderF(b.dataset.t); }; });
 
   document.getElementById('mailBox6').innerHTML =
