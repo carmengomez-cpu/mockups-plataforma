@@ -109,7 +109,7 @@
     <h1 class="titular">Hola, Marta</h1>
 
     <div class="acciones-st" id="accRow">
-      <a class="acc-st" href="alta-paciente.html" style="text-decoration:none">
+      <a class="acc-st" id="accNuevo" href="alta-paciente.html" style="text-decoration:none">
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
       <button type="button" class="acc-st" id="accCuest" style="text-align:left;cursor:pointer;font:inherit;border:0">
@@ -195,9 +195,11 @@
     var online = m === 'online', presencial = m === 'presencial', hibrido = m === 'hibrido';
     document.getElementById('quickCard').hidden = presencial;
     document.getElementById('fila2').classList.toggle('solo', presencial);   // presencial: sin enlace de pago, «Para hoy» ocupa todo el ancho
-    document.getElementById('quickNota').hidden = !hibrido;       // híbrido: aclarar que es solo para compras online
+    document.getElementById('quickNota').hidden = presencial;     // híbrido: aclarar que es solo para compras online; online: cómo se crea el usuario
+    document.getElementById('quickNota').innerHTML = online ? '<b>Así se crea un usuario online.</b> Escribe su email y elige el test: el usuario se crea al enviarle el enlace de pago.' : '<b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.';
     document.getElementById('accPedir').hidden = online;
-    document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: dos acciones (Nuevo usuario y Mandar cuestionario), a todo el ancho
+    document.getElementById('accNuevo').hidden = online;   // online: el usuario se crea al enviar el enlace de pago, no desde «Nuevo usuario»
+    document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: solo «Mandar cuestionario»
     document.getElementById('avCamino').hidden = online || avisosSin();           // online: sin stock físico, no hay pedidos de tests por llegar
     document.getElementById('etapaStock').hidden = online;
     document.getElementById('etapaCli').hidden = online;   // entregar la muestra en la consulta solo existe con consulta física
