@@ -141,7 +141,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 **Desarrollo:** 🔒 bloqueado hasta que se hagan [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36), [BIOT-1054](https://biotasmart.atlassian.net/browse/BIOT-1054) · afectado por [BIOT-1036](https://biotasmart.atlassian.net/browse/BIOT-1036)
 
-### Correos de informe a la clínica: «Informe generado», «Informe listo» y «Resultados disponibles»
+### Correos de informe a la clínica: «Informe listo» y «Resultados disponibles»
 
 [Abrir mockup](emails-informe.html) · _actualizado 16/12/2026_
 

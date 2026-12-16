@@ -31,7 +31,7 @@ const MODULOS = [
     ['Emails de pedidos y pagos: pago recibido', 'emails-pedidos.html', ''],
     ['Emails de entrega de la muestra (F13)', 'emails-recordatorio.html', T('BTV-36')],
     ['Emails de la entrega de la muestra: lo que recibe el usuario y la clínica (consulta o domicilio)', 'emails-entrega.html', T('BTV-36')],
-    ['Correos de informe a la clínica: «Informe generado», «Informe listo» y «Resultados disponibles»', 'emails-informe.html', ''],
+    ['Correos de informe a la clínica: «Informe listo» y «Resultados disponibles»', 'emails-informe.html', ''],
     ['Correo al usuario «Tu profesional ya tiene el informe de tu test»', 'emails-informe-usuario.html', ''],
     ['Correo «El test ya está en el laboratorio» (profesional y usuario): tubo en el título y detalles en tarjeta', 'emails-laboratorio.html', ''],
     ['Correo «Ha empezado la recogida a domicilio»: tubo en el título y datos de la recogida', 'emails-recogida-domicilio.html', ''],

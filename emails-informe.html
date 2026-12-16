@@ -120,19 +120,13 @@
   <p class="sub">Todos los datos son de ejemplo.</p>
 
   <section class="sec-c" style="margin-top:0">
-    <h2>1 · Informe generado</h2>
-    <p class="sub">Aviso de que el informe se ha generado, antes de que el equipo lo revise.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Informe generado · test {código}». Sin nombre de la clínica ni del usuario.</li><li><b>Detalles:</b> en tarjeta. Sin botón: es solo un aviso.</li><li>El aviso interno al equipo no cambia.</li></ul></div>
+    <h2>1 · Informe listo</h2>
+    <p class="sub">Se manda a la clínica en cuanto el informe está listo en la plataforma. Le llega directamente, sin revisión previa de BIOTASMART.</p>
+    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Informe listo · test {código}». Sin nombre de la clínica ni del usuario.</li><li><b>Cuerpo:</b> «Ya tienes listo en el perfil del usuario el informe del tubo {código}». Sin tarjeta de detalles.</li><li><b>Botón:</b> «Ver ficha del usuario», para ver y descargar el informe desde ahí.</li><li>Sustituye a «Informe generado» y a «Informe listo» (que eran dos correos). El aviso interno al equipo no cambia.</li></ul></div>
     <div class="cols"><div id="mailBox1"></div></div>
   </section>
   <section class="sec-c">
-    <h2>2 · Informe listo</h2>
-    <p class="sub">El informe está revisado por el equipo y ya se puede ver en la plataforma.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El informe del test {código} ya está listo».</li><li><b>Sin PDF adjunto:</b> los resultados se quedan en la plataforma.</li><li><b>Botón:</b> «Ver informe en BIOTASMART».</li></ul></div>
-    <div class="cols"><div id="mailBox2"></div></div>
-  </section>
-  <section class="sec-c">
-    <h2>3 · Resultados disponibles</h2>
+    <h2>2 · Resultados disponibles</h2>
     <p class="sub">Se manda con los dos PDF adjuntos: informe completo y resumen.</p>
     <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Resultados disponibles · test {código}».</li><li><b>Adjuntos:</b> informe completo y resumen, como chips.</li><li><b>Botón:</b> «Ver ficha del usuario».</li></ul></div>
     <div class="cols"><div id="mailBox3"></div></div>
@@ -149,10 +143,8 @@
   }
   var BTN = function (t) { return '<a class="em-btn" style="margin-top:24px">' + t + '</a>'; };
   var CHIP = function (t) { return '<span class="em-chip" style="margin:0 8px 8px 0">📎 ' + t + '</span>'; };
-  mail('mailBox1', 'Informe generado · test 273156006760', 'Informe generado · test 273156006760',
-    '<p>Se ha generado el informe del test. En cuanto lo revise el equipo de BIOTASMART te avisaremos.</p><div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Generado', '22/12/2026') + '</div>');
-  mail('mailBox2', 'Informe listo · test 273156006760', 'El informe del test 273156006760 ya está listo',
-    '<p>Está revisado por el equipo de BIOTASMART. Los resultados se quedan en la plataforma y puedes descargarlos desde allí.</p><div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Revisado por', 'Equipo de BIOTASMART') + '</div>' + BTN('Ver informe en BIOTASMART'));
+  mail('mailBox1', 'Informe listo · test 273156006760', 'Informe listo · test 273156006760',
+    '<p>Ya tienes listo en el perfil del usuario el informe del tubo 273156006760. Puedes verlo y descargarlo desde ahí.</p>' + BTN('Ver ficha del usuario'));
   mail('mailBox3', 'Resultados disponibles · test 273156006760', 'Resultados disponibles · test 273156006760',
     '<p>Ya puedes consultar los resultados del test de microbiota en la ficha del usuario. Te recomendamos empezar por el resumen y después ver el informe completo.</p>' + CHIP('Informe completo.pdf') + CHIP('Resumen.pdf') +
     '<div class="em-lab">QUÉ INCLUYE CADA DOCUMENTO</div><ul class="em-pasos" style="padding-left:20px;margin:0"><li><b>Informe completo:</b> análisis detallado de la microbiota, recomendaciones de alimentación, probióticos, prebióticos y suplementos.</li><li><b>Resumen:</b> los puntos clave, para consultarlo de forma rápida.</li></ul>' + BTN('Ver ficha del usuario'));
