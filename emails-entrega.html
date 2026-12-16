@@ -171,7 +171,7 @@
       var que2 = entrega === 'clinica' ? 'ha elegido entregar su muestra en la clínica. Cuando la traiga, márcala como entregada.' : 'ha elegido que recojamos su muestra en su domicilio.';
       h += bloque(++n, 'Al recibir el cuestionario que rellena el usuario',
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Cuestionario completado · muestra ' + TB, quien: P.clinica, icono: '✓', color: 've',
-          titulo: 'El formulario del tubo ' + TB + ' ha completado el cuestionario',
+          titulo: 'El usuario del tubo ' + TB + ' ha completado el formulario',
           texto: '<p>Te avisamos de que se ha rellenado el cuestionario del tubo ' + TB + ' y ' + que2 + '</p>',
           filas: entrega === 'clinica' ? [['Test', T], ['Estado', 'Pendiente de entrega']] : [['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
           boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
@@ -231,7 +231,7 @@
       : '<b>Recogida a domicilio:</b> el primer correo al usuario ya lleva el día del mensajero y la etiqueta; la víspera recibe un recordatorio. La clínica recibe un aviso informativo.';
     var pieR = rell === 'consulta'
       ? '<br><b>Lo rellena la clínica en consulta</b> (en persona o por videollamada): el usuario recibe «Has completado el cuestionario» a nombre de la clínica y la clínica recibe «Has completado el cuestionario del tubo 999001009001».'
-      : '<br><b>Lo rellena el usuario en su casa:</b> la clínica recibe «El formulario del tubo 999001009001 ha completado el cuestionario»' + (entrega === 'clinica' ? ' y el usuario, un recordatorio si pasan dos días sin entregar.' : '.');
+      : '<br><b>Lo rellena el usuario en su casa:</b> la clínica recibe «El usuario del tubo 999001009001 ha completado el formulario»' + (entrega === 'clinica' ? ' y el usuario, un recordatorio si pasan dos días sin entregar.' : '.');
     document.getElementById('cols').innerHTML =
       '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo, a nombre de la clínica.</p>' + usuario() + '</section>' +
       '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>';
