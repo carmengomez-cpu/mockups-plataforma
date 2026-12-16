@@ -254,21 +254,23 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-19', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-20', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
-      ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.', 'todos'],
-      ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.', 'todos'],
-      ['inv', '.em-peq', '7 días, en letra pequeña', 'Pasa al final y se quita la última frase.', 'todos'],
+      ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
+      ['inv', '.em-pasos', 'Cuenta online / híbrida: 3 pasos', 'Incluye activar Stripe para cobrar.'],
+      ['inv', '.em-peq', '7 días, en letra pequeña', 'Pasa al final y se quita la última frase.'],
       ['sti', 'h3', 'Correo nuevo: Stripe activado', 'Confirma que ya puede enviar enlaces de pago.'],
       ['sti', '.em-pasos', 'Pasos para enviar el enlace', 'Los de ahora y los del ticket 1083.'],
       ['bja', null, 'Se elimina este correo', 'Está en desuso: lo sustituye el de Stripe activado.'],
       ['bja2', null, 'Se eliminan estos dos correos', 'Aviso de enlaces pendientes y enlaces cancelados: en desuso.'],
-      ['rec', H, '«Hola» con el nombre de contacto', 'No el nombre de la clínica.', 'todos'],
-      ['rec', '.em-pasos', 'Vuelven los pasos', 'Los mismos que la invitación.', 'todos'],
+      ['inv', '.em-pasos', 'Cuenta presencial: la diferencia', 'Solo 2 pasos: no lleva el de Stripe porque no cobra online.', 'n2'],
+      ['rec', H, '«Hola» con el nombre de contacto', 'No el nombre de la clínica.'],
+      ['rec', '.em-pasos', 'Vuelven los pasos', 'Los mismos que la invitación.'],
+      ['rec', '.em-pasos', 'Cuenta presencial: la diferencia', 'Igual, pero con 2 pasos: sin el de Stripe.', 'n2'],
       ['str', 'h3', 'Correo nuevo', 'Para quien activó la cuenta pero no Stripe.'],
       ['str', '.em-btn', 'Lleva directo a Stripe', 'El botón crea la cuenta de Stripe.'],
-      ['alt', H, 'Solo cambia el «Hola»', 'Nombre de contacto. El resto, igual.', 'todos'],
+      ['alt', H, 'Solo cambia el «Hola»', 'Nombre de contacto. El resto, igual.'],
       ['ped', '.mh .asu', 'Asunto: pendiente de pago', 'Sin fecha límite: un pedido sin pagar no caduca.'],
       ['ped', '.ped', 'Detalle del pedido', 'Con el diseño de Pedidos y pagos.'],
       ['pag', '.mh .asu', 'Asunto nuevo', '«¡Recibido! Estamos preparando tu pedido».'],
@@ -342,7 +344,7 @@
       var art = document.getElementById('c-' + p[0]); if (!art) return;
       var l = document.getElementById('lista'); l.classList.add('gn-solo'); l.querySelectorAll('.gn-actual').forEach(function (x) { x.classList.remove('gn-actual'); }); art.classList.add('gn-actual'); var fi = art.querySelector('iframe'); if (fi && fi.dataset.fit) setTimeout(function () { fit(fi); }, 150);
       var fr = art.querySelector('iframe'), el = null, f2 = null;
-      if (p[1] && fr) { try { el = visible(fr.contentDocument, p[1]); if (el && p[4] === 'todos') { var tv = todosVis(fr.contentDocument, p[1]); if (tv.length > 1) el = { multi: tv, getBoundingClientRect: function () { var a = tv.map(function (z) { return z.getBoundingClientRect(); }), l = Math.min.apply(0, a.map(function (r) { return r.left; })), t = Math.min.apply(0, a.map(function (r) { return r.top; })), rr = Math.max.apply(0, a.map(function (r) { return r.right; })), b = Math.max.apply(0, a.map(function (r) { return r.bottom; })); return { left: l, top: t, width: rr - l, height: b - t, right: rr, bottom: b }; } }; } } catch (x) {} if (el) f2 = fr; }
+      if (p[1] && fr) { try { el = visible(fr.contentDocument, p[1]); if (el && p[4] === 'n2') { var tv = todosVis(fr.contentDocument, p[1]); if (tv.length > 1) el = tv[1]; } } catch (x) {} if (el) f2 = fr; }
       if (!el && p[1] && intentos > 0) { tmr = setTimeout(function () { busca(p, intentos - 1); }, 250); return; }
       if (!el) el = fr || art;
       var r0 = el.getBoundingClientRect(), off = f2 ? f2.getBoundingClientRect().top : 0, y = window.scrollY + off + r0.top;
