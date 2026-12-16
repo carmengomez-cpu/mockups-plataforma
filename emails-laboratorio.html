@@ -121,22 +121,30 @@
 
   <section class="sec-c" style="margin-top:0">
     <h2>1 · El test ya está en el laboratorio</h2>
-    <p class="sub">Se manda a la clínica cuando el laboratorio recibe la muestra.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El test {código} ya está en el laboratorio». Sin nombre del usuario.</li><li><b>Detalles:</b> en tarjeta, como el resto de correos. Se quita la línea «Muestra … · Test …».</li><li><b>Botón:</b> «Ver ficha del usuario».</li></ul></div>
+    <p class="sub">Se manda cuando el laboratorio recibe la muestra: a la clínica y, además, al usuario.</p>
+    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Profesional:</b> «El test {código} ya está en el laboratorio», sin nombre del usuario. Botón «Ver ficha del usuario».</li><li><b>Usuario:</b> «Tu test {código} ya está en el laboratorio». Sin botón: solo avisa.</li><li><b>Detalles:</b> en tarjeta, como el resto de correos.</li></ul></div>
+    <div class="ctrls ctrls7"><div><label>Para</label><span class="seg" id="segPara"><button class="on" data-p="cli">Profesional</button><button data-p="usu">Usuario</button></span></div></div>
     <div class="cols"><div id="mailBox1"></div></div>
   </section>
 </main>
 
 <script>
+  var para = 'cli';
   var f = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
-  document.getElementById('mailBox1').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">El test 273156006760 ya está en el laboratorio</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
-    '<h3>El test 273156006760 ya está en el laboratorio</h3>' +
-    '<p>El laboratorio hará la secuenciación metagenómica shotgun. No tienes que hacer nada: te avisaremos por correo en cuanto el informe esté disponible en la plataforma.</p>' +
-    '<div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Llegada al laboratorio', '19/12/2026') + f('Plazo del resultado', '2 a 3 semanas') + '</div>' +
-    '<a class="em-btn" style="margin-top:24px">Ver ficha del usuario</a></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos</div></div></div></div>';
+  function render() {
+    var u = para === 'usu';
+    var tit = u ? 'Tu test 273156006760 ya está en el laboratorio' : 'El test 273156006760 ya está en el laboratorio';
+    document.getElementById('mailBox1').innerHTML =
+      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + (u ? 'Lucía &lt;lucia.martin@ejemplo.com&gt;' : 'Marta &lt;hola@centro-demo.es&gt;') + '<span class="asu">' + tit + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<h3>' + tit + '</h3>' + (u ? '<p class="hola">Hola Lucía,</p>' : '') +
+      '<p>El laboratorio hará la secuenciación metagenómica shotgun. No tienes que hacer nada: te avisaremos ' + (u ? 'cuando tu profesional ya tenga tu informe.' : 'por correo en cuanto el informe esté disponible en la plataforma.') + '</p>' +
+      '<div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Llegada al laboratorio', '19/12/2026') + f('Plazo del resultado', '2 a 3 semanas') + '</div>' +
+      (u ? '' : '<a class="em-btn" style="margin-top:24px">Ver ficha del usuario</a>') + '</div>' +
+      '<div class="em-pie">biotasmart · ' + (u ? 'Recibes este correo porque tu profesional del bienestar trabaja con biotasmart.' : 'Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos') + '</div></div></div></div>';
+  }
+  render();
+  document.querySelectorAll('#segPara button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segPara button').forEach(function (x) { x.classList.toggle('on', x === b); }); para = b.dataset.p; render(); }; });
   (function () { var q = new URLSearchParams(location.search); if (q.get('embed') !== '1') return; document.documentElement.classList.add('emb'); })();
 </script>
 <script src="actualizar.js"></script>

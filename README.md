@@ -141,7 +141,13 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 **Desarrollo:** 🔒 bloqueado hasta que se hagan [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36), [BIOT-1054](https://biotasmart.atlassian.net/browse/BIOT-1054) · afectado por [BIOT-1036](https://biotasmart.atlassian.net/browse/BIOT-1036)
 
-### Correo «El test ya está en el laboratorio»: tubo en el título y detalles en tarjeta
+### Correo al usuario «Tu profesional ya tiene el informe de tu test»
+
+[Abrir mockup](emails-informe-usuario.html) · _actualizado 16/12/2026_
+
+**Desarrollo:** no bloqueado · afectado por [BIOT-786](https://biotasmart.atlassian.net/browse/BIOT-786)
+
+### Correo «El test ya está en el laboratorio» (profesional y usuario): tubo en el título y detalles en tarjeta
 
 [Abrir mockup](emails-laboratorio.html) · _actualizado 16/12/2026_
 
