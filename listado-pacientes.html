@@ -74,18 +74,18 @@
   var CLS = { asig: 'usu', ent: 'ambar', cli: 'lab', pago: 'ambar', listo: 'listo', lab: 'lab', usu: 'usu', rec: 'ambar', rep: 'rep' };
   // nombre, correo, tipo, estado, novedad, sede, fecha
   var D = [
-    ['Lucía Martín', 'lucia.martin@ejemplo.com', 'int', 'listo', 'Informe listo ayer', 'Madrid', '27 nov'],
-    ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com', 'int', 'listo', 'Informe listo el 24 nov', 'Madrid', '24 nov'],
-    ['Elena Torres', 'elena.torres@ejemplo.com', 'vag', 'listo', 'Informe listo hoy', 'Barcelona', '28 nov'],
-    ['Marta Gil', 'marta.gil@ejemplo.com', 'int', 'rec', 'Recogida pedida para el viernes', 'Madrid', '10 nov'],
-    ['Jorge Sanz', 'jorge.sanz@ejemplo.com', 'int', 'lab', 'Muestra recibida en el laboratorio', 'Madrid', '21 nov'],
-    ['Nerea Cano', 'nerea.cano@ejemplo.com', 'vag', 'lab', 'Muestra recibida en el laboratorio', 'Barcelona', '20 nov'],
-    ['Alba Domínguez', 'alba.dominguez@ejemplo.com', 'vag', 'usu', 'Cuestionario sin rellenar', 'Madrid', '23 nov'],
-    ['Hugo Sáez', 'hugo.saez@ejemplo.com', 'int', 'usu', 'Cuestionario enviado el 22 nov', 'Madrid', '22 nov'],
-    ['Carlos Vega', 'carlos.vega@ejemplo.com', 'int', 'ent', 'Muestra pendiente de entrega', 'Madrid', '27 nov'],
-    ['Sara Pons', 'sara.pons@ejemplo.com', 'int', 'cli', 'Muestra entregada · lista para pedir la recogida', 'Madrid', '30 nov'],
-    ['Iván Ríos', 'ivan.rios@ejemplo.com', 'int', 'cli', 'Muestra entregada · lista para pedir la recogida', 'Madrid', '1 dic'],
-    ['Diego Alonso', 'diego.alonso@ejemplo.com', 'int', 'rep', 'Test hecho hace 6 meses', 'Barcelona', '28 may']
+    ['Lucía Martín Ruiz', 'lucia.martin@ejemplo.com', 'int', 'listo', 'Informe listo ayer', 'Madrid', '27 nov'],
+    ['Pablo Ruiz Herrera', 'pablo.ruiz@ejemplo.com', 'int', 'listo', 'Informe listo el 24 nov', 'Madrid', '24 nov'],
+    ['Elena Torres Gil', 'elena.torres@ejemplo.com', 'vag', 'listo', 'Informe listo hoy', 'Barcelona', '28 nov'],
+    ['Marta Gil Navarro', 'marta.gil@ejemplo.com', 'int', 'rec', 'Recogida pedida para el viernes', 'Madrid', '10 nov'],
+    ['Jorge Sanz Molina', 'jorge.sanz@ejemplo.com', 'int', 'lab', 'Muestra recibida en el laboratorio', 'Madrid', '21 nov'],
+    ['Nerea Cano Prieto', 'nerea.cano@ejemplo.com', 'vag', 'lab', 'Muestra recibida en el laboratorio', 'Barcelona', '20 nov'],
+    ['Alba Domínguez Rey', 'alba.dominguez@ejemplo.com', 'vag', 'usu', 'Cuestionario sin rellenar', 'Madrid', '23 nov'],
+    ['Hugo Sáez Lara', 'hugo.saez@ejemplo.com', 'int', 'usu', 'Cuestionario enviado el 22 nov', 'Madrid', '22 nov'],
+    ['Carlos Vega Ortiz', 'carlos.vega@ejemplo.com', 'int', 'ent', 'Muestra pendiente de entrega', 'Madrid', '27 nov'],
+    ['Sara Pons Marín', 'sara.pons@ejemplo.com', 'int', 'cli', 'Muestra entregada · lista para pedir la recogida', 'Madrid', '30 nov'],
+    ['Iván Ríos Soler', 'ivan.rios@ejemplo.com', 'int', 'cli', 'Muestra entregada · lista para pedir la recogida', 'Madrid', '1 dic'],
+    ['Diego Alonso Cruz', 'diego.alonso@ejemplo.com', 'int', 'rep', 'Test hecho hace 6 meses', 'Barcelona', '28 may']
   ];
   var SEDES = ['Madrid', 'Barcelona', 'Valencia'];
   // Enlaces de pago enviados desde Inicio (se guardan en la sesión): el usuario aparece en la lista como «Pendiente de pago»
@@ -101,7 +101,7 @@
     ESTADOS.splice(1, 0, ['pago', 'Pendiente de pago']);
     lista.forEach(function (x) {
       var tipoT = x.enf === 'vag' ? 'vag' : 'int';
-      if (x.u) { D.forEach(function (d) { if (d[0] === x.u) { d[2] = tipoT; d[3] = 'pago'; d[4] = 'Enlace de pago enviado hoy'; d[6] = hoy; } }); }
+      if (x.u) { D.forEach(function (d) { if (d[0].indexOf(x.u) === 0) { d[2] = tipoT; d[3] = 'pago'; d[4] = 'Enlace de pago enviado hoy'; d[6] = hoy; } }); }
       else if (!D.some(function (d) { return d[1] === x.email; })) { var n = [x.email, x.email, tipoT, 'pago', 'Faltan datos: los rellena al pagar', 'Valencia', hoy]; n.faltan = true; D.unshift(n); }
     });
     if (!email) return;   // el aviso solo sale justo después de enviar el enlace
@@ -119,7 +119,7 @@
     if (!t) return;
     var map = { 'Con tubo': ['asig', 'Cuestionario sin rellenar'], 'Tubo asignado': ['asig', 'Cuestionario sin rellenar'], 'Pendiente de entrega': ['ent', 'Muestra pendiente de entrega'], 'Muestra en la clínica': ['cli', 'Muestra entregada · lista para pedir la recogida'], 'Recogida solicitada': ['rec', 'Recogida pedida · ' + (t.recogida || '')] };
     var m = map[t.state]; if (!m) return;
-    D.forEach(function (d) { if (d[0] === 'Lucía Martín') { d[2] = 'int'; d[3] = m[0]; d[4] = m[1]; d[6] = '1 dic'; d.href = 'ficha-formulario.html'; } });
+    D.forEach(function (d) { if (d[0] === 'Lucía Martín Ruiz') { d[2] = 'int'; d[3] = m[0]; d[4] = m[1]; d[6] = '1 dic'; d.href = 'ficha-formulario.html'; } });
     if (!ESTADOS.some(function (e) { return e[0] === m[0]; })) ESTADOS.splice(1, 0, [m[0], LABEL[m[0]]]);   // (ent, cli y rec ya están en la lista de estados)
   })();
   D.forEach(function (d, i) { d.i = i; });
