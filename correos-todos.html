@@ -116,7 +116,8 @@
     ['pedidos', '«¡El usuario ha pagado el pedido PED-00133!»', 'c', 'mod', null, { id: 'upg', emb: 'emails-pedidos.html?solo=4&embed=1', h: 1100, antes: ['patient-link-paid', 'Usuario ha pagado'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
 
-    ['factura', '«Tus tests están en camino · Factura {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de biotasmart'], abrir: 'emails-pedidos.html' }],
+    ['pedidos', '«Tus tests están en camino · pedido PED-00132»', 'c', 'nuevo', null, { id: 'env', emb: 'emails-pedidos.html?solo=11&embed=1', h: 900, abrir: 'emails-pedidos.html', nota: 'Correo aparte de la factura: sale cuando se envía el pedido.' }],
+    ['factura', '«Tu factura {nº} · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de biotasmart'], abrir: 'emails-pedidos.html' }],
     ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
     ['factura', '«Factura {nº} pendiente de pago | biotasmart»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
 
@@ -203,7 +204,7 @@
     bja: { S: 2 }, bja2: { S: 2 },
     upg: { B: ['BIOT-880'], A: ['BIOT-786'] }, upu: { S: 1, A: ['BIOT-880'] },
     enl: { B: ['BIOT-1083', 'BIOT-892'] }, frt: { B: ['BIOT-1076'], A: ['BIOT-1036'] },
-    fac: { A: ['BIOT-1075', 'BIOT-786'] }, rct: { A: ['BIOT-786'] }, vnc: { A: ['BIOT-786'] },
+    fac: { A: ['BIOT-1075', 'BIOT-786'] }, env: { S: 1 }, rct: { A: ['BIOT-786'] }, vnc: { A: ['BIOT-786'] },
     frm: { B: ['BTV-51'], A: ['BIOT-655'] }, ent: { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] }, f13: { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] }
   };
   function jl(k) { return '<a href="https://biotasmart.atlassian.net/browse/' + k + '" target="_blank">' + k + '</a>'; }
@@ -243,7 +244,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-1', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-2', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
@@ -270,7 +271,8 @@
       ['trf', 'span[title^="Nombre"]', '«Pedidos y pagos»', 'Ya no dice «zona privada».'],
       ['upg', '.mh .asu', 'Asunto más llamativo', '«¡El usuario ha pagado el pedido…!»'],
       ['upg', '.ped', 'Detalle y reparto del dinero', 'Total del pedido, Parte Biotasmart y Tu ganancia.'],
-      ['fac', '.mh .asu', 'Asunto: factura y en camino', 'Sale cuando los tests van hacia la clínica.'],
+      ['fac', '.mh .asu', 'Correo de la factura', 'Sale al crearse la factura, aparte del de «tests en camino».'],
+      ['env', '.em-card', 'Correo nuevo: tests en camino', 'Sale cuando se envía el pedido, aparte de la factura.'],
       ['fac', '.ped', 'Detalle de la factura', 'Mismo estilo que el resto de pedidos.'],
       ['rct', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['vnc', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
@@ -285,7 +287,7 @@
       ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tests en camino + factura', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tu factura', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);
