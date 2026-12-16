@@ -87,7 +87,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Emails de la entrega de la muestra</h1>
   <p class="sub">Qué reciben la clínica y el usuario según cómo llegue la muestra (entrega en la clínica o recogida a domicilio) y quién rellene el cuestionario (la clínica en consulta o el usuario en su casa). Es una propuesta de diseño: dime cómo quieres cada correo y lo ajusto. Todos los datos son de ejemplo.</p>
 
@@ -112,7 +112,7 @@
   // Plantilla de correo: cabecera, tarjeta con icono, título, texto, datos, botón y pie
   function correo(o) {
     var h = '<div class="mh">De: <b>' + o.de + '</b><br>Para: ' + o.para + '<span class="asu">' + o.asunto + '</span></div>';
-    var c = '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span>' + o.quien + '</span></div><div class="em-card">' +
+    var c = '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span>' + o.quien + '</span></div><div class="em-card">' +
       '<div class="em-ico ' + (o.color || 'az') + '">' + o.icono + '</div><h3>' + o.titulo + '</h3>' + o.texto +
       (o.filas ? '<div class="em-filas">' + o.filas.map(function (f) { return '<div><span>' + f[0] + '</span><b>' + f[1] + '</b></div>'; }).join('') + '</div>' : '') +
       (o.tabla || '') +
@@ -121,9 +121,9 @@
     return '<div class="mail">' + h + c + '</div>';
   }
   function bloque(n, cuando, html) { return '<div class="cuando"><i>' + n + '</i>' + cuando + '</div>' + html; }
-  var DE_BIO = 'Biotasmart &lt;no-reply@biotasmart.com&gt;', A_CLI = P.clinica + ' &lt;' + P.mail + '&gt;', A_USU = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;', DE_CLI = P.clinica + ' &lt;' + P.mail + '&gt;';
+  var DE_BIO = 'BIOTASMART &lt;no-reply@biotasmart.com&gt;', A_CLI = P.clinica + ' &lt;' + P.mail + '&gt;', A_USU = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;', DE_CLI = P.clinica + ' &lt;' + P.mail + '&gt;';
   var PIE_CLI = 'Recibes este correo porque eres administrador de <b>' + P.clinica + '</b>.<br>También lo ves en <b>Notificaciones</b> · Ajustar avisos';
-  var PIE_USU = 'Este correo lo envía <b>' + P.clinica + '</b> a través de Biotasmart.<br>' + P.mail;
+  var PIE_USU = 'Este correo lo envía <b>' + P.clinica + '</b> a través de BIOTASMART.<br>' + P.mail;
 
   // Aviso diario: cada tipo de clínica recibe solo los bloques que le tocan
   function tabla(cols, filas) {
@@ -190,9 +190,9 @@
     if (entrega === 'clinica') {
       if (rell === 'consulta') {
         return bloque(1, 'Al guardar el cuestionario en consulta (sin etiqueta: la muestra la entrega en la clínica)',
-          correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario de Biotasmart', quien: P.clinica, icono: '✓', color: 've',
+          correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario de BIOTASMART', quien: P.clinica, icono: '✓', color: 've',
             titulo: 'Has completado el cuestionario',
-            texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
+            texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de BIOTASMART en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
       }
       return bloque(1, 'Al rellenar el cuestionario (sin etiqueta: la muestra no se envía)',
         correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · lleva tu muestra a la clínica', quien: P.clinica, icono: '✓', color: 've',
@@ -207,7 +207,7 @@
     }
     // recogida a domicilio: la etiqueta llega en el primer correo, rellene quien rellene
     var intro = rell === 'consulta'
-      ? 'ya has completado el cuestionario de Biotasmart en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! '
+      ? 'ya has completado el cuestionario de BIOTASMART en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! '
       : 'hemos recibido tu cuestionario, ¡gracias! ';
     return bloque(1, rell === 'consulta' ? 'Al guardar el cuestionario en consulta (con el día y la etiqueta)' : 'Al recibir el cuestionario, con el día elegido y la etiqueta',
       correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · tu etiqueta de recogida', quien: P.clinica, icono: '✓', color: 've',

@@ -101,7 +101,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Emails de creación de cuenta</h1>
   <p class="sub">Los correos que recibe la clínica desde que se crea su cuenta hasta que puede cobrar con Stripe. El contenido cambia según el tipo de cuenta: las cuentas online e híbridas tienen un paso más (activar Stripe para cobrar). Todos los datos son de ejemplo.</p>
 
@@ -115,49 +115,49 @@
 <script>
   var CLI = 'Centro Demo', MAIL = 'hola@centro-demo.es', NOM = 'Marta';
   var PASOS = {
-    oh: ['Elige cómo quieres acceder a Biotasmart: con tu cuenta de Google o creando una contraseña.', 'Si accedes con contraseña, créala y acepta las condiciones de uso.', 'Activa tu cuenta de Stripe para cobrar los tests a tus usuarios.'],
-    pres: ['Elige cómo quieres acceder a Biotasmart: con tu cuenta de Google o creando una contraseña.', 'Si accedes con contraseña, créala y acepta las condiciones de uso.']
+    oh: ['Elige cómo quieres acceder a BIOTASMART: con tu cuenta de Google o creando una contraseña.', 'Si accedes con contraseña, créala y acepta las condiciones de uso.', 'Activa tu cuenta de Stripe para cobrar los tests a tus usuarios.'],
+    pres: ['Elige cómo quieres acceder a BIOTASMART: con tu cuenta de Google o creando una contraseña.', 'Si accedes con contraseña, créala y acepta las condiciones de uso.']
   };
   var ETQ = { oh: 'Cuenta online / híbrida', pres: 'Cuenta presencial' };
   // Un correo: cabecera, tarjeta con título, párrafos, botón, pasos opcionales y letra pequeña
   function correo(o, tipo) {
-    var h = '<div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + o.asunto + '</span></div>';
+    var h = '<div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + o.asunto + '</span></div>';
     var pasos = o.pasosL || (o.pasos ? PASOS[tipo] : null);
-    return '<div class="mail">' + h + '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span>' + ETQ[tipo] + '</span></div><div class="em-card">' +
+    return '<div class="mail">' + h + '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span>' + ETQ[tipo] + '</span></div><div class="em-card">' +
       '<h3>' + o.titulo + '</h3>' + o.parrafos.map(function (p, i) { return '<p' + (i === o.parrafos.length - 1 ? ' class="hola"' : '') + '>' + p + '</p>'; }).join('') +
       '<a class="em-btn">' + o.boton + '</a>' +
       (pasos ? '<div class="em-lab">' + (o.lab || 'EN ' + pasos.length + ' PASOS') + '</div><ol class="em-pasos">' + pasos.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') +
       '<p class="em-peq">' + o.peq + '</p>' +
-      '</div><div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+      '</div><div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   }
   var HOLA = '<span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Aquí sale el nombre de contacto de la cuenta">' + NOM + '</span>';
   var SECS = [
-    { n: 1, t: 'Invitación: tu consulta ya está en biotasmart', sub: 'Se manda cuando se da de alta la cuenta de la clínica (o cuando se reenvía la invitación).',
+    { n: 1, t: 'Invitación: tu consulta ya está en BIOTASMART', sub: 'Se manda cuando se da de alta la cuenta de la clínica (o cuando se reenvía la invitación).',
       ficha: [['Quién lo recibe', 'El correo de la cuenta que se invita'], ['Cuándo sale', 'Al dar de alta la cuenta o pulsar «Reenviar invitación»'], ['Tipos de cuenta', 'Online / híbrida (3 pasos) y presencial (2 pasos)']],
       dev: '<b>Para desarrollo:</b> en «Bienvenida/o, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica.',
-      mail: { asunto: CLI + ', tu consulta ya está en biotasmart', titulo: 'Bienvenida/o, ' + HOLA, parrafos: ['Hemos dado de alta ' + CLI + '. Desde la plataforma verás a tus usuarios, el estado de cada muestra y los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
+      mail: { asunto: CLI + ', tu consulta ya está en BIOTASMART', titulo: 'Bienvenida/o, ' + HOLA, parrafos: ['Hemos dado de alta ' + CLI + '. Desde la plataforma verás a tus usuarios, el estado de cada muestra y los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
       tipos: ['oh', 'pres'], sub1: { oh: '3 pasos: incluye activar Stripe para los cobros.', pres: '2 pasos: no cobra online, así que no lleva Stripe.' } },
-    { n: 2, t: 'Recordatorio de activación: tu cuenta en biotasmart te está esperando', sub: 'Si pasadas 48 h la clínica sigue sin activar su cuenta. Mismo formato que la invitación: pasos y letra pequeña, según el tipo de cuenta.',
+    { n: 2, t: 'Recordatorio de activación: tu cuenta en BIOTASMART te está esperando', sub: 'Si pasadas 48 h la clínica sigue sin activar su cuenta. Mismo formato que la invitación: pasos y letra pequeña, según el tipo de cuenta.',
       ficha: [['Quién lo recibe', 'La cuenta invitada que todavía no ha entrado'], ['Cuándo sale', 'Un único recordatorio entre 48 y 72 h después de la invitación, con un enlace nuevo'], ['Tipos de cuenta', 'Online / híbrida (3 pasos) y presencial (2 pasos)']],
       dev: '<b>Para desarrollo:</b> en «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b> (la persona que recibe la invitación), no el nombre de la clínica. En el HTML de referencia de producción ese «Hola» lleva el nombre de la clínica; hay que confirmar si ya está así establecido y, si no, cambiarlo.',
-      mail: { asunto: 'Recordatorio · activa tu cuenta en biotasmart', titulo: 'Tu cuenta en Biotasmart te está esperando', parrafos: ['Hola, ' + HOLA + ': hace un par de días te invitamos a entrar en Biotasmart para gestionar ' + CLI + '. Todavía no has activado tu cuenta.', 'Desde la plataforma podrás gestionar a tus usuarios, seguir el estado de cada test y consultar los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
+      mail: { asunto: 'Recordatorio · activa tu cuenta en BIOTASMART', titulo: 'Tu cuenta en BIOTASMART te está esperando', parrafos: ['Hola, ' + HOLA + ': hace un par de días te invitamos a entrar en BIOTASMART para gestionar ' + CLI + '. Todavía no has activado tu cuenta.', 'Desde la plataforma podrás gestionar a tus usuarios, seguir el estado de cada test y consultar los informes en cuanto estén listos.'], boton: 'Activar mi cuenta', pasos: true, peq: 'El enlace de activación caduca en 7 días y solo se puede usar una vez.' },
       tipos: ['oh', 'pres'], sub1: { oh: '3 pasos: incluye activar Stripe para los cobros.', pres: '2 pasos: no cobra online, así que no lleva Stripe.' } },
-    { n: 3, t: 'Recordatorio de Stripe: tu cuenta de Stripe en biotasmart te está esperando', nuevo: true, sub: 'Para quien ya ha activado su cuenta pero no ha empezado el alta de Stripe. Solo cuentas online e híbridas.',
-      ficha: [['Quién lo recibe', 'La cuenta que ya ha entrado en Biotasmart y no ha empezado el alta de Stripe'], ['Cuándo sale', 'Propuesta: un único recordatorio, unas 48 h después de activar la cuenta (a confirmar)'], ['Tipos de cuenta', 'Solo online / híbrida. Las presenciales no cobran con Stripe']],
+    { n: 3, t: 'Recordatorio de Stripe: tu cuenta de Stripe en BIOTASMART te está esperando', nuevo: true, sub: 'Para quien ya ha activado su cuenta pero no ha empezado el alta de Stripe. Solo cuentas online e híbridas.',
+      ficha: [['Quién lo recibe', 'La cuenta que ya ha entrado en BIOTASMART y no ha empezado el alta de Stripe'], ['Cuándo sale', 'Propuesta: un único recordatorio, unas 48 h después de activar la cuenta (a confirmar)'], ['Tipos de cuenta', 'Solo online / híbrida. Las presenciales no cobran con Stripe']],
       dev: '<b>Correo nuevo, no existe hoy.</b> Para desarrollo: mismo nombre de contacto en «Hola, …». El botón lleva directamente a la creación de la cuenta de Stripe. No se manda si ya se ha empezado el alta (en ese caso sale el correo siguiente).',
-      mail: { asunto: 'Recordatorio · activa tu cuenta de Stripe en biotasmart', titulo: 'Tu cuenta de Stripe en Biotasmart te está esperando', parrafos: ['Hola, ' + HOLA + ': hace un par de días activaste tu cuenta en Biotasmart para gestionar ' + CLI + '. Todavía no has activado tu cuenta de Stripe para los cobros de tests online.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios.'], boton: 'Activar cuenta de Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
+      mail: { asunto: 'Recordatorio · activa tu cuenta de Stripe en BIOTASMART', titulo: 'Tu cuenta de Stripe en BIOTASMART te está esperando', parrafos: ['Hola, ' + HOLA + ': hace un par de días activaste tu cuenta en BIOTASMART para gestionar ' + CLI + '. Todavía no has activado tu cuenta de Stripe para los cobros de tests online.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios.'], boton: 'Activar cuenta de Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
       tipos: ['oh'] },
     { n: 4, t: 'Recordatorio de alta de Stripe: termina el alta para cobrar a tus usuarios', sub: 'Para quien empezó el alta de Stripe y no la terminó. Se queda como está hoy. Solo cuentas online e híbridas.',
       ficha: [['Quién lo recibe', 'La cuenta que empezó el alta de Stripe y no la ha terminado'], ['Cuándo sale', 'Entre 48 y 72 h después de empezar el alta, si sigue incompleta'], ['Tipos de cuenta', 'Solo online / híbrida']],
       dev: '<b>Para desarrollo:</b> el texto no cambia. En «Hola, …» pongo aquí también el nombre de contacto, para que los tres recordatorios coincidan.',
-      mail: { asunto: 'Recordatorio · termina el alta de cobros en biotasmart', titulo: 'Termina el alta de Stripe para cobrar a tus usuarios', parrafos: ['Hola, ' + HOLA + ': empezaste a configurar los cobros con Stripe en Biotasmart, pero el alta todavía no está terminada.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios. Puedes retomarlo exactamente donde lo dejaste.'], boton: 'Terminar el alta en Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
+      mail: { asunto: 'Recordatorio · termina el alta de cobros en BIOTASMART', titulo: 'Termina el alta de Stripe para cobrar a tus usuarios', parrafos: ['Hola, ' + HOLA + ': empezaste a configurar los cobros con Stripe en BIOTASMART, pero el alta todavía no está terminada.', 'Mientras no completes los datos en Stripe, no podrás cobrar tests online a tus usuarios. Puedes retomarlo exactamente donde lo dejaste.'], boton: 'Terminar el alta en Stripe', pasos: false, peq: 'Si ya has enviado los datos y Stripe los está revisando, puedes ignorar este correo.' },
       tipos: ['oh'] },
     { n: 5, t: 'Stripe activado: tu cuenta de Stripe está lista', nuevo: true, sub: 'Confirma a la clínica que su cuenta de Stripe está activa y ya puede enviar enlaces de pago. Solo cuentas online e híbridas.',
       dev: '<b>Correo nuevo, no existe hoy.</b> Para desarrollo: se manda cuando se confirma que la cuenta de Stripe de la clínica está activa y puede cobrar. En «Hola, …» sale el nombre de contacto. Los pasos de la izquierda son los de ahora; los de la derecha se usarán cuando esté hecho el ticket 1083.',
-      mail: { asunto: 'Tu cuenta de Stripe está activa: ya puedes enviar enlaces de pago', titulo: 'Tu cuenta de Stripe está lista', parrafos: ['Hola, ' + HOLA + ': hemos confirmado que tu cuenta de Stripe en Biotasmart está activa. Ya puedes enviar enlaces de pago a tus usuarios para que abonen sus tests online.'], boton: 'Crear un enlace de pago', pasos: false, lab: 'ENVIAR UN ENLACE DE PAGO, EN 3 PASOS', peq: 'Cuando tu usuario pague, te lo avisaremos por correo.' },
+      mail: { asunto: 'Tu cuenta de Stripe está activa: ya puedes enviar enlaces de pago', titulo: 'Tu cuenta de Stripe está lista', parrafos: ['Hola, ' + HOLA + ': hemos confirmado que tu cuenta de Stripe en BIOTASMART está activa. Ya puedes enviar enlaces de pago a tus usuarios para que abonen sus tests online.'], boton: 'Crear un enlace de pago', pasos: false, lab: 'ENVIAR UN ENLACE DE PAGO, EN 3 PASOS', peq: 'Cuando tu usuario pague, te lo avisaremos por correo.' },
       cols: [
         { h: 'Ahora', sub: 'Los pasos de hoy.', pasos: ['Elige el enfoque del test: Nutrición o Mujer.', 'Crea el enlace de pago.', 'Cópialo y envíaselo a tu usuario.'] },
-        { h: 'Cuando esté hecho el ticket 1083', sub: 'Biotasmart enviará el enlace por ti.', pasos: ['Elige el enfoque del test: Nutrición o Mujer.', 'Escribe el correo del usuario al que quieres enviar el enlace.', 'Envía el enlace.'] }
+        { h: 'Cuando esté hecho el ticket 1083', sub: 'BIOTASMART enviará el enlace por ti.', pasos: ['Elige el enfoque del test: Nutrición o Mujer.', 'Escribe el correo del usuario al que quieres enviar el enlace.', 'Envía el enlace.'] }
       ],
       tipos: ['oh'] }
   ];

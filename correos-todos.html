@@ -65,7 +65,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Todos los correos de la plataforma</h1>
   <p class="sub">Los 58 correos que manda hoy la plataforma, agrupados por tipo. Los que hemos rediseñado o propuesto aparecen marcados y con el diseño nuevo; el resto se ven tal como salen ahora. Todos los datos son de ejemplo.</p>
   <div class="resumen" id="resumen"></div>
@@ -88,38 +88,38 @@
   // [grupo, asunto, destinatario, estado, variantes, opciones]
   // variantes: [archivo, etiqueta]; con o.emb = página nuestra con el diseño nuevo; o.antes = [archivo original]
   var E = [
-    ['cuentas', '«Centro Demo, tu consulta ya está en biotasmart»', 'c', 'mod', null, { id: 'inv', emb: 'emails-cuenta.html?solo=1&embed=1', h: 1080, antes: ['account-activation', 'Invitación'], abrir: 'emails-cuenta.html',
+    ['cuentas', '«Centro Demo, tu consulta ya está en BIOTASMART»', 'c', 'mod', null, { id: 'inv', emb: 'emails-cuenta.html?solo=1&embed=1', h: 1080, antes: ['account-activation', 'Invitación'], abrir: 'emails-cuenta.html',
       guia: ['Invitación de la cuenta', 'Los pasos cambian según el tipo de cuenta (3 en online / híbrida, 2 en presencial), el plazo de 7 días pasa a letra pequeña al final y se quita la última frase.'] }],
     ['cuentas', 'Invitación con pedido: mismo asunto, con el resumen del pedido dentro', 'c', 'igual', [['account-activation-with-payment-request', 'Invitación con pedido']]],
-    ['cuentas', '«Recordatorio · activa tu cuenta en biotasmart»', 'c', 'mod', null, { id: 'rec', emb: 'emails-cuenta.html?solo=2&embed=1', h: 1130, antes: ['account-activation-reminder', 'Recordatorio'], abrir: 'emails-cuenta.html',
+    ['cuentas', '«Recordatorio · activa tu cuenta en BIOTASMART»', 'c', 'mod', null, { id: 'rec', emb: 'emails-cuenta.html?solo=2&embed=1', h: 1130, antes: ['account-activation-reminder', 'Recordatorio'], abrir: 'emails-cuenta.html',
       guia: ['Recordatorio de activación', 'Misma estructura que la invitación (pasos y letra pequeña). «Hola» lleva el nombre de contacto de la cuenta.'] }],
-    ['cuentas', '«Recordatorio · activa tu cuenta de Stripe en biotasmart»', 'c', 'nuevo', null, { id: 'str', emb: 'emails-cuenta.html?solo=3&embed=1', h: 820, abrir: 'emails-cuenta.html',
+    ['cuentas', '«Recordatorio · activa tu cuenta de Stripe en BIOTASMART»', 'c', 'nuevo', null, { id: 'str', emb: 'emails-cuenta.html?solo=3&embed=1', h: 820, abrir: 'emails-cuenta.html',
       guia: ['Correo nuevo: activar Stripe', 'Para quien ya activó su cuenta pero no ha empezado el alta de Stripe. Hoy no existe. Solo online / híbrida.'] }],
-    ['cuentas', '«Recordatorio · termina el alta de cobros en biotasmart»', 'c', 'mod', null, { id: 'alt', emb: 'emails-cuenta.html?solo=4&embed=1', h: 760, antes: ['stripe-onboarding-reminder', 'Recordatorio'], abrir: 'emails-cuenta.html', nota: 'Solo cambia el «Hola»: lleva el nombre de contacto. El resto se queda como está.',
+    ['cuentas', '«Recordatorio · termina el alta de cobros en BIOTASMART»', 'c', 'mod', null, { id: 'alt', emb: 'emails-cuenta.html?solo=4&embed=1', h: 760, antes: ['stripe-onboarding-reminder', 'Recordatorio'], abrir: 'emails-cuenta.html', nota: 'Solo cambia el «Hola»: lleva el nombre de contacto. El resto se queda como está.',
       guia: ['Terminar el alta de Stripe', 'Se queda como está, solo con el nombre de contacto en «Hola».'] }],
     ['cuentas', '«Tu cuenta de Stripe está activa: ya puedes enviar enlaces de pago»', 'c', 'nuevo', null, { id: 'sti', emb: 'emails-cuenta.html?solo=5&embed=1', h: 900, abrir: 'emails-cuenta.html' }],
-    ['cuentas', '«Tu enlace para entrar en biotasmart»', 'c', 'igual', [['sign-in-link', 'Enlace']]],
-    ['cuentas', '«Cambia tu contraseña de biotasmart»', 'c', 'igual', [['password-reset-link', 'Cambiar contraseña']]],
-    ['cuentas', '«Te damos la bienvenida a biotasmart · tus credenciales de acceso»', 'c', 'igual', [['new-user-password', 'Credenciales (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
-    ['cuentas', '«Tu cuenta y tu solicitud de pago de biotasmart»', 'c', 'igual', [['new-user-password-with-payment-request', 'Credenciales y pedido (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
+    ['cuentas', '«Tu enlace para entrar en BIOTASMART»', 'c', 'igual', [['sign-in-link', 'Enlace']]],
+    ['cuentas', '«Cambia tu contraseña de BIOTASMART»', 'c', 'igual', [['password-reset-link', 'Cambiar contraseña']]],
+    ['cuentas', '«Te damos la bienvenida a BIOTASMART · tus credenciales de acceso»', 'c', 'igual', [['new-user-password', 'Credenciales (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
+    ['cuentas', '«Tu cuenta y tu solicitud de pago de BIOTASMART»', 'c', 'igual', [['new-user-password-with-payment-request', 'Credenciales y pedido (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
 
-    ['pedidos', '«Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre»', 'c', 'mod', null, { id: 'ped', emb: 'emails-pedidos.html?solo=2&embed=1', h: 1000, antes: ['payment-request', 'Tienes un pedido de biotasmart'], abrir: 'emails-pedidos.html',
-      guia: ['«Tienes un pedido de biotasmart»', 'Asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y fecha límite de pago marcada.'] }],
+    ['pedidos', '«Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre»', 'c', 'mod', null, { id: 'ped', emb: 'emails-pedidos.html?solo=2&embed=1', h: 1000, antes: ['payment-request', 'Tienes un pedido de BIOTASMART'], abrir: 'emails-pedidos.html',
+      guia: ['«Tienes un pedido de BIOTASMART»', 'Asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y fecha límite de pago marcada.'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00131»', 'c', 'mod', null, { id: 'pag', emb: 'emails-pedidos.html?solo=1&embed=1', h: 720, antes: ['payment-received', 'Pago recibido'], abrir: 'emails-pedidos.html',
       guia: ['«Pago recibido»', 'Asunto nuevo, «Hola» con el nombre de contacto, sin las iniciales del usuario y la factura en «Pedidos y pagos».'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia»', 'c', 'mod', null, { id: 'trf', emb: 'emails-pedidos.html?solo=3&embed=1', h: 1100, antes: ['order-issued-by-transfer', 'Transferencia'], abrir: 'emails-pedidos.html' }],
-    ['pedidos', '«Tus enlaces de pago ya se pueden pagar · biotasmart»', 'c', 'baja', [['patient-links-activated', 'Enlaces activos']], { id: 'bja', nota: 'En desuso: este correo se va a eliminar. Lo sustituye el correo nuevo «Tu cuenta de Stripe está lista», en Cuentas y acceso.' }],
+    ['pedidos', '«Tus enlaces de pago ya se pueden pagar · BIOTASMART»', 'c', 'baja', [['patient-links-activated', 'Enlaces activos']], { id: 'bja', nota: 'En desuso: este correo se va a eliminar. Lo sustituye el correo nuevo «Tu cuenta de Stripe está lista», en Cuentas y acceso.' }],
     ['pedidos', '«Activa tu cuenta de Stripe · enlaces de pago pendientes» y «Enlaces de pago cancelados»', 'c', 'baja', [['patient-link-drafts-reminder', 'Aviso antes de cancelar'], ['patient-link-drafts-cancelled', 'Enlaces cancelados']], { id: 'bja2', nota: 'En desuso: estos dos correos se van a eliminar.' }],
     ['pedidos', '«Ya tienes tu test contigo: rellena el formulario» (al usuario)', 'u', 'nuevo', null, { id: 'frt', emb: 'emails-pedidos.html?solo=7&embed=1', h: 1050, abrir: 'emails-pedidos.html' }],
-    ['pedidos', '«Tu enlace de pago del test de Biotasmart» (al usuario)', 'u', 'nuevo', null, { id: 'enl', emb: 'emails-pedidos.html?solo=6&embed=1', h: 1000, abrir: 'emails-pedidos.html' }],
+    ['pedidos', '«Tu enlace de pago del test de BIOTASMART» (al usuario)', 'u', 'nuevo', null, { id: 'enl', emb: 'emails-pedidos.html?solo=6&embed=1', h: 1000, abrir: 'emails-pedidos.html' }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00133» (al usuario)', 'u', 'nuevo', null, { id: 'upu', emb: 'emails-pedidos.html?solo=5&embed=1', h: 1000, abrir: 'emails-pedidos.html' }],
     ['pedidos', '«¡El usuario ha pagado el pedido PED-00133!»', 'c', 'mod', null, { id: 'upg', emb: 'emails-pedidos.html?solo=4&embed=1', h: 1100, antes: ['patient-link-paid', 'Usuario ha pagado'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
 
     ['pedidos', '«Tus tests están en camino · pedido PED-00132»', 'c', 'nuevo', null, { id: 'env', emb: 'emails-pedidos.html?solo=11&embed=1', h: 900, abrir: 'emails-pedidos.html', nota: 'Correo aparte de la factura: sale cuando se envía el pedido.' }],
-    ['factura', '«Tu factura {nº} · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de biotasmart'], abrir: 'emails-pedidos.html' }],
+    ['factura', '«Tu factura {nº} · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html' }],
     ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
-    ['factura', '«Factura {nº} pendiente de pago | biotasmart»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
+    ['factura', '«Factura {nº} pendiente de pago | BIOTASMART»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
 
     ['recogidas', '«Solicitud de recogida · {N} borradores · {fecha}» o «Borrador de recogida por revisar»', 'e', 'igual', [['pickup-request-notice', 'Con borradores'], ['pickup-request-notice-paid-nearby', 'Con recogida pagada cerca'], ['pickup-request-notice-paid-nearby-one-tube', 'Recogida pagada cerca, 1 tubo'], ['pickup-request-notice-with-unbooked-tubes', 'Con tubos sin reservar'], ['unbooked-pickup-tubes-notice', 'Solo tubos sin borrador']]],
     ['recogidas', '«Solicitud de recogida · {N} tubos añadidos · {fecha}»', 'e', 'igual', [['pickup-addition-notice', '1 tubo'], ['pickup-addition-notice-several-tubes', 'Varios tubos'], ['pickup-addition-notice-several-drafts', 'Varios borradores']]],
@@ -156,9 +156,9 @@
       guia: ['Propuesta F13: entrega de la muestra', 'Tres propuestas de dos emails a nombre de la clínica: el primero al terminar el cuestionario y el segundo, una pregunta de confirmación, al cumplirse el plazo de entrega.'] }],
 
     ['traspaso', '«{nombre}, ¿aceptas cambiar de clínica?»', 'u', 'igual', [['client-transfer-consent-request', 'Consentimiento']]],
-    ['traspaso', '«Tienes un usuario por aceptar · biotasmart»', 'c', 'igual', [['client-transfer-pending-clinic', 'Por aceptar']]],
-    ['traspaso', '«Usuario traspasado · biotasmart»', 'c', 'igual', [['client-transfer-completed-from-clinic', 'Traspasado']]],
-    ['traspaso', '«Cambio de clínica no completado · biotasmart»', 'c', 'igual', [['client-transfer-not-completed-from-clinic', 'No completado']]],
+    ['traspaso', '«Tienes un usuario por aceptar · BIOTASMART»', 'c', 'igual', [['client-transfer-pending-clinic', 'Por aceptar']]],
+    ['traspaso', '«Usuario traspasado · BIOTASMART»', 'c', 'igual', [['client-transfer-completed-from-clinic', 'Traspasado']]],
+    ['traspaso', '«Cambio de clínica no completado · BIOTASMART»', 'c', 'igual', [['client-transfer-not-completed-from-clinic', 'No completado']]],
     ['traspaso', '«{nombre}, ya estás con {clínica destino}»', 'u', 'igual', [['client-transfer-completed-patient', 'Ya estás con…']]],
     ['traspaso', '«{nombre}, sigues con {clínica origen}»', 'u', 'igual', [['client-transfer-not-completed-patient', 'Sigues con…']]],
     ['traspaso', '«Traspaso aceptado», «Traspaso no aceptado» y «Traspaso por revisar»', 'e', 'igual', [['client-transfer-operations-accepted', 'Aceptado'], ['client-transfer-operations-declined', 'Usuario no acepta'], ['client-transfer-operations-clinic_declined', 'Clínica rechaza'], ['client-transfer-operations-failed', 'Por revisar']]],
@@ -166,12 +166,12 @@
     ['ops', '«Pedido pagado: preparar caja» y «Pedido online pagado: preparar caja»', 'e', 'igual', [['b2b-order-paid', 'Preparar caja']]],
     ['ops', '«Pedido emitido por transferencia: preparar caja · {nº}»', 'e', 'igual', [['b2b-order-issued', 'Preparar caja']]],
     ['ops', '«Pago online devuelto · {nº} · …»', 'e', 'igual', [['patient-link-refund-before-shipping', 'Antes del envío'], ['patient-link-refund-after-shipping', 'Tras el envío']]],
-    ['ops', '«[biotasmart] Conciliación Stripe del {fecha}: …»', 'e', 'igual', [['stripe-reconciliation-summary', 'Resumen']]],
+    ['ops', '«[BIOTASMART] Conciliación Stripe del {fecha}: …»', 'e', 'igual', [['stripe-reconciliation-summary', 'Resumen']]],
     ['ops', 'Alertas de operaciones: 42 temas, cada uno con su asunto', 'e', 'igual', [['b2b-order-alert', 'Alerta de pedido'], ['b2b-order-alert-fiscal-change', 'Datos fiscales cambiados']]],
     ['ops', '«Correo no entregado · {la factura, el pedido…}»', 'e', 'igual', [['email-bounced-alert', 'Correo no entregado']]],
     ['ops', '«Stock bajo · quedan {N} tubos libres»', 'e', 'igual', [['low-free-stock-alert', 'Stock bajo']]],
     ['ops', '«Alta sin tubo en {clínica}: preparar y enviar test»', 'e', 'igual', [['new-client-awaiting-test', 'Alta sin tubo']]],
-    ['ops', '«[biotasmart] Tests pendientes de gestión – {fecha}»', 'e', 'igual', null, { nota: 'Este resumen diario usa su propio HTML, fuera de la plantilla de marca: no tiene vista previa.' }],
+    ['ops', '«[BIOTASMART] Tests pendientes de gestión – {fecha}»', 'e', 'igual', null, { nota: 'Este resumen diario usa su propio HTML, fuera de la plantilla de marca: no tiene vista previa.' }],
     ['ops', '«Solicitud de reposición de stock»', 'e', 'igual', [['pickup-request', 'Plantilla de texto (ejemplo genérico)']]]
   ];
   var ETQ = { nuevo: 'Nuevo / propuesta', mod: 'Modificado', baja: 'En desuso · se elimina', igual: 'Sin cambios' };
@@ -246,7 +246,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-14', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-15', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.', 'todos'],
@@ -272,7 +272,7 @@
       ['trf', '.ped-exp', 'Proceso mejor explicado', 'Los 30 días cuentan desde que se envían los tests.'],
       ['trf', 'span[title^="Nombre"]', '«Pedidos y pagos»', 'Ya no dice «zona privada».'],
       ['upg', '.mh .asu', 'Asunto más llamativo', '«¡El usuario ha pagado el pedido…!»'],
-      ['upg', '.ped', 'Detalle y reparto del dinero', 'Total del pedido, Parte Biotasmart y Tu ganancia.'],
+      ['upg', '.ped', 'Detalle y reparto del dinero', 'Total del pedido, Parte BIOTASMART y Tu ganancia.'],
       ['fac', '.mh .asu', 'Correo de la factura', 'Sale al crearse la factura, aparte del de «tests en camino».'],
       ['fac', '.ped', 'Detalle de la factura', 'Mismo estilo que el resto de pedidos.'],
       ['env', '.em-card', 'Correo nuevo: tests en camino', 'Sale cuando se envía el pedido, aparte de la factura.'],
@@ -301,7 +301,7 @@
       ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tu factura', cmp: 'Cuestionario completado', eti: 'Etiqueta para la recogida', dom: 'Recogida a domicilio', lab: 'Muestra en laboratorio', inu: 'Informe al usuario', ri1: 'Informe generado', ri2: 'Informe listo', ri3: 'Resultados disponibles', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de BIOTASMART', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tu factura', cmp: 'Cuestionario completado', eti: 'Etiqueta para la recogida', dom: 'Recogida a domicilio', lab: 'Muestra en laboratorio', inu: 'Informe al usuario', ri1: 'Informe generado', ri2: 'Informe listo', ri3: 'Resultados disponibles', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);

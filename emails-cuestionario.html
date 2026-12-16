@@ -115,14 +115,14 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Email «Cuestionario completado»</h1>
   <p class="sub">Todos los datos son de ejemplo.</p>
 
   <section class="sec-c" style="margin-top:0">
     <h2>1 · Cuestionario completado (al profesional)</h2>
     <p class="sub">Se manda a la clínica en cuanto se rellena el formulario de un test.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El formulario del tubo {código} ha completado el cuestionario». No lleva el nombre del usuario: no puede ir en los correos.</li><li><b>Detalles:</b> los mismos que el correo «Formulario recibido».</li><li><b>Botón:</b> «Ver ficha del usuario».</li><li><b>Si entrega en la clínica:</b> el correo añade el aviso «Solicita la recogida cuando tengas la muestra» y el botón «Solicitar recogida». Solo se pide cuando la clínica ya la ha recibido. En recogida a domicilio no sale.</li><li><b>Al usuario:</b> no le llega ningún correo al rellenar el formulario. Solo recibe la etiqueta cuando Biotasmart paga el borrador de la recogida.</li></ul></div>
+    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El formulario del tubo {código} ha completado el cuestionario». No lleva el nombre del usuario: no puede ir en los correos.</li><li><b>Detalles:</b> los mismos que el correo «Formulario recibido».</li><li><b>Botón:</b> «Ver ficha del usuario».</li><li><b>Si entrega en la clínica:</b> el correo añade el aviso «Solicita la recogida cuando tengas la muestra» y el botón «Solicitar recogida». Solo se pide cuando la clínica ya la ha recibido. En recogida a domicilio no sale.</li><li><b>Al usuario:</b> no le llega ningún correo al rellenar el formulario. Solo recibe la etiqueta cuando BIOTASMART paga el borrador de la recogida.</li></ul></div>
     <div class="ctrls ctrls7"><div><label>Recogida</label><span class="seg" id="segRec"><button class="on" data-r="Domicilio">Domicilio</button><button data-r="Clínica">Entrega en la clínica</button></span></div></div>
     <div class="cols"><div id="mailBox1"></div></div>
   </section>
@@ -132,12 +132,12 @@
   function ficha(r) {
     var f = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
     document.getElementById('mailBox1').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">Cuestionario completado · muestra 999903122604</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">Cuestionario completado · muestra 999903122604</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>El formulario del tubo 999903122604 ha completado el cuestionario</h3>' +
       '<div class="ped" style="margin-top:16px">' + f('Tipo de test', 'Intestinal') + f('Vía', 'Formulario propio') + f('Centro', 'Centro Demo') + f('Contacto del centro', 'Marta Ejemplo') + f('Recogida', r) + f('Enviado', '03/12/2026 12:06') + '</div>' +
       (r === 'Clínica' ? '<p style="margin:20px 0 0"><b>Solicita la recogida cuando tengas la muestra.</b> Cuando el usuario te la entregue en la clínica, pide la recogida desde la plataforma.</p><a class="em-btn" style="margin-top:16px">Solicitar recogida</a><br>' : '') + '<a class="em-btn" style="margin-top:' + (r === 'Clínica' ? '4' : '22') + 'px">Ver ficha del usuario</a></div>' +
-      '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.<br>Gestionar avisos</div></div></div></div>';
   }
   ficha('Domicilio');
   document.querySelectorAll('#segRec button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segRec button').forEach(function (x) { x.classList.toggle('on', x === b); }); ficha(b.dataset.r); }; });

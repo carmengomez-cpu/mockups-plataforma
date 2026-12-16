@@ -11,7 +11,7 @@ window.NOVEDADES = {
       d: 'Invitación y recordatorio de activación (3 pasos en online / híbrida, 2 en presencial) dos recordatorios de Stripe y el correo nuevo «Tu cuenta de Stripe está lista», con los pasos para enviar un enlace de pago.' },
     { pagina: 'emails-pedidos.html', sel: '#mailBox', t: 'Email de pago recibido',
       d: 'Asunto nuevo «¡Recibido! Estamos preparando tu pedido», «Hola» con el nombre de contacto, texto de preparación del pedido sin iniciales y la factura en «Pedidos y pagos».' },
-    { pagina: 'emails-pedidos.html', sel: '#mailBox2', t: 'Email «Tienes un pedido de biotasmart»',
+    { pagina: 'emails-pedidos.html', sel: '#mailBox2', t: 'Email «Tienes un pedido de BIOTASMART»',
       d: 'Asunto que indica que el pedido está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y fecha límite de pago marcada.' },
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario desde Inicio',
       d: 'Elige al usuario y se lo mandas por correo, o copia el enlace. Es un cuestionario general para toda la cuenta. Está en todos los tipos de consulta, también en online.' },

@@ -115,7 +115,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Emails de informe a la clínica</h1>
   <p class="sub">Todos los datos son de ejemplo.</p>
 
@@ -128,7 +128,7 @@
   <section class="sec-c">
     <h2>2 · Informe listo</h2>
     <p class="sub">El informe está revisado por el equipo y ya se puede ver en la plataforma.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El informe del test {código} ya está listo».</li><li><b>Sin PDF adjunto:</b> los resultados se quedan en la plataforma.</li><li><b>Botón:</b> «Ver informe en biotasmart».</li></ul></div>
+    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El informe del test {código} ya está listo».</li><li><b>Sin PDF adjunto:</b> los resultados se quedan en la plataforma.</li><li><b>Botón:</b> «Ver informe en BIOTASMART».</li></ul></div>
     <div class="cols"><div id="mailBox2"></div></div>
   </section>
   <section class="sec-c">
@@ -143,16 +143,16 @@
   var f = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
   function mail(id, asu, tit, cuerpo) {
     document.getElementById(id).innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">' + asu + '</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card"><h3>' + tit + '</h3>' + cuerpo + '</div>' +
-      '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos</div></div></div></div>';
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">' + asu + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card"><h3>' + tit + '</h3>' + cuerpo + '</div>' +
+      '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.<br>Gestionar avisos</div></div></div></div>';
   }
   var BTN = function (t) { return '<a class="em-btn" style="margin-top:24px">' + t + '</a>'; };
   var CHIP = function (t) { return '<span class="em-chip" style="margin:0 8px 8px 0">📎 ' + t + '</span>'; };
   mail('mailBox1', 'Informe generado · test 273156006760', 'Informe generado · test 273156006760',
-    '<p>Se ha generado el informe del test. En cuanto lo revise el equipo de biotasmart te avisaremos.</p><div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Generado', '22/12/2026') + '</div>');
+    '<p>Se ha generado el informe del test. En cuanto lo revise el equipo de BIOTASMART te avisaremos.</p><div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Generado', '22/12/2026') + '</div>');
   mail('mailBox2', 'Informe listo · test 273156006760', 'El informe del test 273156006760 ya está listo',
-    '<p>Está revisado por el equipo de biotasmart. Los resultados se quedan en la plataforma y puedes descargarlos desde allí.</p><div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Revisado por', 'Equipo de biotasmart') + '</div>' + BTN('Ver informe en biotasmart'));
+    '<p>Está revisado por el equipo de BIOTASMART. Los resultados se quedan en la plataforma y puedes descargarlos desde allí.</p><div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Revisado por', 'Equipo de BIOTASMART') + '</div>' + BTN('Ver informe en BIOTASMART'));
   mail('mailBox3', 'Resultados disponibles · test 273156006760', 'Resultados disponibles · test 273156006760',
     '<p>Ya puedes consultar los resultados del test de microbiota en la ficha del usuario. Te recomendamos empezar por el resumen y después ver el informe completo.</p>' + CHIP('Informe completo.pdf') + CHIP('Resumen.pdf') +
     '<div class="em-lab">QUÉ INCLUYE CADA DOCUMENTO</div><ul class="em-pasos" style="padding-left:20px;margin:0"><li><b>Informe completo:</b> análisis detallado de la microbiota, recomendaciones de alimentación, probióticos, prebióticos y suplementos.</li><li><b>Resumen:</b> los puntos clave, para consultarlo de forma rápida.</li></ul>' + BTN('Ver ficha del usuario'));

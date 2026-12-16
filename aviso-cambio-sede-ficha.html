@@ -162,7 +162,7 @@
   <div class="a-cab"><span class="a-ic">!</span><div><small>Aviso importante</small><h2 id="pkT">La recogida ya estaba solicitada</h2></div></div>
   <p class="a-txt">Has movido a <b>Lucía Martín</b> a la sede <b class="to"></b>, pero su recogida estaba solicitada en <b class="from"></b>. ¿Qué quieres hacer?</p>
   <div class="a-ops">
-    <div class="aviso amb" id="pkAccepted" hidden style="display:block"><b>La recogida en <span class="from"></span> ya está confirmada con la empresa de transporte.</b><br>No podemos cambiarla desde aquí. Si eliges recogerla en <span class="to"></span>, avisaremos al equipo de Biotasmart para que la cambie.</div>
+    <div class="aviso amb" id="pkAccepted" hidden style="display:block"><b>La recogida en <span class="from"></span> ya está confirmada con la empresa de transporte.</b><br>No podemos cambiarla desde aquí. Si eliges recogerla en <span class="to"></span>, avisaremos al equipo de BIOTASMART para que la cambie.</div>
     <label class="opc-big on" data-v="new"><input type="radio" name="pk" value="new" checked>
       <span><b>Solicitar la recogida en <span class="to"></span> <span class="tag-rec">Recomendado</span></b><small id="pkNewTxt"></small></span><span class="chk"></span></label>
     <label class="opc-big" data-v="keep"><input type="radio" name="pk" value="keep">
@@ -202,7 +202,7 @@
     document.querySelectorAll('#ovPick .from').forEach(function (x) { x.textContent = pickupAt; });
     document.querySelectorAll('#ovPick .to').forEach(function (x) { x.textContent = pendingTo; });
     $('pkAccepted').hidden = !accepted();
-    $('pkNewTxt').textContent = accepted() ? 'Avisamos al equipo de Biotasmart para que cambie la recogida a ' + ADDR[pendingTo] + '.'
+    $('pkNewTxt').textContent = accepted() ? 'Avisamos al equipo de BIOTASMART para que cambie la recogida a ' + ADDR[pendingTo] + '.'
       : 'Anulamos la recogida en ' + pickupAt + ' y pedimos una nueva en ' + ADDR[pendingTo] + '.';
     document.querySelector('input[name="pk"][value="new"]').checked = true; syncOpts();
     $('ovPick').hidden = false;
@@ -216,7 +216,7 @@
     sede = pendingTo;
     if (v === 'new') {
       pickupAt = pendingTo;
-      if (accepted()) { pickupCls = 'warn'; pickupNote = 'Cambio pendiente: el equipo de Biotasmart está cambiando la recogida'; Tema.toast('Avisamos al equipo para cambiar la recogida a ' + sede); }
+      if (accepted()) { pickupCls = 'warn'; pickupNote = 'Cambio pendiente: el equipo de BIOTASMART está cambiando la recogida'; Tema.toast('Avisamos al equipo para cambiar la recogida a ' + sede); }
       else { pickupCls = 'changed'; pickupNote = 'Nueva recogida solicitada el ' + d; $('tlPickup').textContent = d; Tema.toast('Recogida solicitada en ' + sede); }
     } else { pickupCls = ''; pickupNote = 'Se mantiene la recogida en ' + pickupAt + ' · solicitada el 20/11/2026'; Tema.toast('Usuario movido a ' + sede + ' · la recogida sigue en ' + pickupAt); }
     closeAll(); renderPickup();

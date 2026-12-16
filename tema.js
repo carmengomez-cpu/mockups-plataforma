@@ -46,7 +46,7 @@
     var el = document.getElementById('side'); if (!el) return;
     var badges = o.badges || {};
     if (badges.notificaciones === undefined) { badges = Object.assign({}, badges, { notificaciones: sinLeer() }); }
-    var html = '<img class="logo" src="' + base + 'assets/logo.svg" alt="Biotasmart">' +
+    var html = '<img class="logo" src="' + base + 'assets/logo.svg" alt="BIOTASMART">' +
       '<button type="button" class="menu-btn" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>' +
       '<div class="centro-wrap"><button class="centro-sel" type="button" aria-haspopup="menu" aria-expanded="false"><b>Centro Demo · Valencia</b><small>Grupo Demo · cambiar de centro</small></button>' +
       '<div class="centro-menu" role="menu" hidden><button type="button" role="menuitem" data-m="cuenta">Editar cuenta</button><button type="button" role="menuitem" data-m="ajustes">Ajustes</button></div></div>' +

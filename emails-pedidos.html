@@ -115,19 +115,19 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Emails de pedidos y pagos</h1>
   <p class="sub">Todos los datos son de ejemplo.</p>
 
   <section class="sec-c" style="margin-top:0">
     <h2>1 · Pago recibido</h2>
     <p class="sub">Se manda a la clínica en cuanto se confirma el pago de un pedido. PRUEBA DEL AVISO: esta frase se borra enseguida.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> este correo se manda cuando la clínica paga el pedido pendiente del correo 2 («Tienes un pedido de biotasmart»): en cuanto lo paga, le llega esta confirmación. En «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica. El asunto pasa de «Pago recibido · {nº pedido}» a «¡Recibido! Estamos preparando tu pedido {nº pedido}».</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> este correo se manda cuando la clínica paga el pedido pendiente del correo 2 («Tienes un pedido de BIOTASMART»): en cuanto lo paga, le llega esta confirmación. En «Hola, …» tiene que salir el <b>nombre de contacto de la cuenta</b>, no el nombre de la clínica. El asunto pasa de «Pago recibido · {nº pedido}» a «¡Recibido! Estamos preparando tu pedido {nº pedido}».</div>
     <div class="cols"><div id="mailBox"></div></div>
   </section>
 
   <section class="sec-c">
-    <h2>2 · Tienes un pedido de biotasmart</h2>
+    <h2>2 · Tienes un pedido de BIOTASMART</h2>
     <p class="sub">Se manda a la clínica cuando se le crea un pedido y tiene que pagarlo.</p>
     <div class="nota-dev"><b>Para desarrollo:</b> cuando la clínica paga este pedido, le tiene que llegar el correo de confirmación «¡Recibido! Estamos preparando tu pedido» (el correo 1 de esta página). En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. La fecha límite de pago (marcada en el correo) es la caducidad del enlace de pago. Cambios: asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y «Pedidos y pagos» en vez de «zona privada».</div>
     <div class="cols"><div id="mailBox2"></div></div>
@@ -143,7 +143,7 @@
   <section class="sec-c">
     <h2>4 · El usuario ha pagado</h2>
     <p class="sub">Se manda a la clínica cuando su usuario paga un enlace de pago.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» sale siempre el <b>nombre de contacto de la cuenta</b>. El detalle del pedido usa el mismo estilo que el resto de correos. «Cobrado» pasa a «Total del pedido», «Parte de biotasmart» a «Parte Biotasmart» y «Te queda» a «Tu ganancia». Se explica mejor el reparto del dinero y se quita la frase de que cada persona aparecerá en la lista de usuarios.</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» sale siempre el <b>nombre de contacto de la cuenta</b>. El detalle del pedido usa el mismo estilo que el resto de correos. «Cobrado» pasa a «Total del pedido», «Parte de BIOTASMART» a «Parte BIOTASMART» y «Te queda» a «Tu ganancia». Se explica mejor el reparto del dinero y se quita la frase de que cada persona aparecerá en la lista de usuarios.</div>
     <div class="cols"><div id="mailBox4"></div></div>
   </section>
 
@@ -157,7 +157,7 @@
   <section class="sec-c">
     <h2>6 · Enlace de pago (al usuario)</h2>
     <p class="sub">Se manda al usuario cuando la clínica le envía el enlace de pago de su test.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> correo nuevo. Sale a nombre de Biotasmart y lleva el nombre de la clínica que envía el enlace. Cuando el usuario paga, le llega el correo 5.</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> correo nuevo. Sale a nombre de BIOTASMART y lleva el nombre de la clínica que envía el enlace. Cuando el usuario paga, le llega el correo 5.</div>
     <div class="cols"><div id="mailBox6"></div></div>
   </section>
 
@@ -172,7 +172,7 @@
   <section class="sec-c">
     <h2>8 · Tu factura</h2>
     <p class="sub">Se manda a la clínica en cuanto se crea la factura del pedido, con el PDF adjunto.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> sustituye a «Tu factura de biotasmart {nº}». Sale al crearse la factura, y es independiente del correo 11 «Tests en camino», que sale cuando se envía el pedido. Son siempre dos correos distintos. <b>Transferencia:</b> factura pendiente, con los datos para pagar y el plazo de 30 días. <b>Ya pagada:</b> misma factura, sin nada que pagar. La factura va adjunta en PDF. En «Hola, …» va el nombre de contacto de la cuenta.</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> sustituye a «Tu factura de BIOTASMART {nº}». Sale al crearse la factura, y es independiente del correo 11 «Tests en camino», que sale cuando se envía el pedido. Son siempre dos correos distintos. <b>Transferencia:</b> factura pendiente, con los datos para pagar y el plazo de 30 días. <b>Ya pagada:</b> misma factura, sin nada que pagar. La factura va adjunta en PDF. En «Hola, …» va el nombre de contacto de la cuenta.</div>
     <div class="ctrls ctrls7"><div><label>Forma de pago</label><span class="seg" id="segFac"><button class="on" data-t="t">Transferencia</button><button data-t="p">Ya pagada</button></span></div></div>
     <div class="cols"><div id="mailBox8"></div></div>
   </section>
@@ -205,8 +205,8 @@
   var PEDPAGOS = '<span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del módulo en la plataforma">Pedidos y pagos</span>';
   function render(i) {
     document.getElementById('mailBox').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + ASUNTOS[i] + '</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + ASUNTOS[i] + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>Hola, ' + HOLA + '</h3>' +
       '<p>Hemos recibido tu pago del pedido ' + PED + '. Ya estamos preparando tu pedido y llegará lo antes posible.</p>' +
       '<div class="ped"><div class="ped-h"><span>Pedido ' + PED + '</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagado</span></div>' +
@@ -215,7 +215,7 @@
       '<div class="ped-t"><span>Total pagado</span><b>1.020,00 €</b></div></div>' +
       '<p class="hola">Te enviaremos la factura por correo cuando salga tu pedido. También podrás consultarla en ' + PEDPAGOS + '.</p>' +
       '<a class="em-btn">Ver mi pedido</a></div>' +
-      '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   }
   render(0);
 
@@ -230,8 +230,8 @@
       ? '<div class="ped" style="margin-top:16px"><div class="ped-h"><span>Datos para la transferencia</span></div>' + fila('Cuenta (IBAN)', 'ES00 0000 0000 0000 0000 0000') + fila('Importe', '997,00 €') + fila('Concepto', 'BTS-2026-0001') + '</div>'
       : '';
     document.getElementById('mailBox8').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>Hola, ' + HOLA + '</h3>' +
       '<p>Te adjuntamos la factura en PDF de tu pedido ' + (tr ? 'PED-00132' : 'PED-00131') + '.</p>' +
       '<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #D9DEE0;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:14px"><span style="background:#C0392B;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:3px 5px">PDF</span><b>Factura-' + (tr ? 'BTS-2026-0001' : 'BTS-2026-0002') + '.pdf</b></div>' +
@@ -243,13 +243,13 @@
       '<p class="hola" style="margin-top:16px">' + (tr ? 'Pon el número de la factura en el concepto para que sepamos qué estás pagando. ' : 'No tienes que hacer nada más: esta factura ya está pagada. ') + 'También puedes descargarla en ' + PEDPAGOS + '.</p>' +
       '<a class="em-btn">Ver mi pedido</a>' +
       '<p class="em-peq">¿Tienes alguna duda sobre tu pedido o la factura? Responde a este correo y te ayudamos.</p></div>' +
-      '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   }
   renderFac('t');
 
   document.getElementById('mailBox11').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tus tests están en camino · pedido PED-00132</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tus tests están en camino · pedido PED-00132</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
     '<p>Tus tests ya están en camino a tu clínica.</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00132</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">En camino</span></div>' +
@@ -258,12 +258,12 @@
     '<p class="hola" style="margin-top:16px">Puedes seguir el envío en ' + PEDPAGOS + '.</p>' +
     '<a class="em-btn">Ver mi pedido</a>' +
     '<p class="em-peq">¿Tienes alguna duda sobre tu pedido? Responde a este correo y te ayudamos.</p></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+    '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
 
   (function () {
     var fila = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
-    var cab = function (asu) { return '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div><div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">'; };
-    var pie = '</div><div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+    var cab = function (asu) { return '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div><div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">'; };
+    var pie = '</div><div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
     var firma = '<p class="em-peq">¿Tienes alguna duda sobre tu factura? Responde a este correo y te ayudamos.</p>';
     document.getElementById('mailBox9').innerHTML = cab('Tu factura rectificativa BTS-R-2026-0003') +
       '<h3>Hola, ' + HOLA + '</h3>' +
@@ -274,7 +274,7 @@
       '<div class="ped-t"><span>Importe que anula (IVA incluido)</span><b>190,00 €</b></div></div>' +
       '<p class="hola" style="margin-top:16px">La factura anulada queda sin importe pendiente: no tienes que pagarla. También puedes verla o descargarla de nuevo en ' + PEDPAGOS + ':</p>' +
       '<a class="em-btn">Ver Pedidos y pagos</a>' + firma + pie;
-    document.getElementById('mailBox10').innerHTML = cab('Factura BTS-2026-0001 pendiente de pago | biotasmart') +
+    document.getElementById('mailBox10').innerHTML = cab('Factura BTS-2026-0001 pendiente de pago | BIOTASMART') +
       '<h3>Hola, ' + HOLA + '</h3>' +
       '<p>La factura BTS-2026-0001, de 249,00 €, venció el 02/12/2026 y todavía no nos consta el pago.</p>' +
       '<p>Si ya has hecho la transferencia, no tienes que hacer nada: puede tardar unos días en reflejarse. Mientras la factura siga pendiente, la plataforma no permite hacer pedidos nuevos. En cuanto registremos el pago, vuelven a estar disponibles. Datos para la transferencia:</p>' +
@@ -283,7 +283,7 @@
       '<div class="ped-t"><span>Importe pendiente</span><b>249,00 €</b></div></div>' +
       '<p class="hola" style="margin-top:16px">Pon el número de la factura en el concepto: así sabemos qué factura estás pagando. Puedes ver la factura en ' + PEDPAGOS + '. Para cualquier duda, responde a este correo.</p>' +
       '<a class="em-btn">Ver la factura</a>' +
-      '<p class="em-peq">Un saludo, El equipo de biotasmart</p>' + pie;
+      '<p class="em-peq">Un saludo, El equipo de BIOTASMART</p>' + pie;
   })();
   document.querySelectorAll('#segFac button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segFac button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderFac(b.dataset.t); }; });
 
@@ -294,33 +294,33 @@
   PASO3.hp = PASO3.p; PASO3.ho = PASO3.o;
   function renderF(t) {
     document.getElementById('mailBox7').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Ya tienes tu test contigo: rellena el formulario</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Ya tienes tu test contigo: rellena el formulario</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>Hola, <span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del usuario">Lucía</span></h3>' +
-      '<p>Ya tienes tu test de Biotasmart contigo. Ahora toca rellenar el formulario, y puedes hacerlo desde tu móvil, cuando quieras.</p>' +
+      '<p>Ya tienes tu test de BIOTASMART contigo. Ahora toca rellenar el formulario, y puedes hacerlo desde tu móvil, cuando quieras.</p>' +
       '<a class="em-btn">Abrir el formulario</a>' +
       '<div class="em-lab">LOS PASOS</div>' +
       '<ol class="em-pasos"><li>Abre el enlace de arriba.</li><li>Completa el formulario con tus datos.</li><li>' + PASO3[t] + '</li></ol>' +
       '<p class="em-peq">¿Tienes alguna duda? Responde a este correo y te ayudamos.</p></div>' +
-      '<div class="em-pie">biotasmart · Recibes este correo porque Centro Demo te ha entregado un test de Biotasmart.</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · Recibes este correo porque Centro Demo te ha entregado un test de BIOTASMART.</div></div></div></div>';
   }
   renderF('p');
   document.querySelectorAll('#segF button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segF button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderF(b.dataset.t); }; });
 
   document.getElementById('mailBox6').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Tu enlace de pago del test de Biotasmart · Centro Demo</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">Tu enlace de pago del test de BIOTASMART · Centro Demo</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, <span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del usuario">Lucía</span></h3>' +
-    '<p><b>Centro Demo</b> te envía el enlace para pagar tu test de Biotasmart.</p>' +
+    '<p><b>Centro Demo</b> te envía el enlace para pagar tu test de BIOTASMART.</p>' +
     '<a class="em-btn">Ir al pago</a>' +
     '<div class="em-lab">CÓMO FUNCIONA</div>' +
     '<ol class="em-pasos"><li>Paga tu test con el botón de arriba.</li><li>Rellena el formulario con tus datos.</li><li>Pide que recojan tu test.</li><li>Toma la muestra siguiendo las instrucciones.</li><li>Recibe tus resultados en una visita a <b>Centro Demo</b>.</li></ol>' +
     '<p class="em-peq">¿Tienes alguna duda? Responde a este correo y te ayudamos.</p></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque Centro Demo te ha enviado un enlace de pago.</div></div></div></div>';
+    '<div class="em-pie">BIOTASMART · Recibes este correo porque Centro Demo te ha enviado un enlace de pago.</div></div></div></div>';
 
   document.getElementById('mailBox5').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00133</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: Lucía Martín &lt;lucia.martin@ejemplo.com&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00133</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, <span style="background:var(--ambar2);border-radius:4px;padding:0 2px" title="Nombre del usuario">Lucía</span></h3>' +
     '<p>Hemos recibido tu pago. ¡Gracias!</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagado</span></div>' +
@@ -328,26 +328,26 @@
     '<div class="ped-t"><span>Total pagado</span><b>' + eur(400) + '</b></div></div>' +
     '<p class="hola">Ya estamos preparando tu pedido y lo enviaremos a tu domicilio lo antes posible.</p>' +
     '<p class="em-peq">¿Tienes alguna duda sobre tu pedido? Responde a este correo y te ayudamos.</p></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque has hecho un pedido con biotasmart.</div></div></div></div>';
+    '<div class="em-pie">BIOTASMART · Recibes este correo porque has hecho un pedido con BIOTASMART.</div></div></div></div>';
 
   document.getElementById('mailBox4').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡El usuario ha pagado el pedido PED-00133!</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡El usuario ha pagado el pedido PED-00133!</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
     '<p>Tu usuario ha pagado 2 tests a través de tu enlace de pago (pedido PED-00133).</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagado</span></div>' +
     '<div class="ped-l"><div class="n"><span class="ba int">Intestinal</span><b>Test microbiota intestinal · Avanzado</b><small>2 × ' + eur(200) + '</small></div><div class="imp"><b>' + eur(400) + '</b></div></div>' +
     '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Total del pedido</span><b>' + eur(400) + '</b></div>' +
-    '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Parte Biotasmart (2 tests, IVA incluido)</span><b>−' + eur(340) + '</b></div>' +
+    '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Parte BIOTASMART (2 tests, IVA incluido)</span><b>−' + eur(340) + '</b></div>' +
     '<div class="ped-t"><span>Tu ganancia</span><b>' + eur(60) + '</b></div></div>' +
-    '<p>El pago llega a tu cuenta de Stripe, que traspasa automáticamente a Biotasmart la parte de los tests. Lo que queda es tu ganancia, de la que Stripe descuenta su comisión por el cobro.</p>' +
+    '<p>El pago llega a tu cuenta de Stripe, que traspasa automáticamente a BIOTASMART la parte de los tests. Lo que queda es tu ganancia, de la que Stripe descuenta su comisión por el cobro.</p>' +
     '<p class="hola">Ya estamos preparando el envío a su domicilio.</p>' +
     '<a class="em-btn">Ver el pedido</a></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+    '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
 
   document.getElementById('mailBox3').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
     '<p>Hemos recibido tu pedido PED-00132 por importe de 997,00 € (IVA incluido). Ya estamos preparando tu pedido y llegará lo antes posible.</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00132</span><span class="em-chip">Pago por transferencia</span></div>' +
@@ -358,20 +358,20 @@
     '<p class="hola">Puedes seguir el envío y consultar la factura en ' + PEDPAGOS + '.</p>' +
     '<a class="em-btn">Ver mi pedido</a>' +
     '<p class="em-peq">¿Tienes alguna duda sobre tu pedido? Responde a este correo y te ayudamos.</p></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+    '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   var LIN = [['int','Intestinal','Test microbiota intestinal · Avanzado',2,120],['vag','Vaginal','Test microbiota vaginal · Avanzado',1,60]];
   function eur(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2})+' €';}
   document.getElementById('mailBox2').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre</span></div>' +
+    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
-    '<p>Tienes un pedido de biotasmart pendiente de pago. Lo tienes esperándote en ' + PEDPAGOS + '.</p>' +
+    '<p>Tienes un pedido de BIOTASMART pendiente de pago. Lo tienes esperándote en ' + PEDPAGOS + '.</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip">Pendiente de pago</span></div>' +
     LIN.map(function(l){return '<div class="ped-l"><div class="n"><span class="ba '+l[0]+'">'+l[1]+'</span><b>'+l[2]+'</b><small>'+l[3]+' × '+eur(l[4]/l[3])+'</small></div><div class="imp"><b>'+eur(l[4])+'</b></div></div>';}).join('') +
     '<div class="ped-t"><span>Total</span><b>' + eur(180) + '</b></div></div>' +
     '<div class="ped-f">Puedes revisarlo y pagarlo hasta el <b>22 de diciembre de 2026</b>.</div>' +
     '<a class="em-btn">Revisar y pagar</a></div>' +
-    '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.</div></div></div></div>';
+    '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   (function () { var q = new URLSearchParams(location.search), so = +q.get('solo') || 0; if (!so) return; document.documentElement.classList.add('emb'); document.querySelectorAll('.sec-c').forEach(function (s, k) { s.style.display = (k + 1 === so) ? '' : 'none'; }); })();
 </script>
 <script src="actualizar.js"></script>

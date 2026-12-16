@@ -115,7 +115,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Email «Etiqueta para la recogida del test»</h1>
   <p class="sub">Todos los datos son de ejemplo.</p>
 
@@ -135,10 +135,10 @@
     var tubos = tub === 1 ? 'tubo 273156006760' : 'tubos 273156006760 y 273156006777';
     var lugar = para === 'cli' ? f('Lugar', 'Centro Demo · C/ Demo 12, Valencia') : f('Lugar', 'En el domicilio que indicaste');
     var pasos = ['Comprueba que cada tubo está bien cerrado y dentro de su bolsa.', 'Mete los tubos en la caja del test y ciérrala bien.', 'Pega la etiqueta impresa en la caja, bien visible y sin tapar el código de barras.', 'Ten el paquete preparado el día de la recogida: el transportista no siempre avisa antes de pasar.'];
-    var pie = para === 'cli' ? 'Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos' : 'Recibes este correo porque tu profesional del bienestar trabaja con biotasmart.';
+    var pie = para === 'cli' ? 'Recibes este correo porque trabajas con BIOTASMART.<br>Gestionar avisos' : 'Recibes este correo porque tu profesional del bienestar trabaja con BIOTASMART.';
     document.getElementById('mailBox1').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + (para === 'cli' ? 'Marta &lt;hola@centro-demo.es&gt;' : 'Lucía &lt;lucia.martin@ejemplo.com&gt;') + '<span class="asu">Etiqueta para la recogida del test · ' + tubos + '</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + (para === 'cli' ? 'Marta &lt;hola@centro-demo.es&gt;' : 'Lucía &lt;lucia.martin@ejemplo.com&gt;') + '<span class="asu">Etiqueta para la recogida del test · ' + tubos + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>Etiqueta para la recogida del test</h3>' +
       '<p style="margin:0 0 12px;color:#596369"><b style="color:#232828">' + tubos.charAt(0).toUpperCase() + tubos.slice(1) + '</b></p>' +
       '<p>Te adjuntamos la etiqueta de envío. Imprímela y pégala en el paquete antes de que pase el transportista.</p>' +
@@ -149,7 +149,7 @@
       '<ol class="em-pasos" style="padding-left:20px;margin:0">' + pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' +
       '<a class="em-btn" style="margin-top:24px">Seguimiento del transportista</a>' +
       '<p class="em-peq">Si no puedes imprimirla o el transportista no pasa ese día, responde a este correo y lo resolvemos.</p></div>' +
-      '<div class="em-pie">biotasmart · ' + pie + '</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · ' + pie + '</div></div></div></div>';
   }
   render();
   function seg(id, fn) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#' + id + ' button').forEach(function (x) { x.classList.toggle('on', x === b); }); fn(b); render(); }; }); }

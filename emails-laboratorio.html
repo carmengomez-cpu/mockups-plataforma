@@ -115,7 +115,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Email «Muestra en laboratorio»</h1>
   <p class="sub">Todos los datos son de ejemplo.</p>
 
@@ -135,13 +135,13 @@
     var u = para === 'usu';
     var tit = u ? 'Tu test 273156006760 ya está en el laboratorio' : 'El test 273156006760 ya está en el laboratorio';
     document.getElementById('mailBox1').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + (u ? 'Lucía &lt;lucia.martin@ejemplo.com&gt;' : 'Marta &lt;hola@centro-demo.es&gt;') + '<span class="asu">' + tit + '</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + (u ? 'Lucía &lt;lucia.martin@ejemplo.com&gt;' : 'Marta &lt;hola@centro-demo.es&gt;') + '<span class="asu">' + tit + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>' + tit + '</h3>' + (u ? '<p class="hola">Hola Lucía,</p>' : '') +
       '<p>El laboratorio hará la secuenciación metagenómica shotgun. No tienes que hacer nada: te avisaremos ' + (u ? 'cuando tu profesional ya tenga tu informe.' : 'por correo en cuanto el informe esté disponible en la plataforma.') + '</p>' +
       '<div class="ped" style="margin-top:20px">' + f('Tipo de test', 'Avanzado') + f('Llegada al laboratorio', '19/12/2026') + f('Plazo del resultado', '2 a 3 semanas') + '</div>' +
       (u ? '' : '<a class="em-btn" style="margin-top:24px">Ver ficha del usuario</a>') + '</div>' +
-      '<div class="em-pie">biotasmart · ' + (u ? 'Recibes este correo porque tu profesional del bienestar trabaja con biotasmart.' : 'Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos') + '</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · ' + (u ? 'Recibes este correo porque tu profesional del bienestar trabaja con BIOTASMART.' : 'Recibes este correo porque trabajas con BIOTASMART.<br>Gestionar avisos') + '</div></div></div></div>';
   }
   render();
   document.querySelectorAll('#segPara button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segPara button').forEach(function (x) { x.classList.toggle('on', x === b); }); para = b.dataset.p; render(); }; });

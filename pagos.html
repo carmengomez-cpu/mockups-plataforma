@@ -173,7 +173,7 @@
   };
   var DISC = .15;
   // Quién emite y a quién se factura (el centro y sus datos son de ejemplo)
-  var EMISOR = { name: 'Biotahealth S.L.', brand: 'Biotasmart', addr: 'Travessia s/n, Bloque E, Esc. 1<br>46024 Valencia, España', nif: 'B19872431', mail: 'hola@biotasmart.com' };
+  var EMISOR = { name: 'Biotahealth S.L.', brand: 'BIOTASMART', addr: 'Travessia s/n, Bloque E, Esc. 1<br>46024 Valencia, España', nif: 'B19872431', mail: 'hola@biotasmart.com' };
   var CLIENTE = { name: 'Centro Demo S.L.', brand: 'Centro Demo', addr: 'Calle de Ejemplo, 12<br>46004 Valencia, España', nif: 'B00000000', mail: 'facturacion@centro-ejemplo.es' };
   var SEDES = { Madrid: 'Calle Santa Ana, 12<br>28001 Madrid, España' };
   function mk(id, items, ship, shipCls, paidOn, sent, done, shipSt, tl) {
@@ -309,7 +309,7 @@
   var curOrder = 0;
   function openInv() {
     var o = ORDERS[curOrder], nf = 'BTS-2026-' + String(40 + curOrder).padStart(4, '0');
-    $('invDoc').innerHTML = '<div class="dh"><div class="lg"><img src="' + Tema.base + 'assets/logo.svg" alt="Biotasmart"><small>Interpretación avanzada de microbiota para profesionales sanitarios.</small></div>' +
+    $('invDoc').innerHTML = '<div class="dh"><div class="lg"><img src="' + Tema.base + 'assets/logo.svg" alt="BIOTASMART"><small>Interpretación avanzada de microbiota para profesionales sanitarios.</small></div>' +
       '<div class="num"><small>FACTURA</small><b>' + nf + '</b><span class="est verde">Pagada</span></div></div>' +
       '<div class="dmeta"><div><span class="lbl">Fecha de emisión</span>' + o.paidOn + '</div><div><span class="lbl">Fecha de pago</span>' + o.paidOn + '</div><div><span class="lbl">Nº de pedido</span>' + o.num + '</div><div><span class="lbl">Fecha del pedido</span>' + o.id + '</div><div><span class="lbl">Forma de pago</span>Tarjeta</div></div>' +
       parties(o) + lineas(o) + totales(o) +

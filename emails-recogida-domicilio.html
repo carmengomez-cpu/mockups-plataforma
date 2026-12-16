@@ -115,7 +115,7 @@
 </head>
 <body>
 <main>
-  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Email «Recogida a domicilio en marcha»</h1>
   <p class="sub">Todos los datos son de ejemplo.</p>
 
@@ -134,13 +134,13 @@
     var f = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
     var del = tub === 1 ? 'del tubo 273156006760' : 'de los tubos 273156006760 y 273156006777';
     document.getElementById('mailBox1').innerHTML =
-      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">Ha empezado la recogida a domicilio ' + del + '</span></div>' +
-      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">Ha empezado la recogida a domicilio ' + del + '</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>Ha empezado la recogida a domicilio ' + del + '</h3>' +
       '<p>Le hemos enviado por correo la etiqueta de envío y las instrucciones para preparar el paquete. No tienes que hacer nada.</p>' +
       '<div class="em-lab" style="margin-top:24px">DATOS DE LA RECOGIDA</div>' +
       '<div class="ped">' + f('Fecha', '17/12/2026') + f('Franja', '09:00 – 14:00') + f('Lugar', 'Domicilio del usuario') + f('Número de envío', '3230003685018001') + '</div></div>' +
-      '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos</div></div></div></div>';
+      '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.<br>Gestionar avisos</div></div></div></div>';
   }
   render();
   document.querySelectorAll('#segTub button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segTub button').forEach(function (x) { x.classList.toggle('on', x === b); }); tub = +b.dataset.t; render(); }; });
