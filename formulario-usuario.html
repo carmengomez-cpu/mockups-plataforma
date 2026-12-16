@@ -16,6 +16,7 @@
   .caja .sub{padding:0 24px 14px;color:var(--gris);font-size:14px;margin:0}
   #fBody{padding:16px 24px 8px}
   .pie{display:flex;justify-content:flex-end;gap:8px;padding:14px 24px 20px;border-top:1px solid var(--linea)}
+  .estados{display:flex;gap:6px;justify-content:center;margin:0 0 14px}.estados a{font-size:12.5px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--gris);text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.08)}.estados a.on{background:var(--cobalto);color:#fff}
   .gracias{text-align:center;padding:30px 24px 38px}
   .gracias .e{font-size:34px;color:var(--cobalto)}
   .gracias h2{margin:8px 0}.gracias p{color:var(--gris);margin:0 auto;max-width:44ch}
@@ -53,6 +54,7 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="estados"><a id="eForm" href="formulario-usuario.html">Cuestionario sin rellenar</a><a id="eCons" href="formulario-usuario.html?estado=consulta">Ya rellenado en consulta</a></div>
   <div class="marca">BIOTASMART</div>
   <p class="de">Centro Demo · Valencia te manda este cuestionario</p>
   <div class="caja" id="caja">
@@ -143,6 +145,10 @@
     $('caja').innerHTML = '<div class="gracias"><div class="e">✓</div><h2>¡Gracias, Lucía!</h2><p>Hemos recibido tu cuestionario. Centro Demo · Valencia te dirá cuándo entregar la muestra.</p></div>';
   });
   pintarForm();
+  if (/[?&]estado=consulta/.test(location.search)) {
+    $('eCons').classList.add('on');
+    $('caja').innerHTML = '<div class="gracias"><div class="e">✓</div><h2>Tu cuestionario ya está rellenado</h2><p>Lo rellenaste en consulta con Centro Demo · Valencia. No tienes que hacer nada más aquí.</p></div>';
+  } else { $('eForm').classList.add('on'); }
 </script>
 <script src="actualizar.js"></script>
 </body>
