@@ -139,7 +139,7 @@
     ['tests', '«Informe listo · muestra {código}»', 'c', 'igual', [['report-ready-notice', 'Informe listo']]],
     ['tests', '«Muestra en laboratorio · muestra {código}»', 'c', 'igual', [['milestone-notice-sample-at-lab', 'Muestra en laboratorio']]],
 
-    ['cuest', '«Cuestionario completado · muestra {código}»', 'c', 'igual', [['milestone-notice-form-completed', 'Cuestionario completado']]],
+    ['cuest', '«Cuestionario completado · muestra {código}»', 'c', 'mod', null, { id: 'cmp', emb: 'emails-cuestionario.html?embed=1', h: 900, antes: ['milestone-notice-form-completed', 'Cuestionario completado'], abrir: 'emails-cuestionario.html' }],
     ['cuest', '«Cuestionario completado» con el texto aprobado en BIOT-773', 'c', 'igual', [['questionnaire-completed-notice', 'Texto BIOT-773']]],
     ['cuest', '«Cuestionario completado · muestra {código}» (al equipo)', 'e', 'igual', [['questionnaire-completed-operations-notice', 'Al equipo']]],
     ['cuest', '«Cuestionario pendiente · {N} muestras» y «Recordatorio · Cuestionario pendiente»', 'c', 'igual', [['pending-forms-notice', 'Cuestionario pendiente']]],
@@ -204,7 +204,7 @@
     bja: { S: 2 }, bja2: { S: 2 },
     upg: { B: ['BIOT-880'], A: ['BIOT-786'] }, upu: { S: 1, A: ['BIOT-880'] },
     enl: { B: ['BIOT-1083', 'BIOT-892'] }, frt: { B: ['BIOT-1076'], A: ['BIOT-1036'] },
-    fac: { A: ['BIOT-1075', 'BIOT-786'] }, env: { S: 1 }, rct: { A: ['BIOT-786'] }, vnc: { A: ['BIOT-786'] },
+    cmp: { A: ['BIOT-786', 'BIOT-1054'] }, fac: { A: ['BIOT-1075', 'BIOT-786'] }, env: { S: 1 }, rct: { A: ['BIOT-786'] }, vnc: { A: ['BIOT-786'] },
     frm: { B: ['BTV-51'], A: ['BIOT-655'] }, ent: { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] }, f13: { B: ['BTV-36', 'BIOT-1054'], A: ['BIOT-1036'] }
   };
   function jl(k) { return '<a href="https://biotasmart.atlassian.net/browse/' + k + '" target="_blank">' + k + '</a>'; }
@@ -244,7 +244,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-6', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-7', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', '.em-pasos', 'Pasos según el tipo de cuenta', '3 en online / híbrida, 2 en presencial.'],
@@ -276,6 +276,8 @@
       ['fac', '.ped', 'Detalle de la factura', 'Mismo estilo que el resto de pedidos.'],
       ['rct', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['vnc', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
+      ['cmp', '.em-card h3', 'Título con el tubo', 'Sin el nombre del usuario: no puede ir en los correos.'],
+      ['cmp', '.ped', 'Detalles y botón', 'Los detalles de «Formulario recibido» y «Ver ficha del usuario».'],
       ['frt', '.mh .asu', 'Correo nuevo: rellena el formulario', 'Le llega al usuario cuando ya tiene el test con él.'],
       ['frt', '.em-pasos', 'Pasos según la cuenta', 'Híbrida, presencial u online: cambia el último paso.'],
       ['enl', '.mh .asu', 'Correo nuevo: el enlace de pago', 'Le llega al usuario cuando la clínica se lo envía.'],
@@ -287,7 +289,7 @@
       ['ent', null, 'Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario.'],
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tu factura', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de biotasmart', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tu factura', cmp: 'Cuestionario completado', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);

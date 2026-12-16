@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup email «Cuestionario completado»</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="tema.css">
+<style>
+  body{min-height:100vh}
+  main{padding:26px 24px 56px}
+  .logo{height:18px;width:130px;display:block;margin-bottom:22px}
+  h1{font-size:34px;line-height:1.05;margin:0 0 8px}
+  .sub{color:var(--gris);margin:0 0 20px;max-width:820px;line-height:1.55;font-size:14.5px}
+  .ctrls{display:flex;gap:26px;flex-wrap:wrap;align-items:center;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:12px 18px;margin-bottom:22px}
+  .ctrls label{font-size:12px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase}
+  .seg{margin-left:8px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:26px;align-items:start}
+  .lado h2{font-size:18px;margin:0 0 4px}
+  .lado>p{margin:0 0 14px;color:var(--gris);font-size:13px}
+  .cuando{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase;margin:22px 0 8px}
+  .cuando i{font-style:normal;background:var(--cobalto);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:0}
+  .aviso-flujo{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-bottom:6px}
+  /* El correo */
+  .mail{background:#EEF1F4;border-radius:20px;overflow:hidden;box-shadow:var(--blk-sombra)}
+  .mh{padding:12px 20px;background:var(--blanco);border-bottom:1px solid var(--linea);font-size:12.5px;color:var(--gris);line-height:1.65}
+  .mh b{color:var(--tinta);font-weight:500}
+  .mh .asu{display:block;color:var(--tinta);font-family:var(--display);font-weight:500;font-size:15.5px;margin-top:4px}
+  .em{padding:26px 18px 22px}
+  .em-in{max-width:520px;margin:0 auto}
+  .em-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 14px;font-size:12.5px;color:var(--gris)}
+  .em-top img{height:15px;width:108px;display:block}
+  .em-card{background:var(--blanco);border-radius:22px;padding:30px 30px 26px;box-shadow:0 1px 2px rgba(22,22,22,.05)}
+  .em-ico{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:16px}
+  .em-ico.az{background:var(--cobalto2);color:var(--cobalto)}.em-ico.am{background:var(--ambar2);color:var(--ambar-tinta)}.em-ico.ve{background:var(--verde2);color:var(--verde-tinta)}
+  .em-card h3{font-family:var(--display);font-weight:500;font-size:23px;line-height:1.2;margin:0 0 10px}
+  .em-card p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#3a3a37}
+  .em-filas{background:var(--papel);border-radius:16px;padding:6px 16px;margin:16px 0}
+  .em-filas div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
+  .em-filas div:last-child{border-bottom:0}
+  .em-filas span{color:var(--gris)}.em-filas b{font-family:var(--display);font-weight:500;text-align:right}
+  .em-tabla{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  .em-tabla th{font-weight:400;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea2)}
+  .em-tabla td{padding:12px 6px;border-bottom:1px solid var(--linea)}
+  .em-tabla td small{display:block;color:var(--gris);font-size:12.5px}
+  .em-res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px}
+  .em-res div{border-radius:16px;padding:14px 16px;background:var(--papel)}
+  .em-res div.am{background:var(--ambar2)}.em-res div.ve{background:var(--verde2)}
+  .em-res b{display:block;font:500 30px/1 var(--display)}
+  .em-res span{display:block;margin-top:6px;font-size:13px;color:var(--gris)}
+  .em-sec{font-family:var(--display);font-weight:500;font-size:16px;margin:24px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .em-sec small{font:400 12.5px var(--text);color:var(--gris)}
+  .em-tabla.chica td,.em-tabla.chica th{padding-left:0}
+  .em-alerta{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin:18px 0 0;font-size:14px;line-height:1.5}
+  .em-alerta b{font-weight:500}
+  .em-alerta a{color:var(--cobalto);font-weight:500;text-decoration:underline}
+  .em-sec .em-btn.mini{white-space:nowrap;flex:none;margin:0 0 0 auto;padding:7px 16px;font-size:13px;line-height:1.2}
+  .em-sec .em-btn.mini+small{margin-left:0}
+  .em-grp{font:500 11.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--cobalto);margin:22px 0 -4px;padding-top:14px;border-top:2px solid var(--cobalto2)}
+  .em-chip{display:inline-block;font-size:12px;font-family:var(--display);font-weight:500;padding:3px 10px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);white-space:nowrap}
+  .em-btn{display:inline-block;background:var(--cobalto);color:#fff;font-family:var(--display);font-weight:500;font-size:15px;padding:13px 26px;border-radius:999px;margin-top:6px}
+  .em-btn.sec{background:none;color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto);margin-left:8px}
+  .em-pie{margin:16px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:var(--gris)}
+  .em-pie b{color:var(--tinta);font-weight:500}
+  .foot{margin-top:26px;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:18px;padding:14px 20px;font-size:13px;line-height:1.6}
+  .foot b{color:var(--cobalto);font-weight:500}
+  .em-lab{margin:26px 0 8px;font-size:12px;letter-spacing:1px;font-weight:700;color:var(--gris)}
+  .em-pasos{margin:0;padding-left:22px;font-size:15px;line-height:1.55;color:#3a3a37}
+  .em-pasos li{margin:0 0 9px}
+  .em-card p.em-peq{margin:22px 0 0;font-size:12.5px;line-height:1.6;color:var(--gris)}
+  .em-card p.hola{margin:0 0 14px}
+  .em-card .em-btn{margin-bottom:2px}
+  .sec-c{margin:40px 0 0}
+  .sec-c>h2{font-size:22px;margin:0 0 4px}
+  .sec-c>.sub{margin-bottom:14px}
+  .ficha-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:13.5px;line-height:1.5}
+  .ficha-c b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:400;margin-bottom:2px}
+  .nota-dev{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.55;max-width:900px}
+  .nota-dev b{font-weight:500}
+  .nota-dev.nuevo{background:var(--cobalto2)}
+  .vacio-t{background:var(--blanco);box-shadow:var(--blk-sombra);border-radius:16px;padding:18px 20px;color:var(--gris);font-size:14px;line-height:1.55}
+  .ped{border-radius:18px;box-shadow:inset 0 0 0 1px var(--linea2);margin:16px 0;overflow:hidden}
+  .ped-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;background:var(--papel);font-family:var(--display);font-weight:500;font-size:14.5px}
+  .ped-l{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--linea)}
+  .ped-l .n{flex:1;min-width:0}.ped-l .n b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px;margin-top:5px}
+  .ped-l .n small{color:var(--gris);font-size:12.5px}
+  .ped-l .imp{text-align:right;white-space:nowrap}.ped-l .imp b{font-family:var(--display);font-weight:500;font-size:15px;display:block}.ped-l .imp small{color:var(--gris);font-size:12px}
+  .ped-t{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;border-top:1px solid var(--linea2);font-family:var(--display);font-weight:500}
+  .ped-t b{font-size:22px}
+  .ped-f{background:var(--ambar2);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--ambar-tinta)}
+  .ped-f b{font-family:var(--display);font-weight:500}
+  .emb body{background:transparent;min-height:0}.emb main{padding:14px 16px 6px}.emb .logo,.emb h1,.emb main>.sub,.emb .sec-c>h2,.emb .sec-c>.sub{display:none}.emb .sec-c{margin:0}
+  .mail .ped-l b{font-weight:700}
+  .ped-exp{background:var(--papel);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#3a3a37}
+  .cols{grid-template-columns:minmax(0,624px)}
+  /* El correo tal como llega de verdad: mismo aspecto que la plantilla de producción (Helvetica, fondo gris, tarjeta de 560 px, botón azul claro) */
+  .mail .em{background:#F0F0F0;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;color:#232828}
+  .mail .em-in{max-width:560px;margin:0 auto}
+  .mail .em-top{margin:0 0 16px;justify-content:flex-start}.mail .em-top span{display:none}
+  .mail .em-top img{height:28px;width:auto}
+  .mail .em-card{border-radius:12px;padding:32px;box-shadow:none}
+  .mail .em-card h3{font:700 24px/30px Helvetica,Arial,sans-serif;margin:0 0 12px;color:#232828}
+  .mail .em-card p{font-size:15px;line-height:22px;color:#232828;margin:0 0 16px}
+  .mail .em-card p.hola{margin:0 0 24px}
+  .mail .em-btn{background:#98BED1;color:#232828;font:700 15px Helvetica,Arial,sans-serif;padding:12px 24px;border-radius:8px;margin:0 8px 8px 0}
+  .mail .em-card p.em-peq{font-size:12.5px;line-height:20px;color:#596369;margin:24px 0 0}
+  .mail .em-lab{font:700 12px Helvetica,Arial,sans-serif;letter-spacing:1px;color:#596369;margin:28px 0 8px}
+  .mail .em-pasos{font-size:15px;line-height:22px;color:#232828}
+  .mail .em-pasos li{margin:0 0 8px}
+  .mail .em-pie{font-size:12px;line-height:18px;color:#596369;text-align:left;margin:16px 8px 0}
+  .mail .ped-h,.mail .ped-l .n b,.mail .ped-l .imp b,.mail .ped-t,.mail .em-chip,.mail .ba,.mail .em-filas b{font-family:Helvetica,Arial,sans-serif}
+  .mail .ped-h,.mail .ped-l .n b,.mail .ped-l .imp b,.mail .ped-t,.mail .em-chip,.mail .em-filas b{font-weight:700}
+  .ctrls7{margin-bottom:16px}.emb .ctrls7{display:flex}.emb .ctrls7 label{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/logo.svg" alt="Biotasmart">
+  <h1>Email «Cuestionario completado»</h1>
+  <p class="sub">Todos los datos son de ejemplo.</p>
+
+  <section class="sec-c" style="margin-top:0">
+    <h2>1 · Cuestionario completado (al profesional)</h2>
+    <p class="sub">Se manda a la clínica en cuanto se rellena el formulario de un test.</p>
+    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «El formulario del tubo {código} ha completado el cuestionario». No lleva el nombre del usuario: no puede ir en los correos.</li><li><b>Detalles:</b> los mismos que el correo «Formulario recibido».</li><li><b>Botón:</b> «Ver ficha del usuario».</li><li><b>Al usuario:</b> no le llega ningún correo al rellenar el formulario. Solo recibe la etiqueta cuando Biotasmart paga el borrador de la recogida.</li></ul></div>
+    <div class="ctrls ctrls7"><div><label>Recogida</label><span class="seg" id="segRec"><button class="on" data-r="Domicilio">Domicilio</button><button data-r="Clínica">Entrega en la clínica</button></span></div></div>
+    <div class="cols"><div id="mailBox1"></div></div>
+  </section>
+</main>
+
+<script>
+  function ficha(r) {
+    var f = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
+    document.getElementById('mailBox1').innerHTML =
+      '<div class="mail"><div class="mh">De: <b>Biotasmart &lt;no-reply@biotasmart.com&gt;</b><br>Para: Marta &lt;hola@centro-demo.es&gt;<span class="asu">Cuestionario completado · muestra 999903122604</span></div>' +
+      '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="Biotasmart"><span></span></div><div class="em-card">' +
+      '<h3>El formulario del tubo 999903122604 ha completado el cuestionario</h3>' +
+      '<div class="ped" style="margin-top:16px">' + f('Tipo de test', 'Intestinal') + f('Vía', 'Formulario propio') + f('Centro', 'Centro Demo') + f('Contacto del centro', 'Marta Ejemplo') + f('Recogida', r) + f('Enviado', '03/12/2026 12:06') + '</div>' +
+      '<a class="em-btn" style="margin-top:22px">Ver ficha del usuario</a></div>' +
+      '<div class="em-pie">biotasmart · Recibes este correo porque trabajas con biotasmart.<br>Gestionar avisos</div></div></div></div>';
+  }
+  ficha('Domicilio');
+  document.querySelectorAll('#segRec button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('#segRec button').forEach(function (x) { x.classList.toggle('on', x === b); }); ficha(b.dataset.r); }; });
+  (function () { var q = new URLSearchParams(location.search); if (q.get('embed') !== '1') return; document.documentElement.classList.add('emb'); })();
+</script>
+<script src="actualizar.js"></script>
+</body>
+</html>
