@@ -17,6 +17,7 @@
   .ctrls label{font-size:12px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase}
   .seg{margin-left:8px}
   .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:26px;align-items:start}
+  .nota-sec{font-size:13.5px;color:var(--gris);margin:0 0 10px}
   .lado h2{font-size:18px;margin:0 0 4px}
   .lado>p{margin:0 0 14px;color:var(--gris);font-size:13px}
   .cuando{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.06em;color:var(--gris);text-transform:uppercase;margin:22px 0 8px}
@@ -89,7 +90,7 @@
 <main>
   <img class="logo" src="assets/logo.svg" alt="BIOTASMART">
   <h1>Emails de la entrega de la muestra</h1>
-  <p class="sub">Qué reciben la clínica y el usuario según cómo llegue la muestra (entrega en la clínica o recogida a domicilio) y quién rellene el cuestionario (la clínica en consulta o el usuario en su casa). Es una propuesta de diseño: dime cómo quieres cada correo y lo ajusto. Todos los datos son de ejemplo.</p>
+  <p class="sub">Qué reciben la clínica y el usuario según cómo llegue la muestra (entrega en la clínica o recogida a domicilio) y quién rellene el cuestionario (la clínica en consulta o el usuario en su casa). Es una propuesta de diseño: dime cómo quieres cada correo y lo ajusto. El usuario no recibe nada al rellenar el formulario: solo la etiqueta (a domicilio), el aviso de laboratorio y el del informe. Todos los datos son de ejemplo.</p>
 
   <div class="ctrls">
     <div><label>La muestra llega</label>
@@ -121,7 +122,7 @@
     return '<div class="mail">' + h + c + '</div>';
   }
   function bloque(n, cuando, html) { return '<div class="cuando"><i>' + n + '</i>' + cuando + '</div>' + html; }
-  var DE_BIO = 'BIOTASMART &lt;no-reply@biotasmart.com&gt;', A_CLI = P.clinica + ' &lt;' + P.mail + '&gt;', A_USU = P.nombre + ' ' + P.ape + ' &lt;lucia.martin@ejemplo.com&gt;', DE_CLI = P.clinica + ' &lt;' + P.mail + '&gt;';
+  var DE_BIO = 'BIOTASMART &lt;no-reply@biotasmart.com&gt;', A_CLI = P.clinica + ' &lt;' + P.mail + '&gt;', A_USU = P.nombre + ' &lt;lucia.martin@ejemplo.com&gt;', DE_CLI = P.clinica + ' &lt;' + P.mail + '&gt;';
   var PIE_CLI = 'Recibes este correo porque eres administrador de <b>' + P.clinica + '</b>.<br>También lo ves en <b>Notificaciones</b> · Ajustar avisos';
   var PIE_USU = 'Este correo lo envía <b>' + P.clinica + '</b> a través de BIOTASMART.<br>' + P.mail;
 
@@ -155,70 +156,82 @@
     return correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes ' + n + ' tests por gestionar: entra y resuélvelos hoy', quien: P.clinica, icono: '!', color: 'az',
       titulo: 'Esto es lo que tienes pendiente hoy', texto: h, boton: 'Entrar en la plataforma', pie: PIE_CLI });
   }
+  var TB = '999001009001', T = 'Tubo ' + TB + ' · Intestinal';
+  var PIE_ETQ = 'Recibes este correo porque tu profesional del bienestar trabaja con BIOTASMART.';
+  var PIE_EQ = 'Aviso interno de la plataforma.';
+  var A_EQ = 'Equipo de operaciones &lt;operaciones@biotasmart.com&gt;';
+  function datosRecogida(dom) { return [['Fecha', fecha(3)], ['Franja', '09:00 – 14:00'], ['Lugar', dom ? 'Domicilio del usuario' : P.clinica], ['Número de envío', '3230003685018001']]; }
+
+  // Equipo de BIOTASMART: el borrador de Packlink
+  function equipo() {
+    return bloque(1, 'Cuando se pide la recogida (la clínica la solicita, o el usuario con recogida a domicilio rellena el formulario)',
+      correo({ de: DE_BIO, para: A_EQ, asunto: 'Solicitud de recogida · 1 borrador · ' + fecha(3), quien: 'BIOTASMART', icono: '!', color: 'am',
+        titulo: 'Hay 1 borrador de recogida por aprobar en Packlink',
+        texto: '<p>Recogida pedida para el ' + fecha(3) + '. El envío se ha creado como <b>borrador</b> en Packlink y no está comprado: hay que aprobarlo para que el transportista pase.</p>',
+        filas: [['Borrador 1', entrega === 'clinica' ? P.clinica : 'Domicilio del usuario'], ['Tubo', TB], ['Referencia', 'ES2026PRO0000000001']], boton: 'Abrir en Packlink', pie: PIE_EQ })) +
+      bloque(2, 'Al pagar el borrador, la plataforma manda las etiquetas', '<p class="nota-sec">Al pagarlo, salen los correos «Etiqueta para la recogida del test» (a la clínica si entrega en la clínica; al usuario si es a domicilio) y «Ha empezado la recogida a domicilio» a la clínica.</p>');
+  }
+
   function clinica() {
-    var n = 0, h = '', TB = '999001009001', T = 'Tubo ' + TB + ' · Intestinal';
+    var n = 0, h = '', dom = entrega === 'domicilio';
+    var pideRec = !dom ? '<p><b>Solicita la recogida cuando tengas la muestra.</b> Cuando el usuario te la entregue en la clínica, pide la recogida desde la plataforma.</p>' : '';
     if (rell === 'consulta') {
-      // la clínica ha rellenado el cuestionario con el usuario delante (también en consulta virtual)
-      var que = entrega === 'clinica' ? 'Su muestra queda pendiente de entrega: cuando la traiga, márcala como entregada para poder pedir el mensajero.' : 'Ha elegido que recojamos su muestra en su domicilio el ' + fecha(3) + '. Le hemos enviado la etiqueta por correo.';
       h += bloque(++n, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario del tubo ' + TB, quien: P.clinica, icono: '✓', color: 've',
           titulo: 'Has completado el cuestionario del tubo ' + TB,
-          texto: '<p>Como clínica, has rellenado el cuestionario del tubo ' + TB + ' en consulta. ' + que + '</p>',
-          filas: entrega === 'clinica' ? [['Test', T], ['Estado', 'Pendiente de entrega']] : [['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
-          boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
+          texto: '<p>Como clínica, has rellenado el cuestionario del tubo ' + TB + ' en consulta.</p>' + pideRec,
+          filas: [['Test', T], ['Recogida', dom ? 'Domicilio' : 'Entrega en la clínica']],
+          boton: !dom ? 'Solicitar recogida' : 'Ver ficha del usuario', boton2: !dom ? 'Ver ficha del usuario' : '', pie: PIE_CLI }));
     } else {
-      // el usuario lo ha rellenado por su cuenta
-      var que2 = entrega === 'clinica' ? 'ha elegido entregar su muestra en la clínica. Cuando la traiga, márcala como entregada.' : 'ha elegido que recojamos su muestra en su domicilio.';
-      h += bloque(++n, 'Al recibir el cuestionario que rellena el usuario',
+      h += bloque(++n, 'Cuando el usuario rellena el formulario en su casa',
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Cuestionario completado · muestra ' + TB, quien: P.clinica, icono: '✓', color: 've',
           titulo: 'El usuario del tubo ' + TB + ' ha completado el formulario',
-          texto: '<p>Te avisamos de que se ha rellenado el cuestionario del tubo ' + TB + ' y ' + que2 + '</p>',
-          filas: entrega === 'clinica' ? [['Test', T], ['Estado', 'Pendiente de entrega']] : [['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
-          boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
+          texto: pideRec,
+          filas: [['Tipo de test', 'Intestinal'], ['Vía', 'Formulario propio'], ['Centro', P.clinica], ['Recogida', dom ? 'Domicilio' : 'Clínica'], ['Formulario rellenado', '03/12/2026 12:06']],
+          boton: !dom ? 'Solicitar recogida' : 'Ver ficha del usuario', boton2: !dom ? 'Ver ficha del usuario' : '', pie: PIE_CLI }));
     }
-    if (entrega === 'clinica' && tipo !== 'online') {
-      h += bloque(++n, 'Cuando la clínica solicita la recogida de sus muestras (una o varias a la vez)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Recogida solicitada: aquí tienes la etiqueta para el paquete', quien: P.clinica, icono: '→', color: 'az',
-          titulo: 'Has solicitado la recogida',
-          texto: '<p>Hemos pedido al mensajero que pase por la clínica el ' + fecha(3) + '. Aquí tienes la etiqueta: pégala en el paquete con las muestras antes de que llegue.</p>',
-          filas: [['Recogida', fecha(3) + ' · en la clínica'], ['Dónde', P.dirClinica], ['Muestras', '2 · tubos 273156000505 y 234440005927'], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_CLI }));
+    if (dom) {
+      h += bloque(++n, 'Cuando BIOTASMART paga el borrador de Packlink',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Ha empezado la recogida a domicilio del tubo ' + TB, quien: P.clinica, icono: '→', color: 'az',
+          titulo: 'Ha empezado la recogida a domicilio del tubo ' + TB,
+          texto: '<p>Le hemos enviado por correo la etiqueta de envío y las instrucciones para preparar el paquete. No tienes que hacer nada.</p>',
+          filas: datosRecogida(true), pie: PIE_CLI }));
+    } else {
+      h += bloque(++n, 'Cuando BIOTASMART paga el borrador de Packlink',
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Etiqueta para la recogida del test · tubo ' + TB, quien: P.clinica, icono: '→', color: 'az',
+          titulo: 'Etiqueta para la recogida del test',
+          texto: '<p><b>Tubo ' + TB + '</b></p><p>Te adjuntamos la etiqueta de envío. Imprímela y pégala en el paquete antes de que pase el transportista.</p>',
+          filas: datosRecogida(false), boton: 'Seguimiento del transportista', pie: PIE_CLI }));
     }
-    return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
+    h += bloque(++n, 'Cuando el laboratorio recibe la muestra',
+      correo({ de: DE_BIO, para: A_CLI, asunto: 'El test ' + TB + ' ya está en el laboratorio', quien: P.clinica, icono: '→', color: 'az',
+        titulo: 'El test ' + TB + ' ya está en el laboratorio', texto: '<p>El laboratorio hará la secuenciación metagenómica shotgun. No tienes que hacer nada: te avisaremos por correo en cuanto el informe esté disponible en la plataforma.</p>',
+        filas: [['Tipo de test', 'Avanzado'], ['Llegada al laboratorio', fecha(10)], ['Plazo del resultado', '2 a 3 semanas']], boton: 'Ver ficha del usuario', pie: PIE_CLI }));
+    h += bloque(++n, 'Cuando el informe está listo',
+      correo({ de: DE_BIO, para: A_CLI, asunto: 'Informe listo · test ' + TB, quien: P.clinica, icono: '✓', color: 've',
+        titulo: 'Informe listo · test ' + TB, texto: '<p>Ya tienes listo en el perfil del usuario el informe del tubo ' + TB + '. Puedes verlo y descargarlo desde ahí.</p>', boton: 'Ver ficha del usuario', pie: PIE_CLI }));
+    return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario del estado de los tests · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
   }
+
   function usuario() {
-    var h = '', n = 0;
-    if (entrega === 'clinica') {
-      if (rell === 'consulta') {
-        return bloque(1, 'Al guardar el cuestionario en consulta (sin etiqueta: la muestra la entrega en la clínica)',
-          correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario de BIOTASMART', quien: P.clinica, icono: '✓', color: 've',
-            titulo: 'Has completado el cuestionario',
-            texto: '<p>Hola ' + P.nombre + ': ya has completado el cuestionario de BIOTASMART en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! Tu centro se encargará del resto del proceso.</p>', pie: PIE_USU }));
-      }
-      return bloque(1, 'Al rellenar el cuestionario (sin etiqueta: la muestra no se envía)',
-        correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · lleva tu muestra a la clínica', quien: P.clinica, icono: '✓', color: 've',
-          titulo: 'Has completado el cuestionario',
-          texto: '<p>Hola ' + P.nombre + ': hemos recibido tu cuestionario, ¡gracias! Solo falta que entregues tu muestra en la clínica, con el tubo cerrado. No necesitas etiqueta.</p>',
-          filas: [['Dónde entregarla', P.clinica], ['Qué llevar', 'El tubo con la muestra, cerrado']], pie: PIE_USU })) +
-        bloque(2, 'Recordatorio si pasan dos días y aún no la ha entregado',
-        correo({ de: DE_CLI, para: A_USU, asunto: 'Recuerda entregar tu muestra en la clínica', quien: P.clinica, icono: '!', color: 'am',
-          titulo: 'Recuerda entregar tu muestra',
-          texto: '<p>Hola ' + P.nombre + ': todavía no hemos recibido tu muestra. Llévala a la clínica con el tubo cerrado en cuanto puedas, mañana o pasado, para que podamos enviarla al laboratorio.</p>',
-          filas: [['Dónde entregarla', P.clinica]], pie: PIE_USU }));
+    var dom = entrega === 'domicilio', h = '', n = 0;
+    h += '<div class="cuando"><i>–</i>Al rellenar el formulario no recibe ningún correo</div>';
+    if (dom) {
+      h += bloque(++n, 'Cuando BIOTASMART paga el borrador de Packlink: la etiqueta',
+        correo({ de: DE_BIO, para: A_USU, asunto: 'Etiqueta para la recogida del test · tubo ' + TB, quien: 'BIOTASMART', icono: '→', color: 'az',
+          titulo: 'Etiqueta para la recogida del test',
+          texto: '<p><b>Tubo ' + TB + '</b></p><p>Te adjuntamos la etiqueta de envío. Imprímela y pégala en el paquete antes de que pase el transportista.</p>',
+          filas: datosRecogida(true), boton: 'Seguimiento del transportista', pie: PIE_ETQ }));
+    } else {
+      h += '<div class="cuando"><i>–</i>Si entrega la muestra en la clínica, no recibe etiqueta: no se envía nada desde su casa</div>';
     }
-    // recogida a domicilio: la etiqueta llega en el primer correo, rellene quien rellene
-    var intro = rell === 'consulta'
-      ? 'ya has completado el cuestionario de BIOTASMART en la consulta de <b>' + P.clinica + '</b>. ¡Gracias! '
-      : 'hemos recibido tu cuestionario, ¡gracias! ';
-    return bloque(1, rell === 'consulta' ? 'Al guardar el cuestionario en consulta (con el día y la etiqueta)' : 'Al recibir el cuestionario, con el día elegido y la etiqueta',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Has completado el cuestionario · tu etiqueta de recogida', quien: P.clinica, icono: '✓', color: 've',
-        titulo: rell === 'consulta' ? 'Has completado el cuestionario en la clínica' : 'Has completado el cuestionario',
-        texto: '<p>Hola ' + P.nombre + ': ' + intro + 'El mensajero pasará el ' + fecha(3) + '. Aquí tienes la etiqueta para el paquete: pégala en el sobre antes de que llegue, con la muestra ya tomada y el tubo cerrado.</p>',
-        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_USU })) +
-      bloque(2, 'La víspera de la recogida',
-      correo({ de: DE_CLI, para: A_USU, asunto: 'Mañana pasa el mensajero', quien: P.clinica, icono: '→', color: 'am',
-        titulo: 'Mañana pasa el mensajero',
-        texto: '<p>Hola ' + P.nombre + ': mañana pasa a recoger tu muestra. Ten la muestra tomada y el tubo cerrado.</p>',
-        filas: [['Día', fecha(3)], ['Dónde', P.dirCasa]], pie: PIE_USU }));
+    h += bloque(++n, 'Cuando el laboratorio recibe la muestra',
+      correo({ de: DE_BIO, para: A_USU, asunto: 'Tu test ' + TB + ' ya está en el laboratorio', quien: 'BIOTASMART', icono: '→', color: 'az',
+        titulo: 'Tu test ' + TB + ' ya está en el laboratorio', texto: '<p>Hola ' + P.nombre + ',</p><p>El laboratorio hará la secuenciación metagenómica shotgun. No tienes que hacer nada: te avisaremos cuando tu profesional ya tenga tu informe.</p>',
+        filas: [['Tipo de test', 'Avanzado'], ['Llegada al laboratorio', fecha(10)], ['Plazo del resultado', '2 a 3 semanas']], pie: PIE_ETQ }));
+    return h + bloque(++n, 'Cuando el informe está listo',
+      correo({ de: DE_BIO, para: A_USU, asunto: 'Tu profesional ya tiene el informe de tu test ' + TB, quien: 'BIOTASMART', icono: '✓', color: 've',
+        titulo: 'Tu profesional ya tiene el informe de tu test ' + TB, texto: '<p>Hola ' + P.nombre + ',</p><p>Los resultados de tu test ya están listos y los tiene ' + P.clinica + '. Ellos te los explicarán: ponte en contacto con la clínica para ver cómo y cuándo.</p>', pie: PIE_ETQ }));
   }
   var TEXTO_TIPO = {
     presencial: '<br><b>Clínica presencial:</b> todo gira en torno al stock y a la consulta: alerta de stock bajo, tests pendientes de entrega, tests en la clínica por recoger e informes sin ver. No lleva pagos ni cuestionarios online.',
@@ -227,14 +240,13 @@
   };
   function render() {
     var pieE = entrega === 'clinica'
-      ? '<b>Entrega en la clínica:</b> la muestra queda «Pendiente de entrega» hasta que la clínica la marca como entregada y pide la recogida; entonces recibe el correo con la etiqueta para el paquete. No hay etiqueta ni mensajero para el usuario. Solo para clínicas presenciales e híbridas.'
-      : '<b>Recogida a domicilio:</b> el primer correo al usuario ya lleva el día del mensajero y la etiqueta; la víspera recibe un recordatorio. La clínica recibe un aviso informativo.';
-    var pieR = rell === 'consulta'
-      ? '<br><b>Lo rellena la clínica en consulta</b> (en persona o por videollamada): el usuario recibe «Has completado el cuestionario» a nombre de la clínica y la clínica recibe «Has completado el cuestionario del tubo 999001009001».'
-      : '<br><b>Lo rellena el usuario en su casa:</b> la clínica recibe «El usuario del tubo 999001009001 ha completado el formulario»' + (entrega === 'clinica' ? ' y el usuario, un recordatorio si pasan dos días sin entregar.' : '.');
+      ? '<b>Entrega en la clínica:</b> la clínica recibe el aviso con el botón «Solicitar recogida», para pedirla cuando tenga la muestra. Cuando BIOTASMART paga el borrador de Packlink, la etiqueta le llega a la clínica. El usuario no recibe etiqueta.'
+      : '<b>Recogida a domicilio:</b> cuando BIOTASMART paga el borrador de Packlink, el usuario recibe la etiqueta y la clínica un aviso informativo.';
+    var pieR = '<br><b>El usuario nunca recibe un correo por rellenar el formulario.</b> Solo la etiqueta (si es a domicilio), el aviso de laboratorio y el del informe.';
     document.getElementById('cols').innerHTML =
-      '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo, a nombre de la clínica.</p>' + usuario() + '</section>' +
-      '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>';
+      '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo.</p>' + usuario() + '</section>' +
+      '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>' +
+      '<section class="lado"><h2>Lo que recibe BIOTASMART</h2><p>El borrador de Packlink, que hay que pagar para que salgan las etiquetas.</p>' + equipo() + '</section>';
     document.getElementById('foot').innerHTML = pieE + pieR + (entrega === 'clinica' ? TEXTO_TIPO[tipo] : '');
   }
   function seg(sel, attr, set) { document.querySelectorAll(sel + ' [' + attr + ']').forEach(function (b) { b.onclick = function () { set(b.getAttribute(attr)); document.querySelectorAll(sel + ' [' + attr + ']').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); }; }); }
