@@ -103,8 +103,8 @@
     ['cuentas', '«Te damos la bienvenida a BIOTASMART · tus credenciales de acceso»', 'c', 'igual', [['new-user-password', 'Credenciales (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
     ['cuentas', '«Tu cuenta y tu solicitud de pago de BIOTASMART»', 'c', 'igual', [['new-user-password-with-payment-request', 'Credenciales y pedido (sin uso)']], { nota: 'Sin uso: nada lo llama desde BIOT-662.' }],
 
-    ['pedidos', '«Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre»', 'c', 'mod', null, { id: 'ped', emb: 'emails-pedidos.html?solo=2&embed=1', h: 1000, antes: ['payment-request', 'Tienes un pedido de BIOTASMART'], abrir: 'emails-pedidos.html',
-      guia: ['«Tienes un pedido de BIOTASMART»', 'Asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y fecha límite de pago marcada.'] }],
+    ['pedidos', '«Tu pedido PED-00133 está pendiente de pago»', 'c', 'mod', null, { id: 'ped', emb: 'emails-pedidos.html?solo=2&embed=1', h: 1000, antes: ['payment-request', 'Tienes un pedido de BIOTASMART'], abrir: 'emails-pedidos.html',
+      guia: ['«Tienes un pedido de BIOTASMART»', 'Asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos. Sin fecha límite: solo la transferencia tiene 30 días.'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00131»', 'c', 'mod', null, { id: 'pag', emb: 'emails-pedidos.html?solo=1&embed=1', h: 720, antes: ['payment-received', 'Pago recibido'], abrir: 'emails-pedidos.html',
       guia: ['«Pago recibido»', 'Asunto nuevo, «Hola» con el nombre de contacto, sin las iniciales del usuario y la factura en «Pedidos y pagos».'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia»', 'c', 'mod', null, { id: 'trf', emb: 'emails-pedidos.html?solo=3&embed=1', h: 1100, antes: ['order-issued-by-transfer', 'Transferencia'], abrir: 'emails-pedidos.html' }],
@@ -246,7 +246,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-15', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-16', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.', 'todos'],
@@ -261,9 +261,8 @@
       ['str', 'h3', 'Correo nuevo', 'Para quien activó la cuenta pero no Stripe.'],
       ['str', '.em-btn', 'Lleva directo a Stripe', 'El botón crea la cuenta de Stripe.'],
       ['alt', H, 'Solo cambia el «Hola»', 'Nombre de contacto. El resto, igual.', 'todos'],
-      ['ped', '.mh .asu', 'Asunto: pendiente de pago', 'Con la fecha límite.'],
+      ['ped', '.mh .asu', 'Asunto: pendiente de pago', 'Sin fecha límite: un pedido sin pagar no caduca.'],
       ['ped', '.ped', 'Detalle del pedido', 'Con el diseño de Pedidos y pagos.'],
-      ['ped', '.ped-f', 'Fecha límite marcada', 'Hasta cuándo se puede pagar.'],
       ['pag', '.mh .asu', 'Asunto nuevo', '«¡Recibido! Estamos preparando tu pedido».'],
       ['pag', '.em-card p', 'Sin iniciales del usuario', 'Y llegará lo antes posible.'],
       ['pag', 'span[title^="Nombre"]', 'Factura en «Pedidos y pagos»', 'Ya no dice «zona privada».'],

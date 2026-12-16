@@ -129,7 +129,7 @@
   <section class="sec-c">
     <h2>2 · Tienes un pedido de BIOTASMART</h2>
     <p class="sub">Se manda a la clínica cuando se le crea un pedido y tiene que pagarlo.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> cuando la clínica paga este pedido, le tiene que llegar el correo de confirmación «¡Recibido! Estamos preparando tu pedido» (el correo 1 de esta página). En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. La fecha límite de pago (marcada en el correo) es la caducidad del enlace de pago. Cambios: asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y «Pedidos y pagos» en vez de «zona privada».</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> cuando la clínica paga este pedido, le tiene que llegar el correo de confirmación «¡Recibido! Estamos preparando tu pedido» (el correo 1 de esta página). En «Hola, …» sale el <b>nombre de contacto de la cuenta</b>. Un pedido sin terminar de pagar no tiene fecha límite; el plazo de 30 días es solo de la transferencia. Cambios: asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos y «Pedidos y pagos» en vez de «zona privada».</div>
     <div class="cols"><div id="mailBox2"></div></div>
   </section>
 
@@ -362,14 +362,13 @@
   var LIN = [['int','Intestinal','Test microbiota intestinal · Avanzado',2,120],['vag','Vaginal','Test microbiota vaginal · Avanzado',1,60]];
   function eur(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2})+' €';}
   document.getElementById('mailBox2').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tu pedido PED-00133 está pendiente de pago: págalo antes del 22 de diciembre</span></div>' +
+    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tu pedido PED-00133 está pendiente de pago</span></div>' +
     '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
     '<h3>Hola, ' + HOLA + '</h3>' +
     '<p>Tienes un pedido de BIOTASMART pendiente de pago. Lo tienes esperándote en ' + PEDPAGOS + '.</p>' +
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip">Pendiente de pago</span></div>' +
     LIN.map(function(l){return '<div class="ped-l"><div class="n"><span class="ba '+l[0]+'">'+l[1]+'</span><b>'+l[2]+'</b><small>'+l[3]+' × '+eur(l[4]/l[3])+'</small></div><div class="imp"><b>'+eur(l[4])+'</b></div></div>';}).join('') +
     '<div class="ped-t"><span>Total</span><b>' + eur(180) + '</b></div></div>' +
-    '<div class="ped-f">Puedes revisarlo y pagarlo hasta el <b>22 de diciembre de 2026</b>.</div>' +
     '<a class="em-btn">Revisar y pagar</a></div>' +
     '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   (function () { var q = new URLSearchParams(location.search), so = +q.get('solo') || 0; if (!so) return; document.documentElement.classList.add('emb'); document.querySelectorAll('.sec-c').forEach(function (s, k) { s.style.display = (k + 1 === so) ? '' : 'none'; }); })();
