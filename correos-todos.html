@@ -254,7 +254,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-23', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-24', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
@@ -317,6 +317,9 @@
     function set() { try { localStorage.setItem(CLAVE, VERSION); } catch (x) {} }
     function rect() {   // rectángulo del elemento en la ventana, también si está dentro de un iframe (mismo origen)
       if (!obj) return null;
+      if (!obj.el.isConnected && obj.fr && obj.sel) {   // el correo se ha vuelto a pintar (cambio de selector): volver a buscar el elemento
+        try { var l2 = todosVis(obj.fr.contentDocument, obj.sel), e2 = (obj.n === 'n2' && l2.length > 1) ? l2[1] : l2[0]; if (e2) obj.el = e2; } catch (x) {}
+      }
       var r = obj.el.getBoundingClientRect();
       if (obj.fr) { var f = obj.fr.getBoundingClientRect(); return { left: f.left + r.left, top: f.top + r.top, width: r.width, height: r.height }; }
       return { left: r.left, top: r.top, width: r.width, height: r.height };
@@ -349,7 +352,7 @@
       if (!el) el = fr || art;
       var r0 = el.getBoundingClientRect(), off = f2 ? f2.getBoundingClientRect().top : 0, y = window.scrollY + off + r0.top;
       window.scrollTo({ top: Math.max(0, y - Math.min(innerHeight * 0.38, 260)), behavior: 'auto' });
-      card2.classList.add('flota'); obj = { el: el, fr: f2 }; spot.hidden = false; sigue();
+      card2.classList.add('flota'); obj = { el: el, fr: f2, sel: p[1], n: p[4] }; spot.hidden = false; sigue();
     }
     function muestra(k) {
       var p = P[k]; paso = k; clearTimeout(tmr); quita();
