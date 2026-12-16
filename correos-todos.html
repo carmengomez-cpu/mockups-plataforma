@@ -38,6 +38,7 @@
   .vt button{font:13px var(--text);border:0;border-radius:999px;padding:5px 12px;background:var(--papel);color:var(--tinta);cursor:pointer;box-shadow:inset 0 0 0 1px var(--linea2)}
   .vt button.on{background:var(--cobalto2);color:var(--cobalto);box-shadow:inset 0 0 0 1.5px var(--cobalto)}
   .vt .antes{margin-left:auto}
+  .cuando{background:var(--blanco);border-left:3px solid var(--cobalto,#3B5BDB);border-radius:10px;padding:8px 14px;font-size:13.5px;line-height:1.5;margin:0 0 10px}.cuando b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:500;margin-bottom:1px}
   .dev{background:var(--azul2,#E8F0F4);border-radius:12px;padding:8px 14px;font-size:13px;line-height:1.5;margin:0 0 10px}.dev a{color:inherit}
   .nota{background:var(--ambar2);border-radius:12px;padding:9px 14px;font-size:13.5px;line-height:1.5;margin:0 0 10px}
   .inbox{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linea2)}
@@ -143,7 +144,7 @@
     ['cuest', '«Cuestionario completado · muestra {código}»', 'c', 'mod', null, { id: 'cmp', emb: 'emails-cuestionario.html?embed=1', h: 900, antes: ['milestone-notice-form-completed', 'Cuestionario completado'], abrir: 'emails-cuestionario.html' }],
     ['cuest', '«Cuestionario completado» con el texto aprobado en BIOT-773', 'c', 'igual', [['questionnaire-completed-notice', 'Texto BIOT-773']]],
     ['cuest', '«Cuestionario completado · muestra {código}» (al equipo)', 'e', 'igual', [['questionnaire-completed-operations-notice', 'Al equipo']]],
-    ['cuest', '«Cuestionario pendiente · {N} muestras» y «Recordatorio · Cuestionario pendiente»', 'c', 'igual', [['pending-forms-notice', 'Cuestionario pendiente']]],
+    ['cuest', '«Cuestionario pendiente · {N} muestras» y «Recordatorio · Cuestionario pendiente»', 'c', 'baja', [['pending-forms-notice', 'Cuestionario pendiente']], { nota: 'En desuso: lo sustituye «El usuario del tubo {código} no ha rellenado el formulario».' }],
     ['cuest', '«Formulario recibido · tubo {código}»', 'e', 'mod', null, { id: 'frm', pagina: 'email-formulario-recibido.html?embed=1', h: 900, abrir: 'email-formulario-recibido.html',
       guia: ['«Formulario recibido» rehecho', 'El número de tubo solo aparece en el título, las etiquetas van en negrita y la ficha se abre con un botón. A la izquierda el de ahora, a la derecha el nuevo.'] }],
     ['cuest', '«Formulario descartado por el antibots: tubo {código}»', 'e', 'igual', [['pickup-request', 'Plantilla de texto (ejemplo genérico)']]],
@@ -154,12 +155,12 @@
     ['usuarios', 'Propuesta F13: emails de la entrega de la muestra a nombre de la clínica (3 opciones para votar)', 'u', 'nuevo', null, { id: 'f13', pagina: 'emails-recordatorio.html?embed=1', h: 1100, abrir: 'emails-recordatorio.html',
       guia: ['Propuesta F13: entrega de la muestra', 'Tres propuestas de dos emails a nombre de la clínica: el primero al terminar el cuestionario y el segundo, una pregunta de confirmación, al cumplirse el plazo de entrega.'] }],
 
-    ['traspaso', '«{nombre}, ¿aceptas cambiar de clínica?»', 'u', 'igual', [['client-transfer-consent-request', 'Consentimiento']]],
-    ['traspaso', '«Tienes un usuario por aceptar · BIOTASMART»', 'c', 'igual', [['client-transfer-pending-clinic', 'Por aceptar']]],
-    ['traspaso', '«Usuario traspasado · BIOTASMART»', 'c', 'igual', [['client-transfer-completed-from-clinic', 'Traspasado']]],
-    ['traspaso', '«Cambio de clínica no completado · BIOTASMART»', 'c', 'igual', [['client-transfer-not-completed-from-clinic', 'No completado']]],
-    ['traspaso', '«{nombre}, ya estás con {clínica destino}»', 'u', 'igual', [['client-transfer-completed-patient', 'Ya estás con…']]],
-    ['traspaso', '«{nombre}, sigues con {clínica origen}»', 'u', 'igual', [['client-transfer-not-completed-patient', 'Sigues con…']]],
+        ['traspaso', '«¿Aceptas cambiar de clínica?»', 'u', 'mod', null, { id: 'tc1', emb: 'emails-traspaso.html?solo=1&embed=1', h: 1000, antes: ['client-transfer-consent-request', 'Consentimiento'], abrir: 'emails-traspaso.html' }],
+        ['traspaso', '«Tienes un usuario por aceptar»', 'c', 'mod', null, { id: 'tc2', emb: 'emails-traspaso.html?solo=2&embed=1', h: 900, antes: ['client-transfer-pending-clinic', 'Por aceptar'], abrir: 'emails-traspaso.html' }],
+        ['traspaso', '«El usuario del tubo {código} ha pasado a otra clínica»', 'c', 'mod', null, { id: 'tc3', emb: 'emails-traspaso.html?solo=3&embed=1', h: 760, antes: ['client-transfer-completed-from-clinic', 'Traspasado'], abrir: 'emails-traspaso.html' }],
+        ['traspaso', '«El cambio del usuario del tubo {código} no se ha completado»', 'c', 'mod', null, { id: 'tc4', emb: 'emails-traspaso.html?solo=4&embed=1', h: 780, antes: ['client-transfer-not-completed-from-clinic', 'No completado'], abrir: 'emails-traspaso.html' }],
+        ['traspaso', '«Cambio de clínica hecho»', 'u', 'mod', null, { id: 'tc5', emb: 'emails-traspaso.html?solo=5&embed=1', h: 780, antes: ['client-transfer-completed-patient', 'Ya estás con…'], abrir: 'emails-traspaso.html' }],
+        ['traspaso', '«El cambio de clínica no se ha hecho»', 'u', 'mod', null, { id: 'tc6', emb: 'emails-traspaso.html?solo=6&embed=1', h: 720, antes: ['client-transfer-not-completed-patient', 'Sigues con…'], abrir: 'emails-traspaso.html' }],
     ['traspaso', '«Traspaso aceptado», «Traspaso no aceptado» y «Traspaso por revisar»', 'e', 'igual', [['client-transfer-operations-accepted', 'Aceptado'], ['client-transfer-operations-declined', 'Usuario no acepta'], ['client-transfer-operations-clinic_declined', 'Clínica rechaza'], ['client-transfer-operations-failed', 'Por revisar']]],
 
     ['ops', '«Pedido pagado: preparar caja» y «Pedido online pagado: preparar caja»', 'e', 'igual', [['b2b-order-paid', 'Preparar caja']]],
@@ -171,11 +172,13 @@
     ['ops', '«Stock bajo · quedan {N} tubos libres»', 'e', 'igual', [['low-free-stock-alert', 'Stock bajo']]],
     ['ops', '«Alta sin tubo en {clínica}: preparar y enviar test»', 'e', 'igual', [['new-client-awaiting-test', 'Alta sin tubo']]],
     ['ops', '«[BIOTASMART] Tests pendientes de gestión – {fecha}»', 'e', 'igual', null, { nota: 'Este resumen diario usa su propio HTML, fuera de la plantilla de marca: no tiene vista previa.' }],
-    ['ops', '«Solicitud de reposición de stock»', 'e', 'igual', [['pickup-request', 'Plantilla de texto (ejemplo genérico)']]]
+    ['ops', '«Solicitud de reposición de stock»', 'e', 'igual', [['pickup-request', 'Plantilla de texto (ejemplo genérico)']]],
+    ['pedidos', '«Tu paquete está de camino» (al usuario)', 'u', 'nuevo', null, { id: 'paq', emb: 'emails-paquete-camino.html?embed=1', h: 900, abrir: 'emails-paquete-camino.html' }],
+    ['cuest', '«El usuario del tubo {código} no ha rellenado el formulario» (recordatorio a la clínica)', 'c', 'nuevo', null, { id: 'rfo', emb: 'emails-recordatorio-formulario.html?embed=1', h: 1000, antes: ['pending-forms-notice', 'Cuestionario pendiente'], abrir: 'emails-recordatorio-formulario.html' }]
   ];
   (function () {
-    var NORMAL = [0,1,9,8,6,7,5,10,11,12,16,17,18,15,20,43,39,41,40,33,23,24,26,27,28,29,38,35,36,34,37,48,46,49,50,53,54,51,52,55,56,57,58,59,60,61,62,63,64,65];
-    var OPC = [2,3,4,19,13,14,21,22,42,44,25,30,31,32,45,47];
+    var NORMAL = [0,1,9,8,6,7,5,10,11,12,16,17,18,66,15,20,43,39,41,40,33,23,24,26,27,28,29,38,35,36,34,37,48,46,49,50,53,54,51,52,55,56,57,58,59,60,61,62,63,64,65];
+    var OPC = [67,2,3,4,19,13,14,21,22,42,44,25,30,31,32,45,47];
     var orden = NORMAL.concat(OPC); if (orden.length !== E.length) throw new Error('orden ' + orden.length + ' vs ' + E.length);
     var nuevo = orden.map(function (i) { return E[i]; });
     OPC.forEach(function (i) { E[i].opc = true; });
@@ -227,10 +230,81 @@
     if (d.A) t.push('afectado por ' + d.A.map(jl).join(', '));
     return '<div class="dev">' + t.join(' · ') + '</div>';
   }
+  var TRIG = [
+    ['tu consulta ya está en', 'BIOTASMART crea la cuenta del profesional.'],
+    ['Invitación con pedido', 'BIOTASMART crea la cuenta y el profesional ya tiene un pedido pendiente de pago.'],
+    ['Recordatorio · activa tu cuenta en', 'Pasan 7 días desde la invitación y el profesional no ha activado su cuenta (plazo por confirmar).'],
+    ['activa tu cuenta de Stripe en', 'La cuenta online o híbrida está activada, pero el profesional no ha empezado el alta de Stripe (plazo por confirmar).'],
+    ['termina el alta de cobros', 'El profesional empezó el alta de Stripe y no la ha terminado.'],
+    ['Tu cuenta de Stripe está activa', 'Stripe confirma que la cuenta ya puede cobrar.'],
+    ['Tu enlace para entrar', 'El profesional pide entrar con un enlace.'],
+    ['Cambia tu contraseña', 'El profesional pide cambiar su contraseña.'],
+    ['credenciales de acceso', 'Sin uso desde BIOT-662.'],
+    ['Tu cuenta y tu solicitud de pago', 'Sin uso desde BIOT-662.'],
+    ['está pendiente de pago', 'El profesional crea un pedido y no lo paga. Recordatorio a las 48 h (por fijar).'],
+    ['PED-00131', 'El profesional paga el pedido con tarjeta.'],
+    ['pago por transferencia', 'El profesional elige pagar por transferencia y se emite el pedido.'],
+    ['Tus enlaces de pago ya se pueden pagar', 'En desuso.'],
+    ['enlaces de pago pendientes', 'En desuso.'],
+    ['Ya tienes tu test contigo', 'El usuario recibe el test: entrega de Packlink en ventas online, o test vinculado en consulta.'],
+    ['Tu enlace de pago del test', 'El profesional crea y envía el enlace de pago al usuario.'],
+    ['PED-00133» (al usuario)', 'El usuario paga el enlace de pago.'],
+    ['El usuario ha pagado', 'El usuario paga el enlace de pago.'],
+    ['Pago de un usuario por revisar', 'Stripe avisa de un pago con problema (sin aplicar, fallido, devuelto o en disputa).'],
+    ['Tu paquete está de camino', 'Packlink marca el envío del test al usuario como «en tránsito».'],
+    ['Factura {nº} · tus tests', 'El pedido sale del centro de BIOTASMART hacia la clínica.'],
+    ['factura rectificativa', 'BIOTASMART emite una factura rectificativa.'],
+    ['Factura {nº} pendiente', 'Una factura por transferencia pasa de 30 días sin pagarse.'],
+    ['borradores', 'Packlink genera borradores de recogida.'],
+    ['tubos añadidos', 'Se añaden tubos a una recogida ya solicitada.'],
+    ['Recogida con incidencia', 'El transportista informa de una incidencia.'],
+    ['Etiqueta para la recogida del test', 'BIOTASMART paga el borrador de Packlink: la etiqueta llega al usuario (domicilio) o a la clínica.'],
+    ['Etiqueta de recogida', 'Se genera o se repone una etiqueta de recogida.'],
+    ['recogida a domicilio del tubo', 'BIOTASMART paga el borrador y la recogida es en el domicilio.'],
+    ['Tubo añadido', 'Un tubo se junta a una recogida ya existente.'],
+    ['Recogida automática atascada', 'Una recogida automática no consigue reservarse.'],
+    ['Recogidas automáticas sin reservar', 'Varias recogidas automáticas no consiguen reservarse.'],
+    ['Recordatorio de recogidas atascadas', 'Cada día, mientras haya recogidas atascadas.'],
+    ['Propuesta: emails de la entrega', 'Resumen de qué recibe cada parte según cómo llegue la muestra.'],
+    ['Resultados disponibles', 'Cuando el informe está listo. Repite «Informe listo»: por decidir si se elimina.'],
+    ['Informe generado', 'Se genera el PDF del informe.'],
+    ['Informe listo', 'El informe queda listo en la ficha del usuario.'],
+    ['Tu profesional ya tiene', 'El informe queda listo en la ficha del usuario.'],
+    ['ya está en el laboratorio', 'El laboratorio recibe la muestra.'],
+    ['Cuestionario completado · muestra {código}» (al equipo)', 'El usuario rellena el formulario.'],
+    ['BIOT-773', 'El usuario rellena el formulario (texto antiguo).'],
+    ['Cuestionario completado', 'El usuario rellena el formulario.'],
+    ['no ha rellenado el formulario', 'Pasan 3 días desde que el usuario recibe el test sin formulario rellenado (plazo por confirmar).'],
+    ['Cuestionario pendiente', 'En desuso.'],
+    ['Formulario recibido', 'El usuario envía el formulario.'],
+    ['antibots', 'El antibots descarta un formulario.'],
+    ['Te falta un paso', 'El usuario no ha rellenado el cuestionario.'],
+    ['propone repetir', 'La clínica propone repetir el test.'],
+    ['rellena el cuestionario de tu test', 'La clínica invita al usuario a rellenar el cuestionario.'],
+    ['Propuesta F13', 'Propuesta para la entrega de la muestra.'],
+    ['¿Aceptas cambiar de clínica', 'La clínica actual pide pasar el seguimiento del usuario a otra clínica.'],
+    ['Tienes un usuario por aceptar', 'El usuario acepta el cambio; falta que lo acepte la clínica de destino.'],
+    ['ha pasado a otra clínica', 'La clínica de destino acepta el cambio.'],
+    ['no se ha completado', 'El usuario no acepta, la clínica rechaza o la petición caduca.'],
+    ['Cambio de clínica hecho', 'La clínica de destino acepta el cambio.'],
+    ['El cambio de clínica no se ha hecho', 'El usuario no acepta, la clínica rechaza o la petición caduca.'],
+    ['Traspaso aceptado', 'Un cambio de clínica se acepta, se rechaza o falla.'],
+    ['preparar caja · {nº}', 'Se emite un pedido por transferencia.'],
+    ['Pedido pagado', 'Se paga un pedido.'],
+    ['Pago online devuelto', 'Stripe devuelve un pago online.'],
+    ['Conciliación Stripe', 'Cada día.'],
+    ['Alertas de operaciones', 'Ocurre un evento de operaciones (42 tipos).'],
+    ['Correo no entregado', 'Un correo rebota.'],
+    ['Stock bajo', 'Quedan pocos tubos libres.'],
+    ['Alta sin tubo', 'Se da de alta un usuario sin tubo asignado.'],
+    ['Tests pendientes de gestión', 'Cada día.'],
+    ['reposición de stock', 'Una clínica solicita reposición de stock.']
+  ];
+  function cuando(e) { for (var k = 0; k < TRIG.length; k++) if (e[1].indexOf(TRIG[k][0]) >= 0) return TRIG[k][1]; return ''; }
   function card(e, i) {
     var o = e[5] || {};
     return '<article class="em-card2 ' + e[3] + '" id="c-' + (o.id || 'e' + i) + '"><div class="cab"><div><h3>' + e[1] + '</h3><div class="tags"><span class="tg ' + e[3] + '">' + ETQ[e[3]] + '</span><span class="tg">' + PARA[e[2]] + '</span></div></div></div>' +
-      depl(o) + (o.nota ? '<div class="nota">' + o.nota + '</div>' : '') + inbox(e, i) +
+      depl(o) + (cuando(e) ? '<div class="cuando"><b>Qué lo dispara</b>' + cuando(e) + '</div>' : '') + (o.nota ? '<div class="nota">' + o.nota + '</div>' : '') + inbox(e, i) +
       (o.abrir ? '<a class="abrir" href="' + o.abrir + '" target="_blank">Abrir el mockup a pantalla completa</a>' : '') + '</article>';
   }
   function pinta() {
@@ -254,7 +328,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-25', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-26', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],

@@ -7,7 +7,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Inicio
 
-**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 15/12/2026_**
+**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 16/12/2026_**
 
 **Desarrollo:** 🔒 bloqueado hasta que se hagan [BIOT-1083](https://biotasmart.atlassian.net/browse/BIOT-1083), [BIOT-1060](https://biotasmart.atlassian.net/browse/BIOT-1060), [BTV-68](https://biotasmart.atlassian.net/browse/BTV-68) · afectado por [BTV-4](https://biotasmart.atlassian.net/browse/BTV-4), [BTV-53](https://biotasmart.atlassian.net/browse/BTV-53), [BIOT-1082](https://biotasmart.atlassian.net/browse/BIOT-1082), [BTV-71](https://biotasmart.atlassian.net/browse/BTV-71), [BIOT-961](https://biotasmart.atlassian.net/browse/BIOT-961), [BIOT-1071](https://biotasmart.atlassian.net/browse/BIOT-1071)
 
@@ -105,7 +105,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Estados vacíos
 
-**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 15/12/2026_**
+**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 16/12/2026_**
 
 **Desarrollo:** aislado, sin issues pendientes.
 
@@ -164,6 +164,24 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 [Abrir mockup](emails-recogida-domicilio.html) · _actualizado 16/12/2026_
 
 **Desarrollo:** no bloqueado · afectado por [BIOT-773](https://biotasmart.atlassian.net/browse/BIOT-773)
+
+### Correo al usuario «Tu paquete está de camino»
+
+[Abrir mockup](emails-paquete-camino.html) · _actualizado 16/12/2026_
+
+**Desarrollo:** aislado, sin issues pendientes.
+
+### Correo a la clínica «El usuario del tubo no ha rellenado el formulario» (recordatorio)
+
+[Abrir mockup](emails-recordatorio-formulario.html) · _actualizado 16/12/2026_
+
+**Desarrollo:** aislado, sin issues pendientes.
+
+### Correos de cambio de clínica con el diseño común (sin nombres, tubo)
+
+[Abrir mockup](emails-traspaso.html) · _actualizado 16/12/2026_
+
+**Desarrollo:** aislado, sin issues pendientes.
 
 ### Correo «Etiqueta para la recogida del test»: datos de la recogida, pasos y tubo en el título
 
