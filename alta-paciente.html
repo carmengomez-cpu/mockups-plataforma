@@ -17,6 +17,9 @@
   .dir{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--linea2);background:var(--blanco)}
   .dir b{font-family:var(--display);font-weight:500}
   .dir p{font-size:13.5px;color:var(--gris);margin:2px 0 8px}
+  .consent{margin-top:26px;padding:14px 16px;border-radius:14px;background:var(--papel2)}
+  .consent .conf{align-items:flex-start;line-height:1.45}
+  .consent .conf input{margin-top:3px;flex:none}
   .conf{display:flex;gap:8px;align-items:center;font-size:13.5px}
   .pie-f{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--linea)}
   .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--gris2);color:var(--gris);font:600 11px/1 var(--display);margin-left:8px;position:relative;cursor:help;flex:none}
@@ -100,6 +103,10 @@
               <label class="campo"><span>País <span class="req">*</span></span><select><option>España</option><option>Portugal</option><option>Andorra</option></select></label>
             </div>
           </div>
+          <div class="consent">
+            <label class="conf"><input type="checkbox" id="cons"><span>Confirmo que el usuario ha aceptado recibir por correo electrónico las comunicaciones de BIOTASMART relacionadas con su test: formulario, envío, recepción en el laboratorio e informe. <span class="req">*</span></span></label>
+            <p class="campo-err" id="eCons" hidden>Confirma el consentimiento del usuario para crearlo.</p>
+          </div>
         </section>
       </div>
       <div class="pie-f">
@@ -140,6 +147,7 @@
     });
   });
   aplicarEnvio();
+  document.getElementById('cons').addEventListener('change', function () { document.getElementById('eCons').hidden = true; });
   document.getElementById('ok').addEventListener('change', function () { document.getElementById('eConf').hidden = true; });
   document.getElementById('alta').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -153,6 +161,7 @@
     if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
     if (!enf) { ok = false; document.getElementById('eEnf').hidden = false; }
     if (!home && !document.getElementById('ok').checked) { ok = false; document.getElementById('eConf').hidden = false; }
+    if (!document.getElementById('cons').checked) { ok = false; document.getElementById('eCons').hidden = false; }
     if (ok) { try { localStorage.setItem('tema-tipo-usuario', tipo || (Tema.modo() === 'online' ? 'online' : 'presencial')); } catch (e) {} Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
   });
 </script>

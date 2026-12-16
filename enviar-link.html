@@ -74,7 +74,10 @@
   .st-card { padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
   .st-more { margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 1px solid #DCDCDC; border-radius: 6px; color: #555; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
   .st-more .brands { margin-left: auto; display: flex; gap: 5px; }
-  .st-pay { margin-top: 28px; width: 100%; height: 52px; border: 0; border-radius: 6px; background: #2E5F78; color: #FFF; font-size: 17px; font-weight: 600; }
+  .st-cons { display:flex; gap:10px; align-items:flex-start; margin-top:24px; font-size:13.5px; line-height:1.45; color:#4A4A4A; }
+  .st-cons input { margin-top:3px; flex:none; }
+  .st-cons-err { margin:6px 0 0; font-size:13px; color:#B3261E; }
+  .st-pay { margin-top: 16px; width: 100%; height: 52px; border: 0; border-radius: 6px; background: #2E5F78; color: #FFF; font-size: 17px; font-weight: 600; }
   .st-pay:hover { filter: brightness(1.08); }
   .st-foot { margin: 22px 0 0; font-size: 13px; color: #777; text-align: center; }
   @media (max-width: 900px) { .stx { grid-template-columns: minmax(0, 1fr); } .st-l, .st-r { padding: 28px 20px; box-shadow: none; } .st-l .stin { margin-left: 0; } }
@@ -214,6 +217,8 @@
       <label class="st-lbl" for="s-phone">Teléfono</label>
       <input id="s-phone" class="st-in" type="tel" value="600 000 000">
 
+      <label class="st-cons"><input type="checkbox" id="s-cons"><span>Consiento recibir por correo electrónico las comunicaciones de BIOTASMART relacionadas con mi test: seguimiento del pedido y del envío, recepción en el laboratorio y disponibilidad de mi informe.</span></label>
+      <p class="st-cons-err" id="s-cons-err" hidden>Para continuar, debes aceptar la recepción de estas comunicaciones.</p>
       <button type="submit" class="st-pay">Pagar</button>
       <p class="st-foot">Con tecnología de <b>Stripe</b> · Términos · Privacidad</p>
     </div></div>
@@ -351,9 +356,11 @@
 
   /* ---------- Pago del usuario en Stripe ---------- */
   document.querySelectorAll('input[name="pm"]').forEach(function (r) { r.addEventListener('change', function () { $('stCard').hidden = document.querySelector('input[name="pm"]:checked').value !== 'card'; }); });
+  $('s-cons').addEventListener('change', function () { $('s-cons-err').hidden = true; });
   $('toShop').addEventListener('click', function () { show('shop'); });
   $('shopForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (!$('s-cons').checked) { $('s-cons-err').hidden = false; return; }
     var fn = $('s-name').value.trim() || 'Ana Ejemplo Ruiz'; link.fullName = fn; link.name = fn.split(' ')[0]; link.paid = true;
     bind(); $('shopForm').hidden = true; $('shopDone').hidden = false; $('v-shop').classList.add('is-done'); window.scrollTo(0, 0);
   });

@@ -90,12 +90,13 @@ const DEP = {
   'pedidos-admin.html': { B: ['BIOT-1053'], A: ['BIOT-960', 'BIOT-959', 'BIOT-1047'] },
   'pedido-nuevo-admin.html': { B: ['BTV-52'], A: [] },
 };
+const ST = '<div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">\n\n';
 const J = k => '[' + k + '](https://biotasmart.atlassian.net/browse/' + k + ')';
 function dependencias(f) {
   const d = DEP[f]; if (!d) return '';
   const B = d.B || [], A = d.A || [];
-  if (!B.length && !A.length) return '\n\n**Desarrollo:** aislado, sin issues pendientes.';
-  return '\n\n**Desarrollo:** ' + (B.length ? '🔒 bloqueado hasta que se hagan ' + B.map(J).join(', ') : 'no bloqueado') + (A.length ? ' · afectado por ' + A.map(J).join(', ') : '');
+  if (!B.length && !A.length) return '\n\n'+ST+'🛠 **Desarrollo:** aislado, sin issues pendientes.\n\n</div>';
+  return '\n\n'+ST+'🛠 **Desarrollo:** ' + (B.length ? '🔒 bloqueado hasta que se hagan ' + B.map(J).join(', ') : 'no bloqueado') + (A.length ? ' · afectado por ' + A.map(J).join(', ') : '') + '\n\n</div>';
 }
 const hoy = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const sh = c => cp.execSync(c, { encoding: 'utf8' }).trim();
