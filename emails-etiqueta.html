@@ -122,7 +122,7 @@
   <section class="sec-c" style="margin-top:0">
     <h2>1 · Etiqueta para la recogida del test</h2>
     <p class="sub">Se manda cuando la recogida ya está solicitada y pagada. Lleva la etiqueta de envío adjunta.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Etiqueta para la recogida del test», con el tubo (o los tubos) del paquete debajo. Ya no hay lista de tubos al final.</li><li><b>Datos de la recogida:</b> mismo formato de detalles que el resto de correos, con el número de envío incluido.</li><li><b>Pasos:</b> lista numerada, no texto plano.</li><li><b>Lo reciben:</b> la clínica (recogida en clínica) o el usuario (recogida a domicilio). Cambia solo el lugar.</li></ul></div>
+    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Etiqueta para la recogida del test», con el tubo (o los tubos) del paquete debajo. Ya no hay lista de tubos al final.</li><li><b>Datos de la recogida:</b> mismo formato de detalles que el resto de correos, con el número de envío incluido.</li><li><b>Pasos:</b> lista numerada, no texto plano.</li><li><b>Singular y plural:</b> al usuario siempre es un solo tubo («el tubo»). A la clínica puede ser uno o varios, porque puede enviar varios a la vez («cada tubo», «los tubos»).</li><li><b>Lo reciben:</b> la clínica (recogida en clínica) o el usuario (recogida a domicilio). Cambia solo el lugar.</li></ul></div>
     <div class="ctrls ctrls7"><div><label>Para</label><span class="seg" id="segPara"><button class="on" data-p="cli">Profesional</button><button data-p="usu">Usuario (domicilio)</button></span></div><div><label>Tubos</label><span class="seg" id="segTub"><button class="on" data-t="1">1 tubo</button><button data-t="2">2 tubos</button></span></div></div>
     <div class="cols"><div id="mailBox1"></div></div>
   </section>
@@ -131,10 +131,13 @@
 <script>
   var para = 'cli', tub = 1;
   function render() {
+    if (para === 'usu') tub = 1;
+    var tb = document.getElementById('segTub'); if (tb) { tb.parentNode.style.display = para === 'usu' ? 'none' : ''; tb.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', +x.dataset.t === tub); }); }
     var f = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };
     var tubos = tub === 1 ? 'tubo 273156006760' : 'tubos 273156006760 y 273156006777';
     var lugar = para === 'cli' ? f('Lugar', 'Centro Demo · C/ Demo 12, Valencia') : f('Lugar', 'En el domicilio que indicaste');
-    var pasos = ['Comprueba que cada tubo está bien cerrado y dentro de su bolsa.', 'Mete los tubos en la caja del test y ciérrala bien.', 'Pega la etiqueta impresa en la caja, bien visible y sin tapar el código de barras.', 'Ten el paquete preparado el día de la recogida: el transportista no siempre avisa antes de pasar.'];
+    var uno = tub === 1 || para === 'usu';
+    var pasos = [uno ? 'Comprueba que el tubo está bien cerrado y dentro de su bolsa.' : 'Comprueba que cada tubo está bien cerrado y dentro de su bolsa.', uno ? 'Mete el tubo en la caja del test y ciérrala bien.' : 'Mete los tubos en la caja del test y ciérrala bien.', 'Pega la etiqueta impresa en la caja, bien visible y sin tapar el código de barras.', 'Ten el paquete preparado el día de la recogida: el transportista no siempre avisa antes de pasar.'];
     var pie = para === 'cli' ? 'Recibes este correo porque trabajas con BIOTASMART.<br>Gestionar avisos' : 'Recibes este correo porque tu profesional del bienestar trabaja con BIOTASMART.';
     document.getElementById('mailBox1').innerHTML =
       '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + (para === 'cli' ? 'Marta &lt;hola@centro-demo.es&gt;' : 'Lucía &lt;lucia.martin@ejemplo.com&gt;') + '<span class="asu">Etiqueta para la recogida del test · ' + tubos + '</span></div>' +
