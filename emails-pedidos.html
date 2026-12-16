@@ -170,9 +170,9 @@
   </section>
 
   <section class="sec-c">
-    <h2>8 · Tu factura</h2>
-    <p class="sub">Se manda a la clínica en cuanto se crea la factura del pedido, con el PDF adjunto.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> sustituye a «Tu factura de BIOTASMART {nº}». Sale al crearse la factura, y es independiente del correo 11 «Tests en camino», que sale cuando se envía el pedido. Son siempre dos correos distintos. <b>Transferencia:</b> factura pendiente, con los datos para pagar y el plazo de 30 días. <b>Ya pagada:</b> misma factura, sin nada que pagar. La factura va adjunta en PDF. En «Hola, …» va el nombre de contacto de la cuenta.</div>
+    <h2>8 · Factura y tests en camino</h2>
+    <p class="sub">Se manda a la clínica en cuanto se envía el pedido desde nuestro centro: avisa de que los tests van en camino y adjunta la factura en PDF.</p>
+    <div class="nota-dev"><b>Para desarrollo:</b> un solo correo: aviso de que los tests van en camino + la factura. Sustituye a «Tu factura de BIOTASMART {nº}». Sale cuando se envía el pedido a la clínica desde nuestro centro, tanto si se pagó con tarjeta como por transferencia. <b>El asunto empieza por «Factura»</b>, que es lo más importante del correo. <b>Transferencia:</b> factura pendiente, con los datos para pagar y el plazo de 30 días. <b>Ya pagada:</b> misma factura, sin nada que pagar. La factura va adjunta en PDF. En «Hola, …» va el nombre de contacto de la cuenta.</div>
     <div class="ctrls ctrls7"><div><label>Forma de pago</label><span class="seg" id="segFac"><button class="on" data-t="t">Transferencia</button><button data-t="p">Ya pagada</button></span></div></div>
     <div class="cols"><div id="mailBox8"></div></div>
   </section>
@@ -189,13 +189,6 @@
     <p class="sub">Se manda a la clínica cuando pasa la fecha de pago de una factura y no consta el pago.</p>
     <div class="nota-dev"><b>Para desarrollo:</b> el texto no cambia; solo el formato, «Hola, …» con el <b>nombre de contacto de la cuenta</b> y «Pedidos y pagos» en vez de «zona privada». El correo dice que la plataforma no deja hacer pedidos nuevos, pero ese bloqueo está apagado en producción.</div>
     <div class="cols"><div id="mailBox10"></div></div>
-  </section>
-
-  <section class="sec-c">
-    <h2>11 · Tests en camino</h2>
-    <p class="sub">Se manda a la clínica cuando el pedido sale hacia su centro.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> correo nuevo, independiente de la factura (correo 8). Sale cuando se envía el pedido, tanto si se pagó con tarjeta como por transferencia. En «Hola, …» va el nombre de contacto de la cuenta.</div>
-    <div class="cols"><div id="mailBox11"></div></div>
   </section>
 </main>
 <script>
@@ -221,7 +214,7 @@
 
   function renderFac(t) {
     var tr = t === 't';
-    var asu = tr ? 'Tu factura BTS-2026-0001 · pedido PED-00132' : 'Tu factura BTS-2026-0002 · pedido PED-00131';
+    var asu = tr ? 'Factura BTS-2026-0001 · tus tests están en camino · pedido PED-00132' : 'Factura BTS-2026-0002 · tus tests están en camino · pedido PED-00131';
     var lineas = tr
       ? '<div class="ped-l"><div class="n"><span class="ba int">Intestinal</span><b>Test microbiota intestinal · Avanzado</b><small>3 × ' + eur(225) + '</small></div><div class="imp"><b>' + eur(675) + '</b></div></div><div class="ped-l"><div class="n"><span class="ba vag">Vaginal</span><b>Test microbiota vaginal · Avanzado</b><small>2 × ' + eur(161) + '</small></div><div class="imp"><b>' + eur(322) + '</b></div></div>'
       : '<div class="ped-l"><div class="n"><span class="ba int">Intestinal</span><b>Test microbiota intestinal · Avanzado</b><small>4 × ' + eur(180) + '</small></div><div class="imp"><b>' + eur(720) + '</b></div></div><div class="ped-l"><div class="n"><span class="ba vag">Vaginal</span><b>Test microbiota vaginal · Avanzado</b><small>2 × ' + eur(150) + '</small></div><div class="imp"><b>' + eur(300) + '</b></div></div>';
@@ -233,32 +226,20 @@
       '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">' + asu + '</span></div>' +
       '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
       '<h3>Hola, ' + HOLA + '</h3>' +
-      '<p>Te adjuntamos la factura en PDF de tu pedido ' + (tr ? 'PED-00132' : 'PED-00131') + '.</p>' +
+      '<p>Tus tests ya están en camino a tu clínica. Te adjuntamos la factura en PDF de tu pedido ' + (tr ? 'PED-00132' : 'PED-00131') + '.</p>' +
       '<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #D9DEE0;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:14px"><span style="background:#C0392B;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:3px 5px">PDF</span><b>Factura-' + (tr ? 'BTS-2026-0001' : 'BTS-2026-0002') + '.pdf</b></div>' +
       '<div class="ped"><div class="ped-h"><span>Factura ' + (tr ? 'BTS-2026-0001' : 'BTS-2026-0002') + '</span>' + (tr ? '<span class="em-chip">Pendiente de pago</span>' : '<span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagada</span>') + '</div>' +
       lineas +
       (tr ? fila('Pagar antes del', '16 de enero de 2027') : '') +
       '<div class="ped-t"><span>' + (tr ? 'Total a pagar' : 'Total pagado') + '</span><b>' + (tr ? '997,00 €' : '1.020,00 €') + '</b></div></div>' +
       datos +
-      '<p class="hola" style="margin-top:16px">' + (tr ? 'Pon el número de la factura en el concepto para que sepamos qué estás pagando. ' : 'No tienes que hacer nada más: esta factura ya está pagada. ') + 'También puedes descargarla en ' + PEDPAGOS + '.</p>' +
+      '<p class="hola" style="margin-top:16px">' + (tr ? 'Pon el número de la factura en el concepto para que sepamos qué estás pagando. ' : 'No tienes que hacer nada más: esta factura ya está pagada. ') + 'También puedes descargarla y seguir el envío en ' + PEDPAGOS + '.</p>' +
       '<a class="em-btn">Ver mi pedido</a>' +
       '<p class="em-peq">¿Tienes alguna duda sobre tu pedido o la factura? Responde a este correo y te ayudamos.</p></div>' +
       '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
   }
   renderFac('t');
 
-  document.getElementById('mailBox11').innerHTML =
-    '<div class="mail"><div class="mh">De: <b>BIOTASMART &lt;no-reply@biotasmart.com&gt;</b><br>Para: ' + NOM + ' &lt;' + MAIL + '&gt;<span class="asu">Tus tests están en camino · pedido PED-00132</span></div>' +
-    '<div class="em"><div class="em-in"><div class="em-top"><img src="assets/logo.svg" alt="BIOTASMART"><span></span></div><div class="em-card">' +
-    '<h3>Hola, ' + HOLA + '</h3>' +
-    '<p>Tus tests ya están en camino a tu clínica.</p>' +
-    '<div class="ped"><div class="ped-h"><span>Pedido PED-00132</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">En camino</span></div>' +
-    '<div class="ped-l"><div class="n"><span class="ba int">Intestinal</span><b>Test microbiota intestinal · Avanzado</b><small>3 unidades</small></div></div>' +
-    '<div class="ped-l"><div class="n"><span class="ba vag">Vaginal</span><b>Test microbiota vaginal · Avanzado</b><small>2 unidades</small></div></div></div>' +
-    '<p class="hola" style="margin-top:16px">Puedes seguir el envío en ' + PEDPAGOS + '.</p>' +
-    '<a class="em-btn">Ver mi pedido</a>' +
-    '<p class="em-peq">¿Tienes alguna duda sobre tu pedido? Responde a este correo y te ayudamos.</p></div>' +
-    '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
 
   (function () {
     var fila = function (a, b) { return '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">' + a + '</span><b>' + b + '</b></div>'; };

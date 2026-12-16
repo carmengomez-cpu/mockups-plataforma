@@ -117,8 +117,7 @@
     ['pedidos', '«¡El usuario ha pagado el pedido PED-00133!»', 'c', 'mod', null, { id: 'upg', emb: 'emails-pedidos.html?solo=4&embed=1', h: 1100, antes: ['patient-link-paid', 'Usuario ha pagado'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
 
-    ['pedidos', '«Tus tests están en camino · pedido PED-00132»', 'c', 'nuevo', null, { id: 'env', emb: 'emails-pedidos.html?solo=11&embed=1', h: 900, abrir: 'emails-pedidos.html', nota: 'Correo aparte de la factura: sale cuando se envía el pedido.' }],
-    ['factura', '«Tu factura {nº} · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html' }],
+    ['factura', '«Factura {nº} · tus tests están en camino · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html' }],
     ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
     ['factura', '«Factura {nº} pendiente de pago | BIOTASMART»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
 
@@ -176,8 +175,8 @@
     ['ops', '«Solicitud de reposición de stock»', 'e', 'igual', [['pickup-request', 'Plantilla de texto (ejemplo genérico)']]]
   ];
   (function () {
-    var NORMAL = [0,1,9,8,6,7,5, 10,11,12,20,16,17,18,15, 21, 45,41,43,42, 34,24,25,27,28,29,30, 40,36,37,38,35,39, 50,48, 51,52,55,56,53,54,57, 58,59,60,61,62,63,64,65,66,67];
-    var OPC = [2,3,4, 19,13,14, 22,23, 44,46, 26,31,32,33, 47,49];
+    var NORMAL = [0,1,9,8,6,7,5,10,11,12,16,17,18,15,20,44,40,42,41,33,23,24,26,27,28,29,39,35,36,37,34,38,49,47,50,51,54,55,52,53,56,57,58,59,60,61,62,63,64,65,66];
+    var OPC = [2,3,4,19,13,14,21,22,43,45,25,30,31,32,46,48];
     var orden = NORMAL.concat(OPC); if (orden.length !== E.length) throw new Error('orden ' + orden.length + ' vs ' + E.length);
     var nuevo = orden.map(function (i) { return E[i]; });
     OPC.forEach(function (i) { E[i].opc = true; });
@@ -256,7 +255,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-17', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-18', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.', 'todos'],
@@ -282,9 +281,8 @@
       ['trf', 'span[title^="Nombre"]', '«Pedidos y pagos»', 'Ya no dice «zona privada».'],
       ['upg', '.mh .asu', 'Asunto más llamativo', '«¡El usuario ha pagado el pedido…!»'],
       ['upg', '.ped', 'Detalle y reparto del dinero', 'Total del pedido, Parte BIOTASMART y Tu ganancia.'],
-      ['fac', '.mh .asu', 'Correo de la factura', 'Sale al crearse la factura, aparte del de «tests en camino».'],
+      ['fac', '.mh .asu', 'Factura + tests en camino', 'Un solo correo cuando se envía el pedido. El asunto empieza por «Factura».'],
       ['fac', '.ped', 'Detalle de la factura', 'Mismo estilo que el resto de pedidos.'],
-      ['env', '.em-card', 'Correo nuevo: tests en camino', 'Sale cuando se envía el pedido, aparte de la factura.'],
       ['rct', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['vnc', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['ri1', '.em-card h3', 'Informe generado', 'Título con el test, detalles en tarjeta y sin nombres.'],
