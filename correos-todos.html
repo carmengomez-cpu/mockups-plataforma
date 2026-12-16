@@ -135,7 +135,7 @@
     ['recogidas', 'Propuesta: emails de la entrega de la muestra (qué reciben la clínica y el usuario)', 'c', 'nuevo', null, { id: 'ent', pagina: 'emails-entrega.html?embed=1', h: 1100, abrir: 'emails-entrega.html',
       guia: ['Propuesta: entrega de la muestra', 'Qué reciben la clínica y el usuario según cómo llegue la muestra (en la clínica o recogida a domicilio) y quién rellene el cuestionario.'] }],
 
-    ['tests', '«Resultados disponibles · test {código}»', 'c', 'mod', null, { id: 'ri3', emb: 'emails-informe.html?solo=2&embed=1', h: 900, antes: ['test-result-to-professional', 'Con los PDF'], abrir: 'emails-informe.html' }],
+        ['tests', '«Resultados disponibles · test {código}»', 'c', 'baja', [['test-result-to-professional', 'Con los PDF']], { id: 'ri3', nota: 'En desuso: se elimina. El correo principal es «Informe listo», con el botón para entrar en la ficha del usuario, ver los resultados y descargarlos desde ahí.' }],
     ['tests', '«Informe generado — {muestra}» (al equipo)', 'e', 'igual', [['report-generated-admin-alert', 'Al equipo']]],
     ['tests', '«Informe listo · test {código}»', 'c', 'mod', null, { id: 'ri1', emb: 'emails-informe.html?solo=1&embed=1', h: 640, antes: ['report-generated-professional-alert', 'A la clínica'], abrir: 'emails-informe.html' }],
     ['tests', '«Tu profesional ya tiene el informe de tu test {código}»', 'u', 'nuevo', null, { id: 'inu', emb: 'emails-informe-usuario.html?embed=1', h: 760, abrir: 'emails-informe-usuario.html' }],
@@ -177,8 +177,8 @@
     ['cuest', '«El usuario del tubo {código} no ha rellenado el formulario» (recordatorio a la clínica)', 'c', 'nuevo', null, { id: 'rfo', emb: 'emails-recordatorio-formulario.html?embed=1', h: 1000, antes: ['pending-forms-notice', 'Cuestionario pendiente'], abrir: 'emails-recordatorio-formulario.html' }]
   ];
   (function () {
-    var NORMAL = [0,1,9,8,6,7,5,10,11,12,16,17,18,66,15,20,43,39,41,40,33,23,24,26,27,28,29,38,35,36,34,37,48,46,49,50,53,54,51,52,55,56,57,58,59,60,61,62,63,64,65];
-    var OPC = [67,2,3,4,19,13,14,21,22,42,44,25,30,31,32,45,47];
+    var NORMAL = [0,1,9,8,6,7,5,10,11,12,16,17,18,66,15,20,43,39,41,40,33,23,24,26,27,28,29,38,35,36,37,48,46,49,50,53,54,51,52,55,56,57,58,59,60,61,62,63,64,65];
+    var OPC = [67,34,2,3,4,19,13,14,21,22,42,44,25,30,31,32,45,47];
     var orden = NORMAL.concat(OPC); if (orden.length !== E.length) throw new Error('orden ' + orden.length + ' vs ' + E.length);
     var nuevo = orden.map(function (i) { return E[i]; });
     OPC.forEach(function (i) { E[i].opc = true; });
@@ -266,7 +266,7 @@
     ['Recogidas automáticas sin reservar', 'Varias recogidas automáticas no consiguen reservarse.'],
     ['Recordatorio de recogidas atascadas', 'Cada día, mientras haya recogidas atascadas.'],
     ['Propuesta: emails de la entrega', 'Resumen de qué recibe cada parte según cómo llegue la muestra.'],
-    ['Resultados disponibles', 'Cuando el informe está listo. Repite «Informe listo»: por decidir si se elimina.'],
+    ['Resultados disponibles', 'En desuso: lo sustituye «Informe listo».'],
     ['Informe generado', 'Se genera el PDF del informe.'],
     ['Informe listo', 'El informe queda listo en la ficha del usuario.'],
     ['Tu profesional ya tiene', 'El informe queda listo en la ficha del usuario.'],
@@ -274,7 +274,7 @@
     ['Cuestionario completado · muestra {código}» (al equipo)', 'El usuario rellena el formulario.'],
     ['BIOT-773', 'El usuario rellena el formulario (texto antiguo).'],
     ['Cuestionario completado', 'El usuario rellena el formulario.'],
-    ['no ha rellenado el formulario', 'Pasan 3 días desde que el usuario recibe el test sin formulario rellenado (plazo por confirmar).'],
+    ['no ha rellenado el formulario', 'Pasan 48 horas desde que se envía el formulario al usuario y no lo ha rellenado.'],
     ['Cuestionario pendiente', 'En desuso.'],
     ['Formulario recibido', 'El usuario envía el formulario.'],
     ['antibots', 'El antibots descarta un formulario.'],
@@ -328,7 +328,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-26', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-28', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
@@ -361,7 +361,6 @@
       ['rct', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['vnc', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['ri1', '.em-card h3', 'Informe listo', 'Un solo correo: título con el test, aviso en el perfil del usuario y botón a la ficha.'],
-      ['ri3', '.em-card h3', 'Resultados disponibles', 'Dos PDF adjuntos y qué incluye cada uno.'],
       ['inu', '.em-card h3', 'Aviso al usuario', 'Solo avisa de que su profesional ya tiene el informe; no lleva adjunto ni botón.'],
       ['lab', '.em-card h3', 'Título con el test', 'Sin el nombre de la clínica ni del usuario: va el código del test.'],
       ['lab', '.ped', 'Detalles', 'Tarjeta con tipo de test, llegada y plazo; ya no hay línea «Muestra…».'],

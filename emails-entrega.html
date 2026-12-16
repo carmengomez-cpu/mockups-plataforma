@@ -176,12 +176,7 @@
     var n = 0, h = '', dom = entrega === 'domicilio';
     var pideRec = !dom ? '<p><b>Solicita la recogida cuando tengas la muestra.</b> Cuando el usuario te la entregue en la clínica, pide la recogida desde la plataforma.</p>' : '';
     if (rell === 'consulta') {
-      h += bloque(++n, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario del tubo ' + TB, quien: P.clinica, icono: '✓', color: 've',
-          titulo: 'Has completado el cuestionario del tubo ' + TB,
-          texto: '<p>Como clínica, has rellenado el cuestionario del tubo ' + TB + ' en consulta.</p>' + pideRec,
-          filas: [['Test', T], ['Recogida', dom ? 'Domicilio' : 'Entrega en la clínica']],
-          boton: !dom ? 'Solicitar recogida' : 'Ver ficha del usuario', boton2: !dom ? 'Ver ficha del usuario' : '', pie: PIE_CLI }));
+      h += bloque(++n, 'Al guardar el cuestionario en consulta', '<p class="nota-sec">La clínica no recibe correo: ya ve en la plataforma que el cuestionario está rellenado, y si el usuario intenta rellenarlo otra vez no se lo permite. Si la entrega es en la clínica, solicita la recogida desde la plataforma cuando tenga la muestra.</p>');
     } else {
       h += bloque(++n, 'Cuando el usuario rellena el formulario en su casa',
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Cuestionario completado · muestra ' + TB, quien: P.clinica, icono: '✓', color: 've',

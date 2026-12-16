@@ -125,12 +125,6 @@
     <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Informe listo · test {código}». Sin nombre de la clínica ni del usuario.</li><li><b>Cuerpo:</b> «Ya tienes listo en el perfil del usuario el informe del tubo {código}». Sin tarjeta de detalles.</li><li><b>Botón:</b> «Ver ficha del usuario», para ver y descargar el informe desde ahí.</li><li>Sustituye a «Informe generado» y a «Informe listo» (que eran dos correos). El aviso interno al equipo no cambia.</li></ul></div>
     <div class="cols"><div id="mailBox1"></div></div>
   </section>
-  <section class="sec-c">
-    <h2>2 · Resultados disponibles</h2>
-    <p class="sub">Se manda con los dos PDF adjuntos: informe completo y resumen.</p>
-    <div class="nota-dev"><b>Para desarrollo</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.6"><li><b>Título:</b> «Resultados disponibles · test {código}».</li><li><b>Adjuntos:</b> informe completo y resumen, como chips.</li><li><b>Botón:</b> «Ver ficha del usuario».</li></ul></div>
-    <div class="cols"><div id="mailBox3"></div></div>
-  </section>
 </main>
 
 <script>
@@ -145,9 +139,6 @@
   var CHIP = function (t) { return '<span class="em-chip" style="margin:0 8px 8px 0">📎 ' + t + '</span>'; };
   mail('mailBox1', 'Informe listo · test 273156006760', 'Informe listo · test 273156006760',
     '<p>Ya tienes listo en el perfil del usuario el informe del tubo 273156006760. Puedes verlo y descargarlo desde ahí.</p>' + BTN('Ver ficha del usuario'));
-  mail('mailBox3', 'Resultados disponibles · test 273156006760', 'Resultados disponibles · test 273156006760',
-    '<p>Ya puedes consultar los resultados del test de microbiota en la ficha del usuario. Te recomendamos empezar por el resumen y después ver el informe completo.</p>' + CHIP('Informe completo.pdf') + CHIP('Resumen.pdf') +
-    '<div class="em-lab">QUÉ INCLUYE CADA DOCUMENTO</div><ul class="em-pasos" style="padding-left:20px;margin:0"><li><b>Informe completo:</b> análisis detallado de la microbiota, recomendaciones de alimentación, probióticos, prebióticos y suplementos.</li><li><b>Resumen:</b> los puntos clave, para consultarlo de forma rápida.</li></ul>' + BTN('Ver ficha del usuario'));
   (function () { var q = new URLSearchParams(location.search), so = +q.get('solo') || 0; if (!so) return; document.documentElement.classList.add('emb'); document.querySelectorAll('.sec-c').forEach(function (s, k) { s.style.display = (k + 1 === so) ? '' : 'none'; }); })();
 </script>
 <script src="actualizar.js"></script>
