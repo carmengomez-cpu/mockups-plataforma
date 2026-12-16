@@ -128,9 +128,9 @@
   // Aviso diario: cada tipo de clínica recibe solo los bloques que le tocan
   function tabla(cols, filas) {
     return '<table class="em-tabla chica"><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      filas.map(function (f) { return '<tr><td>' + f[0] + '</td><td><b>' + f[1] + '</b></td><td><span class="em-chip">' + f[2] + '</span></td><td>' + f[3] + '<small>' + f[4] + '</small></td></tr>'; }).join('') + '</tbody></table>';
+      filas.map(function (f) { return '<tr><td><b>' + f[0] + '</b></td><td><span class="em-chip">' + f[2] + '</span></td><td>' + f[3] + '<small>' + f[4] + '</small></td></tr>'; }).join('') + '</tbody></table>';
   }
-  var COLS = ['Test', 'Usuario', 'Estado', 'Desde'];
+  var COLS = ['Tubo', 'Estado', 'Desde'];
   function sec(t, n, btn) { return '<div class="em-sec">' + t + (btn ? '<a class="em-btn mini">' + btn + '</a>' : '') + '<small>' + n + '</small></div>'; }
   function grp(t) { return '<div class="em-grp">' + t + '</div>'; }
   function diario() {
@@ -139,41 +139,41 @@
     if (pres) {
       if (hib) h += grp('En tu consulta');
       h += '<div class="em-alerta"><b>Te queda poco stock:</b> 3 tests disponibles. <a>Pedir más tests</a></div>';
-      h += sec('Tests pendientes de entrega en la clínica', 2) + tabla(COLS, [['276569003085', 'Lucía Martín', 'Pendiente de entrega', '01/12/2026', '11:00'], ['273156005852', 'Carlos Vega', 'Pendiente de entrega', '26/11/2026', '13:57']]);
-      h += sec('Tests en la clínica pendientes de recoger', 2, 'Solicitar recogida') + tabla(COLS, [['273156000505', 'Sara Pons', 'Muestra en la clínica', '30/11/2026', '16:20'], ['234440005927', 'Iván Ríos', 'Muestra en la clínica', '01/12/2026', '09:05']]);
+      h += sec('Tests pendientes de entrega en la clínica', 2) + tabla(COLS, [['276569003085', '', 'Pendiente de entrega', '01/12/2026', '11:00'], ['273156005852', '', 'Pendiente de entrega', '26/11/2026', '13:57']]);
+      h += sec('Tests en la clínica pendientes de recoger', 2, 'Solicitar recogida') + tabla(COLS, [['273156000505', '', 'Muestra en la clínica', '30/11/2026', '16:20'], ['234440005927', '', 'Muestra en la clínica', '01/12/2026', '09:05']]);
       n += 4;
     }
     if (onl) {
       if (hib) h += grp('Venta online');
-      h += sec('Enlaces de pago sin pagar', 2) + tabla(COLS, [['298114002271', 'Ana Ruiz', 'Pendiente de pago', '28/11/2026', '10:12'], ['298114002305', 'Marta Gil', 'Pendiente de pago', '30/11/2026', '18:40']]);
-      h += sec('Cuestionarios enviados sin rellenar', 2) + tabla(['Test', 'Usuario', 'Estado', 'Enviado'], [['298114001977', 'Nuria Lara', 'Cuestionario sin rellenar', '27/11/2026', '09:30'], ['298114002040', 'Sergio Mora', 'Cuestionario sin rellenar', '29/11/2026', '17:05']]);
+      h += sec('Enlaces de pago sin pagar', 2) + tabla(COLS, [['298114002271', '', 'Pendiente de pago', '28/11/2026', '10:12'], ['298114002305', '', 'Pendiente de pago', '30/11/2026', '18:40']]);
+      h += sec('Cuestionarios enviados sin rellenar', 2) + tabla(['Tubo', 'Estado', 'Enviado'], [['298114001977', '', 'Cuestionario sin rellenar', '27/11/2026', '09:30'], ['298114002040', '', 'Cuestionario sin rellenar', '29/11/2026', '17:05']]);
       n += 4;
     }
     if (hib) h += grp('Informes');
-    h += sec('Informes listos sin ver', 2) + tabla(['Test', 'Usuario', 'Estado', 'Listo desde'], [['271004008810', 'Elena Soto', 'Informe listo', '29/11/2026', '12:30'], ['271004008944', 'Pablo Cano', 'Informe listo', '30/11/2026', '09:50']]);
+    h += sec('Informes listos sin ver', 2) + tabla(['Tubo', 'Estado', 'Listo desde'], [['271004008810', '', 'Informe listo', '29/11/2026', '12:30'], ['271004008944', 'Pablo Cano', 'Informe listo', '30/11/2026', '09:50']]);
     n += 2;
     return correo({ de: DE_BIO, para: A_CLI, asunto: 'Tienes ' + n + ' tests por gestionar: entra y resuélvelos hoy', quien: P.clinica, icono: '!', color: 'az',
       titulo: 'Esto es lo que tienes pendiente hoy', texto: h, boton: 'Entrar en la plataforma', pie: PIE_CLI });
   }
   function clinica() {
-    var n = 0, h = '', NM = P.nombre + ' ' + P.ape, T = '#999001009001 · Intestinal';
+    var n = 0, h = '', TB = '999001009001', T = 'Tubo ' + TB + ' · Intestinal';
     if (rell === 'consulta') {
       // la clínica ha rellenado el cuestionario con el usuario delante (también en consulta virtual)
       var que = entrega === 'clinica' ? 'Su muestra queda pendiente de entrega: cuando la traiga, márcala como entregada para poder pedir el mensajero.' : 'Ha elegido que recojamos su muestra en su domicilio el ' + fecha(3) + '. Le hemos enviado la etiqueta por correo.';
       h += bloque(++n, 'Al guardar el cuestionario en consulta (el mismo aviso que llega a Notificaciones)',
-        correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario de ' + NM, quien: P.clinica, icono: '✓', color: 've',
-          titulo: 'Has completado el cuestionario de ' + NM,
-          texto: '<p>Como clínica, has rellenado el cuestionario de ' + P.nombre + ' en consulta. ' + que + '</p>',
-          filas: entrega === 'clinica' ? [['Usuario', NM], ['Test', T], ['Estado', 'Pendiente de entrega']] : [['Usuario', NM], ['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Has completado el cuestionario del tubo ' + TB, quien: P.clinica, icono: '✓', color: 've',
+          titulo: 'Has completado el cuestionario del tubo ' + TB,
+          texto: '<p>Como clínica, has rellenado el cuestionario del tubo ' + TB + ' en consulta. ' + que + '</p>',
+          filas: entrega === 'clinica' ? [['Test', T], ['Estado', 'Pendiente de entrega']] : [['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
           boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
     } else {
       // el usuario lo ha rellenado por su cuenta
       var que2 = entrega === 'clinica' ? 'ha elegido entregar su muestra en la clínica. Cuando la traiga, márcala como entregada.' : 'ha elegido que recojamos su muestra en su domicilio.';
       h += bloque(++n, 'Al recibir el cuestionario que rellena el usuario',
-        correo({ de: DE_BIO, para: A_CLI, asunto: NM + ' ha completado el cuestionario', quien: P.clinica, icono: '✓', color: 've',
-          titulo: NM + ' ha completado el cuestionario',
-          texto: '<p>Te avisamos de que ' + P.nombre + ' ha rellenado el cuestionario y ' + que2 + '</p>',
-          filas: entrega === 'clinica' ? [['Usuario', NM], ['Test', T], ['Estado', 'Pendiente de entrega']] : [['Usuario', NM], ['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
+        correo({ de: DE_BIO, para: A_CLI, asunto: 'Cuestionario completado · muestra ' + TB, quien: P.clinica, icono: '✓', color: 've',
+          titulo: 'El formulario del tubo ' + TB + ' ha completado el cuestionario',
+          texto: '<p>Te avisamos de que se ha rellenado el cuestionario del tubo ' + TB + ' y ' + que2 + '</p>',
+          filas: entrega === 'clinica' ? [['Test', T], ['Estado', 'Pendiente de entrega']] : [['Test', T], ['Recogida', 'En su domicilio · ' + fecha(3)]],
           boton: entrega === 'clinica' ? 'Ver la ficha' : '', pie: PIE_CLI }));
     }
     if (entrega === 'clinica' && tipo !== 'online') {
@@ -181,7 +181,7 @@
         correo({ de: DE_BIO, para: A_CLI, asunto: 'Recogida solicitada: aquí tienes la etiqueta para el paquete', quien: P.clinica, icono: '→', color: 'az',
           titulo: 'Has solicitado la recogida',
           texto: '<p>Hemos pedido al mensajero que pase por la clínica el ' + fecha(3) + '. Aquí tienes la etiqueta: pégala en el paquete con las muestras antes de que llegue.</p>',
-          filas: [['Recogida', fecha(3) + ' · en la clínica'], ['Dónde', P.dirClinica], ['Muestras', '2 · Sara Pons, Iván Ríos'], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_CLI }));
+          filas: [['Recogida', fecha(3) + ' · en la clínica'], ['Dónde', P.dirClinica], ['Muestras', '2 · tubos 273156000505 y 234440005927'], ['Etiqueta', 'Adjunta en este correo']], boton: 'Descargar etiqueta', pie: PIE_CLI }));
     }
     return h + bloque(++n, 'Cada día, mientras haya algo pendiente (aviso diario · clínica ' + ({ presencial: 'presencial', online: 'online', hibrida: 'híbrida' })[tipo] + ')', diario());
   }
@@ -230,8 +230,8 @@
       ? '<b>Entrega en la clínica:</b> la muestra queda «Pendiente de entrega» hasta que la clínica la marca como entregada y pide la recogida; entonces recibe el correo con la etiqueta para el paquete. No hay etiqueta ni mensajero para el usuario. Solo para clínicas presenciales e híbridas.'
       : '<b>Recogida a domicilio:</b> el primer correo al usuario ya lleva el día del mensajero y la etiqueta; la víspera recibe un recordatorio. La clínica recibe un aviso informativo.';
     var pieR = rell === 'consulta'
-      ? '<br><b>Lo rellena la clínica en consulta</b> (en persona o por videollamada): el usuario recibe «Has completado el cuestionario» a nombre de la clínica y la clínica recibe «Has completado el cuestionario de Lucía».'
-      : '<br><b>Lo rellena el usuario en su casa:</b> la clínica recibe «Lucía ha completado el cuestionario»' + (entrega === 'clinica' ? ' y el usuario, un recordatorio si pasan dos días sin entregar.' : '.');
+      ? '<br><b>Lo rellena la clínica en consulta</b> (en persona o por videollamada): el usuario recibe «Has completado el cuestionario» a nombre de la clínica y la clínica recibe «Has completado el cuestionario del tubo 999001009001».'
+      : '<br><b>Lo rellena el usuario en su casa:</b> la clínica recibe «El formulario del tubo 999001009001 ha completado el cuestionario»' + (entrega === 'clinica' ? ' y el usuario, un recordatorio si pasan dos días sin entregar.' : '.');
     document.getElementById('cols').innerHTML =
       '<section class="lado"><h2>Lo que recibe el usuario</h2><p>A su correo, a nombre de la clínica.</p>' + usuario() + '</section>' +
       '<section class="lado"><h2>Lo que recibe la clínica</h2><p>Al correo de la clínica, además de la notificación en la plataforma.</p>' + clinica() + '</section>';
