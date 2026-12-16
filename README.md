@@ -141,6 +141,12 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 **Desarrollo:** 🔒 bloqueado hasta que se hagan [BTV-36](https://biotasmart.atlassian.net/browse/BTV-36), [BIOT-1054](https://biotasmart.atlassian.net/browse/BIOT-1054) · afectado por [BIOT-1036](https://biotasmart.atlassian.net/browse/BIOT-1036)
 
+### Correo «Ha empezado la recogida a domicilio»: tubo en el título y datos de la recogida
+
+[Abrir mockup](emails-recogida-domicilio.html) · _actualizado 16/12/2026_
+
+**Desarrollo:** no bloqueado · afectado por [BIOT-773](https://biotasmart.atlassian.net/browse/BIOT-773)
+
 ### Correo «Etiqueta para la recogida del test»: datos de la recogida, pasos y tubo en el título
 
 [Abrir mockup](emails-etiqueta.html) · _actualizado 16/12/2026_
