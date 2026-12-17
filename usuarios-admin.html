@@ -259,11 +259,15 @@
   var COLAPSADOS = {};
   var EST = '', dir = -1, openMenu = null, AREA = '';   // el tipo de test se filtra desde el menú de la izquierda (Todo / Intestinal / Vaginal)
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+  // Enfoque del usuario (se elige al crearlo); un tubo en stock aún no lo tiene
+  function enfDe(d) { if (!d[4]) return '—'; if (d[3] === 'Vaginal') return 'Mujer'; var h = 0; d[4].split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
+  function enfTd(d) { var e = enfDe(d); return '<td>' + (e === '—' ? '<span style="color:var(--gris2)">—</span>' : '<span class="tg"' + (e === 'Mujer' ? ' style="background:var(--coral2);color:var(--coral-tinta)"' : '') + '>' + e + '</span>') + '</td>'; }
   var CLI = []; D.forEach(function (d) { if (CLI.indexOf(d[5]) < 0) CLI.push(d[5]); });
   Cols.init({ data: function () { return D; }, onChange: function () { render(); }, extra: '<th>Informe</th><th>Acciones</th>', cols: [
     { id: 'usu', label: 'Usuario', val: function (r) { return r[4] || '—'; }, filter: true },
     { id: 'cod', label: 'Código del tubo', val: function (r) { return r[0]; } },
     { id: 'test', label: 'Test', val: function (r) { return r[3]; }, filter: true },
+    { id: 'enf', label: 'Enfoque', val: function (r) { return enfDe(r); }, filter: true },
     { id: 'est', label: 'Estado', val: function (r) { return r[7]; }, filter: true },
     { id: 'cli', label: 'Clínica · Sede', val: function (r) { return r[5] + (r[6] && r[6] !== r[5] ? ' · ' + r[6] : ''); }, filter: true }
   ] });
@@ -298,8 +302,8 @@
       var pdf = '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>';
       var kb = function (kk) { return '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" data-k="' + kk + '" aria-label="Acciones" aria-haspopup="menu">⋮</button></td>'; };
       var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + lin + (n ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>';
-      if (modo === 'sub') return '<tr class="click tub' + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td colspan="2" class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td><td><span class="tg">' + d[3] + '</span></td>' + est + '<td></td>' + pdf + kb('t') + '</tr>';
-      return '<tr class="click" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + est + sede + pdf + kb('all') + '</tr>';
+      if (modo === 'sub') return '<tr class="click tub' + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td colspan="2" class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td><td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + '<td></td>' + pdf + kb('t') + '</tr>';
+      return '<tr class="click" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + sede + pdf + kb('all') + '</tr>';
     }
     rows.forEach(function (d) {
       var u = d[4];
@@ -307,11 +311,11 @@
       if (vistos[u]) return; vistos[u] = 1;
       var subs = rows.filter(function (x) { return x[4] === u; }), cerr = COLAPSADOS[u], f = subs[0], cl = CLIN[f[5]], kk = cl ? cl.sedes.indexOf(f[6]) : -1;
       h += '<tr class="grp click" data-u="' + u + '" aria-expanded="' + (!cerr) + '" title="' + (cerr ? 'Pulsa para mostrar los tubos' : 'Pulsa para ocultar los tubos') + '"><td><div class="grp-u"><div class="who"><span class="av' + (f[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + u.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + u + '</b><small>' + mail(u) + '</small></div></div></div></td>' +
-        '<td class="rs">' + nTubos(u) + ' tubos' + (cerr ? ' · ocultos' : '') + '</td><td></td><td></td><td class="cen"><b>' + f[5] + '</b>' + (f[6] && f[6] !== f[5] ? '<span class="sd"><i style="background:' + COL[Math.max(kk, 0) % COL.length] + '"></i>' + f[6] + '</span>' : '') + '</td><td></td>' +
+        '<td class="rs">' + nTubos(u) + ' tubos' + (cerr ? ' · ocultos' : '') + '</td><td></td><td></td><td></td><td class="cen"><b>' + f[5] + '</b>' + (f[6] && f[6] !== f[5] ? '<span class="sd"><i style="background:' + COL[Math.max(kk, 0) % COL.length] + '"></i>' + f[6] + '</span>' : '') + '</td><td></td>' +
         '<td class="acc-c"><button type="button" class="mas" data-m="' + f[0] + '" data-k="u" aria-label="Acciones de ' + u + '" aria-haspopup="menu">⋮</button></td></tr>';
       if (!cerr) subs.forEach(function (x, i) { h += fila(x, 'sub', i, subs.length); });
     });
-    if (!rows.length) h += '<tr><td colspan="7" class="vacio">Ningún usuario ni tubo coincide con los filtros.</td></tr>';
+    if (!rows.length) h += '<tr><td colspan="8" class="vacio">Ningún usuario ni tubo coincide con los filtros.</td></tr>';
     $('list').innerHTML = h + '</tbody>';
     chips();
   }
