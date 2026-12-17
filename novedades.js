@@ -7,6 +7,7 @@ window.NOVEDADES = {
   version: '2026-12-17-5',
   fecha: '17 dic',
   items: [
+    { pagina: 'listado-pacientes.html', tambien: ['stock-tests.html', 'usuarios-admin.html'], t: 'Enfoque en las tablas: dos opciones', d: 'El enfoque sale en una columna propia o, como en la plataforma ahora, debajo del tipo de test. Cámbialo con el selector «Enfoque en tablas» de abajo a la izquierda.' },
     { pagina: 'inicio.html', sel: '#filaEnf', t: 'Aviso: usuario sin enfoque de test', d: 'Todos los usuarios tienen que tener enfoque; sin él no se puede hacer el test. Si alguien escaneó el QR y no lo eligió, sale aquí en «Para hoy» con el botón «Elegir enfoque».' },
     { pagina: 'emails-pedidos.html', sel: '#mailBox8b', t: 'Factura separada: pedido enviado y pedido llegado',
       d: 'Ahora son dos correos a la clínica: «Tu pedido ha salido» cuando se envía (nuevo, sin factura) y «Factura … · tu pedido ha llegado» cuando llega a la clínica, con la factura en PDF.' },
