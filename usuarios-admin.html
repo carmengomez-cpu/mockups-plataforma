@@ -145,6 +145,11 @@
   .tub.ult td:first-child:before{bottom:50%}
   .tub .nt2{font-size:12.5px;color:var(--gris)}
   .tub td.cod{font-size:14px}
+  .inc{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:6px 10px;border-radius:10px;background:var(--rojo2);color:var(--rojo);font-size:12.5px;font-weight:500;line-height:1.35}
+  .inc b{display:block;font-weight:600}.inc span span{font-weight:400}.inc::before{content:"!";flex:none;width:16px;height:16px;border-radius:50%;background:var(--rojo);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  tr.conInc>td:first-child{box-shadow:inset 3px 0 0 var(--rojo)}
+  .h-inc{background:var(--rojo2);border-radius:14px;padding:12px 14px;margin:0 0 14px}.h-inc h3{margin:0 0 6px;font:500 14px var(--display);color:var(--rojo)}.h-inc p{margin:0 0 4px;font-size:13.5px;line-height:1.45}.h-inc small{color:var(--gris);font-size:12px}
+  #fEstado button.inc-ch{color:var(--rojo)}#fEstado button.inc-ch.on{background:var(--rojo);color:#fff}
 </style>
 </head>
 <body>
@@ -239,6 +244,11 @@
   var ST = ['Stock (Lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Enviado', 'Cuestionario recibido', 'Recogida solicitada', 'De camino al laboratorio', 'Recibida en el laboratorio', 'Analizando', 'Informe listo', 'Código inválido'];
   var DOT = { 'Informe listo': 'v', 'Código inválido': 'r', 'Stock (Lanzadera)': 'g', 'Stock (clínicas)': 'g', 'Recogida solicitada': 'a' };
   // [código, prueba, alta, test, usuario, clínica, sede, estado, fecha cambio, quién]
+  // Incidencias abiertas por tubo: las registra el sistema solo (laboratorio, transportista, pagos...) y se ven en la lista y en el historial
+  var INC = {
+    '273156000874': { t: 'Muestra rechazada por el laboratorio', d: 'Tubo sobrellenado (overfilled): la muestra no es válida. Hay que pedir una muestra nueva al usuario.', f: '2026-11-27', o: 'Laboratorio' },
+    '273156000111': { t: 'Código del tubo no válido', d: 'El laboratorio no ha podido leer el código del tubo. Hay que identificar la muestra a mano.', f: '2026-11-03', o: 'Laboratorio' }
+  };
   var D = [
     ['999926112501', 1, '2026-11-25', 'Intestinal', 'Guía Pro 1020 Estado tubo', 'ZZ Prueba · Híbrida (2 sedes)', 'Sede Barcelona', 'Enviado', '2026-11-30', 'Carmen Gómez'],
     ['273156000533', 0, '2026-11-30', 'Intestinal', 'María Gómez Soto', 'BS Clinic', 'BS Clinic', 'Tubo asignado', '2026-11-30', 'Olga'],
@@ -302,13 +312,14 @@
   function chips() {
     var h = '<button type="button" data-e="" class="' + (EST === '' ? 'on' : '') + '">Todos (' + D.length + ')</button>';
     ST.forEach(function (s) { var n = D.filter(function (d) { return d[7] === s; }).length; if (n) h += '<button type="button" data-e="' + s + '" class="' + (EST === s ? 'on' : '') + '">' + s + ' (' + n + ')</button>'; });
+    var ni = D.filter(function (d) { return INC[d[0]]; }).length; if (ni) h += '<button type="button" data-e="__inc" class="inc-ch ' + (EST === '__inc' ? 'on' : '') + '">⚠ Con incidencia (' + ni + ')</button>';
     $('fEstado').innerHTML = h;
   }
   function render() {
     var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = AREA, oc = $('fPrueba').checked, ord = $('fOrd').value;
     var rows = D.filter(function (d) {
       if (q && (d[0] + ' ' + d[4] + ' ' + d[5] + ' ' + d[6]).toLowerCase().indexOf(q) < 0) return false;
-      if (c && d[5] !== c) return false; if (t && d[3].indexOf(t) !== 0) return false; if (oc && d[1]) return false; if (EST && d[7] !== EST) return false; return true;
+      if (c && d[5] !== c) return false; if (t && d[3].indexOf(t) !== 0) return false; if (oc && d[1]) return false; if (EST === '__inc' ? !INC[d[0]] : (EST && d[7] !== EST)) return false; return true;
     });
     var k = ord === 'alta' ? 2 : ord === 'cod' ? 0 : 8;
     if (!Cols.active()) rows.sort(function (a, b) { return (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0) * dir; });
@@ -326,9 +337,10 @@
       var cod = '<td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>';
       var pdf = '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>';
       var kb = function (kk) { return '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" data-k="' + kk + '" aria-label="Acciones" aria-haspopup="menu">⋮</button></td>'; };
-      var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + lin + (n ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>';
-      if (modo === 'sub') return '<tr class="click tub' + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td colspan="2" class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td><td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + '<td></td>' + pdf + kb('t') + '</tr>';
-      return '<tr class="click" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + sede + pdf + kb('all') + '</tr>';
+      var inc = INC[d[0]] ? '<span class="inc"><span><b>' + INC[d[0]].t + '</b><br>' + INC[d[0]].d.split(':')[0] + '</span></span>' : '';
+      var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + inc + lin + (n && !INC[d[0]] ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>';
+      if (modo === 'sub') return '<tr class="click tub' + (INC[d[0]] ? ' conInc' : '') + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td colspan="2" class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td><td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + '<td></td>' + pdf + kb('t') + '</tr>';
+      return '<tr class="click' + (INC[d[0]] ? ' conInc' : '') + '" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + sede + pdf + kb('all') + '</tr>';
     }
     rows.forEach(function (d) {
       var u = d[4];
@@ -388,7 +400,8 @@
     }
     var cuando = new Date(d[8] + 'T09:38:00').toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '');
     $('hT').textContent = 'Tubo ' + c; $('hP').textContent = d[4] ? 'Usuario: ' + d[4] + (nTubos(d[4]) > 1 ? ' · ' + nTubos(d[4]) + ' tubos' : '') : 'Sin usuario asignado';
-    $('hB').innerHTML = top + '<p class="h-ult">Último cambio: ' + d[9] + ' · ' + cuando + ', 09:38 · Estado cambiado a ' + d[7] + '</p><h3 class="h-t">Historial de estados</h3><ul class="tl">' + h + '</ul>';
+    var iv = INC[c] ? '<div class="h-inc"><h3>Incidencia abierta · ' + INC[c].t + '</h3><p>' + INC[c].d + '</p><small>Registrada automáticamente · ' + INC[c].o + ' · ' + fmt(INC[c].f) + '</small></div>' : '';
+    $('hB').innerHTML = iv + top + '<p class="h-ult">Último cambio: ' + d[9] + ' · ' + cuando + ', 09:38 · Estado cambiado a ' + d[7] + '</p><h3 class="h-t">Historial de estados</h3><ul class="tl">' + h + '</ul>';
     $('velo').hidden = false; $('mHist').hidden = false;
   }
   $('list').addEventListener('click', function (e) { if (e.target.closest('[data-trk]')) { e.preventDefault(); e.stopImmediatePropagation(); Tema.toast('Aquí se abriría el seguimiento del transportista ' + e.target.closest('[data-trk]').dataset.trk + '.'); } }, true);

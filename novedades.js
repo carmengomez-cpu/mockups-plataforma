@@ -4,7 +4,7 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-17-2',
+  version: '2026-12-17-3',
   fecha: '17 dic',
   items: [
     { pagina: 'emails-pedidos.html', sel: '#mailBox8b', t: 'Factura separada: pedido enviado y pedido llegado',
@@ -15,6 +15,7 @@ window.NOVEDADES = {
       d: 'Si el usuario se repite el test, la ventana pide primero el enfoque del informe (sale marcado el del último test y puedes cambiarlo) y después el tubo. Lo mismo ocurre en «Vincular a un usuario».' },
     { pagina: 'alta-paciente.html', sel: '.consent', t: 'Nuevo usuario: avisos en rojo',
       d: 'Si falta confirmar la dirección o el consentimiento, el aviso sale en rojo con un «!», se baja hasta él y aparece «Faltan datos por completar». El enfoque del informe se elige en esta pantalla.' },
+    { pagina: 'usuarios-admin.html', sel: '#fEstado', t: 'Incidencias en Stock y usuarios', d: 'Si un tubo tiene una incidencia (por ejemplo, el laboratorio lo devuelve por «overfilled») aparece solo, en rojo, en el estado del tubo, con un filtro «Con incidencia» y el detalle arriba del historial.' },
     { pagina: 'usuarios-admin.html', sel: '#bStock', t: 'Stock y usuarios: añadir stock sin enfoque',
       d: '«Añadir stock» es ahora un botón destacado y solo pide Intestinal o Vaginal. Tabla con la columna «Enfoque» (— si el tubo no tiene usuario), clínica con buscador y «Ocultar datos de prueba» junto a «Ordenar por».' },
     { pagina: 'listado-pacientes.html', tambien: ['stock-tests.html', 'pagos.html'], t: 'Columna «Enfoque» en las tablas',
