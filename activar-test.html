@@ -72,6 +72,8 @@
   .chip-e{min-height:48px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea2);background:var(--blanco);font-size:14px;display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:500;text-align:center}
   .chip-e i{width:8px;height:8px;border-radius:50%}
   .chip-e[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--cobalto);background:var(--menta2)}
+  .chip-e[data-enf=muj]{background:var(--coral2);color:var(--coral-tinta)}
+  .chip-e[data-enf=muj] i{background:var(--coral)!important}
   .q-who{font-size:13.5px;color:var(--gris);min-height:20px;margin-top:10px}
   .q-who b{color:var(--tinta);font-weight:500}.q-who.ok{color:var(--verde-tinta)}
 
@@ -105,7 +107,7 @@
         <div class="card-h"><h2>Nuevo enlace de pago</h2><small>1 enlace = 1 test para 1 usuario</small></div>
         <div class="q-row">
           <input type="email" placeholder="Email del usuario" aria-label="Email del usuario">
-          <div class="chips-e"><button type="button" class="chip-e"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button><button type="button" class="chip-e"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button></div>
+          <div class="chips-e"><button type="button" class="chip-e"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button><button type="button" class="chip-e" data-enf="muj"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button></div>
           <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
         </div>
       </div>
@@ -263,6 +265,7 @@
       <div class="aviso amb" id="act-empty" style="margin-top:12px;display:block"><b>No tienes tests por vincular en tu stock.</b><br><span id="act-empty-sub"></span></div>
       <div class="aviso verde" id="act-ok" hidden style="margin-top:12px"></div>
     </div></div>
+    <div class="m-paso"><span class="m-num">2</span><div><h4>Enfoque del informe</h4><p class="nota" style="margin:0 0 8px">Su último test fue de enfoque <b id="enfAPrev">Mujer</b>. Puedes dejarlo igual o cambiarlo para este test.</p><div class="opc-grid dos" id="enfA" role="radiogroup" aria-label="Enfoque del informe"><button type="button" class="opc-big" data-e="Nutrición" role="radio"><span><b>Nutrición</b></span><span class="chk"></span></button><button type="button" class="opc-big" data-e="Mujer" role="radio"><span><b>Mujer</b></span><span class="chk"></span></button></div></div></div>
   </div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" data-close-act>Cancelar</button><button type="button" class="btn negro" id="act-order">Pedir más tests</button><button type="button" class="btn negro" id="act-go" hidden>Vincular test</button></div></div>
 </div>
@@ -375,7 +378,7 @@
     $('act-empty').hidden = has; $('act-ok').hidden = !has;
     $('act-ok').textContent = 'Tienes ' + stockCount + plural + ' por vincular en tu stock.';
     $('act-empty-sub').textContent = 'Pídelos aquí mismo: llegan en 3-4 días laborables y entonces podrás vincular el test a ' + who + '.';
-    $('act-order').hidden = has; $('act-go').hidden = !has;
+    $('act-order').hidden = has; $('act-go').hidden = !has; var ep = document.getElementById('enfA'); if (ep) ep.closest('.m-paso').hidden = !has;
     var ts = $('act-test'), prev = ts.value;
     ts.innerHTML = free.map(function (c) { return '<option>' + c + ' · Intestinal Avanzado</option>'; }).join('');
     for (var i = 0; i < ts.options.length; i++) if (ts.options[i].text.indexOf(prev) === 0 && prev) ts.selectedIndex = i;
@@ -464,7 +467,7 @@
   $('act-go').addEventListener('click', function () {
     var n = actSel.value, code = $('act-test').value.split(' ')[0];
     free = free.filter(function (c) { return c !== code; }); stockCount = free.length;
-    go(origin); Tema.toast('Test ' + code + ' vinculado a ' + n);
+    go(origin); Tema.toast('Test ' + code + ' vinculado a ' + n + ' (enfoque ' + ENF_ACT + ')');
   });
   document.querySelectorAll('[data-close-act]').forEach(function (b) { b.addEventListener('click', function () { go(origin); }); });
   $('act-new').addEventListener('click', function () { Tema.toast('Aquí se abriría «Nuevo usuario».'); });
@@ -501,6 +504,16 @@
   go(origin);
   // Llegada desde «Vincular test» (Inicio, Usuarios): se abre directamente el pop-up, con 2 tests en stock
   if (ACT && /[?&]abrir=vincular/.test(location.search)) { setStock(2); go('activate'); }
+</script>
+<script>
+  // Enfoque del informe al vincular otro test: sale marcado el del último test del usuario y se puede cambiar
+  var ENF_ACT = 'Mujer';
+  function enfPrevio(n) { var h = 0; String(n || '').split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
+  function enfMarca(e) { ENF_ACT = e; document.querySelectorAll('#enfA .opc-big').forEach(function (b) { var on = b.dataset.e === e; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
+  function enfInicia(n) { var p = enfPrevio(document.getElementById('act-patient').value); document.getElementById('enfAPrev').textContent = p; enfMarca(p); }
+  document.getElementById('enfA').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (b) enfMarca(b.dataset.e); });
+  document.getElementById('act-patient').addEventListener('change', function () { enfInicia(); });
+  enfInicia();
 </script>
 <script src="actualizar.js"></script>
 </body>
