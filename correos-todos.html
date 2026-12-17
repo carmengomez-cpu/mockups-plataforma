@@ -118,9 +118,10 @@
     ['pedidos', '«¡El usuario ha pagado el pedido PED-00133!»', 'c', 'mod', null, { id: 'upg', emb: 'emails-pedidos.html?solo=4&embed=1', h: 1100, antes: ['patient-link-paid', 'Usuario ha pagado'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
 
-    ['factura', '«Factura {nº} · tus tests están en camino · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=8&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html' }],
-    ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
-    ['factura', '«Factura {nº} pendiente de pago | BIOTASMART»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
+    ['factura', '«Tu pedido {nº} ha salido»', 'c', 'nuevo', null, { id: 'env', emb: 'emails-pedidos.html?solo=8&embed=1', h: 900, abrir: 'emails-pedidos.html', nota: 'Correo nuevo, separado de la factura: sale cuando se envía el pedido desde nuestro centro y solo avisa de que va en camino.' }],
+    ['factura', '«Factura {nº} · tu pedido ha llegado · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html', nota: 'Cambio: la factura ya no va con el aviso de envío; llega cuando el pedido llega a la clínica.' }],
+    ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
+    ['factura', '«Factura {nº} pendiente de pago | BIOTASMART»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=11&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
 
     ['recogidas', '«Solicitud de recogida · {N} borradores · {fecha}» o «Borrador de recogida por revisar»', 'e', 'igual', [['pickup-request-notice', 'Con borradores'], ['pickup-request-notice-paid-nearby', 'Con recogida pagada cerca'], ['pickup-request-notice-paid-nearby-one-tube', 'Recogida pagada cerca, 1 tubo'], ['pickup-request-notice-with-unbooked-tubes', 'Con tubos sin reservar'], ['unbooked-pickup-tubes-notice', 'Solo tubos sin borrador']], { nota: 'Cambio: ya no salen las iniciales del usuario junto al código del tubo (por ejemplo «(M. G.)») ni el nombre en «Domicilio del usuario»; solo el tubo.' }],
     ['recogidas', '«Solicitud de recogida · {N} tubos añadidos · {fecha}»', 'e', 'igual', [['pickup-addition-notice', '1 tubo'], ['pickup-addition-notice-several-tubes', 'Varios tubos'], ['pickup-addition-notice-several-drafts', 'Varios borradores']], { nota: 'Cambio: ya no salen las iniciales del usuario junto al código del tubo (por ejemplo «(M. G.)»); solo el tubo.' }],
@@ -179,6 +180,7 @@
   (function () {
     var NORMAL = [0,1,9,8,6,7,5,10,11,12,16,17,18,66,15,20,43,39,41,40,33,23,24,26,27,28,29,38,35,36,37,48,46,49,50,53,54,51,52,55,56,57,58,59,60,61,62,63,64,65];
     var OPC = [67,34,2,3,4,19,13,14,21,22,42,44,25,30,31,32,45,47];
+    (function () { var ie = E.findIndex(function (e) { return e[5] && e[5].id === 'env'; }); NORMAL = NORMAL.map(function (x) { return x >= ie ? x + 1 : x; }); OPC = OPC.map(function (x) { return x >= ie ? x + 1 : x; }); NORMAL.splice(NORMAL.indexOf(ie + 1), 0, ie); })();
     var orden = NORMAL.concat(OPC); if (orden.length !== E.length) throw new Error('orden ' + orden.length + ' vs ' + E.length);
     var nuevo = orden.map(function (i) { return E[i]; });
     OPC.forEach(function (i) { E[i].opc = true; });
@@ -252,7 +254,8 @@
     ['El usuario ha pagado', 'El usuario paga el enlace de pago.'],
     ['Pago de un usuario por revisar', 'Stripe avisa de un pago con problema (sin aplicar, fallido, devuelto o en disputa).'],
     ['Tu paquete está de camino', 'Packlink marca el envío del test al usuario como «en tránsito».'],
-    ['Factura {nº} · tus tests', 'El pedido sale del centro de BIOTASMART hacia la clínica.'],
+    ['Tu pedido {nº} ha salido', 'El pedido sale del centro de BIOTASMART hacia la clínica.'],
+    ['Factura {nº} · tu pedido ha llegado', 'El pedido llega a la clínica (entrega confirmada).'],
     ['factura rectificativa', 'BIOTASMART emite una factura rectificativa.'],
     ['Factura {nº} pendiente', 'Una factura por transferencia pasa de 30 días sin pagarse.'],
     ['borradores', 'Packlink genera borradores de recogida.'],
@@ -328,7 +331,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-31', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-32', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
@@ -356,7 +359,8 @@
       ['trf', 'span[title^="Nombre"]', '«Pedidos y pagos»', 'Ya no dice «zona privada».'],
       ['upg', '.mh .asu', 'Asunto más llamativo', '«¡El usuario ha pagado el pedido…!»'],
       ['upg', '.ped', 'Detalle del pedido', 'Total del pedido y Tu ganancia. Ya no se muestra la parte de BIOTASMART.'],
-      ['fac', '.mh .asu', 'Factura + tests en camino', 'Un solo correo cuando se envía el pedido. El asunto empieza por «Factura».'],
+      ['env', '.mh .asu', 'Correo nuevo: el pedido ha salido', 'Aviso de que el pedido va en camino. Ya no lleva la factura.'],
+      ['fac', '.mh .asu', 'Factura + pedido llegado', 'Un solo correo cuando el pedido llega a la clínica. El asunto empieza por «Factura».'],
       ['fac', '.ped', 'Detalle de la factura', 'Mismo estilo que el resto de pedidos.'],
       ['rct', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
       ['vnc', '.ped', 'Mismo texto, nuevo formato', 'Con «Hola» al contacto y «Pedidos y pagos».'],
@@ -382,7 +386,7 @@
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
     P.forEach(function (x, j) { x.o = j; }); P.sort(function (a, b) { var ra = E.findIndex(function (e) { return e[5] && e[5].id === a[0]; }), rb = E.findIndex(function (e) { return e[5] && e[5].id === b[0]; }); return (ra - rb) || (a.o - b.o); });
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de BIOTASMART', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', fac: 'Tu factura', cmp: 'Cuestionario completado', eti: 'Etiqueta para la recogida', dom: 'Recogida a domicilio', lab: 'Muestra en laboratorio', inu: 'Informe al usuario', ri1: 'Informe listo', ri3: 'Resultados disponibles', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de BIOTASMART', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', env: 'Tu pedido ha salido (nuevo)', fac: 'Factura y pedido llegado', cmp: 'Cuestionario completado', eti: 'Etiqueta para la recogida', dom: 'Recogida a domicilio', lab: 'Muestra en laboratorio', inu: 'Informe al usuario', ri1: 'Informe listo', ri3: 'Resultados disponibles', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);

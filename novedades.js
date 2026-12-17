@@ -7,6 +7,8 @@ window.NOVEDADES = {
   version: '2026-12-17-2',
   fecha: '17 dic',
   items: [
+    { pagina: 'emails-pedidos.html', sel: '#mailBox8b', t: 'Factura separada: pedido enviado y pedido llegado',
+      d: 'Ahora son dos correos a la clínica: «Tu pedido ha salido» cuando se envía (nuevo, sin factura) y «Factura … · tu pedido ha llegado» cuando llega a la clínica, con la factura en PDF.' },
     { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '.dato:has(#enfDato)', t: 'Ficha del usuario: «Enfoque del test»',
       d: 'Nuevo dato en la columna izquierda, encima de «Contacto»: dice si el informe del usuario es de Nutrición o de Mujer. Al vincular otro test se actualiza con el enfoque elegido.' },
     { pagina: 'ficha-vincular.html', t: 'Vincular otro test: primero el enfoque',
