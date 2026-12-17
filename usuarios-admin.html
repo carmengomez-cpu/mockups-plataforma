@@ -55,6 +55,10 @@
   .undo button{font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
   .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
   .flt{position:relative}
+  .fila-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .fila-pie .ord{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gris);margin-left:auto}
+  .fila-pie select{font:inherit;font-size:13px;border:0;border-radius:999px;padding:6px 28px 6px 12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
+  .fila-pie .ck-p{margin:0 0 0 4px}
   .ck-p{display:inline-flex;align-items:center;gap:10px;margin:12px 0 2px 4px;font-size:15px;color:var(--tinta);cursor:pointer}
   .ck-p input{width:18px;height:18px;margin:0;accent-color:var(--cobalto)}
   .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
@@ -169,13 +173,11 @@
             <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
-          <label class="ck-p"><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
+          <div class="fila-pie"><label class="ck-p"><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
+          <span class="ord">Ordenar por <select id="fOrd"><option value="cambio">Último cambio de estado</option><option value="alta">Fecha de alta</option><option value="cod">Código</option></select><button type="button" class="chip" id="fDir">↓ Más reciente primero</button></span></div>
           <div class="flt-pie"><button type="button" class="lnk-del" id="fClear">Eliminar filtros</button></div>
         </div>
 
-        <div class="barra">
-          <span class="ord">Ordenar por <select id="fOrd"><option value="cambio">Último cambio de estado</option><option value="alta">Fecha de alta</option><option value="cod">Código</option></select><button type="button" class="chip" id="fDir">↓ Más reciente primero</button></span>
-        </div>
         <div class="tabla-wrap"><table class="tabla-min" id="list"></table></div>
       </div>
     </section>
