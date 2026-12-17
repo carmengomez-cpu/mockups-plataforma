@@ -158,7 +158,7 @@
         <span class="yo"><span><b>Carmen Gómez del Pino</b>Administrador</span><span class="av">CG</span></span>
       </div>
       <div class="cabecera">
-        <div><h1>Stock y usuarios</h1><p class="meta">308 usuarios · 3 sin formulario. Todos los tubos, de la lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial.</p></div>
+        <div><h1>Stock y usuarios</h1><p class="meta">308 usuarios · 3 sin formulario. Todos los tubos, de la Lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial.</p></div>
         <div class="acciones"><button type="button" class="btn negro" id="bStock">＋ Añadir stock</button><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
       </div>
 
@@ -223,8 +223,8 @@
 <script>
   var $ = function (id) { return document.getElementById(id); };
   // Ciclo de vida de un tubo (el último paso no avanza; «Código inválido» queda aparte)
-  var ST = ['Stock (lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Enviado', 'Cuestionario recibido', 'Recogida solicitada', 'De camino al laboratorio', 'Recibida en el laboratorio', 'Analizando', 'Informe listo', 'Código inválido'];
-  var DOT = { 'Informe listo': 'v', 'Código inválido': 'r', 'Stock (lanzadera)': 'g', 'Stock (clínicas)': 'g', 'Recogida solicitada': 'a' };
+  var ST = ['Stock (Lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Enviado', 'Cuestionario recibido', 'Recogida solicitada', 'De camino al laboratorio', 'Recibida en el laboratorio', 'Analizando', 'Informe listo', 'Código inválido'];
+  var DOT = { 'Informe listo': 'v', 'Código inválido': 'r', 'Stock (Lanzadera)': 'g', 'Stock (clínicas)': 'g', 'Recogida solicitada': 'a' };
   // [código, prueba, alta, test, usuario, clínica, sede, estado, fecha cambio, quién]
   var D = [
     ['999926112501', 1, '2026-11-25', 'Intestinal', 'Guía Pro 1020 Estado tubo', 'ZZ Prueba · Híbrida (2 sedes)', 'Sede Barcelona', 'Enviado', '2026-11-30', 'Carmen Gómez'],
@@ -236,7 +236,7 @@
     ['273156000874', 0, '2026-11-08', 'Intestinal', 'Irene Vidal Cano', 'Clínica Aurora', 'Clínica Aurora', 'Recibida en el laboratorio', '2026-11-27', 'Laboratorio'],
     ['273156000650', 0, '2026-11-05', 'Intestinal', 'Marta Roca Pujol', 'BS Clinic', 'BS Clinic', 'Analizando', '2026-11-26', 'Laboratorio'],
     ['268929001988', 0, '2026-10-28', 'Vaginal', 'Ana Beltrán Mora', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Informe listo', '2026-11-24', 'Laboratorio'],
-    ['100000000012', 0, '2026-11-01', 'Intestinal', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
+    ['100000000012', 0, '2026-11-01', 'Intestinal', '', 'Lanzadera', '', 'Stock (Lanzadera)', '2026-11-01', 'Carmen Gómez'],
     ['273156000540', 0, '2026-11-18', 'Vaginal', 'Clara Ibáñez Roca', 'BS Clinic', 'BS Clinic', 'Informe listo', '2026-11-26', 'Laboratorio'],
     ['268929002171', 0, '2026-11-21', 'Vaginal', 'Alba Pastor Gil', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Cuestionario recibido', '2026-11-29', 'Sistema'],
     ['273156000111', 0, '2026-10-02', 'Intestinal', 'Raúl Gil Campos', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
@@ -353,7 +353,7 @@
   }
   function hist(c) {
     var d = D.filter(function (x) { return x[0] === c; })[0], i = ST.indexOf(d[7]), h = '', top = '';
-    var fin = i === 10 ? ['Stock (lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Código inválido'] : ST.slice(0, i + 1);
+    var fin = i === 10 ? ['Stock (Lanzadera)', 'Stock (clínicas)', 'Tubo asignado', 'Código inválido'] : ST.slice(0, i + 1);
     var base = new Date(d[8] + 'T12:00:00');
     fin.slice().reverse().forEach(function (st, k) {
       var cur = k === 0, dia = new Date(base.getTime()); dia.setDate(dia.getDate() - k * 2);
@@ -424,7 +424,7 @@
   $('stNo').addEventListener('click', stCierra); $('stX').addEventListener('click', stCierra);
   $('stSi').addEventListener('click', function () {
     var c = stCodigos(), lan = stDonde === 0, hoy = new Date().toISOString().slice(0, 10);
-    c.forEach(function (cod) { D.unshift([cod, 0, hoy, stTipo, '', lan ? 'Lanzadera' : CLIS[stDonde][0], lan ? '' : CLIS[stDonde][0], lan ? 'Stock (lanzadera)' : 'Stock (clínicas)', hoy, 'Carmen Gómez']); });
+    c.forEach(function (cod) { D.unshift([cod, 0, hoy, stTipo, '', lan ? 'Lanzadera' : CLIS[stDonde][0], lan ? '' : CLIS[stDonde][0], lan ? 'Stock (Lanzadera)' : 'Stock (clínicas)', hoy, 'Carmen Gómez']); });
     stCierra(); render(); Tema.toast('✓ ' + c.length + (c.length > 1 ? ' tubos añadidos' : ' tubo añadido') + ' al stock');
   });
 
