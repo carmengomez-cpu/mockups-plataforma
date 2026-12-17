@@ -118,6 +118,7 @@
     addNotif: function (n) { var ex = lee('tema-notifs-extra'); ex.unshift({ id: 'n' + Date.now(), t: n.t, when: n.when || 'Ahora', href: n.href }); guarda('tema-notifs-extra', ex); },
     markRead: function (id) { var rd = lee('tema-notifs-read'); (id === 'all' ? notifs().map(function (n) { return n.id; }) : [id]).forEach(function (x) { if (rd.indexOf(x) < 0) rd.push(x); }); guarda('tema-notifs-read', rd); },
     resetNotifs: function () { try { localStorage.removeItem('tema-notifs-extra'); localStorage.removeItem('tema-notifs-read'); } catch (e) {} },
+    guia: cargaGuia,
     shell: function (o) { o = o || {}; renderSide(o); renderDemo(o.demo); cargaGuia(); },
     setStep: function (id) {
       document.querySelectorAll('#demobar [data-step]').forEach(function (b) { b.classList.toggle('on', b.dataset.step === id); });
