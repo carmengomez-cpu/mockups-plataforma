@@ -25,7 +25,7 @@
   input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{opacity:1;height:26px;cursor:pointer}
   .ayuda{font-size:12.5px;color:var(--gris);margin:8px 0 0}
   .lineas{background:var(--gris-fondo,#F1F1F1);border-radius:22px;padding:14px 14px 10px;margin:18px 0 12px;box-shadow:inset 0 0 0 1px var(--linea)}
-  .lin{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr) 32px;gap:12px;align-items:end;padding:0 0 12px}
+  .lin{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr) 32px;gap:12px;align-items:end;padding:0 0 12px}
   .lin>div{min-width:0}
   .lin .f-lbl{font-size:12.5px;color:var(--gris);margin:0 0 6px}
   .lin .f-in,.lin .f-sel{background-color:var(--blanco)}
@@ -97,7 +97,7 @@
 
       <ul class="nota-mock">
         <li><b>Errores:</b> cada fallo sale una sola vez. Antes, «La cantidad debe ser un número entero mayor que 0» y «El pedido no llega al mínimo de tubos (1)» decían lo mismo cuando no había cantidad; ahora es un único aviso, y el campo con fallo se marca en rojo.</li>
-        <li><b>Al abrir el pedido no hay ningún error.</b> Salen cuando sales de un campo sin rellenarlo (cantidad o enfoque), o al pulsar «Guardar borrador» / «Guardar y enviar» con algo sin completar.</li>
+        <li><b>Al abrir el pedido no hay ningún error.</b> Salen cuando sales de un campo sin rellenarlo (cantidad), o al pulsar «Guardar borrador» / «Guardar y enviar» con algo sin completar.</li>
       </ul>
     </section>
   </main>
@@ -108,12 +108,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var TARIFA = 349, MIN = 1;
   var CEN = [['Biotapresencial', 15], ['Centro Mediterráneo', 10], ['Clínica Aurora', 0]];
-  var L = [{ tipo: 'Intestinal', enf: '', cant: '', t: {} }], enviado = false;
+  var L = [{ tipo: 'Intestinal', cant: '', t: {} }], enviado = false;
   var eur = function (n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1] + ' €'; };
   var dto = function () { return CEN[$('cen').selectedIndex][1]; };
   var precio = function () { return TARIFA * (1 - dto() / 100); };
   var cantOk = function (l) { return /^[1-9]\d*$/.test(String(l.cant)); };
-  var enfOk = function (l) { return l.tipo !== 'Intestinal' || !!l.enf; };
 
   CEN.forEach(function (c) { $('cen').insertAdjacentHTML('beforeend', '<option>' + c[0] + '</option>'); });
 
@@ -123,9 +122,6 @@
             var imp = cantOk(l) ? precio() * Number(l.cant) : 0;
       h += '<div class="lin" data-i="' + i + '">' +
         '<div><label class="f-lbl">Tipo</label><select class="f-sel" data-k="tipo"><option' + (l.tipo === 'Intestinal' ? ' selected' : '') + '>Intestinal</option><option' + (l.tipo === 'Vaginal' ? ' selected' : '') + '>Vaginal</option></select></div>' +
-        '<div><label class="f-lbl">Enfoque</label>' + (l.tipo === 'Intestinal'
-          ? '<select class="f-sel" data-k="enf"><option value="">Elige enfoque</option><option' + (l.enf === 'Nutrición' ? ' selected' : '') + '>Nutrición</option><option' + (l.enf === 'Mujer' ? ' selected' : '') + '>Mujer</option></select>'
-          : '<select class="f-sel" disabled><option>No aplica</option></select>') + '</div>' +
         '<div><label class="f-lbl">Cantidad</label><input class="f-in" data-k="cant" type="number" min="1" step="1" value="' + l.cant + '"></div>' +
         '<div><label class="f-lbl">Precio unitario</label><input class="f-in" disabled value="' + precio().toFixed(2).replace('.', ',') + '"></div>' +
         '<div><label class="f-lbl">Importe</label><div class="imp">' + eur(imp) + '</div></div>' +
@@ -140,13 +136,12 @@
     L.forEach(function (l) { if (cantOk(l)) { tubos += Number(l.cant); total += Number(l.cant) * precio(); } });
     $('tot').innerHTML = tubos + (tubos === 1 ? ' tubo' : ' tubos') + ' · <b>' + eur(total) + '</b>';
     $('dto').textContent = dto() ? 'Los precios incluyen el descuento del centro (' + dto() + ' %).' : 'Este centro no tiene descuento.';
-    var vE = function (l) { return !enfOk(l) && !!(enviado || l.t.enf); }, vC = function (l) { return !cantOk(l) && !!(enviado || l.t.cant); };
+    var vC = function (l) { return !cantOk(l) && !!(enviado || l.t.cant); };
     document.querySelectorAll('#lineas .lin').forEach(function (el) {
-      var l = L[+el.dataset.i], e = el.querySelector('[data-k=enf]'), c = el.querySelector('[data-k=cant]');
-      if (e) e.classList.toggle('mal', vE(l)); c.classList.toggle('mal', vC(l));
+      var l = L[+el.dataset.i], c = el.querySelector('[data-k=cant]');
+      c.classList.toggle('mal', vC(l));
     });
     var av = [];
-    if (L.some(vE)) av.push('Elige el enfoque (Nutrición o Mujer) de cada línea intestinal.');
     if (L.some(vC)) av.push('Indica cuántos tubos pide cada línea (un número entero, mínimo 1).');
     else if (enviado && tubos < MIN) av.push('El pedido no llega al mínimo de tubos (' + MIN + ').');
     $('avisos').innerHTML = av.map(function (a) { return '<li>' + a + '</li>'; }).join('');
@@ -156,8 +151,6 @@
     var i = +e.target.closest('.lin').dataset.i, k = e.target.dataset.k;
     if (!k) return;
     L[i][k] = e.target.value;
-    if (k === 'tipo') L[i].enf = '';
-    if (k === 'enf') L[i].t.enf = true;
     dibujar();
   });
   $('lineas').addEventListener('input', function (e) {
@@ -174,10 +167,10 @@
     if (L.length === 1) { Tema.toast('El pedido necesita al menos una línea.'); return; }
     L.splice(+d, 1); dibujar();
   });
-  $('bAdd').addEventListener('click', function () { L.push({ tipo: 'Intestinal', enf: '', cant: '', t: {} }); dibujar(); });
-  $('lineas').addEventListener('focusout', function (e) { var k = e.target.dataset && e.target.dataset.k, lin = e.target.closest && e.target.closest('.lin'); if (!lin || (k !== 'cant' && k !== 'enf')) return; L[+lin.dataset.i].t[k] = true; estado(); });
+  $('bAdd').addEventListener('click', function () { L.push({ tipo: 'Intestinal', cant: '', t: {} }); dibujar(); });
+  $('lineas').addEventListener('focusout', function (e) { var k = e.target.dataset && e.target.dataset.k, lin = e.target.closest && e.target.closest('.lin'); if (!lin || k !== 'cant') return; L[+lin.dataset.i].t[k] = true; estado(); });
   $('cen').addEventListener('change', dibujar);
-  function intentar(ok) { var bad = L.some(function (l) { return !enfOk(l) || !cantOk(l); }); if (bad) { enviado = true; estado(); var m = document.querySelector('.mal'); if (m) m.focus(); return; } Tema.toast(ok); }
+  function intentar(ok) { var bad = L.some(function (l) { return !cantOk(l); }); if (bad) { enviado = true; estado(); var m = document.querySelector('.mal'); if (m) m.focus(); return; } Tema.toast(ok); }
   $('bBorr').addEventListener('click', function () { intentar('Borrador guardado'); });
   $('bEnv').addEventListener('click', function () { intentar('Solicitud enviada al centro'); });
   $('bCan').addEventListener('click', function () { location.href = 'pedidos-admin.html'; });

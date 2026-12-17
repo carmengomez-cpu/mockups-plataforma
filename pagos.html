@@ -167,8 +167,7 @@
   var T = function (v) { return Math.round(v * 100) / 100; };
   var INCL = ['Tubo de recogida de la muestra', 'Recogida de la muestra y envío al laboratorio', 'Secuenciación y análisis de la microbiota'];
   var PROD = {
-    nut: { name: 'Test avanzado de microbiota intestinal', enf: 'Nutrición', ref: 'TAI-NUT', pu: 225.00, incl: INCL.concat(['Informe con recomendaciones de alimentos, prebióticos y probióticos']) },
-    muj: { name: 'Test avanzado de microbiota intestinal', enf: 'Mujer', ref: 'TAI-MUJ', pu: 225.00, incl: INCL.concat(['Informe con recomendaciones adaptadas a la salud de la mujer']) },
+    int: { name: 'Test avanzado de microbiota intestinal', enf: null, ref: 'TAI', pu: 225.00, incl: INCL.concat(['Informe con recomendaciones personalizadas']) },
     vag: { name: 'Test avanzado de microbiota vaginal', enf: null, ref: 'TAV', pu: 168.00, incl: INCL.concat(['Informe con recomendaciones para la salud vaginal']) }
   };
   var DISC = .15;
@@ -183,12 +182,12 @@
     return { id: id, num: 'PED-' + d[2] + '-' + d[1] + d[0], lines: lines, tests: tests, gross: gross, ship: ship, shipCls: shipCls, paid: !!paidOn, paidOn: paidOn, base: base, iva: iva, total: T(base + iva), sede: 'Madrid', sent: sent, done: done, shipSt: shipSt, tl: tl };
   }
   var ORDERS = [
-    mk('18/11/2026', [['nut', 4], ['muj', 2], ['vag', 1]], 'Pendiente', 'ambar', null, '—', '—', 'Pedido confirmado', [['Confirmado', '18/11/2026'], ['Preparado', null], ['Enviado', null], ['Entregado', null]]),
-    mk('17/11/2026', [['nut', 2]], 'Entregado', 'verde', null, '18/11/2026', '20/11/2026', 'Entregado', [['Confirmado', '17/11/2026'], ['Preparado', '18/11/2026'], ['Enviado', '18/11/2026'], ['Entregado', '20/11/2026']]),
-    mk('02/11/2026', [['nut', 2], ['vag', 1]], 'Entregado', 'verde', '03/11/2026', '04/11/2026', '06/11/2026', 'Entregado', [['Confirmado', '02/11/2026'], ['Preparado', '03/11/2026'], ['Enviado', '04/11/2026'], ['Entregado', '06/11/2026']]),
-    mk('20/10/2026', [['nut', 3], ['muj', 2]], 'Entregado', 'verde', '21/10/2026', '22/10/2026', '24/10/2026', 'Entregado', [['Confirmado', '20/10/2026'], ['Preparado', '21/10/2026'], ['Enviado', '22/10/2026'], ['Entregado', '24/10/2026']]),
+    mk('18/11/2026', [['int', 6], ['vag', 1]], 'Pendiente', 'ambar', null, '—', '—', 'Pedido confirmado', [['Confirmado', '18/11/2026'], ['Preparado', null], ['Enviado', null], ['Entregado', null]]),
+    mk('17/11/2026', [['int', 2]], 'Entregado', 'verde', null, '18/11/2026', '20/11/2026', 'Entregado', [['Confirmado', '17/11/2026'], ['Preparado', '18/11/2026'], ['Enviado', '18/11/2026'], ['Entregado', '20/11/2026']]),
+    mk('02/11/2026', [['int', 2], ['vag', 1]], 'Entregado', 'verde', '03/11/2026', '04/11/2026', '06/11/2026', 'Entregado', [['Confirmado', '02/11/2026'], ['Preparado', '03/11/2026'], ['Enviado', '04/11/2026'], ['Entregado', '06/11/2026']]),
+    mk('20/10/2026', [['int', 5]], 'Entregado', 'verde', '21/10/2026', '22/10/2026', '24/10/2026', 'Entregado', [['Confirmado', '20/10/2026'], ['Preparado', '21/10/2026'], ['Enviado', '22/10/2026'], ['Entregado', '24/10/2026']]),
     mk('28/09/2026', [['vag', 2]], 'Entregado', 'verde', '30/09/2026', '01/10/2026', '03/10/2026', 'Entregado', [['Confirmado', '28/09/2026'], ['Preparado', '30/09/2026'], ['Enviado', '01/10/2026'], ['Entregado', '03/10/2026']]),
-    mk('10/11/2026', [['nut', 2]], 'Cancelado', 'rojo', null, '—', '—', 'Solicitud cancelada', [['Confirmado', '10/11/2026'], ['Cancelada', '11/11/2026'], ['Enviado', null], ['Entregado', null]])
+    mk('10/11/2026', [['int', 2]], 'Cancelado', 'rojo', null, '—', '—', 'Solicitud cancelada', [['Confirmado', '10/11/2026'], ['Cancelada', '11/11/2026'], ['Enviado', null], ['Entregado', null]])
   ];
   ORDERS[5].cancelled = '11/11/2026';
   var TODAY = function () { var d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(function (n) { return String(n).padStart(2, '0'); }).join('/'); };
