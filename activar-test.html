@@ -261,11 +261,13 @@
       <h4>¿A quién?</h4>
       <div class="campo"><select id="act-patient" aria-label="Usuario"></select></div>
       <p style="margin-top:8px"><button type="button" class="lnk" id="act-new">Nuevo usuario</button></p>
-      <label class="campo" id="act-test-wrap" style="margin-top:12px"><span>Test a vincular</span><select id="act-test" aria-label="Test a vincular"></select></label>
+    </div></div>
+    <div class="m-paso"><span class="m-num">2</span><div><h4>Enfoque del informe</h4><p class="nota" style="margin:0 0 8px">Su último test fue de enfoque <b id="enfAPrev">Mujer</b>. Puedes dejarlo igual o cambiarlo para este test.</p><div class="opc-grid dos" id="enfA" role="radiogroup" aria-label="Enfoque del informe"><button type="button" class="opc-big" data-e="Nutrición" role="radio"><span><b>Nutrición</b></span><span class="chk"></span></button><button type="button" class="opc-big" data-e="Mujer" role="radio"><span><b>Mujer</b></span><span class="chk"></span></button></div></div>
+    <div class="m-paso" id="act-paso3"><span class="m-num">3</span><div><h4>El tubo</h4>
+      <label class="campo" id="act-test-wrap"><span>Test a vincular</span><select id="act-test" aria-label="Test a vincular"></select></label>
       <div class="aviso amb" id="act-empty" style="margin-top:12px;display:block"><b>No tienes tests por vincular en tu stock.</b><br><span id="act-empty-sub"></span></div>
       <div class="aviso verde" id="act-ok" hidden style="margin-top:12px"></div>
     </div></div>
-    <div class="m-paso"><span class="m-num">2</span><div><h4>Enfoque del informe</h4><p class="nota" style="margin:0 0 8px">Su último test fue de enfoque <b id="enfAPrev">Mujer</b>. Puedes dejarlo igual o cambiarlo para este test.</p><div class="opc-grid dos" id="enfA" role="radiogroup" aria-label="Enfoque del informe"><button type="button" class="opc-big" data-e="Nutrición" role="radio"><span><b>Nutrición</b></span><span class="chk"></span></button><button type="button" class="opc-big" data-e="Mujer" role="radio"><span><b>Mujer</b></span><span class="chk"></span></button></div></div></div>
   </div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" data-close-act>Cancelar</button><button type="button" class="btn negro" id="act-order">Pedir más tests</button><button type="button" class="btn negro" id="act-go" hidden>Vincular test</button></div></div>
 </div>

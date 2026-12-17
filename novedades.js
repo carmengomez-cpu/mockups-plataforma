@@ -9,8 +9,8 @@ window.NOVEDADES = {
   items: [
     { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '.dato:has(#enfDato)', t: 'Ficha del usuario: «Enfoque del test»',
       d: 'Nuevo dato en la columna izquierda, encima de «Contacto»: dice si el informe del usuario es de Nutrición o de Mujer. Al vincular otro test se actualiza con el enfoque elegido.' },
-    { pagina: 'ficha-vincular.html', t: 'Vincular otro test: elige el enfoque',
-      d: 'Si el usuario ya se hizo un test, la ventana pide el enfoque del informe en un segundo paso. Sale marcado el del último test y puedes cambiarlo. Lo mismo ocurre en «Vincular a un usuario».' },
+    { pagina: 'ficha-vincular.html', t: 'Vincular otro test: primero el enfoque',
+      d: 'Si el usuario se repite el test, la ventana pide primero el enfoque del informe (sale marcado el del último test y puedes cambiarlo) y después el tubo. Lo mismo ocurre en «Vincular a un usuario».' },
     { pagina: 'alta-paciente.html', sel: '.consent', t: 'Nuevo usuario: avisos en rojo',
       d: 'Si falta confirmar la dirección o el consentimiento, el aviso sale en rojo con un «!», se baja hasta él y aparece «Faltan datos por completar». El enfoque del informe se elige en esta pantalla.' },
     { pagina: 'usuarios-admin.html', sel: '#bStock', t: 'Stock y usuarios: añadir stock sin enfoque',
