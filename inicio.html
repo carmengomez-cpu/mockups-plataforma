@@ -100,6 +100,11 @@
   #avisos{display:flex;flex-direction:column;gap:10px;margin:14px 0 16px}
   #avisos[hidden]{display:none}
   #avisos .aviso{margin:0}
+  .fila-av.sinEnf{background:var(--rojo2);border-radius:14px;padding:12px 14px;margin:0 0 8px}.fila-av.sinEnf b{color:var(--rojo)}
+  .enf-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .enf-op{font:500 15px var(--display);text-align:left;padding:16px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--linea2);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .enf-op.on{background:var(--menta2);box-shadow:inset 0 0 0 2px var(--cobalto)}.enf-op[data-e=Mujer]{background:var(--coral2)}.enf-op[data-e=Mujer].on{box-shadow:inset 0 0 0 2px var(--coral)}
+  .enf-op i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--linea2)}.enf-op.on i{background:var(--cobalto);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 9px var(--cobalto)}
 </style>
 </head>
 <body>
@@ -130,7 +135,8 @@
 
     <div class="fila-2" id="fila2">
       <div class="card" id="cardHoy">
-        <div class="card-h"><h2>Para hoy</h2><small>0 de 3 hechas</small></div>
+        <div class="card-h"><h2>Para hoy</h2><small id="hoyN">0 de 4 hechas</small></div>
+        <div class="fila-av sinEnf" id="filaEnf" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Nerea P. no tiene enfoque de test</b><small>Escaneó el QR del tubo y no lo eligió. Sin enfoque no se puede hacer el test.</small></div><button class="btn negro chico" id="bEnf">Elegir enfoque</button></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Alba D. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 5 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Alba D.">Enviar recordatorio</button></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Hugo S.">Enviar recordatorio</button></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Marta G. no ha entregado la muestra</b><small>Rellenó el cuestionario hace 4 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Marta G.">Enviar recordatorio</button></div>
@@ -179,6 +185,12 @@
   </div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cuNo">Cerrar</button><button type="button" class="btn negro" id="cuSi" disabled>Enviar por correo</button></div></div>
 </div>
+<div class="modal sm" id="ovEnf" hidden role="dialog" aria-modal="true" aria-labelledby="enfT">
+  <div class="m-cab"><span class="ico ve">◐</span><div><h2 id="enfT">Enfoque del test de Nerea P.</h2><p>Todos los usuarios tienen que tener enfoque: sin él no se puede hacer el test.</p></div><button type="button" class="cerrar" id="enfX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo"><div class="enf-dos"><button type="button" class="enf-op" data-e="Nutrición"><span>Nutrición</span><i></i></button><button type="button" class="enf-op" data-e="Mujer"><span>Mujer</span><i></i></button></div></div>
+  <div class="m-pie"><span class="res" id="enfRes">Elige un enfoque.</span><div class="bots"><button type="button" class="btn borde" id="enfNo">Cancelar</button><button type="button" class="btn negro" id="enfSi" disabled>Guardar enfoque</button></div></div>
+</div>
+
 <div class="modal sm" id="ovRec" hidden role="dialog" aria-modal="true" aria-labelledby="rcT">
   <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="rcT">Solicitar la recogida</h2><p>Estas muestras ya están en la clínica. Elige cuáles recoge el mensajero.</p></div><button type="button" class="cerrar" id="rcX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
@@ -341,6 +353,13 @@
   $('cuDrop').addEventListener('mousedown', function (e) { var b = e.target.closest('.q-opt'); if (!b) return; e.preventDefault(); cuSel = +b.dataset.i; $('cuEmail').value = USERS[cuSel][0]; cuAbreDrop(false); cuEstado(); });
   $('ovCu').addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (b) compartir(b.dataset.sh); });
   $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Cuestionario enviado a ' + n + ' por correo'); });
+  (function () {   // usuario sin enfoque (no lo eligió al escanear el QR): aviso en «Para hoy» y se elige aquí
+    var el = null, abre = function (v) { document.getElementById('velo').hidden = !v; document.getElementById('ovEnf').hidden = !v; };
+    document.getElementById('bEnf').addEventListener('click', function () { el = null; document.querySelectorAll('.enf-op').forEach(function (b) { b.classList.remove('on'); }); document.getElementById('enfSi').disabled = true; document.getElementById('enfRes').textContent = 'Elige un enfoque.'; abre(true); });
+    document.querySelectorAll('.enf-op').forEach(function (b) { b.addEventListener('click', function () { el = b.dataset.e; document.querySelectorAll('.enf-op').forEach(function (x) { x.classList.toggle('on', x === b); }); document.getElementById('enfSi').disabled = false; document.getElementById('enfRes').textContent = 'Enfoque: ' + el; }); });
+    ['enfX', 'enfNo'].forEach(function (i) { document.getElementById(i).addEventListener('click', function () { abre(false); }); });
+    document.getElementById('enfSi').addEventListener('click', function () { abre(false); document.getElementById('filaEnf').remove(); document.getElementById('hoyN').textContent = '1 de 4 hechas'; Tema.toast('Enfoque de Nerea P.: ' + el + '. Ya puede hacerse el test.'); });
+  })();
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
 </script>
 <script src="actualizar.js"></script>

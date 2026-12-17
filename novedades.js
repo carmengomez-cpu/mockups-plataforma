@@ -4,9 +4,10 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-17-3',
+  version: '2026-12-17-4',
   fecha: '17 dic',
   items: [
+    { pagina: 'inicio.html', sel: '#filaEnf', t: 'Aviso: usuario sin enfoque de test', d: 'Todos los usuarios tienen que tener enfoque; sin él no se puede hacer el test. Si alguien escaneó el QR y no lo eligió, sale aquí en «Para hoy» con el botón «Elegir enfoque».' },
     { pagina: 'emails-pedidos.html', sel: '#mailBox8b', t: 'Factura separada: pedido enviado y pedido llegado',
       d: 'Ahora son dos correos a la clínica: «Tu pedido ha salido» cuando se envía (nuevo, sin factura) y «Factura … · tu pedido ha llegado» cuando llega a la clínica, con la factura en PDF.' },
     { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '.dato:has(#enfDato)', t: 'Ficha del usuario: «Enfoque del test»',
