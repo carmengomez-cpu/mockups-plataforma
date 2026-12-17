@@ -39,15 +39,22 @@
   var spot = document.createElement('div'); spot.className = 'gn-spot'; spot.hidden = true; document.body.appendChild(spot);
   document.body.appendChild(card); document.body.appendChild(pill);
   var objetivo = null;
-  function sigue() {   // el foco acompaña al elemento aunque la página se desplace o cambie de tamaño
+  function sigue() {   // el foco acompaña al elemento y la explicación se coloca junto a él, aunque la página se desplace o cambie de tamaño
     if (!objetivo) return;
     var r = objetivo.getBoundingClientRect(), p = 8;
-    spot.style.left = (r.left - p) + 'px'; spot.style.top = (r.top - p) + 'px'; spot.style.width = (r.width + 2 * p) + 'px'; spot.style.height = (r.height + 2 * p) + 'px';
+    var x = Math.max(4, r.left - p), y = Math.max(4, r.top - p), w = Math.min(r.width + 2 * p, innerWidth - x - 4), h = Math.min(r.height + 2 * p, innerHeight - y - 4);
+    spot.style.left = x + 'px'; spot.style.top = y + 'px'; spot.style.width = w + 'px'; spot.style.height = h + 'px';
+    var cw = card.offsetWidth, ch = card.offsetHeight, gap = 16, L, T;
+    if (x + w + gap + cw < innerWidth - 8) { L = x + w + gap; T = y; }
+    else if (x - gap - cw > 8) { L = x - gap - cw; T = y; }
+    else { L = x; T = (y + h + gap + ch < innerHeight - 8) ? y + h + gap : y - gap - ch; }
+    L = Math.max(8, Math.min(L, innerWidth - cw - 8)); T = Math.max(8, Math.min(T, innerHeight - ch - 8));
+    card.style.left = L + 'px'; card.style.top = T + 'px'; card.style.right = 'auto'; card.style.bottom = 'auto';
     requestAnimationFrame(sigue);
   }
 
   function nuevo() { return get(CLAVE) !== N.version; }
-  function quitaResalte() { objetivo = null; spot.hidden = true; }
+  function quitaResalte() { objetivo = null; spot.hidden = true; card.style.left = card.style.top = card.style.bottom = ''; card.style.right = ''; }
   function cierra() { quitaResalte(); card.hidden = true; enCurso = false; set(CLAVE, N.version); pintaPill(); }
   function pintaPill() { pill.innerHTML = (nuevo() ? '<span class="pt"></span>' : '') + 'Novedades'; pill.hidden = !card.hidden; }
   function bienvenida() {
