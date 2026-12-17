@@ -122,8 +122,8 @@
     ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
     ['factura', '«Factura {nº} pendiente de pago | BIOTASMART»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
 
-    ['recogidas', '«Solicitud de recogida · {N} borradores · {fecha}» o «Borrador de recogida por revisar»', 'e', 'igual', [['pickup-request-notice', 'Con borradores'], ['pickup-request-notice-paid-nearby', 'Con recogida pagada cerca'], ['pickup-request-notice-paid-nearby-one-tube', 'Recogida pagada cerca, 1 tubo'], ['pickup-request-notice-with-unbooked-tubes', 'Con tubos sin reservar'], ['unbooked-pickup-tubes-notice', 'Solo tubos sin borrador']]],
-    ['recogidas', '«Solicitud de recogida · {N} tubos añadidos · {fecha}»', 'e', 'igual', [['pickup-addition-notice', '1 tubo'], ['pickup-addition-notice-several-tubes', 'Varios tubos'], ['pickup-addition-notice-several-drafts', 'Varios borradores']]],
+    ['recogidas', '«Solicitud de recogida · {N} borradores · {fecha}» o «Borrador de recogida por revisar»', 'e', 'igual', [['pickup-request-notice', 'Con borradores'], ['pickup-request-notice-paid-nearby', 'Con recogida pagada cerca'], ['pickup-request-notice-paid-nearby-one-tube', 'Recogida pagada cerca, 1 tubo'], ['pickup-request-notice-with-unbooked-tubes', 'Con tubos sin reservar'], ['unbooked-pickup-tubes-notice', 'Solo tubos sin borrador']], { nota: 'Cambio: ya no salen las iniciales del usuario junto al código del tubo (por ejemplo «(M. G.)»); solo el tubo.' }],
+    ['recogidas', '«Solicitud de recogida · {N} tubos añadidos · {fecha}»', 'e', 'igual', [['pickup-addition-notice', '1 tubo'], ['pickup-addition-notice-several-tubes', 'Varios tubos'], ['pickup-addition-notice-several-drafts', 'Varios borradores']], { nota: 'Cambio: ya no salen las iniciales del usuario junto al código del tubo (por ejemplo «(M. G.)»); solo el tubo.' }],
     ['recogidas', '«Recogida con incidencia · envío {referencia}»', 'e', 'igual', [['pickup-shipment-alert', 'Incidencia']]],
     ['recogidas', '«Etiqueta para la recogida del test · tubo {código}»', 'c', 'mod', null, { id: 'eti', emb: 'emails-etiqueta.html?embed=1', h: 1100, antes: ['pickup-label-clinic', 'Etiqueta de la recogida de muestras'], abrir: 'emails-etiqueta.html' }],
     ['recogidas', '«Etiqueta de recogida · envío {nº}» o «Nueva etiqueta de recogida»', 'c', 'igual', [['pickup-label-clinic', 'A la clínica'], ['pickup-label-replacement-clinic', 'Nueva etiqueta'], ['pickup-label-joined-tube-clinic', 'Tubo juntado'], ['pickup-label-patient', 'Al usuario (domicilio)'], ['pickup-label-home-to-clinic', 'Domicilio, copia a la clínica']]],
@@ -328,7 +328,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-29', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-18-30', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
