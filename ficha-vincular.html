@@ -199,6 +199,7 @@
         <div class="bloque">
           <div class="sede-box"><label for="sede">SEDE</label>
             <select id="sede"><option>Madrid</option><option>Barcelona</option><option>Valencia</option></select></div>
+          <div class="dato" style="margin-top:12px"><span class="ic">◐</span><div><small>Enfoque del test</small><span class="ba vag" id="enfDato">Mujer</span></div></div>
           <p class="ttl-m" style="margin-top:12px">Contacto</p>
           <div class="dato"><span class="ic">✉</span><div><small>Email</small>lucia.martin@ejemplo.com</div></div>
           <div class="dato"><span class="ic">☎</span><div><small>Teléfono</small><span class="vacio">Sin teléfono</span></div></div>
@@ -780,7 +781,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   $('tlist').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (!b) return; picked = +b.dataset.i; $('doLink').disabled = false; $('tRes').innerHTML = '<b>' + STOCK[picked][0] + '</b> → Lucía Martín'; drawTubes($('tq').value); });
   $('tq').addEventListener('input', function (e) { drawTubes(e.target.value); });
   function openLink() { if (Tema.modo() === 'online') { nuevoTest('#9990010' + String(Math.floor(Math.random() * 90000) + 10000), 'intestinal', true); Tema.toast('Enlace de pago enviado a Lucía Martín. El test queda «Pendiente de pago».'); return; } if (hasStock) { picked = null; $('tq').value = ''; $('doLink').disabled = true; $('tRes').textContent = 'Elige un tubo.'; drawTubes(); openM('mStock'); } else openM('mNo'); }
-  $('doLink').addEventListener('click', function () { var tb = STOCK[picked]; closeM(); nuevoTest(tb[0], /Vaginal/.test(tb[1]) ? 'vaginal' : 'intestinal', false); Tema.toast('Test ' + tb[0] + ' vinculado a Lucía Martín (enfoque ' + ENF_ACT + '). Empieza en «Sin tubo».'); });
+  $('doLink').addEventListener('click', function () { var tb = STOCK[picked]; var ed = document.getElementById('enfDato'); ed.textContent = ENF_ACT; ed.className = 'ba ' + (ENF_ACT === 'Mujer' ? 'vag' : 'int'); closeM(); nuevoTest(tb[0], /Vaginal/.test(tb[1]) ? 'vaginal' : 'intestinal', false); Tema.toast('Test ' + tb[0] + ' vinculado a Lucía Martín (enfoque ' + ENF_ACT + '). Empieza en «Sin tubo».'); });
   renderAll();
   function pintarTU() { $('tu-pres').classList.toggle('on', TIPO_U !== 'online'); $('tu-onl').classList.toggle('on', TIPO_U === 'online'); }
   ['pres', 'onl'].forEach(function (k) { $('tu-' + k).addEventListener('click', function () { TIPO_U = k === 'onl' ? 'online' : 'presencial'; try { localStorage.setItem('tema-tipo-usuario', TIPO_U); } catch (e) {} pintarTU(); renderAll(); }); });
