@@ -133,7 +133,7 @@
       <span class="cel cel-racimo" aria-hidden="true"></span><span class="cel cel-flor2" aria-hidden="true"></span>
       <div class="cabecera"><div><h1>Usuarios</h1><p class="meta" id="pmeta"></p></div></div>
       <div class="card">
-        <div class="tabla-wrap"><table class="tabla-min"><thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Último movimiento</th><th></th></tr></thead><tbody id="prows"></tbody></table></div>
+        <div class="tabla-wrap"><table class="tabla-min"><thead><tr><th>Usuario</th><th>Test</th><th>Enfoque</th><th>Estado</th><th>Último movimiento</th><th></th></tr></thead><tbody id="prows"></tbody></table></div>
         <div class="aviso" id="pnote" style="margin-top:16px"></div>
       </div>
     </section>
@@ -272,7 +272,7 @@
       var who = p.name ? '<div class="who"><span class="av">' + p.name.split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('') + '</span><div><b>' + p.name + '</b><small>' + p.email + '</small></div></div>'
         : '<div class="who"><span class="av">@</span><div><b>' + p.email + '</b><small>Faltan sus datos: los rellenará al pagar</small></div></div>';
       var act = p.hl && !l.paid ? '<button class="lnk" type="button" data-resend="' + p.email + '">Reenviar enlace</button>' : '';
-      return '<tr class="' + (p.hl ? 'hl' : '') + '"><td>' + who + '</td><td>' + (p.test === '—' ? '—' : '<span class="ba ' + (p.test === 'Vaginal' ? 'vag' : 'int') + '">' + p.test + '</span>') + '</td><td><span class="est ' + p.st[0] + '">' + p.st[1] + '</span></td><td class="gr">' + p.last + '</td><td class="r">' + act + '</td></tr>';
+      return '<tr class="' + (p.hl ? 'hl' : '') + '"><td>' + who + '</td><td>' + (p.test === '—' ? '—' : '<span class="ba ' + (p.test === 'Vaginal' ? 'vag' : 'int') + '">' + p.test.split(' · ')[0] + '</span>') + '</td><td>' + (p.test.indexOf(' · ') < 0 ? '—' : '<span class="ba ' + (/Mujer/.test(p.test) ? 'vag' : 'int') + '">' + p.test.split(' · ')[1] + '</span>') + '</td><td><span class="est ' + p.st[0] + '">' + p.st[1] + '</span></td><td class="gr">' + p.last + '</td><td class="r">' + act + '</td></tr>';
     }).join('');
     $('pmeta').textContent = rows.length + ' usuarios con test en curso o reciente';
     $('nAct').textContent = l.who === 'new' && link ? 3 : 2;

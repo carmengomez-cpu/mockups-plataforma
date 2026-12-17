@@ -148,7 +148,7 @@
       </div>
       <div class="card">
         <div class="card-h"><h2>Tus tubos</h2></div>
-        <div class="tabla-wrap"><table class="tabla-min"><thead><tr><th>Código del tubo</th><th>Test</th><th>Estado</th><th>Desde</th></tr></thead>
+        <div class="tabla-wrap"><table class="tabla-min"><thead><tr><th>Código del tubo</th><th>Test</th><th>Enfoque</th><th>Estado</th><th>Desde</th></tr></thead>
           <tbody id="stock-rows"></tbody></table></div>
       </div>
     </section>
@@ -369,8 +369,8 @@
     document.querySelectorAll('.n-stock').forEach(function (e) { e.textContent = stockCount; });
     document.querySelectorAll('.n-stock2').forEach(function (e) { e.textContent = stockCount + plural; });
     $('stock-rows').innerHTML = stockCount ? free.map(function (c) {
-      return '<tr><td class="cod">' + c + '</td><td><span class="ba int">Intestinal · Avanzado</span></td><td>Libre</td><td class="gr">hoy</td></tr>';
-    }).join('') : '<tr><td colspan="4" class="gr" style="text-align:center;padding:30px 0">No tienes tubos en stock. Pide más para tenerlos.</td></tr>';
+      return '<tr><td class="cod">' + c + '</td><td><span class="ba int">Intestinal · Avanzado</span></td><td><span style="color:var(--gris2)">—</span></td><td>Libre</td><td class="gr">hoy</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="gr" style="text-align:center;padding:30px 0">No tienes tubos en stock. Pide más para tenerlos.</td></tr>';
     var has = stockCount > 0, who = $('act-patient').value;
     $('act-empty').hidden = has; $('act-ok').hidden = !has;
     $('act-ok').textContent = 'Tienes ' + stockCount + plural + ' por vincular en tu stock.';

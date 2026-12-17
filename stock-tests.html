@@ -97,7 +97,7 @@ thead th:last-child{text-align:center}
 
       <div class="tabla-wrap">
         <table class="tabla-min">
-          <thead><tr><th class="ck"><input type="checkbox" id="ckAll" aria-label="Seleccionar todos"></th><th>Código del tubo</th><th>Test</th><th>Estado</th><th>Sede</th><th>Desde</th><th>Acciones</th></tr></thead>
+          <thead><tr><th class="ck"><input type="checkbox" id="ckAll" aria-label="Seleccionar todos"></th><th>Código del tubo</th><th>Test</th><th>Enfoque</th><th>Estado</th><th>Sede</th><th>Desde</th><th>Acciones</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
@@ -145,6 +145,8 @@ thead th:last-child{text-align:center}
   var USERS = [['LM', 'Lucía Martín', 'lucia.martin@ejemplo.com'], ['PR', 'Pablo Ruiz', 'pablo.ruiz@ejemplo.com'], ['MG', 'Marta Gil', 'marta.gil@ejemplo.com'], ['JS', 'Jorge Sanz', 'jorge.sanz@ejemplo.com'], ['SL', 'Sara López', 'sara.lopez@ejemplo.com']];
   var selected = new Set(), visible = [], tipo = '', est = '', q = '', pPick = null;
 
+  function enfDe(nombre, tipo) { if (!nombre) return ''; if (tipo === 'vag') return 'Mujer'; var h = 0; nombre.split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
+  function enfTd(nombre, tipo) { var e = enfDe(nombre, tipo); return '<td>' + (e ? '<span class="ba ' + (e === 'Mujer' ? 'vag' : 'int') + '">' + e + '</span>' : '<span style="color:var(--gris2)">—</span>') + '</td>'; }
   function badge(t) { return t === 'int' ? '<span class="ba int">Intestinal · Avanzado</span>' : '<span class="ba vag">Vaginal · Avanzado</span>'; }
   function rowsNow() {
     var s = $('sede').value;
@@ -160,8 +162,8 @@ thead th:last-child{text-align:center}
     $('tbody').innerHTML = rows.length ? rows.map(function (t) {
       var libre = !t[4], on = selected.has(t[0]);
       return '<tr data-code="' + t[0] + '" class="click' + (on ? ' sel' : '') + '"><td class="ck"><input type="checkbox" ' + (on ? 'checked' : '') + ' aria-label="Seleccionar ' + t[0] + '"></td>' +
-        '<td class="cod">' + t[0] + '</td><td>' + badge(t[2]) + '</td><td>' + (libre ? 'Libre' : 'Con ' + t[4]) + '</td><td class="gr">' + t[1] + '</td><td class="gr">' + t[3] + '</td><td class="acc-f"><button type="button" class="kebab" data-ac="menu" aria-label="Acciones de ' + t[0] + '" aria-haspopup="menu">⋮</button</td></tr>';
-    }).join('') : '<tr><td colspan="7" class="gr" style="text-align:center;padding:30px 0">No hay tubos con estos filtros.</td></tr>';
+        '<td class="cod">' + t[0] + '</td><td>' + badge(t[2]) + '</td>' + enfTd(t[4], t[2]) + '<td>' + (libre ? 'Libre' : 'Con ' + t[4]) + '</td><td class="gr">' + t[1] + '</td><td class="gr">' + t[3] + '</td><td class="acc-f"><button type="button" class="kebab" data-ac="menu" aria-label="Acciones de ' + t[0] + '" aria-haspopup="menu">⋮</button</td></tr>';
+    }).join('') : '<tr><td colspan="8" class="gr" style="text-align:center;padding:30px 0">No hay tubos con estos filtros.</td></tr>';
     var libres = TUBES.filter(function (t) { return !t[4] && (s === 'all' || t[1] === s); }).length;
     var ent = TUBES.filter(function (t) { return t[4] && (s === 'all' || t[1] === s); }).length;
     $('kLibres').textContent = libres; $('kEnt').textContent = ent;
