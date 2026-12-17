@@ -137,10 +137,10 @@ thead th:last-child{text-align:center}
   // código, sede, tipo, desde, usuario (null = libre)
   var TUBES = [
     ['#999001006012', 'Madrid', 'int', '2 nov', null], ['#999001006013', 'Madrid', 'int', '2 nov', null],
-    ['#999001006027', 'Barcelona', 'vag', '2 nov', null], ['#999001006031', 'Barcelona', 'int', '30 oct', null],
-    ['#999001006044', 'Madrid', 'vag', '28 oct', null], ['#999004000215', 'Mallorca', 'int', '28 oct', null],
-    ['#999001006058', 'Mallorca', 'int', '21 oct', null], ['#999004000222', 'Barcelona', 'vag', '21 oct', null],
-    ['#999001005968', 'Madrid', 'int', '23 oct', 'Alba Domínguez'], ['#999001005878', 'Madrid', 'int', '22 oct', 'Hugo Sáez'], ['#999002001108', 'Barcelona', 'vag', '20 oct', 'Nerea Cano']
+    ['#999001006027', 'Barcelona', 'int', '2 nov', null], ['#999001006031', 'Barcelona', 'int', '30 oct', null],
+    ['#999001006044', 'Madrid', 'int', '28 oct', null], ['#999004000215', 'Mallorca', 'int', '28 oct', null],
+    ['#999001006058', 'Mallorca', 'int', '21 oct', null], ['#999004000222', 'Barcelona', 'int', '21 oct', null],
+    ['#999001005968', 'Madrid', 'int', '23 oct', 'Alba Domínguez'], ['#999001005878', 'Madrid', 'int', '22 oct', 'Hugo Sáez'], ['#999002001108', 'Barcelona', 'int', '20 oct', 'Nerea Cano']
   ];
   var USERS = [['LM', 'Lucía Martín', 'lucia.martin@ejemplo.com'], ['PR', 'Pablo Ruiz', 'pablo.ruiz@ejemplo.com'], ['MG', 'Marta Gil', 'marta.gil@ejemplo.com'], ['JS', 'Jorge Sanz', 'jorge.sanz@ejemplo.com'], ['SL', 'Sara López', 'sara.lopez@ejemplo.com']];
   var selected = new Set(), visible = [], tipo = '', est = '', q = '', pPick = null;
@@ -192,9 +192,9 @@ thead th:last-child{text-align:center}
   $('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); render(); });
   $('sede').addEventListener('change', render);
   // El tipo de test (Intestinal / Vaginal) se elige arriba del menú lateral
-  function aplicarArea(a) { tipo = a === 'int' || a === 'vag' ? a : ''; selected.clear(); render(); }
+  function aplicarArea(a) { tipo = a === 'int' || a === 'int' ? a : ''; selected.clear(); render(); }
   document.addEventListener('tema-area', function (e) { aplicarArea(e.detail); });
-  tipo = Tema.area() === 'int' || Tema.area() === 'vag' ? Tema.area() : '';
+  tipo = Tema.area() === 'int' || Tema.area() === 'int' ? Tema.area() : '';
   $('est').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; est = b.dataset.e;
     this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); render();

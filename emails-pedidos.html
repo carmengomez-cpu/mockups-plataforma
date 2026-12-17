@@ -143,7 +143,7 @@
   <section class="sec-c">
     <h2>4 · El usuario ha pagado</h2>
     <p class="sub">Se manda a la clínica cuando su usuario paga un enlace de pago.</p>
-    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» sale siempre el <b>nombre de contacto de la cuenta</b>. El detalle del pedido usa el mismo estilo que el resto de correos. «Cobrado» pasa a «Total del pedido», «Parte de BIOTASMART» a «Parte BIOTASMART» y «Te queda» a «Tu ganancia». Se explica mejor el reparto del dinero y se quita la frase de que cada persona aparecerá en la lista de usuarios.</div>
+    <div class="nota-dev"><b>Para desarrollo:</b> en «Hola, …» sale siempre el <b>nombre de contacto de la cuenta</b>. El detalle del pedido usa el mismo estilo que el resto de correos. «Cobrado» pasa a «Total del pedido» y «Te queda» a «Tu ganancia». Ya no se muestra la parte de BIOTASMART ni cómo se reparte el dinero, y se quita la frase de que cada persona aparecerá en la lista de usuarios.</div>
     <div class="cols"><div id="mailBox4"></div></div>
   </section>
 
@@ -319,9 +319,8 @@
     '<div class="ped"><div class="ped-h"><span>Pedido PED-00133</span><span class="em-chip" style="background:var(--verde2);color:var(--verde-tinta)">Pagado</span></div>' +
     '<div class="ped-l"><div class="n"><span class="ba int">Intestinal</span><b>Test microbiota intestinal · Avanzado</b><small>2 × ' + eur(200) + '</small></div><div class="imp"><b>' + eur(400) + '</b></div></div>' +
     '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Total del pedido</span><b>' + eur(400) + '</b></div>' +
-    '<div class="ped-l" style="justify-content:space-between;font-size:14px"><span style="color:var(--gris)">Parte BIOTASMART (2 tests, IVA incluido)</span><b>−' + eur(340) + '</b></div>' +
     '<div class="ped-t"><span>Tu ganancia</span><b>' + eur(60) + '</b></div></div>' +
-    '<p>El pago llega a tu cuenta de Stripe, que traspasa automáticamente a BIOTASMART la parte de los tests. Lo que queda es tu ganancia, de la que Stripe descuenta su comisión por el cobro.</p>' +
+    '<p>El pago llega a tu cuenta de Stripe.</p>' +
     '<p class="hola">Ya estamos preparando el envío a su domicilio.</p>' +
     '<a class="em-btn">Ver el pedido</a></div>' +
     '<div class="em-pie">BIOTASMART · Recibes este correo porque trabajas con BIOTASMART.</div></div></div></div>';
