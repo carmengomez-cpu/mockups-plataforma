@@ -157,7 +157,7 @@
       </div>
       <div class="cabecera">
         <div><h1>Stock y usuarios</h1><p class="meta">308 usuarios · 3 sin formulario. Todos los tubos, de la lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial.</p></div>
-        <div class="acciones"><button type="button" class="btn borde" id="bQR">▦ Etiquetas QR</button><button type="button" class="btn borde" id="bStock">＋ Añadir stock</button><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
+        <div class="acciones"><button type="button" class="btn borde" id="bStock">＋ Añadir stock</button><button type="button" class="btn negro" id="bNuevo">＋ Nuevo usuario</button></div>
       </div>
 
       <div class="card">
@@ -390,7 +390,6 @@
   $('fPrueba').addEventListener('click', function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); this.setAttribute('aria-pressed', on); render(); });
   $('fDir').addEventListener('click', function () { Cols.clearSort(); dir = -dir; this.textContent = dir < 0 ? '↓ Más reciente primero' : '↑ Más antiguo primero'; render(); });
   $('fClear').addEventListener('click', function () { ['fQ', 'fCli'].forEach(function (i) { $(i).value = ''; }); EST = ''; Cols.clearAll(); $('fPrueba').classList.remove('on'); render(); });
-  $('bQR').addEventListener('click', function () { Tema.toast('Las etiquetas QR no están en este mockup.'); });
 
   // Añadir stock: solo se elige si el tubo es intestinal o vaginal (el enfoque ya no se decide aquí)
   var CLIS = [['biotasmart (Lanzadera)', '', ''], ['Age Reversal', '3 sedes', ''], ['Alimentacion 3S', '', ''], ['Alimenta Tu Rendimiento', '', ''], ['Angel Lopez', '', 'Pedido pendiente'], ['BS Clinic', '2 sedes', ''], ['Centro Mediterráneo', '2 sedes', 'Pedido pendiente'], ['Clínica Aurora', '2 sedes', '']];
