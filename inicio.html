@@ -296,8 +296,11 @@
   }
   function abreDrop(v) { $('qDrop').hidden = !v; $('qEmail').setAttribute('aria-expanded', String(v)); }
   function qState() { $('qSend').disabled = !(okMail($('qEmail').value.trim()) && qEnf); }
-  $('qEmail').addEventListener('focus', function () { pintaDrop(); abreDrop(true); });
-  $('qEmail').addEventListener('input', function () { pintaDrop(); abreDrop(true); qState(); });
+  $('qEmail').addEventListener('focus', function () { pintaDrop(); abreDrop(true); cierraSinCoin(); });
+  var qTmr = 0;   // sin coincidencias: el desplegable se va solo cuando dejas de escribir
+  function cierraSinCoin() { clearTimeout(qTmr); qTmr = setTimeout(function () { if (!$('qDrop').querySelector('.q-opt')) abreDrop(false); }, 600); }
+  $('qEmail').addEventListener('input', function () { pintaDrop(); abreDrop(true); qState(); cierraSinCoin(); });
+  $('qEmail').addEventListener('blur', function () { if (!$('qDrop').querySelector('.q-opt')) abreDrop(false); });
   $('qDrop').addEventListener('mousedown', function (e) { var b = e.target.closest('.q-opt'); if (!b) return; e.preventDefault(); $('qEmail').value = b.dataset.e; abreDrop(false); qState(); });
   document.addEventListener('mousedown', function (e) { if (!e.target.closest('.q-camp')) abreDrop(false); });
   $('qEmail').addEventListener('keydown', function (e) { if (e.key === 'Escape') abreDrop(false); });
