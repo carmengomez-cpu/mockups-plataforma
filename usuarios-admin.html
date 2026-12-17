@@ -182,6 +182,22 @@
 
 <div class="velo" id="velo" hidden></div>
 <div class="undo" id="undo" hidden role="status"></div>
+<div class="modal" id="mStock" hidden role="dialog" aria-modal="true" aria-labelledby="stT">
+  <div class="m-cab"><div><h2 id="stT">Añadir stock</h2></div><button type="button" class="cerrar" id="stX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo">
+    <label class="campo" style="font-size:14.5px;color:var(--tinta)"><span style="font-family:var(--display);font-weight:500">Códigos de barras (12 dígitos, uno por línea) <span class="req">*</span></span>
+      <textarea id="stCod" rows="4" placeholder="123456789012&#10;123456789013" style="resize:vertical"></textarea></label>
+    <p class="meta" id="stCnt" style="font-size:13px;margin:6px 0 12px">0 códigos · 0 con 12 dígitos. Cada código debe tener exactamente 12 dígitos.</p>
+    <button type="button" class="btn borde" id="stCam" style="width:100%;justify-content:center">◎ Escanear código con la cámara</button>
+    <h3 style="font-family:var(--display);font-weight:500;font-size:15px;margin:18px 0 8px">Tipo de test <span class="req">*</span></h3>
+    <div class="seg seg-m" id="stTipo" style="display:flex"><button type="button" data-t="Intestinal" style="flex:1">Intestinal</button><button type="button" data-t="Vaginal" style="flex:1">Vaginal</button></div>
+    <p class="meta" id="stTipoE" style="font-size:13px;margin:6px 0 0">Elige el tipo de test de los tubos.</p>
+    <h3 style="font-family:var(--display);font-weight:500;font-size:15px;margin:18px 0 8px">¿Dónde quedan?</h3>
+    <label class="flt-q" style="display:flex;margin-bottom:8px"><span aria-hidden="true">⌕</span><input type="search" id="stQ" placeholder="Buscar clínica por nombre o sede..." autocomplete="off" aria-label="Buscar clínica"></label>
+    <div id="stLista" style="max-height:230px;overflow:auto;border-radius:12px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea)"></div>
+  </div>
+  <div class="m-pie"><span class="res" id="stRes">Los tubos se guardan en el stock de la ubicación elegida.</span><div class="bots"><button type="button" class="btn borde" id="stNo">Cancelar</button><button type="button" class="btn negro" id="stSi" disabled>Añadir stock</button></div></div>
+</div>
 <div class="modal sm" id="mQ" hidden role="alertdialog" aria-modal="true" aria-labelledby="qT">
   <div class="m-cab"><span class="ico os">!</span><div><h2 id="qT">¿Quitar el usuario de este tubo?</h2><p id="qP"></p></div></div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="qNo">No</button><button type="button" class="btn negro" id="qSi">Sí, quitar usuario</button></div></div>
@@ -209,19 +225,19 @@
   var DOT = { 'Informe listo': 'v', 'Código inválido': 'r', 'Stock (lanzadera)': 'g', 'Stock (clínicas)': 'g', 'Recogida solicitada': 'a' };
   // [código, prueba, alta, test, usuario, clínica, sede, estado, fecha cambio, quién]
   var D = [
-    ['999926112501', 1, '2026-11-25', 'Intestinal · Nutrición', 'Guía Pro 1020 Estado tubo', 'ZZ Prueba · Híbrida (2 sedes)', 'Sede Barcelona', 'Enviado', '2026-11-30', 'Carmen Gómez'],
-    ['273156000533', 0, '2026-11-30', 'Intestinal · Nutrición', 'María Gómez Soto', 'BS Clinic', 'BS Clinic', 'Tubo asignado', '2026-11-30', 'Olga'],
-    ['273156001135', 0, '2026-10-19', 'Intestinal · Nutrición', '', 'Saúl Sánchez', 'Saúl Sánchez', 'Stock (clínicas)', '2026-11-30', 'Olga'],
+    ['999926112501', 1, '2026-11-25', 'Intestinal', 'Guía Pro 1020 Estado tubo', 'ZZ Prueba · Híbrida (2 sedes)', 'Sede Barcelona', 'Enviado', '2026-11-30', 'Carmen Gómez'],
+    ['273156000533', 0, '2026-11-30', 'Intestinal', 'María Gómez Soto', 'BS Clinic', 'BS Clinic', 'Tubo asignado', '2026-11-30', 'Olga'],
+    ['273156001135', 0, '2026-10-19', 'Intestinal', '', 'Saúl Sánchez', 'Saúl Sánchez', 'Stock (clínicas)', '2026-11-30', 'Olga'],
     ['268929002163', 0, '2026-11-22', 'Vaginal', 'Mireia Francisco Ledesma', 'Angel Lopez', 'Angel', 'Recogida solicitada', '2026-11-30', 'Sistema'],
     ['268929002170', 0, '2026-11-20', 'Vaginal', 'Lucía Martín Ruiz', 'Clínica Aurora', 'Clínica Aurora', 'Cuestionario recibido', '2026-11-29', 'Sistema'],
-    ['273156000991', 0, '2026-11-12', 'Intestinal · Nutrición', 'Pablo Ortega Vera', 'Centro Mediterráneo', 'Centro Mediterráneo', 'De camino al laboratorio', '2026-11-28', 'Sistema'],
-    ['273156000874', 0, '2026-11-08', 'Intestinal · Nutrición', 'Irene Vidal Cano', 'Clínica Aurora', 'Clínica Aurora', 'Recibida en el laboratorio', '2026-11-27', 'Laboratorio'],
-    ['273156000650', 0, '2026-11-05', 'Intestinal · Nutrición', 'Marta Roca Pujol', 'BS Clinic', 'BS Clinic', 'Analizando', '2026-11-26', 'Laboratorio'],
+    ['273156000991', 0, '2026-11-12', 'Intestinal', 'Pablo Ortega Vera', 'Centro Mediterráneo', 'Centro Mediterráneo', 'De camino al laboratorio', '2026-11-28', 'Sistema'],
+    ['273156000874', 0, '2026-11-08', 'Intestinal', 'Irene Vidal Cano', 'Clínica Aurora', 'Clínica Aurora', 'Recibida en el laboratorio', '2026-11-27', 'Laboratorio'],
+    ['273156000650', 0, '2026-11-05', 'Intestinal', 'Marta Roca Pujol', 'BS Clinic', 'BS Clinic', 'Analizando', '2026-11-26', 'Laboratorio'],
     ['268929001988', 0, '2026-10-28', 'Vaginal', 'Ana Beltrán Mora', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Informe listo', '2026-11-24', 'Laboratorio'],
-    ['100000000012', 0, '2026-11-01', 'Intestinal · Nutrición', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
+    ['100000000012', 0, '2026-11-01', 'Intestinal', '', 'Lanzadera', '', 'Stock (lanzadera)', '2026-11-01', 'Carmen Gómez'],
     ['273156000540', 0, '2026-11-18', 'Vaginal', 'María Gómez Soto', 'BS Clinic', 'BS Clinic', 'Informe listo', '2026-11-26', 'Laboratorio'],
     ['268929002171', 0, '2026-11-21', 'Vaginal', 'Pablo Ortega Vera', 'Centro Mediterráneo', 'Centro Mediterráneo', 'Cuestionario recibido', '2026-11-29', 'Sistema'],
-    ['273156000111', 0, '2026-10-02', 'Intestinal · Nutrición', 'Raúl Gil Campos', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
+    ['273156000111', 0, '2026-10-02', 'Intestinal', 'Raúl Gil Campos', 'BS Clinic', 'BS Clinic', 'Código inválido', '2026-11-03', 'Laboratorio']
   ];
   // Sedes y profesionales de cada clínica (datos de ejemplo)
   var CLIN = {
@@ -363,7 +379,7 @@
   $('dSi').addEventListener('click', function () { var u = acc.d[4]; D.forEach(function (x) { if (x[4] === u) { x[4] = ''; x[7] = 'Stock (clínicas)'; } }); cerrar(); render(); Tema.toast(u + ' eliminado'); });
   $('list').addEventListener('click', function (e) { var p = e.target.closest('[data-pdf]'); if (p) { e.stopImmediatePropagation(); if (!p.disabled) { var d = D.filter(function (y) { return y[0] === p.dataset.pdf; })[0]; Tema.toast('Aquí se descargaría el PDF del informe de ' + d[4] + '.'); } } }, true);
   $('bNuevo').addEventListener('click', function () { location.href = 'alta-paciente.html'; });
-  function cerrar() { $('velo').hidden = true; $('mQ').hidden = true; $('mHist').hidden = true; $('mMov').hidden = true; $('mDel').hidden = true; }
+  function cerrar() { $('velo').hidden = true; $('mStock').hidden = true; $('mQ').hidden = true; $('mHist').hidden = true; $('mMov').hidden = true; $('mDel').hidden = true; }
   $('qNo').addEventListener('click', cerrar);
   $('qSi').addEventListener('click', function () { var d = D.filter(function (y) { return y[0] === quitarU; })[0]; d[4] = ''; d[7] = 'Stock (clínicas)'; cerrar(); render(); Tema.toast('Usuario quitado del tubo ' + quitarU); });
   $('velo').addEventListener('click', cerrar); $('hX').addEventListener('click', cerrar);
@@ -375,7 +391,37 @@
   $('fDir').addEventListener('click', function () { Cols.clearSort(); dir = -dir; this.textContent = dir < 0 ? '↓ Más reciente primero' : '↑ Más antiguo primero'; render(); });
   $('fClear').addEventListener('click', function () { ['fQ', 'fCli'].forEach(function (i) { $(i).value = ''; }); EST = ''; Cols.clearAll(); $('fPrueba').classList.remove('on'); render(); });
   $('bQR').addEventListener('click', function () { Tema.toast('Las etiquetas QR no están en este mockup.'); });
-  $('bStock').addEventListener('click', function () { Tema.toast('Añadir stock no está en este mockup.'); });
+
+  // Añadir stock: solo se elige si el tubo es intestinal o vaginal (el enfoque ya no se decide aquí)
+  var CLIS = [['biotasmart (Lanzadera)', '', ''], ['Age Reversal', '3 sedes', ''], ['Alimentacion 3S', '', ''], ['Alimenta Tu Rendimiento', '', ''], ['Angel Lopez', '', 'Pedido pendiente'], ['BS Clinic', '2 sedes', ''], ['Centro Mediterráneo', '2 sedes', 'Pedido pendiente'], ['Clínica Aurora', '2 sedes', '']];
+  var stTipo = '', stDonde = 0;
+  function stCodigos() { return $('stCod').value.split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function stPinta() {
+    var c = stCodigos(), ok = c.filter(function (x) { return /^\d{12}$/.test(x); }), q = $('stQ').value.trim().toLowerCase();
+    $('stCnt').textContent = c.length + ' códigos · ' + ok.length + ' con 12 dígitos. Cada código debe tener exactamente 12 dígitos.';
+    $('stCnt').style.color = c.length && ok.length !== c.length ? 'var(--rojo)' : '';
+    document.querySelectorAll('#stTipo button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === stTipo); });
+    $('stLista').innerHTML = CLIS.map(function (x, i) { return [x, i]; }).filter(function (p) { return !q || p[0][0].toLowerCase().indexOf(q) >= 0; }).map(function (p) {
+      var x = p[0], i = p[1];
+      return '<button type="button" data-i="' + i + '" style="display:flex;width:100%;align-items:center;gap:10px;padding:12px 16px;text-align:left;border-bottom:1px solid var(--linea);background:' + (i === stDonde ? 'var(--cobalto2)' : 'none') + ';font-weight:' + (i === stDonde ? '500' : '400') + '"><span style="flex:1">' + x[0] + '</span>' + (x[2] ? '<span class="pr">' + x[2] + '</span>' : '') + (x[1] ? '<small style="color:var(--gris)">' + x[1] + '</small>' : '') + (i === stDonde ? '<span style="color:var(--cobalto)">✓</span>' : '') + '</button>';
+    }).join('') || '<p style="padding:14px 16px;color:var(--gris)">Ninguna clínica coincide.</p>';
+    $('stSi').disabled = !(c.length && ok.length === c.length && stTipo);
+    $('stRes').innerHTML = ok.length && ok.length === c.length && stTipo ? '<b>' + ok.length + (ok.length > 1 ? ' tubos' : ' tubo') + '</b> · ' + stTipo + ' → ' + CLIS[stDonde][0] : 'Los tubos se guardan en el stock de la ubicación elegida.';
+  }
+  function abrirStock() { $('stCod').value = ''; $('stQ').value = ''; stTipo = ''; stDonde = 0; stPinta(); $('velo').hidden = false; $('mStock').hidden = false; }
+  $('bStock').addEventListener('click', abrirStock);
+  $('stCod').addEventListener('input', stPinta); $('stQ').addEventListener('input', stPinta);
+  $('stTipo').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { stTipo = b.dataset.t; stPinta(); } });
+  $('stLista').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { stDonde = +b.dataset.i; stPinta(); } });
+  $('stCam').addEventListener('click', function () { var n = String(Math.floor(Math.random() * 9e11) + 1e11); $('stCod').value += ($('stCod').value && !/\n$/.test($('stCod').value) ? '\n' : '') + n; stPinta(); Tema.toast('Código escaneado'); });
+  function stCierra() { $('mStock').hidden = true; $('velo').hidden = true; }
+  $('stNo').addEventListener('click', stCierra); $('stX').addEventListener('click', stCierra);
+  $('stSi').addEventListener('click', function () {
+    var c = stCodigos(), lan = stDonde === 0, hoy = new Date().toISOString().slice(0, 10);
+    c.forEach(function (cod) { D.unshift([cod, 0, hoy, stTipo, '', lan ? 'Lanzadera' : CLIS[stDonde][0], lan ? '' : CLIS[stDonde][0], lan ? 'Stock (lanzadera)' : 'Stock (clínicas)', hoy, 'Carmen Gómez']); });
+    stCierra(); render(); Tema.toast('✓ ' + c.length + (c.length > 1 ? ' tubos añadidos' : ' tubo añadido') + ' al stock');
+  });
+
   document.querySelectorAll('.area-sel button').forEach(function (b) { b.addEventListener('click', function () { document.querySelectorAll('.area-sel button').forEach(function (x) { x.classList.toggle('on', x === b); }); AREA = b.dataset.a === 'int' ? 'Intestinal' : b.dataset.a === 'vag' ? 'Vaginal' : ''; render(); }); });
   document.querySelectorAll('#side .nav-it:not(.on)').forEach(function (a) { if (a.getAttribute('href') === '#') a.addEventListener('click', function (e) { e.preventDefault(); Tema.toast('Esta sección no está en este mockup.'); }); });
   render();
