@@ -4,7 +4,7 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto). */
 var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
 window.NOVEDADES = {
-  version: '2026-12-17-4',
+  version: '2026-12-17-5',
   fecha: '17 dic',
   items: [
     { pagina: 'inicio.html', sel: '#filaEnf', t: 'Aviso: usuario sin enfoque de test', d: 'Todos los usuarios tienen que tener enfoque; sin él no se puede hacer el test. Si alguien escaneó el QR y no lo eligió, sale aquí en «Para hoy» con el botón «Elegir enfoque».' },

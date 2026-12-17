@@ -133,3 +133,40 @@
     }
   };
 })();
+
+/* Enfoque en las tablas: dos opciones. «Columna» = columna propia «Enfoque»; «Bajo el test» = como en la plataforma ahora,
+   el enfoque como texto pequeño debajo del tipo de test. Se cambia con el selector de abajo a la izquierda (se recuerda). */
+(function () {
+  var K = 'tema-enf-modo', busy = false, pend = 0, ctl = null;
+  function modo() { try { return localStorage.getItem(K) === 'bajo' ? 'bajo' : 'col'; } catch (e) { return 'col'; } }
+  function celda(tr, idx) { var c = 0, cs = tr.cells; for (var i = 0; i < cs.length; i++) { var w = cs[i].colSpan || 1; if (idx >= c && idx < c + w) return w === 1 ? cs[i] : null; c += w; } return null; }
+  function aplica() {
+    busy = true; var bajo = modo() === 'bajo', hay = false;
+    document.querySelectorAll('table').forEach(function (t) {
+      var ths = Array.prototype.slice.call(t.querySelectorAll('thead th')), ie = -1;
+      ths.forEach(function (h, i) { if (ie < 0 && h.textContent.replace(/[^A-Za-zÁ-ú]/g, '') === 'Enfoque') ie = i; });
+      if (ie < 1) return; hay = true;
+      ths[ie].style.display = bajo ? 'none' : '';
+      var cg = t.querySelector('colgroup'); if (cg && cg.children[ie]) cg.children[ie].style.display = bajo ? 'none' : '';
+      t.querySelectorAll('tbody tr').forEach(function (tr) {
+        var e = celda(tr, ie), a = celda(tr, ie - 1); if (!e || !a) return;
+        e.style.display = bajo ? 'none' : '';
+        var v = a.querySelector('.enf-sub'); if (v) v.remove();
+        var txt = e.textContent.trim();
+        if (bajo && txt && txt !== '—') { var s = document.createElement('span'); s.className = 'enf-sub'; s.textContent = txt; s.style.cssText = 'display:block;margin-top:4px;font-size:12.5px;color:var(--gris,#57585A)'; a.appendChild(s); }
+      });
+    });
+    if (hay && !ctl) {
+      ctl = document.createElement('div'); ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Cómo se ve el enfoque en las tablas');
+      ctl.style.cssText = 'position:fixed;left:252px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;background:#161616;color:#fff;border-radius:999px;padding:4px 4px 4px 14px;font:500 12.5px var(--display,Arial,sans-serif);box-shadow:0 8px 24px rgba(22,22,22,.25)';
+      ctl.innerHTML = '<span style="margin-right:6px">Enfoque en tablas:</span>' + [['col', 'Columna'], ['bajo', 'Bajo el test']].map(function (o) { return '<button type="button" data-m="' + o[0] + '" style="border:0;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit"></button>'; }).join('');
+      Array.prototype.forEach.call(ctl.querySelectorAll('button'), function (b, i) { b.textContent = ['Columna', 'Bajo el test'][i]; b.onclick = function () { try { localStorage.setItem(K, b.dataset.m); } catch (e) {} aplica(); }; });
+      document.body.appendChild(ctl);
+    }
+    if (ctl) Array.prototype.forEach.call(ctl.querySelectorAll('button'), function (b) { var on = b.dataset.m === modo(); b.style.background = on ? '#fff' : 'transparent'; b.style.color = on ? '#161616' : '#fff'; });
+    busy = false;
+  }
+  function programa() { if (busy || pend) return; pend = requestAnimationFrame(function () { pend = 0; aplica(); }); }
+  function arranca() { aplica(); new MutationObserver(programa).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
+})();
