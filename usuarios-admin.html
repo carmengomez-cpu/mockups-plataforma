@@ -55,6 +55,8 @@
   .undo button{font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:#fff;color:var(--tinta)}
   .vacio{padding:34px 10px;text-align:center;color:var(--gris)}
   .flt{position:relative}
+  .ck-p{display:inline-flex;align-items:center;gap:10px;margin:12px 0 2px 4px;font-size:15px;color:var(--tinta);cursor:pointer}
+  .ck-p input{width:18px;height:18px;margin:0;accent-color:var(--cobalto)}
   .flt-pie{position:absolute;top:-11px;right:20px;background:var(--blanco);padding:0 8px;line-height:20px}
   .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
   .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
@@ -165,9 +167,9 @@
           <div class="flt-r">
             <label class="flt-q"><span aria-hidden="true">⌕</span><input type="search" id="fQ" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar" autocomplete="off"></label>
             <select class="flt-sel" id="fCli" aria-label="Clínica"><option value="">Clínica</option></select>
-            <button type="button" id="fPrueba" class="chip" aria-pressed="false">Ocultar pruebas</button>
           </div>
           <div class="flt-est" id="fEstado" role="group" aria-label="Estado"></div>
+          <label class="ck-p"><input type="checkbox" id="fPrueba"> Ocultar datos de prueba</label>
           <div class="flt-pie"><button type="button" class="lnk-del" id="fClear">Eliminar filtros</button></div>
         </div>
 
@@ -280,7 +282,7 @@
     $('fEstado').innerHTML = h;
   }
   function render() {
-    var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = AREA, oc = $('fPrueba').classList.contains('on'), ord = $('fOrd').value;
+    var q = $('fQ').value.trim().toLowerCase(), c = $('fCli').value, t = AREA, oc = $('fPrueba').checked, ord = $('fOrd').value;
     var rows = D.filter(function (d) {
       if (q && (d[0] + ' ' + d[4] + ' ' + d[5] + ' ' + d[6]).toLowerCase().indexOf(q) < 0) return false;
       if (c && d[5] !== c) return false; if (t && d[3].indexOf(t) !== 0) return false; if (oc && d[1]) return false; if (EST && d[7] !== EST) return false; return true;
@@ -391,9 +393,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrarMenu(); cerrar(); } });
   $('fEstado').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; EST = b.dataset.e; render(); });
   $('fQ').addEventListener('input', render); ['fCli', 'fOrd'].forEach(function (i) { $(i).addEventListener('change', function () { Cols.clearSort(); render(); }); });
-  $('fPrueba').addEventListener('click', function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); this.setAttribute('aria-pressed', on); render(); });
+  $('fPrueba').addEventListener('change', render);
   $('fDir').addEventListener('click', function () { Cols.clearSort(); dir = -dir; this.textContent = dir < 0 ? '↓ Más reciente primero' : '↑ Más antiguo primero'; render(); });
-  $('fClear').addEventListener('click', function () { ['fQ', 'fCli'].forEach(function (i) { $(i).value = ''; }); EST = ''; Cols.clearAll(); $('fPrueba').classList.remove('on'); render(); });
+  $('fClear').addEventListener('click', function () { ['fQ', 'fCli'].forEach(function (i) { $(i).value = ''; }); EST = ''; Cols.clearAll(); $('fPrueba').checked = false; render(); });
 
   // Añadir stock: solo se elige si el tubo es intestinal o vaginal (el enfoque ya no se decide aquí)
   var CLIS = [['biotasmart (Lanzadera)', '', ''], ['Age Reversal', '3 sedes', ''], ['Alimentacion 3S', '', ''], ['Alimenta Tu Rendimiento', '', ''], ['Angel Lopez', '', 'Pedido pendiente'], ['BS Clinic', '2 sedes', ''], ['Centro Mediterráneo', '2 sedes', 'Pedido pendiente'], ['Clínica Aurora', '2 sedes', '']];
