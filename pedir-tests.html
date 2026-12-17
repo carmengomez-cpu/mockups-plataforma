@@ -237,11 +237,6 @@
         <div class="precio"><s>349,00 €</s><b>296,65 €</b><small> / test</small><span class="dto">−15 %</span><span style="display:block;font-size:12.5px;color:var(--verde-tinta);margin-top:2px">Ahorras 52,35 €</span></div>
         <div class="stepper" data-key="intestinal" data-label="Test Intestinal"></div>
       </div>
-      <div class="fila-q">
-        <div><h3><span class="ba vag">Vaginal</span> Test Vaginal Avanzado <span class="tip" tabindex="0" data-tip="Equilibrio de la microbiota vaginal. [PENDIENTE: resto del texto informativo del Test Vaginal Avanzado]" aria-label="Más información">i</span></h3><small>Informe de la microbiota vaginal</small></div>
-        <div class="precio"><s>349,00 €</s><b>296,65 €</b><small> / test</small><span class="dto">−15 %</span><span style="display:block;font-size:12.5px;color:var(--verde-tinta);margin-top:2px">Ahorras 52,35 €</span></div>
-        <div class="stepper" data-key="vaginal" data-label="Test Vaginal"></div>
-      </div>
       <p class="nota">El usuario se elige al vincular cada test.</p>
     </div></div>
     <div class="m-paso"><div>
@@ -306,10 +301,9 @@
   var ACT = FLOW === 'activar';
   var LIST_PRICE = 349.00, PRICE = 296.65;   // IVA incluido: tarifa y precio con el 15 % de descuento
   var TESTS = [
-    { key: 'intestinal', name: 'Test Intestinal Avanzado', cls: 'int', lbl: 'Intestinal' },
-    { key: 'vaginal', name: 'Test Vaginal Avanzado', cls: 'vag', lbl: 'Vaginal' }
+    { key: 'intestinal', name: 'Test Intestinal Avanzado', cls: 'int', lbl: 'Intestinal' }
   ];
-  var START = { intestinal: 2, vaginal: 2 };
+  var START = { intestinal: 2 };
   var qty = Object.assign({}, START);
   var SEDE_START = { name: 'Centro Demo · Sede Mallorca', street: 'Calle de Ejemplo, 12', cp: '07001', city: '', province: '', phone: '', contact: 'Ana Ejemplo' };
   var REQUIRED = ['name', 'street', 'cp', 'city', 'province', 'phone'];
@@ -342,7 +336,7 @@
 
   /* ---------- Cálculos y pintado ---------- */
   function update() {
-    var count = qty.intestinal + qty.vaginal, total = count * PRICE, base = total / 1.21;
+    var count = qty.intestinal, total = count * PRICE, base = total / 1.21;
     var vals = {
       countText: count + (count === 1 ? ' test' : ' tests'), subtotal: eur(count * LIST_PRICE), discount: eur(count * (LIST_PRICE - PRICE)),
       total: eur(total), base: eur(base), iva: eur(total - base), tarifaNet: eur(LIST_PRICE / 1.21), saveNet: eur(count * (LIST_PRICE - PRICE) / 1.21)
@@ -401,7 +395,7 @@
     // Pedir más tests: salir del flujo = volver a la página real de la que se viene
     if (!ACT && (step === 'back' || step === 'home' || step === 'stock')) { location.href = ORIGIN_URL; return; }
     if (step === 'back') step = origin;
-    if (step === 'order' && $('view-review').hidden) { qty = { intestinal: 0, vaginal: 0 }; update(); }  // una solicitud nueva empieza siempre a 0
+    if (step === 'order' && $('view-review').hidden) { qty = { intestinal: 0 }; update(); }  // una solicitud nueva empieza siempre a 0
     if (step === 'home' || step === 'stock') { origin = step; pendingPatient = null; }
     current = step;
     var page = (step === 'order' || step === 'activate') ? origin : step;
@@ -429,10 +423,10 @@
   function cerrarCancel() { $('m-cancel').hidden = true; $('velo').hidden = !(current === 'order' || current === 'activate'); }
   function salirOrden() {
     var enRevision = !$('view-review').hidden;
-    if (!enRevision && qty.intestinal + qty.vaginal > 0) { $('velo').hidden = false; $('m-cancel').hidden = false; return; }
+    if (!enRevision && qty.intestinal > 0) { $('velo').hidden = false; $('m-cancel').hidden = false; return; }
     go(enRevision ? 'review' : origin);
   }
-  function cancelarSolicitud() { $('m-cancel').hidden = true; $('view-review').hidden = true; qty = { intestinal: 0, vaginal: 0 }; update(); go(origin); }
+  function cancelarSolicitud() { $('m-cancel').hidden = true; $('view-review').hidden = true; qty = { intestinal: 0 }; update(); go(origin); }
   $('cx-no').addEventListener('click', cerrarCancel);
   $('cx-si').addEventListener('click', cancelarSolicitud);
   $('btn-cancel').addEventListener('click', function () { $('velo').hidden = false; $('m-cancel').hidden = false; });
