@@ -18,6 +18,7 @@ const MODULOS = [
     ['Vincular test, con pedir tests si no hay stock', 'activar-test.html', T('BTV-40')],
     ['Pedir más tests y revisar la solicitud (F17 / F18)', 'pedir-tests.html', T('BTV-40') + ' · ' + T('BTV-41')],
   ] },
+  { t: 'Recorrido: pedir tubos sin enfoque', main: ['Pedir stock y tests: solo se pide el tipo de tubo (intestinal); el enfoque se elige al crear el usuario. Reúne todas las pantallas cambiadas', 'tipo-de-tubo.html', ''], flujos: [] },
   { t: 'Mockup de Pedidos', main: ['Pedidos, factura y cancelar solicitud (F16)', 'pagos.html', T('BTV-39')], flujos: [] },
   { t: 'Mockup de Notificaciones', main: ['Notificaciones del profesional (cambios de fecha de entrega, cuestionarios, informes…)', 'notificaciones.html', ''], flujos: [] },
   { t: 'Mockup de Cuenta y ajustes', main: null, flujos: [

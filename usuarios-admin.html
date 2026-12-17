@@ -410,6 +410,7 @@
   }
   function abrirStock() { $('stCod').value = ''; $('stQ').value = ''; stTipo = ''; stDonde = 0; stPinta(); $('velo').hidden = false; $('mStock').hidden = false; }
   $('bStock').addEventListener('click', abrirStock);
+  if (/[?&]abrir=stock/.test(location.search)) abrirStock();
   $('stCod').addEventListener('input', stPinta); $('stQ').addEventListener('input', stPinta);
   $('stTipo').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { stTipo = b.dataset.t; stPinta(); } });
   $('stLista').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { stDonde = +b.dataset.i; stPinta(); } });

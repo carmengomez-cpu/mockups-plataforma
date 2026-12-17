@@ -3,11 +3,11 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los flujos concretos que se han diseñado dentro de él.
 
-**Última actualización de la página:** 16/12/2026
+**Última actualización de la página:** 17/12/2026
 
 ## Mockup de Inicio
 
-**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 16/12/2026_**
+**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 17/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -17,7 +17,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Usuarios
 
-**[Listado de usuarios](listado-pacientes.html) · _actualizado 15/12/2026_**
+**[Listado de usuarios](listado-pacientes.html) · _actualizado 16/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -97,7 +97,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Stock
 
-**[Stock de tests](stock-tests.html) · _actualizado 15/12/2026_**
+**[Stock de tests](stock-tests.html) · _actualizado 17/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -107,7 +107,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Vincular test, con pedir tests si no hay stock
 
-[Abrir mockup](activar-test.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · _actualizado 15/12/2026_
+[Abrir mockup](activar-test.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -117,7 +117,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Pedir más tests y revisar la solicitud (F17 / F18)
 
-[Abrir mockup](pedir-tests.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) · _actualizado 15/12/2026_
+[Abrir mockup](pedir-tests.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -125,9 +125,13 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 </div>
 
+## Recorrido: pedir tubos sin enfoque
+
+**[Pedir stock y tests: solo se pide el tipo de tubo (intestinal); el enfoque se elige al crear el usuario. Reúne todas las pantallas cambiadas](tipo-de-tubo.html) · _actualizado 17/12/2026_**
+
 ## Mockup de Pedidos
 
-**[Pedidos, factura y cancelar solicitud (F16)](pagos.html) · [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) · _actualizado 16/12/2026_**
+**[Pedidos, factura y cancelar solicitud (F16)](pagos.html) · [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) · _actualizado 17/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -181,7 +185,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Todos los correos de la plataforma, por tipo: los nuevos y modificados con el diseño nuevo y el resto tal como salen hoy (con autoguía)
 
-[Abrir mockup](correos-todos.html) · _actualizado 16/12/2026_
+[Abrir mockup](correos-todos.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -201,7 +205,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Emails de pedidos y pagos: pago recibido
 
-[Abrir mockup](emails-pedidos.html) · _actualizado 16/12/2026_
+[Abrir mockup](emails-pedidos.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -333,7 +337,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Stock y usuarios: una sola tabla con usuarios y tubos (un usuario puede tener varios), código del tubo, estado con «Avanzar», seguimiento del transportista e historial
 
-[Abrir mockup](usuarios-admin.html) · _actualizado 16/12/2026_
+[Abrir mockup](usuarios-admin.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -363,7 +367,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Nueva solicitud de pago: los errores ya no se repiten
 
-[Abrir mockup](pedido-nuevo-admin.html) · _actualizado 16/12/2026_
+[Abrir mockup](pedido-nuevo-admin.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
