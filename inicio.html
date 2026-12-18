@@ -103,6 +103,8 @@
   .enf-op{font:500 15px var(--display);text-align:left;padding:14px 16px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--linea2);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
   .enf-op.on{background:var(--menta2);box-shadow:inset 0 0 0 2px var(--cobalto)}.enf-op>span{display:flex;align-items:center}
   .enf-op i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--casilla)}.enf-op.on i{box-shadow:inset 0 0 0 6px var(--cobalto)}
+  .q-vinc{color:var(--cobalto);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .vn-list{display:flex;flex-direction:column;gap:8px;max-height:170px;overflow:auto;margin-top:10px}.vn-list .opc-big{align-items:center;padding:10px 14px}
 </style>
 </head>
 <body>
@@ -149,7 +151,7 @@
         </div>
         <button type="button" class="btn negro grande" id="qSend" disabled>Enviar enlace</button>
       </div>
-      <p class="q-nota" id="quickNota" hidden><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.</p>
+      <p class="q-nota" id="quickNota" hidden><b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa <a href="#" class="q-vinc" data-vinc>Vincular test</a>: con este enlace se cobraría otra vez.</p>
       <div class="aviso verde" id="qOk" hidden style="margin-top:12px"></div>
     </div>
     </div>
@@ -168,6 +170,22 @@
   </main>
 </div>
 <div class="velo" id="velo" hidden></div>
+<div class="modal sm" id="ovVin" hidden role="dialog" aria-modal="true" aria-labelledby="vnT">
+  <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="vnT">Vincular test</h2><p>Para el usuario al que le das el test en mano.</p></div><button type="button" class="cerrar" id="vnX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo">
+    <div class="m-paso"><span class="m-num">1</span><div><h4>Usuario</h4>
+      <label class="flt-q" style="display:flex"><input type="search" id="vnQ" placeholder="Busca un usuario por nombre o correo" aria-label="Buscar usuario" autocomplete="off"></label>
+      <div class="vn-list" id="vnList"></div></div></div>
+    <div class="m-paso"><span class="m-num">2</span><div><h4>Qué incluye el informe</h4>
+      <div class="opc-grid dos" role="radiogroup" aria-label="Qué incluye el informe">
+        <button type="button" class="opc-big on" data-enf="nutricion" role="radio" aria-checked="true"><span><b>Informe intestinal<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Es la base: el análisis de la microbiota intestinal con recomendaciones de alimentación. Va siempre en el informe.">i</span></b></span><span class="chk"></span></button>
+        <button type="button" class="opc-big" data-enf="mujer" role="radio" aria-checked="false"><span><b>+ Mujer<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Suma al informe una parte sobre la influencia de las hormonas de la mujer en la microbiota. Es opcional.">i</span></b></span><span class="chk"></span></button>
+      </div></div></div>
+    <div class="m-paso"><span class="m-num">3</span><div><h4>El tubo</h4>
+      <select id="vnTubo" aria-label="Tubo" style="width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--linea);font:inherit;background:#fff"><option>#999001006012 · Intestinal</option><option>#999001006013 · Intestinal</option><option>#999001006031 · Intestinal</option></select></div></div>
+  </div>
+  <div class="m-pie"><span class="res" id="vnRes">Elige a quién se lo vinculas.</span><div class="bots"><button type="button" class="btn borde" id="vnNo">Cancelar</button><button type="button" class="btn negro" id="vnSi" disabled>Vincular test</button></div></div>
+</div>
 <div class="modal sm" id="ovCu" hidden role="dialog" aria-modal="true" aria-labelledby="cuT">
   <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Mandar cuestionario</h2><p>Elige a quién se lo mandas por correo, o copia el enlace.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
@@ -202,7 +220,7 @@
     document.getElementById('quickCard').hidden = presencial;
     document.getElementById('fila2').classList.toggle('solo', presencial);   // presencial: sin enlace de pago, «Para hoy» ocupa todo el ancho
     document.getElementById('quickNota').hidden = presencial;     // híbrido: aclarar que es solo para compras online; online: cómo se crea el usuario
-    document.getElementById('quickNota').innerHTML = online ? '<b>Así se crea un usuario online.</b> Escribe su email y elige el test: el usuario se crea al enviarle el enlace de pago.' : '<b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa «Vincular test»: con este enlace se cobraría otra vez.';
+    document.getElementById('quickNota').innerHTML = online ? '<b>Así se crea un usuario online.</b> Escribe su email y elige el test: el usuario se crea al enviarle el enlace de pago.' : '<b>Solo para cuando el usuario compra online.</b> Si le das el test en mano, usa <a href="#" class="q-vinc" data-vinc>Vincular test</a>: con este enlace se cobraría otra vez.';
     document.getElementById('accPedir').hidden = online;
     document.getElementById('accNuevo').hidden = online;   // online: el usuario se crea al enviar el enlace de pago, no desde «Nuevo usuario»
     document.getElementById('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';   // online: solo «Mandar cuestionario»
@@ -346,6 +364,26 @@
   $('ovCu').addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (b) compartir(b.dataset.sh); });
   $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Cuestionario enviado a ' + n + ' por correo'); });
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
+
+  /* «Vincular test» desde Inicio: acción rápida enmascarada en la nota del enlace de pago */
+  (function () {
+    var VU = [['Lucía Martín', 'lucia.martin@ejemplo.com'], ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com'], ['Marta Gil', 'marta.gil@ejemplo.com'], ['Jorge Sanz', 'jorge.sanz@ejemplo.com']], pick = -1;
+    function $(i) { return document.getElementById(i); }
+    function pinta() {
+      var q = $('vnQ').value.toLowerCase();
+      $('vnList').innerHTML = VU.map(function (u, i) { return [u, i]; }).filter(function (p) { return (p[0][0] + p[0][1]).toLowerCase().indexOf(q) !== -1; }).map(function (p) {
+        return '<button type="button" class="opc-big' + (pick === p[1] ? ' on' : '') + '" data-i="' + p[1] + '"><span><b>' + p[0][0] + '</b><small>' + p[0][1] + '</small></span><span class="chk"></span></button>';
+      }).join('') || '<p class="nota">No se encontró ningún usuario.</p>';
+    }
+    function abre() { pick = -1; $('vnQ').value = ''; $('vnSi').disabled = true; $('vnRes').textContent = 'Elige a quién se lo vinculas.'; pinta(); $('velo').hidden = false; $('ovVin').hidden = false; }
+    function cierra() { $('velo').hidden = true; $('ovVin').hidden = true; }
+    document.addEventListener('click', function (e) { var a = e.target.closest('[data-vinc]'); if (a) { e.preventDefault(); abre(); } });
+    $('vnQ').addEventListener('input', pinta);
+    $('vnList').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (!b) return; pick = +b.dataset.i; $('vnSi').disabled = false; $('vnRes').innerHTML = '<b>' + $('vnTubo').value.split(' ·')[0] + '</b> → ' + VU[pick][0]; pinta(); });
+    $('vnTubo').addEventListener('change', function () { if (pick >= 0) $('vnRes').innerHTML = '<b>' + $('vnTubo').value.split(' ·')[0] + '</b> → ' + VU[pick][0]; });
+    $('vnSi').addEventListener('click', function () { var n = VU[pick][0]; cierra(); Tema.toast('Test vinculado a ' + n); });
+    $('vnNo').addEventListener('click', cierra); $('vnX').addEventListener('click', cierra); $('velo').addEventListener('click', cierra);
+  })();
 </script>
 <script src="actualizar.js"></script>
 </body>
