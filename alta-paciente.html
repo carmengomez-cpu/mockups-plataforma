@@ -58,7 +58,11 @@
             <label class="campo"><span>Teléfono <span class="req">*</span></span><input type="tel" name="t" required placeholder="+34 600 000 000"></label>
           </div>
           <h2 class="sec-t mt">Notificaciones</h2>
-          <div class="notif"><span aria-hidden="true">✉</span><div><b>Por email</b><small>Le enviaremos el código QR y los avisos del test al email indicado.</small></div></div>
+          <div class="notif"><span aria-hidden="true">✉</span><div><b>Por email</b><small>Le enviaremos los avisos del test al email indicado.</small></div></div>
+          <div class="consent" style="margin-top:12px">
+            <label class="conf"><input type="checkbox" id="cons"><span>Confirmo que el usuario ha aceptado recibir por correo electrónico las comunicaciones de BIOTASMART relacionadas con su test: formulario, envío, recepción en el laboratorio e informe. <span class="req">*</span></span></label>
+            <p class="campo-err" id="eCons" hidden>Confirma el consentimiento del usuario para crearlo.</p>
+          </div>
         </section>
 
         <section>
@@ -80,10 +84,6 @@
             <p class="campo-err" id="eEnf" hidden>Elige el enfoque del informe.</p>
           </div>
 
-          <div class="consent">
-            <label class="conf"><input type="checkbox" id="cons"><span>Confirmo que el usuario ha aceptado recibir por correo electrónico las comunicaciones de BIOTASMART relacionadas con su test: formulario, envío, recepción en el laboratorio e informe. <span class="req">*</span></span></label>
-            <p class="campo-err" id="eCons" hidden>Confirma el consentimiento del usuario para crearlo.</p>
-          </div>
         </section>
       </div>
       <div class="pie-f">
