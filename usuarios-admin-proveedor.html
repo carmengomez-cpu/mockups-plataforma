@@ -359,7 +359,6 @@
       var cl = CLIN[d[5]], k = cl ? cl.sedes.indexOf(d[6]) : -1, ii = ST.indexOf(d[7]), nt = nTubos(d[4]);
       var lin = '';
       if (d[7] === 'Recogida solicitada') lin = '<span class="l">Pagada · se recoge el ' + fmt(mas(d[8], 1)).slice(0, 5) + '</span>';
-      else if (ii >= 6 && ii <= 9) lin = '<span class="l">Etiqueta de recogida enviada el ' + fmt(mas(d[8], -3)) + '</span><span class="l">Seguimiento del transportista: <a href="#" data-trk="' + trk(d) + '">' + trk(d) + ' ↗</a></span>';
       var u = d[4] ? '<div class="who"><span class="av' + (d[3].indexOf('Vaginal') === 0 ? ' vag' : '') + '">' + d[4].split(' ').map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase() + '</span><div><b>' + d[4] + '</b><small>' + mail(d[4]) + '</small></div></div>' : '<span style="color:var(--gris2)">Sin usuario · tubo en stock</span>';
       var sede = '<td class="cen"><b>' + d[5] + '</b>' + (d[6] && d[6] !== d[5] ? '<span class="sd"><i style="background:' + COL[Math.max(k, 0) % COL.length] + '"></i>' + d[6] + '</span>' : '') + '</td>';
       var cod = '<td class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td>';
