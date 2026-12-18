@@ -255,8 +255,8 @@
 
 <!-- Vincular test: con stock -->
 <div class="modal sm" id="mStock" hidden role="dialog" aria-modal="true" aria-labelledby="st1">
-  <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="st1">Vincular test a Lucía Martín</h2><p>Tienes <b>5 tests</b> en stock en la sede Madrid. Elige cuál.</p></div><button type="button" class="cerrar" data-close aria-label="Cerrar">×</button></div>
-  <div class="m-cuerpo"><div class="m-paso"><span class="m-num">1</span><div><h4>El tubo</h4>
+  <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="st1">Vincular test a Lucía Martín</h2><p>Tienes <b>5 tests</b> en stock en la sede Madrid. Primero el enfoque del informe y después el tubo.</p></div><button type="button" class="cerrar" data-close aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo"><div class="m-paso"><span class="m-num">1</span><div><h4>Enfoque del informe</h4><p class="nota" style="margin:0 0 8px">Su último test fue de enfoque <b id="enfVPrev">Mujer</b>. Puedes dejarlo igual o cambiarlo para este test.</p><div class="opc-grid dos" id="enfV" role="radiogroup" aria-label="Enfoque del informe"><button type="button" class="opc-big" data-e="Nutrición" role="radio"><span><b>Nutrición<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Informe centrado en la alimentación y la microbiota intestinal.">i</span></b></span><span class="chk"></span></button><button type="button" class="opc-big" data-e="Mujer" role="radio"><span><b>Mujer<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Incluye contenido específico para la mujer.">i</span></b></span><span class="chk"></span></button></div></div></div><div class="m-paso"><span class="m-num">2</span><div><h4>El tubo</h4>
     <label class="flt-q" style="display:flex"><input type="search" id="tq" placeholder="Busca por número de test" aria-label="Buscar test por número" autocomplete="off"></label>
     <div class="ulist" id="tlist"></div><p class="nota" id="tnone" hidden>Ningún test coincide con la búsqueda.</p></div></div></div>
   <div class="m-pie"><span class="res" id="tRes">Elige un tubo.</span><div class="bots"><button type="button" class="btn borde" data-close>Cancelar</button><button type="button" class="btn negro" id="doLink" disabled>Vincular test</button></div></div>
@@ -781,9 +781,16 @@
   }
   $('tlist').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (!b) return; picked = +b.dataset.i; $('doLink').disabled = false; $('tRes').innerHTML = '<b>' + STOCK[picked][0] + '</b> → Lucía Martín'; drawTubes($('tq').value); });
   $('tq').addEventListener('input', function (e) { drawTubes(e.target.value); });
-  function openLink() { if (Tema.modo() === 'online') { nuevoTest('#9990010' + String(Math.floor(Math.random() * 90000) + 10000), 'intestinal', true); Tema.toast('Enlace de pago enviado a Lucía Martín. El test queda «Pendiente de pago».'); return; } if (hasStock) { picked = null; $('tq').value = ''; $('doLink').disabled = true; $('tRes').textContent = 'Elige un tubo.'; drawTubes(); openM('mStock'); } else openM('mNo'); }
-  $('doLink').addEventListener('click', function () { var tb = STOCK[picked]; closeM(); nuevoTest(tb[0], /Vaginal/.test(tb[1]) ? 'vaginal' : 'intestinal', false); Tema.toast('Test ' + tb[0] + ' vinculado a Lucía Martín. Empieza en «Sin tubo».'); });
+  function openLink() { if (Tema.modo() === 'online') { nuevoTest('#9990010' + String(Math.floor(Math.random() * 90000) + 10000), 'intestinal', true); Tema.toast('Enlace de pago enviado a Lucía Martín. El test queda «Pendiente de pago».'); return; } if (hasStock) { picked = null; enfInicia(); $('tq').value = ''; $('doLink').disabled = true; $('tRes').textContent = 'Elige un tubo.'; drawTubes(); openM('mStock'); } else openM('mNo'); }
+  $('doLink').addEventListener('click', function () { if (!ENF_ACT) { Tema.toast('Elige primero el enfoque del informe.'); return; } var ed = document.getElementById('enfDato'); if (ENF_ACT) { ed.textContent = ENF_ACT; ed.className = 'ba ' + (ENF_ACT === 'Mujer' ? 'vag' : 'int'); } var tb = STOCK[picked]; closeM(); nuevoTest(tb[0], /Vaginal/.test(tb[1]) ? 'vaginal' : 'intestinal', false); Tema.toast('Test ' + tb[0] + ' vinculado a Lucía Martín. Empieza en «Sin tubo».'); });
   renderAll();
+
+  // Vincular: primero el enfoque del informe (sale marcado el del último test y se puede cambiar), después el tubo
+  var ENF_ACT = null;
+  function enfMarca(e) { ENF_ACT = e; document.querySelectorAll('#enfV .opc-big').forEach(function (b) { var on = b.dataset.e === e; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
+  function enfInicia() { var t = (document.getElementById('enfDato') || {}).textContent || '', p = /Mujer|Nutrición/.test(t) ? t.trim() : null; document.getElementById('enfVPrev').textContent = p || ''; document.getElementById('enfVPrev').parentNode.hidden = !p; enfMarca(p); }
+  document.getElementById('enfV').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (b) enfMarca(b.dataset.e); });
+  enfInicia();
 </script>
 <script src="actualizar.js"></script>
 </body>
