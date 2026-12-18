@@ -33,10 +33,10 @@
 <body>
 <div class="wrap">
   <h1>Pedir tubos: solo el tipo, sin enfoque</h1>
-  <p class="sub">Al pedir stock o tests no se elige Nutrición ni Mujer: es el mismo tubo intestinal y el enfoque se decide después, cuando se crea el usuario.</p>
+  <p class="sub">Al pedir stock o tests no se elige nada: es el mismo tubo intestinal. El informe es siempre el intestinal; «+ Mujer» (la parte de hormonas) se añade después, cuando se crea el usuario.</p>
   <div class="reg">
     <div class="no"><b>Sin enfoque (solo «Intestinal»)</b>Añadir stock (admin) · Pedir más tests (profesional) · Pedidos del profesional · Nuevo pedido del admin</div>
-    <div class="si"><b>Con enfoque (Nutrición o Mujer)</b>Alta de usuario · Nuevo enlace de pago. Es donde se elige para cada usuario.</div>
+    <div class="si"><b>Con informe intestinal y, si se quiere, «+ Mujer»</b>Alta de usuario · Nuevo enlace de pago. Es donde se elige para cada usuario.</div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="cap" id="cap"></div>
@@ -48,7 +48,7 @@
     ['Admin', 'Nuevo pedido', 'pedido-nuevo-admin.html', 'Cada línea lleva tipo y cantidad. Se quita la columna «Enfoque».', 0],
     ['Profesional', 'Pedir más tests', 'pedir-tests.html', 'Un único selector: Test Intestinal Avanzado. Se quita el test vaginal.', 1],
     ['Profesional', 'Pedidos', 'pagos.html', 'Las líneas del pedido salen como «Test avanzado de microbiota intestinal», sin enfoque.', 1],
-    ['Profesional', 'Alta de usuario', 'alta-paciente.html', 'Aquí sí se elige el enfoque (Nutrición o Mujer) del usuario.', 2],
+    ['Profesional', 'Alta de usuario', 'alta-paciente.html', 'Aquí se elige si el informe lleva además «+ Mujer». Por defecto, solo intestinal.', 2],
     ['Profesional', 'Enlace de pago', 'enviar-link-rapido.html', 'Aquí también: el enfoque se elige al enviar el enlace de pago.', 2]
   ];
   var GRP = ['Sin enfoque', 'Sin enfoque', 'Se elige aquí'];

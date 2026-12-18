@@ -294,8 +294,9 @@
   var EST = '', dir = -1, openMenu = null, AREA = '';   // el tipo de test se filtra desde el menú de la izquierda (Todo / Intestinal / Vaginal)
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   // Enfoque del usuario (se elige al crearlo); un tubo en stock aún no lo tiene
+  function enfLab(e) { return e === 'Mujer' ? 'Intestinal + Mujer' : e === 'Nutrición' ? 'Solo intestinal' : e; }
   function enfDe(d) { if (!d[4]) return '—'; if (d[3] === 'Vaginal') return 'Mujer'; var h = 0; d[4].split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
-  function enfTd(d) { var e = enfDe(d); return '<td>' + (e === '—' ? '<span style="color:var(--gris2)">—</span>' : '<span class="tg"' + (e === 'Mujer' ? ' style="background:var(--coral2);color:var(--coral-tinta)"' : '') + '>' + e + '</span>') + '</td>'; }
+  function enfTd(d) { var e = enfDe(d); return '<td>' + (e === '—' ? '<span style="color:var(--gris2)">—</span>' : '<span class="tg"' + (e === 'Mujer' ? ' style="background:var(--coral2);color:var(--coral-tinta)"' : '') + '>' + enfLab(e) + '</span>') + '</td>'; }
   // Proveedor del tubo (siempre Zymo; ahora se están probando otros, por eso se guarda aquí) y estado de la muestra en el laboratorio
   var PROV = { '273156000650': 'Norgen', '273156000991': 'Qiagen' }, PROVS = ['Zymo', 'Norgen', 'Qiagen', 'DNA Genotek'];
   var provDe = function (d) { return PROV[d[0]] || 'Zymo'; };
@@ -317,7 +318,7 @@
     { id: 'usu', label: 'Usuario', val: function (r) { return r[4] || '—'; }, filter: true },
     { id: 'cod', label: 'Código del tubo', val: function (r) { return r[0]; } },
     { id: 'test', label: 'Test', val: function (r) { return r[3]; }, filter: true },
-    { id: 'enf', label: 'Enfoque', val: function (r) { return enfDe(r); }, filter: true },
+    { id: 'enf', label: 'Enfoque', val: function (r) { return enfLab(enfDe(r)); }, filter: true },
     { id: 'prov', label: 'Proveedor', val: function (r) { return provDe(r); }, filter: true },
     { id: 'est', label: 'Estado', val: function (r) { return r[7]; }, filter: true },
     { id: 'sig', label: 'Siguiente paso', val: function (r) { return ''; } },

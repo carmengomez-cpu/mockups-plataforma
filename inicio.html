@@ -133,8 +133,7 @@
 
     <div class="fila-2" id="fila2">
       <div class="card" id="cardHoy">
-        <div class="card-h"><h2>Para hoy</h2><small id="hoyN">0 de 4 hechas</small></div>
-        <div class="fila-av sinEnf" id="filaEnf" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Nerea P. no tiene enfoque de test</b><small>Escaneó el QR del tubo y no lo eligió. Sin enfoque no se puede hacer el test.</small></div><button class="btn negro chico" id="bEnf">Elegir enfoque</button></div>
+        <div class="card-h"><h2>Para hoy</h2><small id="hoyN">0 de 3 hechas</small></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Alba D. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 5 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Alba D.">Enviar recordatorio</button></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Hugo S. no ha rellenado el cuestionario</b><small>Tiene el test desde hace 3 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Hugo S.">Enviar recordatorio</button></div>
         <div class="fila-av" style="grid-template-columns:minmax(0,1fr) auto"><div><b>Marta G. no ha entregado la muestra</b><small>Rellenó el cuestionario hace 4 días</small></div><button class="btn borde chico" data-toast="Recordatorio enviado a Marta G.">Enviar recordatorio</button></div>
@@ -145,8 +144,8 @@
         <div class="q-camp"><input id="qEmail" type="text" inputmode="email" placeholder="Escribe un email o busca entre tus usuarios" autocomplete="off" aria-label="Email del usuario" aria-expanded="false"><div class="q-drop" id="qDrop" role="listbox" aria-label="Tus usuarios activos" hidden></div></div>
         <datalist id="plist"></datalist>
         <div class="chips-e" role="group" aria-label="Enfoque del test">
-          <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button>
-          <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button>
+          <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Informe intestinal</button>
+          <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>+ Mujer</button>
         </div>
         <button type="button" class="btn negro grande" id="qSend" disabled>Enviar enlace</button>
       </div>
@@ -182,11 +181,6 @@
     </div>
   </div>
   <div class="m-pie"><span class="res"></span><div class="bots"><button type="button" class="btn borde" id="cuNo">Cerrar</button><button type="button" class="btn negro" id="cuSi" disabled>Enviar por correo</button></div></div>
-</div>
-<div class="modal sm" id="ovEnf" hidden role="dialog" aria-modal="true" aria-labelledby="enfT">
-  <div class="m-cab"><span class="ico ve">◐</span><div><h2 id="enfT">Enfoque del test de Nerea P.</h2><p>Todos los usuarios tienen que tener enfoque: sin él no se puede hacer el test.</p></div><button type="button" class="cerrar" id="enfX" aria-label="Cerrar">×</button></div>
-  <div class="m-cuerpo"><div class="enf-dos"><button type="button" class="enf-op" data-e="Nutrición"><span>Nutrición<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Informe centrado en la alimentación y la microbiota intestinal.">i</span></span><i></i></button><button type="button" class="enf-op" data-e="Mujer"><span>Mujer<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Incluye contenido específico para la mujer.">i</span></span><i></i></button></div></div>
-  <div class="m-pie"><span class="res" id="enfRes">Elige un enfoque.</span><div class="bots"><button type="button" class="btn borde" id="enfNo">Cancelar</button><button type="button" class="btn negro" id="enfSi" disabled>Guardar enfoque</button></div></div>
 </div>
 
 <div class="modal sm" id="ovRec" hidden role="dialog" aria-modal="true" aria-labelledby="rcT">
@@ -351,13 +345,6 @@
   $('cuDrop').addEventListener('mousedown', function (e) { var b = e.target.closest('.q-opt'); if (!b) return; e.preventDefault(); cuSel = +b.dataset.i; $('cuEmail').value = USERS[cuSel][0]; cuAbreDrop(false); cuEstado(); });
   $('ovCu').addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (b) compartir(b.dataset.sh); });
   $('cuSi').addEventListener('click', function () { if (cuSel < 0) return; var n = USERS[cuSel][0]; cuCerrar(); Tema.toast('Cuestionario enviado a ' + n + ' por correo'); });
-  (function () {   // usuario sin enfoque (no lo eligió al escanear el QR): aviso en «Para hoy» y se elige aquí
-    var el = null, abre = function (v) { document.getElementById('velo').hidden = !v; document.getElementById('ovEnf').hidden = !v; };
-    document.getElementById('bEnf').addEventListener('click', function () { el = null; document.querySelectorAll('.enf-op').forEach(function (b) { b.classList.remove('on'); }); document.getElementById('enfSi').disabled = true; document.getElementById('enfRes').textContent = 'Elige un enfoque.'; abre(true); });
-    document.querySelectorAll('.enf-op').forEach(function (b) { b.addEventListener('click', function () { el = b.dataset.e; document.querySelectorAll('.enf-op').forEach(function (x) { x.classList.toggle('on', x === b); }); document.getElementById('enfSi').disabled = false; document.getElementById('enfRes').textContent = 'Enfoque: ' + el; }); });
-    ['enfX', 'enfNo'].forEach(function (i) { document.getElementById(i).addEventListener('click', function () { abre(false); }); });
-    document.getElementById('enfSi').addEventListener('click', function () { abre(false); document.getElementById('filaEnf').remove(); document.getElementById('hoyN').textContent = '1 de 4 hechas'; Tema.toast('Enfoque de Nerea P.: ' + el + '. Ya puede hacerse el test.'); });
-  })();
   document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { Tema.toast(b.dataset.toast); }); });
 </script>
 <script src="actualizar.js"></script>

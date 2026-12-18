@@ -171,28 +171,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
 })();
 
-/* Ficha del usuario: test que ya se está analizando y no tenía enfoque → «!» junto al enfoque, puesto por defecto y modificable */
+/* Informe intestinal siempre incluido; «+ Mujer» se añade o se quita. Por defecto, solo el informe intestinal. */
 (function () {
-  var css = document.createElement('style');
-  css.textContent = '.enf-def{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--ambar2,#FBEFD6);font-size:12.5px;line-height:1.4;color:var(--tinta)}' +
-    '.enf-def b{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:2px}.enf-def b::before{content:"!";flex:none;width:16px;height:16px;border-radius:50%;background:var(--ambar,#C98A00);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}' +
-    '.enf-def .eb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.enf-def button{font:500 12.5px var(--display);border:0;border-radius:999px;padding:5px 12px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea2);cursor:pointer}.enf-def button:hover{box-shadow:inset 0 0 0 1px var(--cobalto);color:var(--cobalto)}' +
-    '.enf-ex{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:var(--ambar,#C98A00);color:#fff;font:700 11px/1 var(--display);vertical-align:middle}';
-  document.head.appendChild(css);
-  var OK = {}, EN_LAB = /Procesando|Analizando|laboratorio/;
-  function pinta() {
-    var d = document.getElementById('enfDato'), est = document.getElementById('estado'); if (!d || !est) return;
-    var dato = d.closest('.dato'), sel = document.getElementById('testSel'), key = sel ? sel.value : '0';
-    var old = document.getElementById('enfDef'); if (old) old.remove();
-    var ex = dato.querySelector('.enf-ex'); if (ex) ex.remove();
-    if (!EN_LAB.test(est.textContent) || OK[key]) return;
-    var cur = d.textContent.trim(); if (!/Mujer|Nutrición/.test(cur)) return;
-    var ex2 = document.createElement('span'); ex2.className = 'enf-ex'; ex2.title = 'Enfoque puesto por defecto'; ex2.textContent = '!'; d.parentNode.appendChild(ex2);
-    var w = document.createElement('div'); w.id = 'enfDef'; w.className = 'enf-def';
-    w.innerHTML = '<b>Enfoque puesto por defecto</b>Este test ya se está analizando y no tenía enfoque, así que se ha puesto «' + cur + '». Puedes cambiarlo.<div class="eb"><button type="button" data-e="Nutrición">Nutrición</button><button type="button" data-e="Mujer">Mujer</button></div>';
-    dato.parentNode.insertBefore(w, dato.nextSibling);
-    w.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var v = b.dataset.e; d.textContent = v; d.className = 'ba ' + (v === 'Mujer' ? 'vag' : 'int'); OK[key] = 1; pinta(); Tema.toast('Enfoque del test: ' + v + '.'); });
-  }
-  function init() { var est = document.getElementById('estado'); if (!est || !document.getElementById('enfDato')) return; new MutationObserver(pinta).observe(est, { childList: true, characterData: true, subtree: true }); pinta(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
+  var SEL = '.opc-big[data-e],.opc-big[data-enf],.chip-e[data-enf]';
+  function val(b) { return b.dataset.e || b.dataset.enf || ''; }
+  function esMuj(b) { return /^muj/i.test(val(b)); } function esNut(b) { return /^nut/i.test(val(b)); }
+  function on(b) { return b.classList.contains('on') || b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true'; }
+  function base(b) { return [].filter.call(b.parentNode.querySelectorAll(SEL), esNut)[0]; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest(SEL); if (!b) return;
+    if (esNut(b) && on(b)) { e.stopImmediatePropagation(); e.preventDefault(); return; }   // la base ya está incluida
+    if (esMuj(b) && on(b)) { var n = base(b); if (n) { e.stopImmediatePropagation(); e.preventDefault(); n.click(); } }   // quitar «+ Mujer»
+  }, true);
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      document.querySelectorAll(SEL).forEach(function (b) {
+        if (!esNut(b) || b.closest('.modal[hidden]') && false) return;
+        var g = b.parentNode; if ([].some.call(g.querySelectorAll(SEL), on)) return;
+        if (g.id === 'enfV' || g.id === 'enfA') return;   // estos ya salen marcados con el informe del último test
+        b.click();
+      });
+    }, 50);
+  });
 })();

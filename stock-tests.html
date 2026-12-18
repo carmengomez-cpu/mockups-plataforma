@@ -146,7 +146,7 @@ thead th:last-child{text-align:center}
   var selected = new Set(), visible = [], tipo = '', est = '', q = '', pPick = null;
 
   function enfDe(nombre, tipo) { if (!nombre) return ''; if (tipo === 'vag') return 'Mujer'; var h = 0; nombre.split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
-  function enfTd(nombre, tipo) { var e = enfDe(nombre, tipo); return '<td>' + (e ? '<span class="ba ' + (e === 'Mujer' ? 'vag' : 'int') + '">' + e + '</span>' : '<span style="color:var(--gris2)">—</span>') + '</td>'; }
+  function enfTd(nombre, tipo) { var e = enfDe(nombre, tipo); return '<td>' + (e ? '<span class="ba ' + (e === 'Mujer' ? 'vag' : 'int') + '">' + (e === 'Mujer' ? 'Intestinal + Mujer' : 'Solo intestinal') + '</span>' : '<span style="color:var(--gris2)">—</span>') + '</td>'; }
   function badge(t) { return t === 'int' ? '<span class="ba int">Intestinal · Avanzado</span>' : '<span class="ba vag">Vaginal · Avanzado</span>'; }
   function rowsNow() {
     var s = $('sede').value;

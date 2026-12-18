@@ -106,9 +106,9 @@
         <div class="q-row">
           <input id="qEmail" type="email" list="plist" placeholder="Email del usuario" autocomplete="off" aria-label="Email del usuario">
           <datalist id="plist"><option value="lucia.martin@ejemplo.com">Lucía Martín</option><option value="pedro.gomez@ejemplo.com">Pedro Gómez</option></datalist>
-          <div class="chips-e" role="group" aria-label="Enfoque del test">
-            <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button>
-            <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button>
+          <div class="chips-e" role="group" aria-label="Qué incluye el informe">
+            <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Informe intestinal</button>
+            <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>+ Mujer</button>
           </div>
           <button type="button" class="btn negro grande" id="qSend" disabled>Enviar enlace</button>
         </div>
@@ -147,10 +147,10 @@
       <div class="seg seg-m" id="who"><button type="button" class="on" data-w="existing">Usuario ya creado</button><button type="button" data-w="new">Usuario nuevo</button></div>
       <div class="campo" id="f-patient"><span>Usuario</span><select id="patientSel"><option value="">Selecciona un usuario…</option><option value="0">Lucía Martín · lucia.martin@ejemplo.com</option><option value="1">Pedro Gómez · pedro.gomez@ejemplo.com</option></select></div>
       <div class="campo" id="f-email" style="margin-top:10px"><span>Email del usuario</span><input id="email" type="email" placeholder="nombre@ejemplo.com" autocomplete="off"></div></div></div>
-    <div class="m-paso"><span class="m-num">2</span><div><h4>Enfoque del test</h4>
+    <div class="m-paso"><span class="m-num">2</span><div><h4>Qué incluye el informe</h4>
       <div class="opc-grid" id="enfs">
-        <button type="button" class="opc-big on" data-enf="nut"><span><b>Intestinal</b><small>Enfoque Nutrición</small></span><span class="chk"></span></button>
-        <button type="button" class="opc-big" data-enf="muj"><span><b>Intestinal</b><small>Enfoque Mujer</small></span><span class="chk"></span></button>
+        <button type="button" class="opc-big on" data-enf="nut"><span><b>Informe intestinal</b><small>Incluido siempre</small></span><span class="chk"></span></button>
+        <button type="button" class="opc-big" data-enf="muj"><span><b>+ Mujer</b><small>Suma la parte de hormonas</small></span><span class="chk"></span></button>
       </div>
       <p class="nota" style="margin-top:10px">Cada enlace es para <b>1 test y 1 usuario</b>. Si otra persona también lo necesita, envíale su propio enlace.</p></div></div>
   </div>
@@ -243,10 +243,10 @@
     { name: 'Lucía Martín', email: 'lucia.martin@ejemplo.com', test: '—', st: ['gris', 'Sin test'], last: '12/11/2026' },
     { name: 'Pedro Gómez', email: 'pedro.gomez@ejemplo.com', test: '—', st: ['gris', 'Sin test'], last: '05/11/2026' }
   ];
-  var ENF = { nut: 'Test intestinal avanzado · Enfoque Nutrición', muj: 'Test intestinal avanzado · Enfoque Mujer', vag: 'Test vaginal avanzado' };
-  var ENF_SHORT = { nut: 'Intestinal · Nutrición', muj: 'Intestinal · Mujer', vag: 'Vaginal' };
+  var ENF = { nut: 'Test intestinal avanzado · Informe intestinal', muj: 'Test intestinal avanzado · Informe intestinal + Mujer', vag: 'Test vaginal avanzado' };
+  var ENF_SHORT = { nut: 'Informe intestinal', muj: 'Intestinal + Mujer', vag: 'Vaginal' };
   var STRIPE_NAME = { nut: 'Test de microbiota intestinal · Avanzado', muj: 'Test de microbiota intestinal · Avanzado', vag: 'Test de microbiota vaginal · Avanzado' };
-  var STRIPE_DESC = { nut: 'Enfoque Nutrición', muj: 'Enfoque Mujer', vag: '' };
+  var STRIPE_DESC = { nut: 'Informe intestinal', muj: 'Informe intestinal + Mujer', vag: '' };
   var link = null, clicks = 0, qEnf = null, step = 'home';
   var DEFAULT_LINK = { who: 'new', idx: null, email: 'ana.ejemplo@correo.com', enf: 'nut', paid: false, name: '', fullName: '' };
 
