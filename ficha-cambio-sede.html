@@ -152,7 +152,7 @@
   .env-link span{font-size:13px;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .env-vias{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .env-nota{font-size:12.5px;color:var(--gris);margin:10px 0 0;line-height:1.45}
-  #bLink,#linkHint{display:none}
+  #bLink,#linkHint{display:none}#bLink.ok{display:block}
 </style>
 </head>
 <body>
@@ -686,7 +686,7 @@
     var tt = CON ? TESTS[curTest] : null, fs_ = !tt ? '' : (tt.dates['Recogida solicitada'] ? 'rel' : tt.state === 'Muestra en la clínica' ? 'cli' : tt.state === 'Pendiente de entrega' ? 'pend' : (tt.dates['Cuestionario enviado'] ? 'env' : 'sin'));
     ['sin', 'env', 'rel', 'pend', 'cli'].forEach(function (e) { $('fm-' + e).classList.toggle('on', fs_ === e); });
     var u = ultimo(), b = $('bLink'), enCurso = !!u && !u.done;
-    b.disabled = bloqueo && enCurso;
+    b.disabled = bloqueo && enCurso; b.classList.toggle('ok', !!u && u.done);
     var wrap = $('linkWrap'), txt = u ? (Tema.modo() === 'online' ? 'No puedes enviar otro enlace de pago ' : 'No puedes vincular otro test ') + 'hasta que llegue el informe del actual (' + (sinNumero(u) ? 'pendiente de pago' : u.code) + ').' : '';
     if (bloqueo && enCurso) wrap.setAttribute('data-tip', txt); else wrap.removeAttribute('data-tip');
     // Formulario en consulta: también para usuarios online (necesita un test al que asociarlo)
