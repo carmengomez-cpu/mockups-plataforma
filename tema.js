@@ -196,3 +196,17 @@
     }, 50);
   });
 })();
+
+/* «i» de información en los chips «Informe intestinal» y «+ Mujer» */
+(function () {
+  var TIP = { nut: 'Es la base: el análisis de la microbiota intestinal con recomendaciones de alimentación. Va siempre en el informe.', muj: 'Suma al informe una parte sobre la influencia de las hormonas de la mujer en la microbiota. Es opcional.' };
+  function poner() {
+    document.querySelectorAll('.chip-e[data-enf]').forEach(function (b) {
+      if (b.querySelector('.info')) return;
+      var k = /^muj/i.test(b.dataset.enf) ? 'muj' : /^nut/i.test(b.dataset.enf) ? 'nut' : null; if (!k) return;
+      var i = document.createElement('span'); i.className = 'info'; i.tabIndex = 0; i.setAttribute('role', 'img'); i.setAttribute('aria-label', 'Información'); i.dataset.tip = TIP[k]; i.textContent = 'i';
+      i.style.pointerEvents = 'auto'; i.style.marginLeft = '6px'; b.appendChild(i);
+    });
+  }
+  poner(); window.addEventListener('load', poner);
+})();
