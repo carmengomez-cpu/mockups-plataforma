@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -33,7 +33,7 @@
   .tabla-wrap{overflow-x:auto}
   .tabla-min{min-width:900px}
   .tabla-min td{vertical-align:middle}
-  @media(min-width:861px){.tabla-min{table-layout:fixed;width:100%;min-width:1150px}.tabla-min td{overflow-wrap:break-word;word-break:normal}.tabla-min .who{min-width:0}.tabla-min .who>div{min-width:0;overflow-wrap:anywhere}.tabla-min td button{max-width:100%;white-space:normal;text-align:left}.tabla-min th:nth-last-child(2),.tabla-min td:nth-last-child(2){width:84px;text-align:center}.tabla-min th:last-child,.tabla-min td:last-child{width:84px}}
+  @media(min-width:861px){.tabla-min{table-layout:fixed;width:100%;min-width:1150px}.tabla-min td{overflow-wrap:break-word;word-break:normal}.tabla-min .who{min-width:0}.tabla-min .who>div{min-width:0;overflow-wrap:anywhere}.tabla-min td button{max-width:100%;text-align:left}.tabla-min th:nth-last-child(2),.tabla-min td:nth-last-child(2){width:84px;text-align:center}.tabla-min th:last-child,.tabla-min td:last-child{width:84px}}
   .tabla-min tr.click{cursor:pointer}
   .pr{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ambar2);color:var(--ambar-tinta);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
   .tg{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--papel2);white-space:nowrap}
@@ -110,9 +110,9 @@
   .m-sel{width:100%;font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:11px 16px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta)}
   .est-c .l{display:block;font-size:12.5px;color:var(--gris);margin:3px 0 0 17px;line-height:1.45}
   .est-c .l a{color:var(--cobalto);font-weight:500;text-decoration:none}.est-c .l a:hover{text-decoration:underline}
-  .avz{margin:8px 0 0 17px;display:inline-flex;align-items:center;gap:7px;font:500 13px var(--display);padding:6px 14px;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1px var(--linea2);color:var(--tinta);cursor:pointer;border:0}
-  .avz:hover{box-shadow:inset 0 0 0 1px var(--cobalto);color:var(--cobalto)}
-  .avz i{font-style:normal;font-size:9px;color:var(--gris)}
+  .avz{margin:2px 0 0 17px;display:inline-flex;align-items:center;gap:5px;font:400 12.5px var(--display);padding:0;border-radius:0;background:none;box-shadow:none;color:var(--cobalto);cursor:pointer;border:0;text-align:left}
+  .avz:hover{text-decoration:underline}
+  .avz i{font-style:normal;font-size:11px;color:var(--cobalto)}
   .nt{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--cobalto2);color:var(--cobalto);margin-left:6px;font-family:var(--display);font-weight:500;white-space:nowrap}
   #mHist{width:min(560px,94vw)}
   .h-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px}
@@ -339,7 +339,7 @@
       var pdf = '<td><button type="button" class="btn-pdf" data-pdf="' + d[0] + '"' + (d[7] === 'Informe listo' ? ' title="Descargar PDF del informe" aria-label="Descargar el PDF del informe"' : ' disabled aria-label="Informe no disponible todavía"') + '>' + ICO + '</button></td>';
       var kb = function (kk) { return '<td class="acc-c"><button type="button" class="mas" data-m="' + d[0] + '" data-k="' + kk + '" aria-label="Acciones" aria-haspopup="menu">⋮</button></td>'; };
       var inc = INC[d[0]] ? '<span class="inc"><span><b>' + INC[d[0]].t + '</b><br>' + INC[d[0]].d.split(':')[0] + '</span></span>' : '';
-      var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + inc + lin + (n && !INC[d[0]] ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>▸</i> ' + n + '</button>' : '') + '</td>';
+      var est = '<td class="est-c"><b><i class="' + (DOT[d[7]] || '') + '"></i>' + d[7] + '</b>' + inc + lin + (n && !INC[d[0]] ? '<button type="button" class="avz" data-a="' + d[0] + '">Avanzar <i>→</i> ' + n + '</button>' : '') + '</td>';
       if (modo === 'sub') return '<tr class="click tub' + (INC[d[0]] ? ' conInc' : '') + (i === tot - 1 ? ' ult' : '') + '" data-h="' + d[0] + '"><td colspan="2" class="cod">' + d[0] + (d[1] ? '<span class="pr">Prueba</span>' : '') + '<span class="sub">Alta: ' + fmt(d[2]) + '</span></td><td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + '<td></td>' + pdf + kb('t') + '</tr>';
       return '<tr class="click' + (INC[d[0]] ? ' conInc' : '') + '" data-h="' + d[0] + '"><td>' + u + '</td>' + cod + '<td><span class="tg">' + d[3] + '</span></td>' + enfTd(d) + est + sede + pdf + kb('all') + '</tr>';
     }
