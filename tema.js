@@ -183,6 +183,8 @@
     if (esNut(b) && on(b)) { e.stopImmediatePropagation(); e.preventDefault(); return; }   // la base ya está incluida
     if (esMuj(b) && on(b)) { var n = base(b); if (n) { e.stopImmediatePropagation(); e.preventDefault(); n.click(); } }   // quitar «+ Mujer»
   }, true);
+  function notas() { var NOTA = 'El informe es el intestinal. Si quieres, añade la parte de Mujer (hormonas).'; document.querySelectorAll(SEL).forEach(function (b) { if (!esNut(b)) return; var g = b.parentNode; if (g.dataset.nota) return; g.dataset.nota = 1; var p = document.createElement('p'); p.className = 'enf-nota'; p.textContent = NOTA; g.parentNode.insertBefore(p, g.nextSibling); }); }
+  notas();
   window.addEventListener('load', function () {
     setTimeout(function () {
       document.querySelectorAll(SEL).forEach(function (b) {
