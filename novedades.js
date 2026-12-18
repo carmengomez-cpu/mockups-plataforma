@@ -7,6 +7,7 @@ window.NOVEDADES = {
   version: '2026-12-17-5',
   fecha: '17 dic',
   items: [
+    { pagina: 'alta-paciente.html', sel: '#alta', t: 'Alta sin envío del test', d: 'El alta solo recoge los datos del usuario y qué incluye el informe. Ya no hay «Envío del test» ni dirección: el test se da después, vinculando un tubo del stock o mandando el enlace de pago.' },
     { pagina: 'inicio.html', sel: '#quickNota', t: '«Vincular test» desde Inicio', d: 'En la nota del enlace de pago, «Vincular test» es un enlace: abre directamente el popup para vincular un test a un usuario (usuario, qué incluye el informe y tubo).' },
     { pagina: 'alta-paciente.html', sel: '#gEnf', t: 'Informe intestinal + «Mujer» opcional', d: 'Ya no se elige entre Nutrición y Mujer: el informe es siempre el intestinal y «+ Mujer» suma la parte de las hormonas. Por defecto va solo el intestinal. Igual en el alta, el enlace de pago y al vincular un test.' },
     { pagina: 'formulario-usuario.html', sel: '#fBan', t: 'Cuestionario ya rellenado: se puede editar', d: 'Si el usuario vuelve a entrar en el enlace, ve sus respuestas bloqueadas. Para cambiarlas pulsa «Editar respuestas»; al terminar, «Guardar cambios». Pruébalo en los estados «Ya rellenado» de arriba.' },
