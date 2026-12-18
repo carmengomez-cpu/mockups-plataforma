@@ -131,7 +131,7 @@
   }).join(''));
   (function () { var p = new URLSearchParams(location.search).get('estado'); if (p && LABEL[p]) { est = p; $('est').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.e === p); }); } })();
   $('meta').textContent = D.length + ' usuarios con test en curso o reciente';
-  function enfDe(nombre, tipo) { if (!nombre) return ''; if (tipo === 'vag') return 'Mujer'; var h = 0; nombre.split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
+  function enfDe(nombre, tipo) { if (!nombre) return ''; if (tipo === 'vag') return ''; var h = 0; nombre.split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
   function enfTd(nombre, tipo) { var e = enfDe(nombre, tipo); return '<td>' + (e ? '<span class="ba ' + (e === 'Mujer' ? 'vag' : 'int') + '">' + (e === 'Mujer' ? 'Intestinal + Mujer' : 'Solo intestinal') + '</span>' : '<span style="color:var(--gris2)">—</span>') + '</td>'; }
   function badge(t) { return t === 'int' ? '<span class="ba int">Intestinal</span>' : '<span class="ba vag">Vaginal</span>'; }
   var ICO_PDF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';

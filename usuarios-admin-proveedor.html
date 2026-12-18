@@ -295,7 +295,7 @@
   var fmt = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   // Enfoque del usuario (se elige al crearlo); un tubo en stock aún no lo tiene
   function enfLab(e) { return e === 'Mujer' ? 'Intestinal + Mujer' : e === 'Nutrición' ? 'Solo intestinal' : e; }
-  function enfDe(d) { if (!d[4]) return '—'; if (d[3] === 'Vaginal') return 'Mujer'; var h = 0; d[4].split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
+  function enfDe(d) { if (!d[4]) return '—'; if (d[3] === 'Vaginal') return '—'; var h = 0; d[4].split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
   function enfTd(d) { var e = enfDe(d); return '<td>' + (e === '—' ? '<span style="color:var(--gris2)">—</span>' : '<span class="tg"' + (e === 'Mujer' ? ' style="background:var(--coral2);color:var(--coral-tinta)"' : '') + '>' + enfLab(e) + '</span>') + '</td>'; }
   // Proveedor del tubo (siempre Zymo; ahora se están probando otros, por eso se guarda aquí) y estado de la muestra en el laboratorio
   var PROV = { '273156000650': 'Norgen', '273156000991': 'Qiagen' }, PROVS = ['Zymo', 'Norgen', 'Qiagen', 'DNA Genotek'];
