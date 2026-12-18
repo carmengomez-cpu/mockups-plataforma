@@ -49,18 +49,22 @@
   .fesc button.on{background:var(--cobalto);color:#fff}
   .ferr{color:var(--rojo);font-size:12.5px;margin-top:4px}
   .nota-f{padding:10px 12px;border-radius:12px;background:var(--cobalto2);font-size:13px;margin-top:6px}
+  .bloq .fo,.bloq .fesc button,.bloq .foto-b{pointer-events:none}.bloq .fi{pointer-events:none}
+  .ban{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}.ban.ed{background:var(--ambar2)}
+  .ban .btn{white-space:nowrap}
   .lnk-demo{font-size:12.5px;color:var(--cobalto)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="estados"><a id="eForm" href="formulario-usuario.html">Cuestionario sin rellenar</a><a id="eCons" href="formulario-usuario.html?estado=consulta">Ya rellenado en consulta</a></div>
+  <div class="estados"><a id="eForm" href="formulario-usuario.html">Cuestionario sin rellenar</a><a id="eCons" href="formulario-usuario.html?estado=consulta">Ya rellenado en consulta</a><a id="eRel" href="formulario-usuario.html?estado=rellenado">Ya rellenado (por el enlace)</a></div>
   <div class="marca">BIOTASMART</div>
   <p class="de">Centro Demo · Valencia te manda este cuestionario</p>
   <div class="caja" id="caja">
     <h1>Cuestionario de tu test de microbiota</h1>
     <p class="sub">Tarda unos minutos. Puedes ir hacia atrás para cambiar una respuesta.</p>
     <div class="fprog"><i id="fBar"></i></div><div class="fstep-n" id="fN"></div>
+    <div id="fBan"></div>
     <div id="fBody"></div>
     <div class="pie"><button type="button" class="btn borde" id="fAtras" hidden>Atrás</button><button type="button" class="btn negro" id="fSig">Siguiente</button></div>
   </div>
@@ -99,7 +103,10 @@
     { t: 'Consentimiento del usuario', intro: 'Para analizar tu microbiota y generar tu informe necesitamos tu consentimiento.', qs: [{ k: 'cons', t: '', f: 'check', req: 1 }] }
   ];
 
-  var QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com' }, QI = 0, QERR = false;
+  var QA = { nom: 'Lucía', ape: 'Martín', mail: 'lucia.martin@ejemplo.com' }, QI = 0, QERR = false, LOCK = false, COPIA = null, ENTRADA = "";
+  // Respuestas de un cuestionario ya rellenado: al volver a entrar en el enlace salen aquí, bloqueadas hasta que se pulsa «Editar respuestas»
+  var PREV = { nom: 'Lucía', ape: 'Martín', nac: '12/04/1988', mail: 'lucia.martin@ejemplo.com', gen: 'Mujer', emb: 'No', fum: 'No', alc: 'Algunas veces al mes', pn: 'España', pr: 'España', sue: '7-8 h', eje: 'Sí', tej: ['Cardio'], dej: '3', obj: ['Mejorar mi bienestar intestinal'], die: 'Omnívora', fru: '2-3', leg: '2-3 veces', fer: 'Varias veces a la semana', int: 'Lactosa', vid: '7', foto: true, cons: true };
+  function copia(o) { return JSON.parse(JSON.stringify(o)); }
   function qOK(q) { var v = QA[q.k]; if (q.show && !q.show(QA)) return true; return !q.req || (Array.isArray(v) ? v.length : !!v); }
   function pintarForm() {
     var s = QSTEPS[QI], h = '<h3>' + s.t + '</h3>' + (s.intro ? '<p class="nota" style="margin:-6px 0 14px">' + s.intro + '</p>' : '');
@@ -111,12 +118,13 @@
       else if (q.f === 'esc') { h += '<div class="fesc">'; for (var n = 0; n <= 10; n++) h += '<button type="button" data-k="' + q.k + '" data-o="' + n + '" class="' + (String(v) === String(n) ? 'on' : '') + '">' + n + '</button>'; h += '</div>'; }
       else if (q.f === 'foto') h += '<div class="ej-foto">' + etiquetaSvg(!!v) + '</div><p class="ej-cap">' + (v ? 'Foto subida' : 'Foto de ejemplo: así tiene que verse el número del tubo') + '</p><button type="button" class="foto-b' + (v ? ' on' : '') + '" data-foto="' + q.k + '"><span aria-hidden="true">' + (v ? '✓' : '📷') + '</span><span><b>' + (v ? 'etiqueta-tubo.jpg' : 'Hacer o subir la foto de la etiqueta') + '</b><small>' + (v ? 'Foto añadida · pulsa para cambiarla' : 'Obligatoria para poder contestar') + '</small></span></button>';
       else if (q.f === 'check') h += '<button type="button" class="fo' + (v ? ' on' : '') + '" data-ck="' + q.k + '" role="checkbox" aria-checked="' + (v ? 'true' : 'false') + '"><i>' + (v ? '✓' : '') + '</i>He leído y acepto el tratamiento de mis datos</button>';
-      else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro ? 'readonly ' : '') + (q.k === 'nac' ? 'inputmode="numeric" maxlength="10" autocomplete="off" ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
+      else h += '<input class="fi" data-k="' + q.k + '" ' + (q.ro || LOCK ? 'readonly ' : '') + (q.k === 'nac' ? 'inputmode="numeric" maxlength="10" autocomplete="off" ' : '') + 'placeholder="' + (q.ph || '') + '" value="' + (v !== undefined ? v : (q.v || '')) + '">';
       h += (bad ? '<div class="ferr">' + (q.f === 'foto' ? 'Sube la foto de la etiqueta del tubo para continuar.' : 'Este campo es obligatorio.') + '</div>' : '') + '</div>';
     });
-    $('fBody').innerHTML = h;
+    $('fBody').innerHTML = h; $('fBody').classList.toggle('bloq', LOCK);
+    $('fBan').innerHTML = LOCK ? '<div class="nota-f ban"><span><b>Ya rellenaste este cuestionario' + (ENTRADA ? ' ' + ENTRADA : '') + '.</b> Aquí están tus respuestas. Si quieres cambiar algo, pulsa «Editar respuestas».</span><button type="button" class="btn negro" id="fEd">Editar respuestas</button></div>' : (COPIA ? '<div class="nota-f ban ed"><span><b>Estás editando tus respuestas.</b> Cuando termines, guarda los cambios en el último paso.</span><button type="button" class="btn borde" id="fCan">Cancelar</button></div>' : '');
     $('fN').textContent = 'Paso ' + (QI + 1) + ' de ' + QSTEPS.length; $('fBar').style.width = ((QI + 1) / QSTEPS.length * 100) + '%';
-    $('fAtras').hidden = QI === 0; $('fSig').textContent = QI === QSTEPS.length - 1 ? 'Enviar cuestionario' : 'Siguiente';
+    $('fAtras').hidden = QI === 0; $('fSig').textContent = QI === QSTEPS.length - 1 ? (COPIA ? 'Guardar cambios' : 'Enviar cuestionario') : 'Siguiente'; $('fSig').hidden = LOCK && QI === QSTEPS.length - 1;
   }
   $('fBody').addEventListener('click', function (e) {
     var ft = e.target.closest('button[data-foto]'); if (ft) { QA[ft.dataset.foto] = true; QERR = false; pintarForm(); return; }
@@ -138,16 +146,25 @@
     QA[i.dataset.k] = i.value;
   });
   $('fAtras').addEventListener('click', function () { QI = Math.max(0, QI - 1); QERR = false; pintarForm(); window.scrollTo(0, 0); });
+  $('caja').addEventListener('click', function (e) {
+    if (e.target.closest('#fEd')) { COPIA = copia(QA); LOCK = false; QI = 0; QERR = false; pintarForm(); window.scrollTo(0, 0); }
+    if (e.target.closest('#fCan')) { QA = COPIA; COPIA = null; LOCK = true; QI = 0; QERR = false; pintarForm(); window.scrollTo(0, 0); }
+    if (e.target.closest('#fVer')) { vuelveVer(); }
+  });
+  function vuelveVer() { QA = copia(QA); COPIA = null; LOCK = true; QI = 0; ENTRADA = 'hoy'; $('caja').innerHTML = CAJA0; pintarForm(); }
+  var CAJA0 = $('caja').innerHTML;
   $('fSig').addEventListener('click', function () {
+    if (LOCK) { QI = Math.min(QSTEPS.length - 1, QI + 1); pintarForm(); window.scrollTo(0, 0); return; }
     if (!QSTEPS[QI].qs.every(qOK)) { QERR = true; pintarForm(); return; }
     QERR = false;
     if (QI < QSTEPS.length - 1) { QI++; pintarForm(); window.scrollTo(0, 0); return; }
-    $('caja').innerHTML = '<div class="gracias"><div class="e">✓</div><h2>¡Gracias, Lucía!</h2><p>Hemos recibido tu cuestionario. Centro Demo · Valencia te dirá cuándo entregar la muestra.</p></div>';
+    var edit = !!COPIA; COPIA = null;
+    $('caja').innerHTML = '<div class="gracias"><div class="e">✓</div><h2>' + (edit ? 'Hemos guardado tus cambios, Lucía' : '¡Gracias, Lucía!') + '</h2><p>' + (edit ? 'Tus respuestas están actualizadas.' : 'Hemos recibido tu cuestionario. Centro Demo · Valencia te dirá cuándo entregar la muestra.') + ' Puedes volver a entrar en este mismo enlace para ver tus respuestas o editarlas.</p><p style="margin-top:14px"><button type="button" class="btn borde" id="fVer">Ver mis respuestas</button></p></div>';
   });
   pintarForm();
-  if (/[?&]estado=consulta/.test(location.search)) {
-    $('eCons').classList.add('on');
-    $('caja').innerHTML = '<div class="gracias"><div class="e">✓</div><h2>Tu cuestionario ya está rellenado</h2><p>Lo rellenaste en consulta con Centro Demo · Valencia. No tienes que hacer nada más aquí.</p></div>';
+  if (/[?&]estado=(consulta|rellenado)/.test(location.search)) {   // ya rellenado: vuelve a entrar y ve sus respuestas, bloqueadas hasta que pulse «Editar respuestas»
+    var enCons = /estado=consulta/.test(location.search);
+    $(enCons ? 'eCons' : 'eRel').classList.add('on'); QA = copia(PREV); LOCK = true; ENTRADA = enCons ? 'en consulta con Centro Demo · Valencia' : 'el 14/12/2026'; pintarForm();
   } else { $('eForm').classList.add('on'); }
 </script>
 <script src="actualizar.js"></script>
