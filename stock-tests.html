@@ -111,9 +111,14 @@ thead th:last-child{text-align:center}
 <div class="modal sm" id="mLink" hidden role="dialog" aria-modal="true" aria-labelledby="lt">
   <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="lt">Vincular a un usuario</h2><p>El tubo sale de tu stock en cuanto se lo das.</p></div><button type="button" class="cerrar" data-close aria-label="Cerrar">×</button></div>
   <div class="m-cuerpo">
-    <div class="m-paso"><span class="m-num">1</span><div><h4>El tubo <small id="linkCode"></small></h4>
+    <div class="m-paso"><span class="m-num">1</span><div><h4>Usuario para el tubo <small id="linkCode"></small></h4>
       <label class="flt-q" style="display:flex"><input type="search" id="pq" placeholder="Busca un usuario por nombre o correo" aria-label="Buscar usuario" autocomplete="off"></label>
       <div class="ulist" id="plist"></div></div></div>
+    <div class="m-paso"><span class="m-num">2</span><div><h4>Qué incluye el informe</h4>
+      <div class="opc-grid dos" role="radiogroup" aria-label="Qué incluye el informe">
+        <button type="button" class="opc-big on" data-enf="nutricion" role="radio" aria-checked="true"><span><b>Informe intestinal<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Es la base: el análisis de la microbiota intestinal con recomendaciones de alimentación. Va siempre en el informe.">i</span></b></span><span class="chk"></span></button>
+        <button type="button" class="opc-big" data-enf="mujer" role="radio" aria-checked="false"><span><b>+ Mujer<span class="info" tabindex="0" role="img" aria-label="Información" data-tip="Suma al informe una parte sobre la influencia de las hormonas de la mujer en la microbiota. Es opcional.">i</span></b></span><span class="chk"></span></button>
+      </div></div></div>
   </div>
   <div class="m-pie"><span class="res" id="linkRes">Elige a quién se lo vinculas.</span><div class="bots"><button type="button" class="btn borde" data-close>Cancelar</button><button type="button" class="btn negro" id="doLink" disabled>Vincular test</button></div></div>
 </div>
@@ -234,7 +239,7 @@ thead th:last-child{text-align:center}
   $('doLink').addEventListener('click', function () {
     var c = Array.from(selected)[0], u = USERS[pPick][1];
     var t = TUBES.filter(function (x) { return x[0] === c; })[0]; t[4] = u; t[3] = 'hoy';
-    selected.clear(); closeM(); render(); Tema.toast('Tubo ' + c + ' vinculado a ' + u);
+    var muj = !!document.querySelector('#mLink .opc-big[data-enf=mujer].on'); selected.clear(); closeM(); render(); Tema.toast('Tubo ' + c + ' vinculado a ' + u + (muj ? ' · informe intestinal + Mujer' : ' · informe intestinal'));
   });
   $('aMove').addEventListener('click', function () {
     var codes = Array.from(selected);
