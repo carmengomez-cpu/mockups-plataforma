@@ -323,4 +323,3 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cobalto)}
 .opc-big[data-e=Mujer] .chk,.opc-big[data-enf=mujer] .chk,.opc-big[data-enf=muj] .chk{border-radius:6px}
 .opc-big[data-e=Mujer].on .chk,.opc-big[data-enf=mujer].on .chk,.opc-big[data-enf=muj].on .chk{border-radius:6px;box-shadow:inset 0 0 0 10px var(--cobalto);position:relative}
 .opc-big[data-e=Mujer].on .chk::after,.opc-big[data-enf=mujer].on .chk::after,.opc-big[data-enf=muj].on .chk::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:13px;line-height:20px;text-align:center;font-weight:700}
-.chip-e[data-enf=muj]::before{content:"+";font-weight:600;margin-right:-3px}

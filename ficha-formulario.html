@@ -769,7 +769,7 @@
   // Vincular: primero el enfoque del informe (sale marcado el del último test y se puede cambiar), después el tubo
   var ENF_ACT = null;
   function enfMarca(e) { ENF_ACT = e; document.querySelectorAll('#enfV .opc-big').forEach(function (b) { var on = b.dataset.e === e; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
-  function enfInicia() { var t = (document.getElementById('enfDato') || {}).textContent || '', p = /Mujer|Nutrición/.test(t) ? t.trim() : null; document.getElementById('enfVPrev').textContent = p ? (p === 'Mujer' ? 'intestinal + Mujer' : 'solo intestinal') : ''; document.getElementById('enfVPrev').parentNode.hidden = !p; enfMarca(p || 'Nutrición'); }
+  function enfInicia() { var t = (document.getElementById('enfDato') || {}).textContent || '', p = /Mujer/.test(t) ? 'Mujer' : (/Solo intestinal|Nutrición/.test(t) ? 'Nutrición' : null); document.getElementById('enfVPrev').textContent = p ? (p === 'Mujer' ? 'intestinal + Mujer' : 'solo intestinal') : ''; document.getElementById('enfVPrev').parentNode.hidden = !p; enfMarca(p || 'Nutrición'); }
   document.getElementById('enfV').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (b) enfMarca(b.dataset.e); });
   enfInicia();
 </script>
