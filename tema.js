@@ -153,7 +153,8 @@
         e.style.display = bajo ? 'none' : '';
         var v = a.querySelector('.enf-sub'); if (v) v.remove();
         var txt = e.textContent.trim();
-        if (bajo && txt && txt !== '—') { var s = document.createElement('span'); s.className = 'enf-sub'; s.textContent = txt; s.style.cssText = 'display:block;margin-top:4px;font-size:12.5px;color:var(--gris,#57585A)'; a.appendChild(s); }
+        /* Solo se anota lo extra: «Solo intestinal» no se escribe (ya lo dice «Intestinal»); con Mujer sale «+ Mujer» con punto rosa */
+        if (bajo && /Mujer/.test(txt)) { var s = document.createElement('span'); s.className = 'enf-sub'; s.innerHTML = '<i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-right:6px;vertical-align:middle"></i>+ Mujer'; s.style.cssText = 'display:block;margin-top:4px;font-size:12.5px;color:var(--gris,#57585A)'; a.appendChild(s); }
       });
     });
     if (hay && !ctl) {
