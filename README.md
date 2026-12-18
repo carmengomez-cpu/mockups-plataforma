@@ -3,7 +3,7 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los flujos concretos que se han diseñado dentro de él.
 
-**Última actualización de la página:** 17/12/2026
+**Última actualización de la página:** 18/12/2026
 
 ## Mockup de Inicio
 
@@ -17,7 +17,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Usuarios
 
-**[Listado de usuarios](listado-pacientes.html) · _actualizado 16/12/2026_**
+**[Listado de usuarios](listado-pacientes.html) · _actualizado 17/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -27,7 +27,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Nuevo usuario (presencial u online)
 
-[Abrir mockup](alta-paciente.html) · _actualizado 16/12/2026_
+[Abrir mockup](alta-paciente.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -37,7 +37,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · informe del test
 
-[Abrir mockup](ficha-informe.html) · _actualizado 16/12/2026_
+[Abrir mockup](ficha-informe.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -47,7 +47,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · vincular un test (con y sin stock, con un test en curso)
 
-[Abrir mockup](ficha-vincular.html) · _actualizado 16/12/2026_
+[Abrir mockup](ficha-vincular.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -57,7 +57,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · clínica online: enlace de pago y cuestionario
 
-[Abrir mockup](ficha-online.html) · _actualizado 16/12/2026_
+[Abrir mockup](ficha-online.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -67,7 +67,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · enviar el cuestionario o rellenarlo en consulta (con foto de la etiqueta del tubo)
 
-[Abrir mockup](ficha-formulario.html) · _actualizado 16/12/2026_
+[Abrir mockup](ficha-formulario.html) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -77,7 +77,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · cambio de sede con la recogida ya solicitada (F19)
 
-[Abrir mockup](ficha-cambio-sede.html) · [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) · _actualizado 16/12/2026_
+[Abrir mockup](ficha-cambio-sede.html) · [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) · _actualizado 17/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -173,7 +173,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Estados vacíos
 
-**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 16/12/2026_**
+**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 17/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -344,6 +344,10 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 🛠 **Desarrollo:** 🔒 bloqueado hasta que se hagan [BIOT-1079](https://biotasmart.atlassian.net/browse/BIOT-1079) · afectado por [BIOT-1032](https://biotasmart.atlassian.net/browse/BIOT-1032), [BIOT-1080](https://biotasmart.atlassian.net/browse/BIOT-1080), [BIOT-1081](https://biotasmart.atlassian.net/browse/BIOT-1081), [BTV-57](https://biotasmart.atlassian.net/browse/BTV-57), [BTV-60](https://biotasmart.atlassian.net/browse/BTV-60), [BTV-61](https://biotasmart.atlassian.net/browse/BTV-61), [BTV-62](https://biotasmart.atlassian.net/browse/BTV-62)
 
 </div>
+
+### Stock y usuarios con proveedor del tubo (editable) y estado de la muestra: problemas, repeticiones y «Pedir muestra nueva»
+
+[Abrir mockup](usuarios-admin-proveedor.html) · _actualizado 18/12/2026_
 
 ### Profesionales: métricas con desglose y una tarjeta por profesional
 

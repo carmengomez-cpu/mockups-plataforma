@@ -45,6 +45,7 @@ const MODULOS = [
   ] },
   { t: 'Mockup de Administración', main: null, flujos: [
     ['Stock y usuarios: una sola tabla con usuarios y tubos (un usuario puede tener varios), código del tubo, estado con «Avanzar», seguimiento del transportista e historial', 'usuarios-admin.html', ''],
+    ['Stock y usuarios con proveedor del tubo (editable) y estado de la muestra: problemas, repeticiones y «Pedir muestra nueva»', 'usuarios-admin-proveedor.html', ''],
     ['Profesionales: métricas con desglose y una tarjeta por profesional', 'profesionales-admin.html', ''],
     ['Pedidos: filtros a dos niveles y acciones rápidas', 'pedidos-admin.html', ''],
     ['Nueva solicitud de pago: los errores ya no se repiten', 'pedido-nuevo-admin.html', ''],
