@@ -310,3 +310,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cobalto)}
   .modal.sm{left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);height:auto;max-height:calc(100vh - 48px);border-radius:24px}
   .modal.sm .m-pie{border-radius:0 0 24px 24px}
 }
+
+/* Icono (i) de los selectores de enfoque */
+.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--gris2);color:var(--gris);font:600 11px/1 var(--display);margin-left:8px;position:relative;cursor:help;flex:none}
+.info:hover,.info:focus-visible{color:var(--cobalto);box-shadow:inset 0 0 0 1.4px var(--cobalto)}
+.info::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:260px;background:var(--tinta);color:#fff;font-family:inherit;font-weight:400;font-size:12.5px;line-height:1.4;padding:8px 11px;border-radius:10px;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20}
+.info:hover::after,.info:focus-visible::after{opacity:1}
+.opc-big b{display:flex;align-items:center}
