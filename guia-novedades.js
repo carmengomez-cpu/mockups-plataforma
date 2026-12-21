@@ -34,15 +34,18 @@
     '.gn-b.neg{background:#396a7f;color:#fff;box-shadow:none}.gn-b.neg:hover{background:#2e5566}.gn-b:disabled{opacity:.4;cursor:default}' +
     '.gn-x{border:0;background:none;color:#57585A;font:13px var(--text,Arial,sans-serif);cursor:pointer;padding:6px 4px}' +
     '.gn-pp{display:flex;gap:4px;margin:0 0 10px}.gn-pp i{height:4px;flex:1;border-radius:2px;background:rgba(22,22,22,.12)}.gn-pp i.on{background:#396a7f}' +
-    '.gn-pill{position:fixed;right:20px;bottom:20px;z-index:110;border:0;border-radius:999px;padding:10px 16px;background:#161616;color:#fff;font:500 13px var(--display,Arial,sans-serif);cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}' +
-    '.gn-pill[hidden]{display:none}.gn-pill .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CAF93;margin-right:8px}' +
+    '.gn-pill{position:fixed;left:20px;bottom:20px;z-index:110;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:#396a7f;color:#fff;font:600 21px/44px var(--display,Arial,sans-serif);text-align:center;cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}' +
+    '.gn-pill:hover{background:#2e5566}.gn-pill[hidden]{display:none}' +
+    '.gn-vel{position:fixed;inset:0;z-index:115;background:rgba(22,22,22,.5)}.gn-vel[hidden]{display:none}' +
+    '.gn-card.gn-centro{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:420px;padding:24px 24px 20px;z-index:120}.gn-card.gn-centro h3{font-size:20px;margin-bottom:8px}' +
     '.gn-spot{position:fixed;z-index:100;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(22,22,22,.58)}' +
     '.gn-spot[hidden]{display:none}';
   document.head.appendChild(css);
 
   var card = document.createElement('div'); card.className = 'gn-card'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Guía de esta pantalla');
-  var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'gn-pill'; pill.hidden = true;
+  var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'gn-pill'; pill.hidden = true; pill.textContent = '?'; pill.title = 'Guía de esta pantalla'; pill.setAttribute('aria-label', 'Guía de esta pantalla');
   var spot = document.createElement('div'); spot.className = 'gn-spot'; spot.hidden = true; document.body.appendChild(spot);
+  var vel = document.createElement('div'); vel.className = 'gn-vel'; vel.hidden = true; document.body.appendChild(vel);
   document.body.appendChild(card); document.body.appendChild(pill);
   var objetivo = null;
   function sigue() {   // el foco acompaña al elemento y la explicación se coloca junto a él, aunque la página se desplace o cambie de tamaño
@@ -61,17 +64,17 @@
 
   function nuevo() { return get(CLAVE) !== N.version; }
   function quitaResalte() { objetivo = null; spot.hidden = true; card.style.left = card.style.top = card.style.bottom = ''; card.style.right = ''; }
-  function cierra() { quitaResalte(); card.hidden = true; enCurso = false; set(CLAVE, N.version); pintaPill(); }
-  function pintaPill() { pill.innerHTML = (nuevo() ? '<span class="pt"></span>' : '') + 'Guía'; pill.hidden = !card.hidden; }
-  function bienvenida() {
+  function cierra() { quitaResalte(); vel.hidden = true; card.classList.remove('gn-centro'); card.hidden = true; enCurso = false; set(CLAVE, N.version); pintaPill(); }
+  function pintaPill() { pill.hidden = !card.hidden; }
+  function bienvenida() {   // primera vez en la pantalla: ventana que pregunta si quiere hacer el recorrido
     vigentes(); quitaResalte(); enCurso = false;
-    card.innerHTML = '<p class="gn-ey">Guía de esta pantalla</p><h3>Te enseño para qué sirve</h3>' +
-      '<p>' + (items.length === 1 ? 'Un paso, aquí mismo.' : items.length + ' pasos, en menos de un minuto.') + '</p>' +
-      '<div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Empezar</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>';
-    card.hidden = false; pill.hidden = true;
+    card.innerHTML = '<h3>¿Quieres hacer un recorrido por esta pantalla?</h3>' +
+      '<p>Te explico para qué sirve y qué puedes hacer en ella (' + (items.length === 1 ? '1 paso' : items.length + ' pasos') + ', en menos de un minuto). Después tendrás el botón <b>?</b> abajo a la izquierda para repetirlo cuando quieras.</p>' +
+      '<div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Hacer el recorrido</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>';
+    card.classList.add('gn-centro'); vel.hidden = false; card.hidden = false; pill.hidden = true;
   }
   function muestra(i) {
-    var it = items[i]; enCurso = true; paso = i;
+    var it = items[i]; enCurso = true; paso = i; vel.hidden = true; card.classList.remove('gn-centro');
     card.innerHTML = (items.length > 1 ? '<div class="gn-pp">' + items.map(function (x, k) { return '<i' + (k <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div><p class="gn-ey">Paso ' + (i + 1) + ' de ' + items.length + '</p>' : '<p class="gn-ey">Guía de esta pantalla</p>') +
       '<h3>' + it.t + '</h3><p>' + it.d + '</p>' +
       (it.modo && window.Tema && Tema.modo() !== it.modo ? '<p class="gn-modo">Se ve en consulta ' + ({ online: 'online', presencial: 'presencial', hibrido: 'híbrida' })[it.modo] + ': cámbiala en la barra de arriba.</p>' : '') +
@@ -89,7 +92,7 @@
     else if (a === 'demo') { try { window.GUIA_DEMO[items[paso].demo](); } catch (err) {} setTimeout(function () { muestra(paso); }, 300); }
     else cierra();
   });
-  pill.addEventListener('click', bienvenida);
+  pill.addEventListener('click', function () { vigentes(); muestra(0); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) cierra(); });
 
   function arranca() { if (auto && nuevo()) bienvenida(); else pintaPill(); }
