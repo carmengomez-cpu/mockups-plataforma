@@ -12,7 +12,7 @@ window.AUTOGUIA = {
     /* Inicio */
     { pagina: 'inicio.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Da de alta a un usuario nuevo en tu centro.' },
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario', d: 'Le envías al usuario el cuestionario general de tu cuenta, por correo o con el enlace.' },
-    { pagina: 'inicio.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Pide tests para tener stock en tu centro. Llegan en 3-4 días laborables.' },
+    { pagina: 'inicio.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Pides stock de tests para tu clínica; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario.</b>' },
     { pagina: 'inicio.html', sel: '#avisos', t: 'Avisos de tus pedidos', d: 'Si tienes muestras listas para recoger o un pedido de tests en camino, te lo cuenta aquí, con el botón para solicitar la recogida o ver el pedido.' },
     { pagina: 'inicio.html', sel: '#cardHoy', t: 'Para hoy', d: 'Las tareas pendientes con tus usuarios, por ejemplo cuestionarios sin rellenar o muestras sin entregar. Cada una lleva su botón para enviar el recordatorio.' },
     { pagina: 'inicio.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online: eliges qué incluye el informe y le envías el enlace. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
@@ -43,7 +43,7 @@ window.AUTOGUIA = {
     /* Stock */
     { pagina: 'stock-tests.html', sel: 'div:has(> .kpi)', t: 'Tu stock', d: 'Cuántos tubos tienes libres en el centro, cuántos están vinculados a usuarios y cuántos van en camino.' },
     { pagina: 'stock-tests.html', sel: '#accEntregar', t: 'Vincular a un usuario', d: 'El test sale del stock en cuanto se lo das a un usuario. <b>Vincularlo es lo que hace que le llegue el formulario</b>: si pides tests para ti y no los vinculas, no se envía nada.' },
-    { pagina: 'stock-tests.html', sel: 'a.acc-st[href*="pedir-tests"]', t: 'Pedir más', d: 'Pide más tests para tu stock: sin mínimo, llegan en 3-4 días laborables. El estado del pedido y su factura los ves después en «Pedidos y pagos».' },
+    { pagina: 'stock-tests.html', sel: 'a.acc-st[href*=\"pedir-tests\"]', t: 'Pedir más', d: 'Pides stock de tests para tu clínica, sin mínimo; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario</b>: es lo que hace que le llegue el formulario. El estado del pedido y su factura los ves en «Pedidos y pagos».' },
     { pagina: 'stock-tests.html', sel: '#est', t: 'Filtrar tus tubos', d: 'Filtra por sede y por estado: libres o con un usuario. Marca uno o varios tubos para vincularlos, ver la ficha del usuario o moverlos de sede.' },
     { pagina: 'stock-tests.html', sel: '#tbody', t: 'Cada tubo, del cajón al laboratorio', d: 'La tabla muestra el código de cada tubo, su test y enfoque, el estado, la sede y desde cuándo está así.' },
 
@@ -67,7 +67,7 @@ window.AUTOGUIA = {
     /* Estados vacíos */
     { pagina: 'vacios/index.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario.' },
     { pagina: 'vacios/index.html', sel: '#accCuest', t: 'Enviar formulario', d: 'Podrás enviar el formulario en cuanto el usuario tenga un test vinculado en su perfil.' },
-    { pagina: 'vacios/index.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Si tu consulta es presencial o híbrida, pide tests para tener stock en tu centro. En una cuenta online no hay stock.' },
+    { pagina: 'vacios/index.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Si tu consulta es presencial o híbrida, pides stock de tests para tu clínica. <b>Cuando llegue, debes vincular cada test a un usuario.</b> En una cuenta online no hay stock.' },
     { pagina: 'vacios/index.html', sel: '#cardHoy', t: 'Para hoy', d: 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir. Mientras no haya nada, te propone activar tu cuenta de Stripe para cobrar los tests que vendas online.' },
     { pagina: 'vacios/index.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
     { pagina: 'vacios/index.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cuando haya tests en marcha, verás aquí en qué etapa está cada uno. Ahora todas están a cero.' },
@@ -75,7 +75,8 @@ window.AUTOGUIA = {
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test', d: 'Sirve cuando ya tengas usuarios y tests en stock: eliges al usuario y el tubo, y <b>al vincularlo el usuario recibe el formulario</b>.' },
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
     { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos de stock', d: 'Aquí seguirás el estado de tus pedidos de stock y descargarás sus facturas. Para pedir tests, ve a «Stock de tests».' },
-    { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Pide tests para tenerlos en tu centro. Cuando lleguen, se los vinculas a tus usuarios: <b>vincular es lo que hace que le llegue el formulario</b>. Mientras tanto, puedes dar de alta usuarios igualmente.' },
+    { pagina: 'vacios/mockup-stock-vacio.html', sel: 'a.acc-st[href*=\"pedir-tests\"]', t: 'Pedir más', d: 'Pides stock de tests para tu clínica, sin mínimo; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario</b>: es lo que hace que le llegue el formulario. El estado del pedido y su factura los ves en «Pedidos y pagos».' },
+    { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Cuando tengas stock, aquí verás cada tubo con su estado. Mientras tanto, puedes dar de alta usuarios igualmente.' },
 
     /* Flujos: vincular test, pedir más tests, enlace de pago, cambio de profesional */
     { pagina: 'activar-test.html', tambien: ['pedir-tests.html'], t: 'Vincular un test a un usuario', d: 'Eliges al usuario, qué incluye el informe (el intestinal va siempre; «+ Mujer» es opcional) y el tubo de tu stock. <b>Al vincularlo, el usuario recibe el formulario.</b>' },
