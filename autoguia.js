@@ -10,14 +10,17 @@ window.AUTOGUIA = {
   version: 'guia-2026-12-21b',
   items: [
     /* Inicio */
-    { pagina: 'inicio.html', sel: '#accRow', t: 'Acciones rápidas', d: 'Lo que más haces, a un clic: dar de alta a un usuario nuevo, mandarle el cuestionario o pedir más tests para tu centro.' },
+    { pagina: 'inicio.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Da de alta a un usuario nuevo en tu centro.' },
+    { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario', d: 'Le envías al usuario el cuestionario general de tu cuenta, por correo o con el enlace.' },
+    { pagina: 'inicio.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Pide tests para tener stock en tu centro. Llegan en 3-4 días laborables.' },
     { pagina: 'inicio.html', sel: '#avisos', t: 'Avisos de tus pedidos', d: 'Si tienes muestras listas para recoger o un pedido de tests en camino, te lo cuenta aquí, con el botón para solicitar la recogida o ver el pedido.' },
     { pagina: 'inicio.html', sel: '#cardHoy', t: 'Para hoy', d: 'Las tareas pendientes con tus usuarios, por ejemplo cuestionarios sin rellenar o muestras sin entregar. Cada una lleva su botón para enviar el recordatorio.' },
     { pagina: 'inicio.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online: eliges qué incluye el informe y le envías el enlace. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
     { pagina: 'inicio.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cada test pasa por etapas: en tu centro, cuestionario enviado, listo para recoger, en el laboratorio e informe listo. Toca una etapa para ver quién está en ella.' },
 
     /* Usuarios */
-    { pagina: 'listado-pacientes.html', sel: '#accVincular', t: 'Vincular test y nuevo usuario', d: 'Arriba a la derecha: «Vincular test» entrega un tubo de tu stock a un usuario que ya tienes y «Nuevo usuario» lo da de alta. El usuario recibe el formulario cuando le vinculas el test.' },
+    { pagina: 'listado-pacientes.html', sel: '#accVincular', t: 'Vincular test', d: 'Entrega un tubo de tu stock a un usuario que ya tienes. Al vincularlo, el usuario recibe el formulario.' },
+    { pagina: 'listado-pacientes.html', sel: 'a.btn.negro[href$="alta-paciente.html"]', t: 'Nuevo usuario', d: 'Da de alta a un usuario. No necesitas tener tests: se lo vinculas más adelante desde su ficha.' },
     { pagina: 'listado-pacientes.html', sel: '#q', t: 'Buscar y filtrar', d: 'Busca por nombre, correo o código de tubo, y filtra por fecha o por estado para encontrar a un usuario enseguida.' },
     { pagina: 'listado-pacientes.html', sel: '#rows', t: 'La lista de usuarios', d: 'Cada fila muestra el test y su enfoque, el estado, la fecha, la sede, la última novedad y el informe. Pulsa una fila para abrir la ficha del usuario.' },
 
@@ -61,11 +64,14 @@ window.AUTOGUIA = {
     { pagina: 'ficha-informe.html', tambien: GUIA_SEDE.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
 
     /* Estados vacíos */
-    { pagina: 'vacios/index.html', sel: '#accRow', t: 'Empieza por aquí', d: 'Da de alta a tu primer usuario. Podrás enviarle el formulario en cuanto tenga un test vinculado en su perfil. Si tu consulta es presencial o híbrida, también puedes pedir tests para tener stock en tu centro.' },
+    { pagina: 'vacios/index.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario.' },
+    { pagina: 'vacios/index.html', sel: '#accCuest', t: 'Enviar formulario', d: 'Podrás enviar el formulario en cuanto el usuario tenga un test vinculado en su perfil.' },
+    { pagina: 'vacios/index.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Si tu consulta es presencial o híbrida, pide tests para tener stock en tu centro. En una cuenta online no hay stock.' },
     { pagina: 'vacios/index.html', sel: '#cardHoy', t: 'Para hoy', d: 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir. Mientras no haya nada, te propone activar tu cuenta de Stripe para cobrar los tests que vendas online.' },
     { pagina: 'vacios/index.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
     { pagina: 'vacios/index.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cuando haya tests en marcha, verás aquí en qué etapa está cada uno. Ahora todas están a cero.' },
-    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test y nuevo usuario', d: 'Con «Nuevo usuario» das de alta a tu primer usuario; no necesitas tener tests, se lo vinculas más adelante desde su ficha. «Vincular test» sirve cuando ya tengas usuarios y tests en stock.' },
+    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test', d: 'Sirve cuando ya tengas usuarios y tests en stock: eliges al usuario y el tubo, y al vincularlo el usuario recibe el formulario.' },
+    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: 'a.btn.negro[href$="alta-paciente.html"]', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario. No necesitas tener tests, se lo vinculas más adelante desde su ficha.' },
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
     { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos', d: 'Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas. Empieza con «Pedir tests».' },
     { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Pide tests para tenerlos en tu centro. Cuando lleguen, se los vinculas a tus usuarios: vincular es lo que hace que le llegue el formulario. Mientras tanto, puedes dar de alta usuarios igualmente.' },
@@ -80,13 +86,15 @@ window.AUTOGUIA = {
     { pagina: 'cambio-profesional.html', t: 'Cambiar de profesional', d: 'Eliges el profesional nuevo, la sede y el motivo. Si el profesional nuevo es de otra empresa y el usuario tiene tests, se le pide su consentimiento por correo antes de que el cambio se complete.' },
 
     /* Administración */
-    { pagina: 'usuarios-admin.html', tambien: ['usuarios-admin-proveedor.html'], sel: '#bStock', t: 'Añadir stock y nuevo usuario', d: '«Añadir stock» da de alta tubos por su código de barras: eliges el tipo de test (intestinal o vaginal) y dónde quedan. «Nuevo usuario» da de alta a un usuario.' },
+    { pagina: 'usuarios-admin.html', sel: '#bStock', tambien: ['usuarios-admin-proveedor.html'], t: 'Añadir stock', d: 'Da de alta tubos por su código de barras: eliges el tipo de test (intestinal o vaginal) y dónde quedan.' },
+    { pagina: 'usuarios-admin.html', sel: '#bNuevo', tambien: ['usuarios-admin-proveedor.html'], t: 'Nuevo usuario', d: 'Da de alta a un usuario.' },
     { pagina: 'usuarios-admin.html', tambien: ['usuarios-admin-proveedor.html'], sel: '#fQ', t: 'Buscar y filtrar', d: 'Filtra por clínica y estado, oculta los datos de prueba y ordena por último cambio de estado, fecha de alta o código.' },
     { pagina: 'usuarios-admin.html', tambien: ['usuarios-admin-proveedor.html'], sel: '#list', t: 'Todos los tubos y usuarios', d: 'Los tubos de la Lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial de estados; si un tubo tiene una incidencia, sale en rojo.' },
     { pagina: 'usuarios-admin-proveedor.html', sel: '.prov-in', t: 'Proveedor y muestra', d: 'La columna «Proveedor» se puede editar (por defecto Zymo) y la columna «Muestra» recoge los problemas y las repeticiones.' },
     { pagina: 'profesionales-admin.html', sel: '#kpis', t: 'Quién usa la plataforma', d: 'Resumen de hoy: cuántos profesionales han entrado y cuántos tienen informes sin ver. Con «Etiqueta» y los filtros acotas la lista.' },
     { pagina: 'profesionales-admin.html', sel: '#pros', t: 'Cada profesional', d: 'Pulsa un profesional para ver cómo usa la plataforma y editar su configuración. Los que ya no trabajan con nosotros están en Inactivos.' },
-    { pagina: 'profesionales-admin.html', sel: '#bNuevo', t: 'Nuevo profesional y exportar', d: '«Nuevo profesional» lo da de alta y «Exportar» descarga la lista.' },
+    { pagina: 'profesionales-admin.html', sel: '#bNuevo', t: 'Nuevo profesional', d: 'Da de alta a un profesional nuevo.' },
+    { pagina: 'profesionales-admin.html', sel: '#bExp', t: 'Exportar', d: 'Descarga la lista de profesionales.' },
     { pagina: 'pedidos-admin.html', sel: '#bNueva', t: 'Nueva solicitud', d: 'Crea una solicitud de pago para un centro: eliges el centro y los tests que va a pedir.' },
     { pagina: 'pedidos-admin.html', sel: '#aComprobar', t: 'Comprobar pagos', d: 'Revisa ahora si hay pagos nuevos. Debajo ves cuándo fue la última comprobación.' },
     { pagina: 'pedidos-admin.html', sel: '#aTarifa', t: 'Tarifa y facturas', d: 'La tarifa por test (con los precios por centro) y la descarga de las facturas de los pedidos pagados.' },
