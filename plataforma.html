@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup · Plataforma completa</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;background:var(--papel);font-family:var(--text,Arial,sans-serif);color:#161616}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;background:#161616;color:#fff;font-size:13.5px}
+  .top b{font:500 14px var(--display,Arial,sans-serif)}
+  .top .sp{flex:1}
+  .grp{display:flex;align-items:center;gap:6px}
+  .grp>span{color:#b9bbbd;margin-right:2px}
+  .chip{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;padding:5px 12px;font:500 12.5px var(--display,Arial,sans-serif);cursor:pointer}
+  .chip.on{background:#fff;color:#161616;border-color:#fff}
+  .abrir{color:#fff;font-size:12.5px;text-decoration:underline}
+  .cuerpo{flex:1;display:flex;min-height:0}
+  .lista{width:330px;flex:none;overflow:auto;border-right:1px solid rgba(22,22,22,.1);background:#fff;padding:14px 14px 30px}
+  .lista input{width:100%;box-sizing:border-box;border:1px solid rgba(22,22,22,.18);border-radius:999px;padding:9px 14px;font:14px var(--text,Arial,sans-serif);margin-bottom:10px}
+  .lista h2{margin:16px 6px 6px;font:500 12px var(--display,Arial,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#57585A}
+  .fl{display:block;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:9px 10px;cursor:pointer;font:inherit;color:inherit}
+  .fl:hover{background:#F2F4F5}
+  .fl.on{background:#e3edf1;box-shadow:inset 0 0 0 1px #396a7f}
+  .fl b{display:block;font:500 14px/1.3 var(--display,Arial,sans-serif)}
+  .fl small{display:block;color:#57585A;font-size:12.5px;line-height:1.4;margin-top:2px}
+  .vista{flex:1;display:flex;flex-direction:column;min-width:0}
+  .nota{padding:10px 18px;background:#F2F4F5;border-bottom:1px solid rgba(22,22,22,.08);font-size:13.5px;line-height:1.5;color:#3b3c3e}
+  .nota b{color:#161616}
+  iframe{flex:1;width:100%;border:0;background:#fff}
+  .vacio{padding:30px;color:#57585A;font-size:14px}
+  @media(max-width:820px){.cuerpo{flex-direction:column}.lista{width:auto;max-height:38vh;border-right:0;border-bottom:1px solid rgba(22,22,22,.1)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>Plataforma completa</b>
+  <div class="grp"><span>Tipo de consulta:</span><button class="chip" data-m="presencial">Presencial</button><button class="chip" data-m="online">Online</button><button class="chip" data-m="hibrido">Híbrida</button></div>
+  <div class="grp"><span>Vista:</span><button class="chip" data-v="pro">Profesional</button><button class="chip" data-v="admin">Administración</button><button class="chip" data-v="usuario">Usuario y correos</button></div>
+  <span class="sp"></span>
+  <a class="abrir" id="abrir" href="#" target="_blank" rel="noopener">Abrir esta pantalla en una pestaña</a>
+</div>
+<div class="cuerpo">
+  <nav class="lista" id="lista" aria-label="Flujos"></nav>
+  <div class="vista">
+    <div class="nota" id="nota"></div>
+    <iframe id="vista" title="Mockup" src="inicio.html"></iframe>
+  </div>
+</div>
+<script>
+  /* Cada flujo: v (vista), g (grupo), t (título), d (qué se puede hacer), u (pantalla donde empieza).
+     Dentro de la pantalla, el menú de la izquierda y los botones llevan al resto: se puede encadenar cualquier flujo. */
+  var F = [
+    /* Profesional · Inicio */
+    { v: 'pro', g: 'Inicio', t: 'Inicio', d: 'Acciones rápidas, avisos, «Para hoy», nuevo enlace de pago, «Vincular test» y las etapas de tus tests.', u: 'inicio.html' },
+    { v: 'pro', g: 'Inicio', t: 'Inicio de una cuenta nueva (vacío)', d: 'Cómo ve el Inicio un profesional sin usuarios ni tests. Cambia el tipo de consulta arriba.', u: 'vacios/index.html' },
+    /* Usuarios */
+    { v: 'pro', g: 'Usuarios', t: 'Listado de usuarios', d: 'Busca y filtra; pulsa una fila para abrir su ficha. «Vincular test» y «Nuevo usuario» arriba.', u: 'listado-pacientes.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Listado sin usuarios (vacío)', d: 'Estado vacío con la invitación a dar de alta al primer usuario.', u: 'vacios/mockup-pacientes-vacio.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Nuevo usuario', d: 'Alta con los datos del usuario, qué incluye el informe («+ Mujer» opcional) y el consentimiento.', u: 'alta-paciente.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · con test', d: 'Usuario con un test en curso.', u: 'ficha-con-test.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · sin test', d: 'Usuario sin test: vincular uno o enviar enlace de pago.', u: 'ficha-sin-test.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · informe del test', d: 'Informe listo: descargar el PDF, enviarlo, modo consulta, cambio de sede.', u: 'ficha-informe.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · vincular un test', d: 'Con stock, sin stock y con un test ya en curso; primero el enfoque y después el tubo.', u: 'ficha-vincular.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · clínica online', d: 'Enlace de pago y cuestionario del usuario.', u: 'ficha-online.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · formulario y entrega de la muestra', d: 'Enviar el formulario o rellenarlo en consulta, con la foto de la etiqueta del tubo.', u: 'ficha-formulario.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Ficha · cambio de sede con recogida solicitada', d: 'Aviso al cambiar de sede cuando la recogida ya estaba pedida.', u: 'ficha-cambio-sede.html' },
+    { v: 'pro', g: 'Usuarios', t: 'Cambio de profesional con consentimiento', d: 'Editar el usuario, cambiar de profesional y el consentimiento por correo.', u: 'cambio-profesional.html' },
+    /* Stock de tests */
+    { v: 'pro', g: 'Stock de tests', t: 'Stock de tests', d: 'Tus tubos, filtros, vincular a un usuario, mover de sede y pedir más.', u: 'stock-tests.html' },
+    { v: 'pro', g: 'Stock de tests', t: 'Stock sin tests (vacío)', d: 'Estado vacío con la invitación a pedir tests.', u: 'vacios/mockup-stock-vacio.html' },
+    { v: 'pro', g: 'Stock de tests', t: 'Vincular test (y pedir más si no hay stock)', d: 'Elige usuario, enfoque y tubo. Sin stock, te deja pedir desde ahí.', u: 'activar-test.html?abrir=vincular' },
+    { v: 'pro', g: 'Stock de tests', t: 'Pedir más tests', d: 'Elegir cantidad, revisar la solicitud, pagar con tarjeta o transferencia y confirmación.', u: 'pedir-tests.html' },
+    { v: 'pro', g: 'Stock de tests', t: 'Recorrido: pedir tubos sin enfoque', d: 'Todas las pantallas afectadas por el cambio, por pestañas.', u: 'tipo-de-tubo.html' },
+    /* Pedidos y pagos */
+    { v: 'pro', g: 'Pedidos y pagos', t: 'Pedidos y pagos', d: 'Estado de cada pedido de stock, detalle, factura y cancelar la solicitud.', u: 'pagos.html' },
+    { v: 'pro', g: 'Pedidos y pagos', t: 'Pedidos sin datos (vacío)', d: 'Estado vacío de pedidos.', u: 'vacios/mockup-pagos-vacio.html' },
+    /* Cobro online */
+    { v: 'pro', g: 'Cobro online', t: 'Nuevo enlace de pago (2 clics)', d: 'Elegir usuario, enfoque y enviar el enlace; ver el correo que recibe.', u: 'enviar-link-rapido.html' },
+    { v: 'pro', g: 'Cobro online', t: 'Nuevo enlace de pago (versión completa)', d: 'El mismo flujo con la pantalla de Inicio completa y el listado de usuarios.', u: 'enviar-link.html' },
+    /* Cuenta */
+    { v: 'pro', g: 'Cuenta', t: 'Editar cuenta', d: 'Datos personales y direcciones de entrega (desde el desplegable del centro).', u: 'cuenta.html' },
+    { v: 'pro', g: 'Cuenta', t: 'Ajustes', d: 'Cobros con Stripe, formulario online, avisos y acceso.', u: 'ajustes.html' },
+    { v: 'pro', g: 'Cuenta', t: 'Notificaciones', d: 'Avisos del profesional; también le llegan por correo.', u: 'notificaciones.html' },
+    /* Administración */
+    { v: 'admin', g: 'Administración', t: 'Stock y usuarios', d: 'Todos los tubos y usuarios, añadir stock, incidencias e historial.', u: 'usuarios-admin.html' },
+    { v: 'admin', g: 'Administración', t: 'Stock y usuarios · proveedor y muestra', d: 'Columnas «Proveedor» y «Muestra» editables (en revisión).', u: 'usuarios-admin-proveedor.html' },
+    { v: 'admin', g: 'Administración', t: 'Profesionales', d: 'Uso de la plataforma por profesional, alta, edición y exportar.', u: 'profesionales-admin.html' },
+    { v: 'admin', g: 'Administración', t: 'Pedidos', d: 'Solicitudes de pago de los centros, comprobar pagos, tarifa y facturas.', u: 'pedidos-admin.html' },
+    { v: 'admin', g: 'Administración', t: 'Nueva solicitud de pago', d: 'Crear una solicitud para un centro, con sus errores de validación.', u: 'pedido-nuevo-admin.html' },
+    /* Usuario y correos */
+    { v: 'usuario', g: 'Usuario', t: 'Formulario del usuario', d: 'El cuestionario que rellena el usuario, con sus estados (vacío, rellenado, editar).', u: 'formulario-usuario.html' },
+    { v: 'usuario', g: 'Correos', t: 'Todos los correos', d: 'Cada correo de la plataforma por tipo, con el diseño nuevo.', u: 'correos-todos.html' }
+  ];
+  var vista = 'pro', actual = F[0], MODOS = ['presencial', 'online', 'hibrido'];
+  var $ = function (id) { return document.getElementById(id); }, fr = $('vista');
+  function get(k, d) { try { return sessionStorage.getItem(k) || d; } catch (e) { return d; } }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function ruta(u) { return u.split('?')[0]; }
+
+  function pintaLista() {
+    var q = ($('q') && $('q').value || '').toLowerCase(), html = '<input id="q" type="search" placeholder="Buscar un flujo…" value="' + esc(q) + '" aria-label="Buscar un flujo">', g = '';
+    F.forEach(function (f, i) {
+      if (f.v !== vista) return;
+      if (q && (f.t + ' ' + f.d + ' ' + f.g).toLowerCase().indexOf(q) < 0) return;
+      if (f.g !== g) { g = f.g; html += '<h2>' + esc(g) + '</h2>'; }
+      html += '<button type="button" class="fl' + (f === actual ? ' on' : '') + '" data-i="' + i + '"><b>' + esc(f.t) + '</b><small>' + esc(f.d) + '</small></button>';
+    });
+    $('lista').innerHTML = html;
+    var inp = $('q'); inp.addEventListener('input', pintaLista);
+    if (q) { inp.focus(); inp.setSelectionRange(q.length, q.length); }
+  }
+  function marca() {
+    document.querySelectorAll('[data-m]').forEach(function (b) { b.classList.toggle('on', b.dataset.m === get('tema-modo', 'hibrido')); });
+    document.querySelectorAll('[data-v]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === vista); });
+  }
+  function abre(f) {
+    actual = f; vista = f.v;
+    $('nota').innerHTML = '<b>' + esc(f.t) + '.</b> ' + esc(f.d) + ' Para seguir con otro flujo, usa el menú de la pantalla o elige otro a la izquierda.';
+    fr.src = f.u; $('abrir').href = f.u;
+    marca(); pintaLista();
+  }
+  $('lista').addEventListener('click', function (e) { var b = e.target.closest('.fl'); if (b) abre(F[+b.dataset.i]); });
+  document.querySelectorAll('[data-m]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { sessionStorage.setItem('tema-modo', b.dataset.m); } catch (e) {}
+      marca(); try { fr.contentWindow.location.reload(); } catch (e) { fr.src = fr.src; }
+    });
+  });
+  document.querySelectorAll('[data-v]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      vista = b.dataset.v; var primero = F.filter(function (f) { return f.v === vista; })[0]; abre(primero);
+    });
+  });
+  // Al navegar dentro de la pantalla, el flujo de la izquierda sigue a la página abierta y el tipo de consulta se mantiene al día
+  fr.addEventListener('load', function () {
+    try {
+      var p = fr.contentWindow.location.pathname.replace(/^.*\/mockups-plataforma\//, '').replace(/^\//, '');
+      var f = F.filter(function (x) { return ruta(x.u) === p; })[0];
+      if (f && f !== actual) { actual = f; vista = f.v; $('nota').innerHTML = '<b>' + esc(f.t) + '.</b> ' + esc(f.d); pintaLista(); }
+      $('abrir').href = fr.contentWindow.location.href;
+    } catch (e) {}
+    marca();
+  });
+  abre(F[0]);
+</script>
+</body>
+</html>

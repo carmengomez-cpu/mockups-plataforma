@@ -4,6 +4,7 @@ const fs = require('fs'), cp = require('child_process');
 const T = id => `[${id}](https://biotasmart.atlassian.net/browse/${id})`;
 // Cada módulo: título (H2), mockup principal (opcional) y flujos concretos (H3, como subcarpetas del módulo).
 const MODULOS = [
+  { t: 'Mockup de la plataforma completa', main: ['Todos los flujos en una sola pantalla: lista de flujos a la izquierda (profesional, administración, usuario y correos), tipo de consulta y la pantalla abierta; el menú y los botones llevan al resto', 'plataforma.html', ''], flujos: [] },
   { t: 'Mockup de Inicio', main: ['Pantalla de Inicio', 'inicio.html', T('BTV-14')], flujos: [] },
   { t: 'Mockup de Usuarios', main: ['Listado de usuarios', 'listado-pacientes.html', ''], flujos: [
     ['Nuevo usuario (presencial u online)', 'alta-paciente.html', ''],

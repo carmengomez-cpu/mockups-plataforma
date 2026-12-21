@@ -3,11 +3,15 @@
 Prototipos HTML (datos de ejemplo, anonimizados) de la plataforma para centros, con el **diseño nuevo de la plataforma (v3.18)**.
 Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los flujos concretos que se han diseñado dentro de él.
 
-**Última actualización de la página:** 18/12/2026
+**Última actualización de la página:** 21/12/2026
+
+## Mockup de la plataforma completa
+
+**[Todos los flujos en una sola pantalla: lista de flujos a la izquierda (profesional, administración, usuario y correos), tipo de consulta y la pantalla abierta; el menú y los botones llevan al resto](plataforma.html) · _actualizado 21/12/2026_**
 
 ## Mockup de Inicio
 
-**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 17/12/2026_**
+**[Pantalla de Inicio](inicio.html) · [BTV-14](https://biotasmart.atlassian.net/browse/BTV-14) · _actualizado 18/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -17,7 +21,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Usuarios
 
-**[Listado de usuarios](listado-pacientes.html) · _actualizado 17/12/2026_**
+**[Listado de usuarios](listado-pacientes.html) · _actualizado 18/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -27,7 +31,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Nuevo usuario (presencial u online)
 
-[Abrir mockup](alta-paciente.html) · _actualizado 17/12/2026_
+[Abrir mockup](alta-paciente.html) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -37,7 +41,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · informe del test
 
-[Abrir mockup](ficha-informe.html) · _actualizado 17/12/2026_
+[Abrir mockup](ficha-informe.html) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -47,7 +51,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · vincular un test (con y sin stock, con un test en curso)
 
-[Abrir mockup](ficha-vincular.html) · _actualizado 17/12/2026_
+[Abrir mockup](ficha-vincular.html) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -57,7 +61,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · clínica online: enlace de pago y cuestionario
 
-[Abrir mockup](ficha-online.html) · _actualizado 17/12/2026_
+[Abrir mockup](ficha-online.html) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -67,7 +71,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · enviar el cuestionario o rellenarlo en consulta (con foto de la etiqueta del tubo)
 
-[Abrir mockup](ficha-formulario.html) · _actualizado 17/12/2026_
+[Abrir mockup](ficha-formulario.html) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -77,7 +81,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Ficha del usuario · cambio de sede con la recogida ya solicitada (F19)
 
-[Abrir mockup](ficha-cambio-sede.html) · [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) · _actualizado 17/12/2026_
+[Abrir mockup](ficha-cambio-sede.html) · [BTV-42](https://biotasmart.atlassian.net/browse/BTV-42) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -97,7 +101,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Stock
 
-**[Stock de tests](stock-tests.html) · _actualizado 17/12/2026_**
+**[Stock de tests](stock-tests.html) · _actualizado 18/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -107,7 +111,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Vincular test, con pedir tests si no hay stock
 
-[Abrir mockup](activar-test.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · _actualizado 17/12/2026_
+[Abrir mockup](activar-test.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -117,7 +121,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Pedir más tests y revisar la solicitud (F17 / F18)
 
-[Abrir mockup](pedir-tests.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) · _actualizado 17/12/2026_
+[Abrir mockup](pedir-tests.html) · [BTV-40](https://biotasmart.atlassian.net/browse/BTV-40) · [BTV-41](https://biotasmart.atlassian.net/browse/BTV-41) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -127,11 +131,11 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Recorrido: pedir tubos sin enfoque
 
-**[Pedir stock y tests: solo se pide el tipo de tubo (intestinal); el enfoque se elige al crear el usuario. Reúne todas las pantallas cambiadas](tipo-de-tubo.html) · _actualizado 17/12/2026_**
+**[Pedir stock y tests: solo se pide el tipo de tubo (intestinal); el enfoque se elige al crear el usuario. Reúne todas las pantallas cambiadas](tipo-de-tubo.html) · _actualizado 18/12/2026_**
 
 ## Mockup de Pedidos
 
-**[Pedidos, factura y cancelar solicitud (F16)](pagos.html) · [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) · _actualizado 17/12/2026_**
+**[Pedidos, factura y cancelar solicitud (F16)](pagos.html) · [BTV-39](https://biotasmart.atlassian.net/browse/BTV-39) · _actualizado 21/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -173,7 +177,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ## Mockup de Estados vacíos
 
-**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 17/12/2026_**
+**[Inicio, Usuarios, Pedidos y Stock sin datos, según el tipo de consulta](vacios/index.html) · _actualizado 21/12/2026_**
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -337,7 +341,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Stock y usuarios: una sola tabla con usuarios y tubos (un usuario puede tener varios), código del tubo, estado con «Avanzar», seguimiento del transportista e historial
 
-[Abrir mockup](usuarios-admin.html) · _actualizado 17/12/2026_
+[Abrir mockup](usuarios-admin.html) · _actualizado 18/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
