@@ -1,8 +1,8 @@
-/* Autoguía de novedades: en cada pantalla muestra solo las novedades de ESA pantalla (nunca las de otras).
-   Los datos están en novedades.js (cada novedad: pagina + tambien[] con las páginas del mismo módulo).
+/* Autoguía de la plataforma: en cada pantalla muestra solo los pasos de ESA pantalla (nunca los de otras).
+   Los datos están en autoguia.js (cada paso: pagina + tambien[] con las páginas de la misma pestaña).
    Solo se muestra sola desde http(s); en local, añade ?guia=1 a la dirección. */
 (function () {
-  var N = window.NOVEDADES; if (!N || !N.items || !N.items.length) return;
+  var N = window.AUTOGUIA; if (!N || !N.items || !N.items.length) return;
   var base = Tema.base, raiz = base.replace(/^[a-z]+:\/\/[^\/]*/i, '');
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -34,7 +34,7 @@
     '.gn-spot[hidden]{display:none}';
   document.head.appendChild(css);
 
-  var card = document.createElement('div'); card.className = 'gn-card'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Novedades de esta pantalla');
+  var card = document.createElement('div'); card.className = 'gn-card'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Guía de esta pantalla');
   var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'gn-pill'; pill.hidden = true;
   var spot = document.createElement('div'); spot.className = 'gn-spot'; spot.hidden = true; document.body.appendChild(spot);
   document.body.appendChild(card); document.body.appendChild(pill);
@@ -56,17 +56,17 @@
   function nuevo() { return get(CLAVE) !== N.version; }
   function quitaResalte() { objetivo = null; spot.hidden = true; card.style.left = card.style.top = card.style.bottom = ''; card.style.right = ''; }
   function cierra() { quitaResalte(); card.hidden = true; enCurso = false; set(CLAVE, N.version); pintaPill(); }
-  function pintaPill() { pill.innerHTML = (nuevo() ? '<span class="pt"></span>' : '') + 'Novedades'; pill.hidden = !card.hidden; }
+  function pintaPill() { pill.innerHTML = (nuevo() ? '<span class="pt"></span>' : '') + 'Guía'; pill.hidden = !card.hidden; }
   function bienvenida() {
     quitaResalte(); enCurso = false;
-    card.innerHTML = '<p class="gn-ey">Novedades · ' + N.fecha + '</p><h3>' + (items.length === 1 ? 'Hay 1 novedad en esta pantalla' : 'Hay ' + items.length + ' novedades en esta pantalla') + '</h3>' +
-      '<p>Te la enseño aquí mismo, en menos de un minuto.</p>' +
-      '<div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Ver novedades</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>';
+    card.innerHTML = '<p class="gn-ey">Guía de esta pantalla</p><h3>Te enseño para qué sirve</h3>' +
+      '<p>' + (items.length === 1 ? 'Un paso, aquí mismo.' : items.length + ' pasos, en menos de un minuto.') + '</p>' +
+      '<div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Empezar</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>';
     card.hidden = false; pill.hidden = true;
   }
   function muestra(i) {
     var it = items[i]; enCurso = true; paso = i;
-    card.innerHTML = (items.length > 1 ? '<div class="gn-pp">' + items.map(function (x, k) { return '<i' + (k <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div><p class="gn-ey">Novedad ' + (i + 1) + ' de ' + items.length + '</p>' : '<p class="gn-ey">Novedad de esta pantalla</p>') +
+    card.innerHTML = (items.length > 1 ? '<div class="gn-pp">' + items.map(function (x, k) { return '<i' + (k <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div><p class="gn-ey">Paso ' + (i + 1) + ' de ' + items.length + '</p>' : '<p class="gn-ey">Guía de esta pantalla</p>') +
       '<h3>' + it.t + '</h3><p>' + it.d + '</p>' +
       (it.modo && window.Tema && Tema.modo() !== it.modo ? '<p class="gn-modo">Se ve en consulta ' + ({ online: 'online', presencial: 'presencial', hibrido: 'híbrida' })[it.modo] + ': cámbiala en la barra de arriba.</p>' : '') +
       '<div class="gn-pie">' + (it.demo && window.GUIA_DEMO && window.GUIA_DEMO[it.demo] ? '<button type="button" class="gn-b" data-a="demo" style="flex-basis:100%;margin-bottom:2px">Verlo en la pantalla</button>' : '') + (items.length > 1 ? '<button type="button" class="gn-b" data-a="ant"' + (i === 0 ? ' disabled' : '') + '>Anterior</button>' : '') +

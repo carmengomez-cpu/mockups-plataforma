@@ -102,10 +102,10 @@
     });
   }
 
-  // Autoguía de novedades (novedades.js + guia-novedades.js): sale al abrir el enlace tras una actualización
+  // Autoguía de cada pestaña (autoguia.js + guia-novedades.js): sale sola la primera vez que se abre la pantalla
   function cargaGuia() {
     if (document.getElementById('guia-nov-js')) return;
-    var n = document.createElement('script'); n.src = base + 'novedades.js?v=' + Date.now(); n.onload = function () { var g = document.createElement('script'); g.id = 'guia-nov-js'; g.src = base + 'guia-novedades.js?v=' + Date.now(); document.body.appendChild(g); }; document.body.appendChild(n);
+    var n = document.createElement('script'); n.src = base + 'autoguia.js?v=' + Date.now(); n.onload = function () { var g = document.createElement('script'); g.id = 'guia-nov-js'; g.src = base + 'guia-novedades.js?v=' + Date.now(); document.body.appendChild(g); }; document.body.appendChild(n);
   }
 
   window.Tema = {
