@@ -37,12 +37,13 @@ window.AUTOGUIA = {
 
     /* Pedidos */
     { pagina: 'pagos.html', sel: '#fEstado', t: 'Filtros', d: 'Filtra los pedidos por estado (pendiente de pago, pagado o solicitud cancelada) y por fecha de solicitud o de pago.' },
-    { pagina: 'pagos.html', sel: '#list', t: 'Los pedidos de stock de tu centro', d: 'Cada pedido es una compra de tests para tu stock. Los pendientes de pago salen primero. Pulsa uno para ver su detalle.' },
-    { pagina: 'pagos.html', t: 'Detalle del pedido y nuevo pedido', d: 'En el detalle ves el resumen y el seguimiento del envío, puedes descargar la factura y cancelar la solicitud mientras esté pendiente de pago. Con «Nuevo pedido» pides más tests.' },
+    { pagina: 'pagos.html', sel: '#list', t: 'Pedidos y pagos', d: 'Aquí sigues el estado de tus pedidos de stock, con su pago y su envío, y descargas las facturas. Los pendientes de pago salen primero. Pulsa un pedido para ver su detalle.' },
+    { pagina: 'pagos.html', t: 'Detalle del pedido', d: 'Ves el resumen y el seguimiento del envío, descargas la factura y puedes cancelar la solicitud mientras esté pendiente de pago. Para pedir más tests, ve a «Stock de tests».' },
 
     /* Stock */
     { pagina: 'stock-tests.html', sel: 'div:has(> .kpi)', t: 'Tu stock', d: 'Cuántos tubos tienes libres en el centro, cuántos están vinculados a usuarios y cuántos van en camino.' },
     { pagina: 'stock-tests.html', sel: '#accEntregar', t: 'Vincular a un usuario', d: 'El test sale del stock en cuanto se lo das a un usuario. Vincularlo es lo que hace que le llegue el formulario: si pides tests para ti y no los vinculas, no se envía nada.' },
+    { pagina: 'stock-tests.html', sel: 'a.acc-st[href*="pedir-tests"]', t: 'Pedir más', d: 'Pide más tests para tu stock: sin mínimo, llegan en 3-4 días laborables. El estado del pedido y su factura los ves después en «Pedidos y pagos».' },
     { pagina: 'stock-tests.html', sel: '#est', t: 'Filtrar tus tubos', d: 'Filtra por sede y por estado: libres o con un usuario. Marca uno o varios tubos para vincularlos, ver la ficha del usuario o moverlos de sede.' },
     { pagina: 'stock-tests.html', sel: '#tbody', t: 'Cada tubo, del cajón al laboratorio', d: 'La tabla muestra el código de cada tubo, su test y enfoque, el estado, la sede y desde cuándo está así.' },
 
@@ -73,7 +74,7 @@ window.AUTOGUIA = {
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test', d: 'Sirve cuando ya tengas usuarios y tests en stock: eliges al usuario y el tubo, y al vincularlo el usuario recibe el formulario.' },
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: 'a.btn.negro[href$="alta-paciente.html"]', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario. No necesitas tener tests, se lo vinculas más adelante desde su ficha.' },
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
-    { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos de stock', d: 'Aquí verás cada pedido de tests de tu centro, con su estado de pago y de envío, y sus facturas. Empieza con «Pedir tests».' },
+    { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos de stock', d: 'Aquí seguirás el estado de tus pedidos de stock y descargarás sus facturas. Para pedir tests, ve a «Stock de tests».' },
     { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Pide tests para tenerlos en tu centro. Cuando lleguen, se los vinculas a tus usuarios: vincular es lo que hace que le llegue el formulario. Mientras tanto, puedes dar de alta usuarios igualmente.' },
 
     /* Flujos: vincular test, pedir más tests, enlace de pago, cambio de profesional */
