@@ -34,7 +34,7 @@
     '.gn-b.neg{background:#396a7f;color:#fff;box-shadow:none}.gn-b.neg:hover{background:#2e5566}.gn-b:disabled{opacity:.4;cursor:default}' +
     '.gn-x{border:0;background:none;color:#57585A;font:13px var(--text,Arial,sans-serif);cursor:pointer;padding:6px 4px}' +
     '.gn-pp{display:flex;gap:4px;margin:0 0 10px}.gn-pp i{height:4px;flex:1;border-radius:2px;background:rgba(22,22,22,.12)}.gn-pp i.on{background:#396a7f}' +
-    '.gn-pill{position:fixed;left:20px;bottom:20px;z-index:110;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:#396a7f;color:#fff;font:600 21px/44px var(--display,Arial,sans-serif);text-align:center;cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}' +
+    '.gn-pill{position:fixed;right:20px;bottom:20px;z-index:110;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:#396a7f;color:#fff;font:600 21px/44px var(--display,Arial,sans-serif);text-align:center;cursor:pointer;box-shadow:0 8px 24px rgba(22,22,22,.25)}' +
     '.gn-pill:hover{background:#2e5566}.gn-pill[hidden]{display:none}' +
     '.gn-vel{position:fixed;inset:0;z-index:115;background:rgba(22,22,22,.5)}.gn-vel[hidden]{display:none}' +
     '.gn-card.gn-centro{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:420px;padding:24px 24px 20px;z-index:120}.gn-card.gn-centro h3{font-size:20px;margin-bottom:8px}' +
@@ -69,7 +69,7 @@
   function bienvenida() {   // primera vez en la pantalla: ventana que pregunta si quiere hacer el recorrido
     vigentes(); quitaResalte(); enCurso = false;
     card.innerHTML = '<h3>¿Quieres hacer un recorrido por esta pantalla?</h3>' +
-      '<p>Te explico para qué sirve y qué puedes hacer en ella (' + (items.length === 1 ? '1 paso' : items.length + ' pasos') + ', en menos de un minuto). Después tendrás el botón <b>?</b> abajo a la izquierda para repetirlo cuando quieras.</p>' +
+      '<p>Te explico para qué sirve y qué puedes hacer en ella (' + (items.length === 1 ? '1 paso' : items.length + ' pasos') + ', en menos de un minuto). Después tendrás el botón <b>?</b> abajo a la derecha para repetirlo cuando quieras.</p>' +
       '<div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Hacer el recorrido</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>';
     card.classList.add('gn-centro'); vel.hidden = false; card.hidden = false; pill.hidden = true;
   }
