@@ -61,7 +61,7 @@ window.AUTOGUIA = {
     { pagina: 'ficha-informe.html', tambien: GUIA_SEDE.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
 
     /* Estados vacíos */
-    { pagina: 'vacios/index.html', sel: '#accRow', t: 'Empieza por aquí', d: 'Da de alta a tu primer usuario o pide tests para tu centro. «Enviar formulario» se activa cuando tengas usuarios con test.' },
+    { pagina: 'vacios/index.html', sel: '#accRow', t: 'Empieza por aquí', d: 'Da de alta a tu primer usuario. Podrás enviarle el formulario en cuanto tenga un test vinculado en su perfil. Si tu consulta es presencial o híbrida, también puedes pedir tests para tener stock en tu centro.' },
     { pagina: 'vacios/index.html', sel: '#cardHoy', t: 'Para hoy', d: 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir. Mientras no haya nada, te propone activar tu cuenta de Stripe para cobrar los tests que vendas online.' },
     { pagina: 'vacios/index.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
     { pagina: 'vacios/index.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cuando haya tests en marcha, verás aquí en qué etapa está cada uno. Ahora todas están a cero.' },
