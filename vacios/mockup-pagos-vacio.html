@@ -88,6 +88,11 @@
   .flt-pie .lnk-del{padding:0 2px;font-size:12.5px}
   .lnk-del{font:500 13px var(--display);color:var(--rojo);padding:6px 4px;background:none;border:0;white-space:nowrap}
   .lnk-del:hover{text-decoration:underline}
+  .acc-c{white-space:nowrap}
+  .kebab{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--tinta);cursor:pointer;margin-left:-8px}.kebab:hover{background:var(--cobalto2)}
+  .kmenu{position:fixed;z-index:60;background:#fff;border-radius:14px;padding:6px;min-width:200px;box-shadow:0 0 0 1px rgba(22,22,22,.08),0 12px 32px rgba(22,22,22,.18)}.kmenu[hidden]{display:none}
+  .kmenu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--tinta)}.kmenu button:hover:not(:disabled){background:var(--cobalto2)}
+  .kmenu button:disabled{color:var(--gris2);cursor:not-allowed}.kmenu button.peli{color:var(--rojo)}
 </style>
 </head>
 <body>
@@ -97,7 +102,7 @@
   <main class="main">
     <span class="cel cel-doble" aria-hidden="true"></span>
     <div class="cabecera">
-      <div><h1>Pedidos</h1><p class="meta">Los pedidos de tu centro, los pendientes de pago primero.</p></div>
+      <div><h1>Pedidos y pagos</h1><p class="meta">Los pedidos de tu centro, los pendientes de pago primero.</p></div>
     </div>
     <div class="card">
       <div class="flt">
@@ -116,9 +121,9 @@
         </table>
       </div>
       <div class="vac">
-        <span class="e">▤</span><h2>Aún no tienes pedidos</h2>
-        <p>Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas.</p>
-        <div class="acciones"><a class="btn negro" href="../pedir-tests.html?desde=pedidos">Pedir tests</a></div>
+        <span class="e">▤</span><h2>Aún no tienes pedidos de stock</h2>
+        <p>Aquí seguirás el estado de tus pedidos de stock y descargarás sus facturas. Para pedir tests, ve a «Stock de tests».</p>
+        <div class="acciones"><a class="btn negro" href="mockup-stock-vacio.html">Ir a Stock de tests</a></div>
       </div>
     </div>
   </main>
@@ -133,6 +138,5 @@
       onStep: function (m) { Tema.setModo(m); aplica(m); Tema.setStep(m); } } });
   aplica(Tema.modo());
 </script>
-<script src="../actualizar.js"></script>
 </body>
 </html>

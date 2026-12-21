@@ -55,9 +55,8 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
         <div class="q-row">
           <div class="q-camp"><input id="qEmail" type="text" inputmode="email" placeholder="Escribe un email o busca entre tus usuarios" autocomplete="off" aria-label="Email del usuario"></div>
           <div class="chips-e" role="group" aria-label="Enfoque del test">
-            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Nutrición</button>
-            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--cobalto)"></i>Intestinal · Mujer</button>
-            <button type="button" class="chip-e" aria-pressed="false"><i style="background:var(--coral)"></i>Vaginal</button>
+            <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Informe intestinal</button>
+            <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>+ Mujer</button>
           </div>
           <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
         </div>
@@ -119,7 +118,7 @@ ${vac('○', 'Aún no tienes usuarios', '<span id="usTxt">Da de alta a tu primer
 // ---------- Pedidos ----------
 escribe('mockup-pagos-vacio.html', cabecera('pagos.html', 'Pedidos vacío') + `    <span class="cel cel-doble" aria-hidden="true"></span>
     <div class="cabecera">
-      <div><h1>Pedidos</h1><p class="meta">Los pedidos de tu centro, los pendientes de pago primero.</p></div>
+      <div><h1>Pedidos y pagos</h1><p class="meta">Los pedidos de tu centro, los pendientes de pago primero.</p></div>
     </div>
     <div class="card">
       <div class="flt">
@@ -137,13 +136,13 @@ escribe('mockup-pagos-vacio.html', cabecera('pagos.html', 'Pedidos vacío') + ` 
           <thead><tr><th><span class="sortb">Estado</span></th><th><span class="sortb">Fecha de solicitud</span></th><th><span class="sortb">Fecha de pago</span></th><th class="r"><span class="sortb">Total</span></th><th></th></tr></thead>
         </table>
       </div>
-${vac('▤', 'Aún no tienes pedidos', 'Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas.', '<a class="btn negro" href="../pedir-tests.html?desde=pedidos">Pedir tests</a>')}    </div>
+${vac('▤', 'Aún no tienes pedidos de stock', 'Aquí seguirás el estado de tus pedidos de stock y descargarás sus facturas. Para pedir tests, ve a «Stock de tests».', '<a class="btn negro" href="mockup-stock-vacio.html">Ir a Stock de tests</a>')}    </div>
 ` + pie('pedidos', 'Pedidos vacío'));
 
 // ---------- Stock ----------
 escribe('mockup-stock-vacio.html', cabecera('stock-tests.html', 'Stock vacío') + `    <span class="cel cel-capA" aria-hidden="true"></span>
     <div class="cabecera">
-      <div><h1>Stock</h1><p class="meta">Cada tubo, del cajón del centro al laboratorio.</p></div>
+      <div><h1>Stock de tests</h1><p class="meta">Cada tubo, del cajón del centro al laboratorio.</p></div>
     </div>
 
     <div class="acciones-st">

@@ -18,7 +18,7 @@
   .tabla-us{table-layout:fixed;min-width:940px}
   .tabla-us th,.tabla-us td{padding-left:10px;padding-right:10px}
   .tabla-us th:last-child,.tabla-us td:last-child{text-align:center}
-  .tabla-us .sede-sel{width:100%;max-width:130px}
+  .tabla-us .sede-sel{width:100%;max-width:120px}
   .sede-sel:hover{box-shadow:inset 0 0 0 1px var(--cobalto)}
   .conf-sede{display:flex;gap:10px;align-items:center;font-size:15px;padding:12px 14px;border-radius:14px;background:var(--papel2);font-family:var(--display)}
   .vacio-f td{text-align:center;color:var(--gris);padding:34px 0}
@@ -48,7 +48,7 @@
       </div>
       <div class="tabla-wrap">
         <table class="tabla-min tabla-us"><colgroup><col style="width:23%"><col style="width:15%"><col style="width:15%"><col style="width:9%"><col style="width:13%"><col style="width:19%"><col style="width:6%"></colgroup>
-          <thead><tr><th>Usuario</th><th>Test</th><th>Enfoque</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
+          <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
         </table>
       </div>
       <div class="vac">
@@ -73,6 +73,5 @@
       onStep: function (m) { Tema.setModo(m); aplica(m); Tema.setStep(m); } } });
   aplica(Tema.modo());
 </script>
-<script src="../actualizar.js"></script>
 </body>
 </html>
