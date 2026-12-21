@@ -4,9 +4,10 @@
    Cada paso: pagina (ruta desde la raíz), tambien (otras páginas de la misma pestaña, opcional), sel (elemento a resaltar, opcional),
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto).
    Las novedades de cada tanda ya no van aquí: son para el equipo de desarrollo (novedades.js y el documento del sprint). */
-var FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html'];
+var GUIA_FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
+var GUIA_SEDE = GUIA_FICHAS.concat(['aviso-cambio-sede.html', 'aviso-cambio-sede-ficha.html']);
 window.AUTOGUIA = {
-  version: 'guia-2026-12-21',
+  version: 'guia-2026-12-21b',
   items: [
     /* Inicio */
     { pagina: 'inicio.html', sel: '#accRow', t: 'Acciones rápidas', d: 'Lo que más haces, a un clic: dar de alta a un usuario nuevo, mandarle el cuestionario o pedir más tests para tu centro.' },
@@ -21,10 +22,10 @@ window.AUTOGUIA = {
     { pagina: 'listado-pacientes.html', sel: '#rows', t: 'La lista de usuarios', d: 'Cada fila muestra el test y su enfoque, el estado, la fecha, la sede, la última novedad y el informe. Pulsa una fila para abrir la ficha del usuario.' },
 
     /* Ficha del usuario (dentro de Usuarios) */
-    { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), t: 'Ficha del usuario', d: 'Aquí está todo lo de un usuario: el pago del test, el formulario, su sede, el informe, los datos de contacto y la recogida de la muestra.' },
-    { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#formSt', t: 'Formulario', d: 'Te dice si el usuario ya ha rellenado el cuestionario. Puedes enviárselo por correo o rellenarlo tú con él en consulta.' },
-    { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '.dato:has(#enfDato)', t: 'Enfoque del test', d: 'El informe es siempre el intestinal; aquí ves si además lleva «+ Mujer». Si le vinculas otro test, puedes cambiarlo.' },
-    { pagina: 'ficha-informe.html', tambien: FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#panel', t: 'Informe, microbiota, formulario y notas', d: 'Las pestañas de la derecha: el informe del test (con descarga en PDF), la microbiota, las respuestas del formulario y tus notas.' },
+    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), t: 'Ficha del usuario', d: 'Aquí está todo lo de un usuario: el pago del test, el formulario, su sede, el informe, los datos de contacto y la recogida de la muestra.' },
+    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#formSt', t: 'Formulario', d: 'Te dice si el usuario ya ha rellenado el cuestionario. Puedes enviárselo por correo o rellenarlo tú con él en consulta.' },
+    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '.dato:has(#enfDato)', t: 'Enfoque del test', d: 'El informe es siempre el intestinal; aquí ves si además lleva «+ Mujer». Si le vinculas otro test, puedes cambiarlo.' },
+    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#panel', t: 'Informe, microbiota, formulario y notas', d: 'Las pestañas de la derecha: el informe del test (con descarga en PDF), la microbiota, las respuestas del formulario y tus notas.' },
 
     /* Nuevo usuario */
     { pagina: 'alta-paciente.html', sel: '#alta', t: 'Nuevo usuario', d: 'El alta solo recoge los datos del usuario. El test se le da después: vinculando un tubo de tu stock o enviándole un enlace de pago.' },
@@ -54,6 +55,44 @@ window.AUTOGUIA = {
     { pagina: 'ajustes.html', sel: '#sStripe', t: 'Cobro con Stripe', d: 'Tus usuarios online pagan en tu propia cuenta de Stripe y BIOTASMART recibe su parte automáticamente. Desde aquí vas a tu panel de Stripe.' },
     { pagina: 'ajustes.html', sel: '#sForm', t: 'Formulario de los tests online', d: 'Al entregar un pedido pagado con enlace de pago, enviamos al comprador el formulario de cada test con el nombre de tu clínica. Viene encendido; puedes apagarlo.' },
     { pagina: 'ajustes.html', sel: '#avisos', t: 'Avisos', d: 'Elige quién recibe cada aviso: las cuentas de tu clínica y, si quieres, otros correos. Un aviso sin nadie no se envía.' },
-    { pagina: 'ajustes.html', sel: '#sInf', t: 'Quién recibe el informe', d: 'El informe completo te llega solo a ti. El usuario no recibe nada solo: tú decides qué le entregas desde su ficha.' }
+    { pagina: 'ajustes.html', sel: '#sInf', t: 'Quién recibe el informe', d: 'El informe completo te llega solo a ti. El usuario no recibe nada solo: tú decides qué le entregas desde su ficha.' },
+
+    /* Cambio de sede: en toda ficha */
+    { pagina: 'ficha-informe.html', tambien: GUIA_SEDE.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
+
+    /* Estados vacíos */
+    { pagina: 'vacios/index.html', sel: '#accRow', t: 'Empieza por aquí', d: 'Da de alta a tu primer usuario o pide tests para tu centro. «Enviar formulario» se activa cuando tengas usuarios con test.' },
+    { pagina: 'vacios/index.html', sel: '#cardHoy', t: 'Para hoy', d: 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir. Mientras no haya nada, te propone activar tu cuenta de Stripe para cobrar los tests que vendas online.' },
+    { pagina: 'vacios/index.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
+    { pagina: 'vacios/index.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cuando haya tests en marcha, verás aquí en qué etapa está cada uno. Ahora todas están a cero.' },
+    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test y nuevo usuario', d: 'Con «Nuevo usuario» das de alta a tu primer usuario; no necesitas tener tests, se lo vinculas más adelante desde su ficha. «Vincular test» sirve cuando ya tengas usuarios y tests en stock.' },
+    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
+    { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos', d: 'Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas. Empieza con «Pedir tests».' },
+    { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Pide tests para tenerlos en tu centro. Cuando lleguen, se los vinculas a tus usuarios: vincular es lo que hace que le llegue el formulario. Mientras tanto, puedes dar de alta usuarios igualmente.' },
+
+    /* Flujos: vincular test, pedir más tests, enlace de pago, cambio de profesional */
+    { pagina: 'activar-test.html', tambien: ['pedir-tests.html'], t: 'Vincular un test a un usuario', d: 'Eliges al usuario, qué incluye el informe (el intestinal va siempre; «+ Mujer» es opcional) y el tubo de tu stock. Al vincularlo, el usuario recibe el formulario.' },
+    { pagina: 'activar-test.html', tambien: ['pedir-tests.html'], t: 'Si no tienes tests en stock', d: 'Te lo dice y puedes pedir más desde ahí mismo. Pedir tests solo llena tu stock: hasta que no vinculas un tubo a un usuario, no se le envía nada.' },
+    { pagina: 'activar-test.html', tambien: ['pedir-tests.html'], t: 'Pedir más tests', d: 'Eliges cuántos tests de cada tipo, revisas la dirección de entrega y pagas con tarjeta o por transferencia. Llegan en 3-4 días laborables.' },
+    { pagina: 'enviar-link-rapido.html', tambien: ['enviar-link.html'], sel: '#quick', t: 'Nuevo enlace de pago', d: 'Elige al usuario (o escribe su correo), marca si el informe lleva «+ Mujer» y pulsa «Enviar enlace». Cada enlace es para 1 test y 1 usuario.' },
+    { pagina: 'enviar-link-rapido.html', tambien: ['enviar-link.html'], t: 'Qué recibe el usuario', d: 'Un correo de BIOTASMART en nombre de tu centro, con el enlace para comprar y pagar su test. Lo verás en Usuarios desde ese momento. Si le das el test en mano, no uses el enlace: usa «Vincular test».' },
+    { pagina: 'cambio-profesional.html', t: 'Editar usuario', d: 'Cambia nombre, apellidos, correo, teléfono y fecha de nacimiento. El correo es obligatorio: hace falta para avisarle y pedirle el consentimiento cuando cambie de profesional.' },
+    { pagina: 'cambio-profesional.html', t: 'Cambiar de profesional', d: 'Eliges el profesional nuevo, la sede y el motivo. Si el profesional nuevo es de otra empresa y el usuario tiene tests, se le pide su consentimiento por correo antes de que el cambio se complete.' },
+
+    /* Administración */
+    { pagina: 'usuarios-admin.html', tambien: ['usuarios-admin-proveedor.html'], sel: '#bStock', t: 'Añadir stock y nuevo usuario', d: '«Añadir stock» da de alta tubos por su código de barras: eliges el tipo de test (intestinal o vaginal) y dónde quedan. «Nuevo usuario» da de alta a un usuario.' },
+    { pagina: 'usuarios-admin.html', tambien: ['usuarios-admin-proveedor.html'], sel: '#fQ', t: 'Buscar y filtrar', d: 'Filtra por clínica y estado, oculta los datos de prueba y ordena por último cambio de estado, fecha de alta o código.' },
+    { pagina: 'usuarios-admin.html', tambien: ['usuarios-admin-proveedor.html'], sel: '#list', t: 'Todos los tubos y usuarios', d: 'Los tubos de la Lanzadera y de las clínicas, en cualquier estado. Pulsa una fila para ver su historial de estados; si un tubo tiene una incidencia, sale en rojo.' },
+    { pagina: 'usuarios-admin-proveedor.html', sel: '.prov-in', t: 'Proveedor y muestra', d: 'La columna «Proveedor» se puede editar (por defecto Zymo) y la columna «Muestra» recoge los problemas y las repeticiones.' },
+    { pagina: 'profesionales-admin.html', sel: '#kpis', t: 'Quién usa la plataforma', d: 'Resumen de hoy: cuántos profesionales han entrado y cuántos tienen informes sin ver. Con «Etiqueta» y los filtros acotas la lista.' },
+    { pagina: 'profesionales-admin.html', sel: '#pros', t: 'Cada profesional', d: 'Pulsa un profesional para ver cómo usa la plataforma y editar su configuración. Los que ya no trabajan con nosotros están en Inactivos.' },
+    { pagina: 'profesionales-admin.html', sel: '#bNuevo', t: 'Nuevo profesional y exportar', d: '«Nuevo profesional» lo da de alta y «Exportar» descarga la lista.' },
+    { pagina: 'pedidos-admin.html', sel: '#bNueva', t: 'Nueva solicitud', d: 'Crea una solicitud de pago para un centro: eliges el centro y los tests que va a pedir.' },
+    { pagina: 'pedidos-admin.html', sel: '#aComprobar', t: 'Comprobar pagos', d: 'Revisa ahora si hay pagos nuevos. Debajo ves cuándo fue la última comprobación.' },
+    { pagina: 'pedidos-admin.html', sel: '#aTarifa', t: 'Tarifa y facturas', d: 'La tarifa por test (con los precios por centro) y la descarga de las facturas de los pedidos pagados.' },
+    { pagina: 'pedidos-admin.html', sel: '#list', t: 'Solicitudes de pago de los centros', d: 'Cada solicitud con su estado: pendiente de pago, pagado, entregado o cancelado. Filtra por origen, centro, sede, forma de pago, estado o fechas.' },
+    { pagina: 'pedido-nuevo-admin.html', sel: '#cen', t: 'Centro y tests', d: 'Elige el centro y añade una línea por cada tipo de test que va a pedir (mínimo, 1 tubo por pedido). El total definitivo lo calcula el servidor al guardar.' },
+    { pagina: 'pedido-nuevo-admin.html', sel: '#notas', t: 'Notas internas', d: 'Solo las ve el equipo; el centro no.' },
+    { pagina: 'pedido-nuevo-admin.html', sel: '#bEnv', t: 'Guardar', d: '«Guardar borrador» deja la solicitud sin enviar. «Guardar y enviar» se la manda al centro.' }
   ]
 };

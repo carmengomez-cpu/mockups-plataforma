@@ -108,6 +108,8 @@
     var n = document.createElement('script'); n.src = base + 'autoguia.js?v=' + Date.now(); n.onload = function () { var g = document.createElement('script'); g.id = 'guia-nov-js'; g.src = base + 'guia-novedades.js?v=' + Date.now(); document.body.appendChild(g); }; document.body.appendChild(n);
   }
 
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cargaGuia); else cargaGuia();   // también en las pantallas sin menú de clínica (administración)
+
   window.Tema = {
     base: base,
     area: function () { return area; },
