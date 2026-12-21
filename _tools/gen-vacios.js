@@ -31,7 +31,7 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
     <h1 class="titular">Hola, Marta</h1>
 
     <div class="acciones-st" id="accRow">
-      <a class="acc-st" href="../alta-paciente.html" style="text-decoration:none">
+      <a class="acc-st" id="accNuevo" href="../alta-paciente.html" style="text-decoration:none">
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
       <button type="button" class="acc-st" id="accCuest" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
@@ -79,7 +79,7 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
     $('quickCard').hidden = presencial;
     $('fila2').classList.toggle('solo', presencial);          // presencial: sin enlace de pago, «Para hoy» a todo el ancho
     $('quickNota').hidden = !hibrido;                         // híbrido: aclarar que es solo para compras online
-    $('accPedir').hidden = online;                            // online: sin stock físico, no se piden tests
+    $('accPedir').hidden = online; $('accNuevo').hidden = online;   // online: el usuario se crea al enviar el enlace de pago                            // online: sin stock físico, no se piden tests
     $('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';
     $('etapaStock').hidden = online; $('etapaCli').hidden = online;
     $('hoyTxt').textContent = online ? 'Aquí verás los recordatorios del día: cuestionarios sin rellenar y enlaces de pago pendientes.' : 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.';
@@ -92,7 +92,7 @@ escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuar
       <div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
       <div class="acciones">
         <button type="button" class="btn borde" id="accVincular" disabled>Vincular test</button>
-        <a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>
+        <a class="btn negro" id="accNuevoU" href="../alta-paciente.html">Nuevo usuario</a>
       </div>
     </div>
 
@@ -109,9 +109,10 @@ escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuar
           <thead><tr><th>Usuario</th><th>Test</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
         </table>
       </div>
-${vac('○', 'Aún no tienes usuarios', '<span id="usTxt">Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.</span>', '<a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>', '<span id="usPista">¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a></span>')}    </div>
+${vac('○', 'Aún no tienes usuarios', '<span id="usTxt">Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.</span>', '<a class="btn negro" id="usNuevo" href="../alta-paciente.html">Nuevo usuario</a>', '<span id="usPista">¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a></span>')}    </div>
 ` + pie('usuarios', 'Usuarios vacío', `    $('accVincular').hidden = m === 'online';                 // online: no hay tests que vincular, se cobra con enlace de pago
-    $('usTxt').textContent = m === 'online' ? 'Da de alta a tu primer usuario. Después podrás enviarle el enlace de pago de su test desde su ficha o desde Inicio.' : 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.';
+    $('accNuevoU').hidden = m === 'online'; $('usNuevo').hidden = m === 'online';   // online: el usuario no se crea a mano, nace al enviar el enlace de pago
+    $('usTxt').textContent = m === 'online' ? 'Un usuario online se crea al enviarle el enlace de pago desde Inicio. Aparecerá aquí con su correo y el estado «Pendiente de pago»; cuando rellene sus datos y pague, verás todos sus datos.' : 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.';
     $('usPista').hidden = m === 'online';
 `));
 

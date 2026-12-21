@@ -34,7 +34,7 @@
       <div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
       <div class="acciones">
         <button type="button" class="btn borde" id="accVincular" disabled>Vincular test</button>
-        <a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a>
+        <a class="btn negro" id="accNuevoU" href="../alta-paciente.html">Nuevo usuario</a>
       </div>
     </div>
 
@@ -54,7 +54,7 @@
       <div class="vac">
         <span class="e">○</span><h2>Aún no tienes usuarios</h2>
         <p><span id="usTxt">Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.</span></p>
-        <div class="acciones"><a class="btn negro" href="../alta-paciente.html">Nuevo usuario</a></div>
+        <div class="acciones"><a class="btn negro" id="usNuevo" href="../alta-paciente.html">Nuevo usuario</a></div>
         <p class="pista"><span id="usPista">¿Todavía no tienes tests? <a class="lnk" href="../pedir-tests.html">Pedir tests</a></span></p>
       </div>
     </div>
@@ -65,7 +65,8 @@
   var $ = function (id) { return document.getElementById(id); };
   function aplica(m) {
     $('accVincular').hidden = m === 'online';                 // online: no hay tests que vincular, se cobra con enlace de pago
-    $('usTxt').textContent = m === 'online' ? 'Da de alta a tu primer usuario. Después podrás enviarle el enlace de pago de su test desde su ficha o desde Inicio.' : 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.';
+    $('accNuevoU').hidden = m === 'online'; $('usNuevo').hidden = m === 'online';   // online: el usuario no se crea a mano, nace al enviar el enlace de pago
+    $('usTxt').textContent = m === 'online' ? 'Un usuario online se crea al enviarle el enlace de pago desde Inicio. Aparecerá aquí con su correo y el estado «Pendiente de pago»; cuando rellene sus datos y pague, verás todos sus datos.' : 'Da de alta a tu primer usuario. No necesitas tener tests: podrás vincularle uno más adelante desde su ficha.';
     $('usPista').hidden = m === 'online';
   }
   Tema.shell({ nav: 'usuarios', links: {inicio:'index.html',usuarios:'mockup-pacientes-vacio.html',pedidos:'mockup-pagos-vacio.html',stock:'mockup-stock-vacio.html'},

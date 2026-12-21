@@ -10,19 +10,21 @@ window.AUTOGUIA = {
   version: 'guia-2026-12-21b',
   items: [
     /* Inicio */
-    { pagina: 'inicio.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Da de alta a un usuario nuevo en tu centro.' },
+    { solo: ['presencial', 'hibrido'], pagina: 'inicio.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Da de alta a un usuario nuevo en tu centro.' },
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario', d: 'Le envías al usuario el cuestionario general de tu cuenta, por correo o con el enlace.' },
-    { pagina: 'inicio.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Pides stock de tests para tu clínica; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario.</b>' },
+    { solo: ['presencial', 'hibrido'], pagina: 'inicio.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Pides stock de tests para tu clínica; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario.</b>' },
     { pagina: 'inicio.html', sel: '#avisos', t: 'Avisos de tus pedidos', d: 'Si tienes muestras listas para recoger o un pedido de tests en camino, te lo cuenta aquí, con el botón para solicitar la recogida o ver el pedido.' },
     { pagina: 'inicio.html', sel: '#cardHoy', t: 'Para hoy', d: 'Las tareas pendientes con tus usuarios, por ejemplo cuestionarios sin rellenar o muestras sin entregar. Cada una lleva su botón para enviar el recordatorio.' },
-    { pagina: 'inicio.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online: eliges qué incluye el informe y le envías el enlace. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
+    { solo: ['hibrido'], pagina: 'inicio.html', sel: '#quickCard', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online: eliges qué incluye el informe y le envías el enlace. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
+    { solo: ['online'], pagina: 'inicio.html', sel: '#quickCard', t: 'Nuevo enlace de pago', d: 'Así se crea un usuario online: escribe su correo, elige qué incluye el informe y envía el enlace. <b>El usuario aparece en Usuarios con su correo y el estado «Pendiente de pago»</b>; cuando rellene sus datos y pague, verás todos sus datos.' },
     { pagina: 'inicio.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cada test pasa por etapas: en tu centro, cuestionario enviado, listo para recoger, en el laboratorio e informe listo. Toca una etapa para ver quién está en ella.' },
 
     /* Usuarios */
-    { pagina: 'listado-pacientes.html', sel: 'a.btn.negro[href$="alta-paciente.html"]', t: 'Nuevo usuario', d: 'Da de alta a un usuario. No necesitas tener tests: se lo vinculas más adelante desde su ficha.' },
-    { pagina: 'listado-pacientes.html', sel: '#accVincular', t: 'Vincular test', d: 'Entrega un tubo de tu stock a un usuario que ya tienes. <b>Al vincularlo, el usuario recibe el formulario.</b>' },
+    { solo: ['presencial', 'hibrido'], pagina: 'listado-pacientes.html', sel: '#accNuevoU', t: 'Nuevo usuario', d: 'Da de alta a un usuario. No necesitas tener tests: se lo vinculas más adelante desde su ficha.' },
+    { solo: ['presencial', 'hibrido'], pagina: 'listado-pacientes.html', sel: '#accVincular', t: 'Vincular test', d: 'Entrega un tubo de tu stock a un usuario que ya tienes. <b>Al vincularlo, el usuario recibe el formulario.</b>' },
     { pagina: 'listado-pacientes.html', sel: '#q', t: 'Buscar y filtrar', d: 'Busca por nombre, correo o código de tubo, y filtra por fecha o por estado para encontrar a un usuario enseguida.' },
     { pagina: 'listado-pacientes.html', sel: '#rows', t: 'La lista de usuarios', d: 'Cada fila muestra el test y su enfoque, el estado, la fecha, la sede, la última novedad y el informe. Pulsa una fila para abrir la ficha del usuario.' },
+    { solo: ['online'], pagina: 'listado-pacientes.html', sel: '#rows', t: 'Usuarios online', d: 'En una cuenta online no se crean usuarios a mano: nacen al enviar el enlace de pago. <b>Aparecen con su correo y el estado «Pendiente de pago»</b>; cuando rellenan sus datos y pagan, verás todos sus datos.' },
 
     /* Ficha del usuario (dentro de Usuarios) */
     { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), t: 'Ficha del usuario', d: 'Aquí está todo lo de un usuario: el pago del test, el formulario, su sede, el informe, los datos de contacto y la recogida de la muestra.' },
@@ -65,15 +67,17 @@ window.AUTOGUIA = {
     { pagina: 'ficha-informe.html', tambien: GUIA_SEDE.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
 
     /* Estados vacíos */
-    { pagina: 'vacios/index.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario.' },
+    { solo: ['presencial', 'hibrido'], pagina: 'vacios/index.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario.' },
     { pagina: 'vacios/index.html', sel: '#accCuest', t: 'Enviar formulario', d: 'Podrás enviar el formulario en cuanto el usuario tenga un test vinculado en su perfil.' },
-    { pagina: 'vacios/index.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Si tu consulta es presencial o híbrida, pides stock de tests para tu clínica. <b>Cuando llegue, debes vincular cada test a un usuario.</b> En una cuenta online no hay stock.' },
+    { solo: ['presencial', 'hibrido'], pagina: 'vacios/index.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Si tu consulta es presencial o híbrida, pides stock de tests para tu clínica. <b>Cuando llegue, debes vincular cada test a un usuario.</b> En una cuenta online no hay stock.' },
     { pagina: 'vacios/index.html', sel: '#cardHoy', t: 'Para hoy', d: 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir. Mientras no haya nada, te propone activar tu cuenta de Stripe para cobrar los tests que vendas online.' },
-    { pagina: 'vacios/index.html', sel: '#quickCard', modo: 'hibrido', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
+    { solo: ['hibrido'], pagina: 'vacios/index.html', sel: '#quickCard', t: 'Nuevo enlace de pago', d: 'Solo para cuando el usuario compra el test online. Si le das el test en mano, usa «Vincular test»: con el enlace se cobraría otra vez.' },
+    { solo: ['online'], pagina: 'vacios/index.html', sel: '#quickCard', t: 'Nuevo enlace de pago', d: 'Así se crea un usuario online: escribe su correo, elige qué incluye el informe y envía el enlace. <b>El usuario aparece en Usuarios con su correo y el estado «Pendiente de pago»</b>; cuando rellene sus datos y pague, verás todos sus datos.' },
     { pagina: 'vacios/index.html', sel: '.etapas', t: 'Dónde están tus test', d: 'Cuando haya tests en marcha, verás aquí en qué etapa está cada uno. Ahora todas están a cero.' },
-    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: 'a.btn.negro[href$="alta-paciente.html"]', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario. No necesitas tener tests, se lo vinculas más adelante desde su ficha.' },
-    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test', d: 'Sirve cuando ya tengas usuarios y tests en stock: eliges al usuario y el tubo, y <b>al vincularlo el usuario recibe el formulario</b>.' },
-    { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
+    { solo: ['presencial', 'hibrido'], pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accNuevoU', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario. No necesitas tener tests, se lo vinculas más adelante desde su ficha.' },
+    { solo: ['presencial', 'hibrido'], pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test', d: 'Sirve cuando ya tengas usuarios y tests en stock: eliges al usuario y el tubo, y <b>al vincularlo el usuario recibe el formulario</b>.' },
+    { solo: ['presencial', 'hibrido'], pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
+    { solo: ['online'], pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Un usuario online se crea al enviarle el enlace de pago desde Inicio. <b>Aparecerá aquí con su correo y el estado «Pendiente de pago»</b>; cuando rellene sus datos y pague, verás todos sus datos.' },
     { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos de stock', d: 'Aquí seguirás el estado de tus pedidos de stock y descargarás sus facturas. Para pedir tests, ve a «Stock de tests».' },
     { pagina: 'vacios/mockup-stock-vacio.html', sel: 'a.acc-st[href*=\"pedir-tests\"]', t: 'Pedir más', d: 'Pides stock de tests para tu clínica, sin mínimo; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario</b>: es lo que hace que le llegue el formulario. El estado del pedido y su factura los ves en «Pedidos y pagos».' },
     { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Cuando tengas stock, aquí verás cada tubo con su estado. Mientras tanto, puedes dar de alta usuarios igualmente.' },

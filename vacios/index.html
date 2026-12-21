@@ -117,7 +117,7 @@
     <h1 class="titular">Hola, Marta</h1>
 
     <div class="acciones-st" id="accRow">
-      <a class="acc-st" href="../alta-paciente.html" style="text-decoration:none">
+      <a class="acc-st" id="accNuevo" href="../alta-paciente.html" style="text-decoration:none">
         <span class="ico az">＋</span><span><b>Nuevo usuario</b><small>Alta en tu centro</small></span>
       </a>
       <button type="button" class="acc-st" id="accCuest" disabled style="text-align:left;font:inherit;border:0;opacity:.55">
@@ -171,7 +171,7 @@
     $('quickCard').hidden = presencial;
     $('fila2').classList.toggle('solo', presencial);          // presencial: sin enlace de pago, «Para hoy» a todo el ancho
     $('quickNota').hidden = !hibrido;                         // híbrido: aclarar que es solo para compras online
-    $('accPedir').hidden = online;                            // online: sin stock físico, no se piden tests
+    $('accPedir').hidden = online; $('accNuevo').hidden = online;   // online: el usuario se crea al enviar el enlace de pago                            // online: sin stock físico, no se piden tests
     $('accRow').style.gridTemplateColumns = online ? 'repeat(2,minmax(0,1fr))' : '';
     $('etapaStock').hidden = online; $('etapaCli').hidden = online;
     $('hoyTxt').textContent = online ? 'Aquí verás los recordatorios del día: cuestionarios sin rellenar y enlaces de pago pendientes.' : 'Aquí verás los recordatorios del día: cuestionarios sin rellenar, muestras sin entregar y recogidas por pedir.';

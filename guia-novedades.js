@@ -9,8 +9,14 @@
   var auto = /^https?:$/.test(location.protocol) || /[?&]guia=1/.test(location.search);
   function lim(s) { return decodeURIComponent(s).replace('/_t_', '/').replace(/index\.html$/, ''); }
   function aqui(p) { return lim(location.pathname) === lim(raiz + p); }
-  var items = N.items.filter(function (it) { return aqui(it.pagina) || (it.tambien || []).some(aqui); });
-  if (!items.length) return;                      // esta pantalla no tiene novedades: no se muestra nada
+  var todos = N.items.filter(function (it) { return aqui(it.pagina) || (it.tambien || []).some(aqui); });
+  if (!todos.length) return;
+  var items = todos;
+  function vigentes() {   // «solo»: pasos que únicamente existen en ciertos tipos de consulta (p. ej. online no crea usuarios a mano ni pide stock)
+    var m = window.Tema && Tema.modo ? Tema.modo() : 'hibrido';
+    items = todos.filter(function (it) { return !it.solo || it.solo.indexOf(m) >= 0; });
+  }
+  vigentes();                      // esta pantalla no tiene novedades: no se muestra nada
   var CLAVE = 'guia-nov-visto:' + lim(location.pathname).replace(/^.*\//, '').replace('_t_', '');
   var enCurso = false, paso = 0;
 
@@ -58,7 +64,7 @@
   function cierra() { quitaResalte(); card.hidden = true; enCurso = false; set(CLAVE, N.version); pintaPill(); }
   function pintaPill() { pill.innerHTML = (nuevo() ? '<span class="pt"></span>' : '') + 'Guía'; pill.hidden = !card.hidden; }
   function bienvenida() {
-    quitaResalte(); enCurso = false;
+    vigentes(); quitaResalte(); enCurso = false;
     card.innerHTML = '<p class="gn-ey">Guía de esta pantalla</p><h3>Te enseño para qué sirve</h3>' +
       '<p>' + (items.length === 1 ? 'Un paso, aquí mismo.' : items.length + ' pasos, en menos de un minuto.') + '</p>' +
       '<div class="gn-pie"><button type="button" class="gn-b neg" data-a="ini">Empezar</button><span class="sp"></span><button type="button" class="gn-x" data-a="fin">Ahora no</button></div>';
@@ -77,7 +83,7 @@
   }
   card.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a;
-    if (a === 'ini') muestra(0);
+    if (a === 'ini') { vigentes(); muestra(0); }
     else if (a === 'sig') { if (paso >= items.length - 1) cierra(); else muestra(paso + 1); }
     else if (a === 'ant') muestra(Math.max(0, paso - 1));
     else if (a === 'demo') { try { window.GUIA_DEMO[items[paso].demo](); } catch (err) {} setTimeout(function () { muestra(paso); }, 300); }

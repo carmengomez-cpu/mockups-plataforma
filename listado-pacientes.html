@@ -33,7 +33,7 @@
       <div><h1>Usuarios</h1><p class="meta" id="meta"></p></div>
       <div class="acciones">
         <a class="btn borde" id="accVincular" href="activar-test.html?abrir=vincular">Vincular test</a>
-        <a class="btn negro" href="alta-paciente.html">Nuevo usuario</a>
+        <a class="btn negro" id="accNuevoU" href="alta-paciente.html">Nuevo usuario</a>
       </div>
     </div>
 
@@ -183,7 +183,7 @@
     D[pend.i][5] = pend.to; var nom = D[pend.i][0], to = pend.to; pend = null; cerrar(); render(); Tema.toast(nom + ' movido a ' + to);
   });
   // Online no hay stock físico: no se vincula un test del stock
-  function aplicarModo(m) { $('accVincular').hidden = m === 'online'; }
+  function aplicarModo(m) { $('accVincular').hidden = m === 'online'; $('accNuevoU').hidden = m === 'online'; }   // online: el usuario se crea al enviar el enlace de pago, no a mano
   document.addEventListener('tema-modo', function (e) { aplicarModo(e.detail); });
   aplicarModo(Tema.modo());
   render();
