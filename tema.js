@@ -5,8 +5,7 @@
   var base = script && script.src ? script.src.replace(/[^\/]*$/, '') : '';
   var LINKS = { inicio: 'inicio.html', usuarios: 'listado-pacientes.html', notificaciones: 'notificaciones.html', pedidos: 'pagos.html', stock: 'stock-tests.html' };
   var NAV = [
-    ['inicio', 'Inicio'], ['usuarios', 'Usuarios'], ['pedidos', 'Pedidos'], ['stock', 'Stock'],
-    ['venta', 'Venta online'], ['investigacion', 'Investigación'], ['notificaciones', 'Notificaciones']
+    ['inicio', 'Inicio'], ['usuarios', 'Usuarios'], ['stock', 'Stock de tests'], ['pedidos', 'Pedidos y pagos']
   ];
   var toastEl, toastT;
   var area = 'todo';   // qué test ver (menú lateral): todo | int | vag; se recuerda entre páginas
@@ -57,7 +56,7 @@
       html += '<a class="nav-it' + (o.nav === k ? ' on' : '') + '" data-nav="' + k + '" href="' + href + '">' + n[1] +
         (badges[k] ? '<span class="cuenta">' + badges[k] + '</span>' : '') + (k === 'investigacion' ? '<span class="punto" title="Hallazgo nuevo"></span>' : '') + '</a>';
     });
-    html += '<div class="sep aparte"></div><a class="nav-it aparte" data-nav="tutorial" href="#">Ver el tutorial</a><a class="nav-it aparte" data-nav="ia" href="#">Asistente IA</a>';
+    html += '<div class="sep aparte"></div><a class="nav-it aparte" data-nav="cookies" href="#">Preferencias de cookies</a>';
     el.innerHTML = html;
     el.addEventListener('click', function (e) {
       var a = e.target.closest('.nav-it'); if (!a) return;

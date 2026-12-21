@@ -37,7 +37,7 @@ window.AUTOGUIA = {
 
     /* Pedidos */
     { pagina: 'pagos.html', sel: '#fEstado', t: 'Filtros', d: 'Filtra los pedidos por estado (pendiente de pago, pagado o solicitud cancelada) y por fecha de solicitud o de pago.' },
-    { pagina: 'pagos.html', sel: '#list', t: 'Los pedidos de tu centro', d: 'Los pendientes de pago salen primero. Pulsa un pedido para ver su detalle.' },
+    { pagina: 'pagos.html', sel: '#list', t: 'Los pedidos de stock de tu centro', d: 'Cada pedido es una compra de tests para tu stock. Los pendientes de pago salen primero. Pulsa uno para ver su detalle.' },
     { pagina: 'pagos.html', t: 'Detalle del pedido y nuevo pedido', d: 'En el detalle ves el resumen y el seguimiento del envío, puedes descargar la factura y cancelar la solicitud mientras esté pendiente de pago. Con «Nuevo pedido» pides más tests.' },
 
     /* Stock */
@@ -73,7 +73,7 @@ window.AUTOGUIA = {
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '#accVincular', t: 'Vincular test', d: 'Sirve cuando ya tengas usuarios y tests en stock: eliges al usuario y el tubo, y al vincularlo el usuario recibe el formulario.' },
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: 'a.btn.negro[href$="alta-paciente.html"]', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario. No necesitas tener tests, se lo vinculas más adelante desde su ficha.' },
     { pagina: 'vacios/mockup-pacientes-vacio.html', sel: '.vac', t: 'Aún no tienes usuarios', d: 'Cuando des de alta usuarios, aquí verás cada uno con su test, su estado y su informe. Si todavía no tienes tests, pídelos desde «Pedir tests».' },
-    { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos', d: 'Cuando pidas tests, aquí verás cada pedido con su estado de pago y de envío, y sus facturas. Empieza con «Pedir tests».' },
+    { pagina: 'vacios/mockup-pagos-vacio.html', sel: '.vac', t: 'Aún no tienes pedidos de stock', d: 'Aquí verás cada pedido de tests de tu centro, con su estado de pago y de envío, y sus facturas. Empieza con «Pedir tests».' },
     { pagina: 'vacios/mockup-stock-vacio.html', sel: '.vac', t: 'Aún no tienes tests en stock', d: 'Pide tests para tenerlos en tu centro. Cuando lleguen, se los vinculas a tus usuarios: vincular es lo que hace que le llegue el formulario. Mientras tanto, puedes dar de alta usuarios igualmente.' },
 
     /* Flujos: vincular test, pedir más tests, enlace de pago, cambio de profesional */
