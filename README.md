@@ -189,7 +189,7 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 
 ### Todos los correos de la plataforma, por tipo: los nuevos y modificados con el diseño nuevo y el resto tal como salen hoy (con autoguía)
 
-[Abrir mockup](correos-todos.html) · _actualizado 17/12/2026_
+[Abrir mockup](correos-todos.html) · _actualizado 22/12/2026_
 
 <div markdown="1" style="background:#E8F0F4;border-left:4px solid #3E6B83;border-radius:6px;padding:6px 14px;margin:10px 0 18px">
 
@@ -316,6 +316,10 @@ Ordenados por módulos: cada módulo tiene su mockup principal y, debajo, los fl
 🛠 **Desarrollo:** no bloqueado · afectado por [BIOT-773](https://biotasmart.atlassian.net/browse/BIOT-773)
 
 </div>
+
+### Correo «Este tubo irá en la misma recogida»: datos de la recogida y tubos con su tipo de test
+
+[Abrir mockup](emails-misma-recogida.html) · _actualizado 22/12/2026_
 
 ### Correo «Cuestionario completado» al profesional: título con el tubo, detalles y botón a la ficha
 

@@ -41,6 +41,7 @@ const MODULOS = [
     ['Correo a la clínica «El usuario del tubo no ha rellenado el formulario» (recordatorio)', 'emails-recordatorio-formulario.html', ''],
     ['Correos de cambio de clínica con el diseño común (sin nombres, tubo)', 'emails-traspaso.html', ''],
     ['Correo «Etiqueta para la recogida del test»: datos de la recogida, pasos y tubo en el título', 'emails-etiqueta.html', ''],
+    ['Correo «Este tubo irá en la misma recogida»: datos de la recogida y tubos con su tipo de test', 'emails-misma-recogida.html', ''],
     ['Correo «Cuestionario completado» al profesional: título con el tubo, detalles y botón a la ficha', 'emails-cuestionario.html', ''],
     ['Correo «Formulario recibido»: etiquetas en negrita, sin repetir el tubo y con botón a la ficha', 'email-formulario-recibido.html', ''],
   ] },

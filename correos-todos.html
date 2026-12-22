@@ -129,7 +129,7 @@
     ['recogidas', '«Etiqueta para la recogida del test · tubo {código}»', 'c', 'mod', null, { id: 'eti', emb: 'emails-etiqueta.html?embed=1', h: 1100, antes: ['pickup-label-clinic', 'Etiqueta de la recogida de muestras'], abrir: 'emails-etiqueta.html' }],
     ['recogidas', '«Etiqueta de recogida · envío {nº}» o «Nueva etiqueta de recogida»', 'c', 'igual', [['pickup-label-clinic', 'A la clínica'], ['pickup-label-replacement-clinic', 'Nueva etiqueta'], ['pickup-label-joined-tube-clinic', 'Tubo juntado'], ['pickup-label-patient', 'Al usuario (domicilio)'], ['pickup-label-home-to-clinic', 'Domicilio, copia a la clínica']]],
     ['recogidas', '«Ha empezado la recogida a domicilio del tubo {código}»', 'c', 'mod', null, { id: 'dom', emb: 'emails-recogida-domicilio.html?embed=1', h: 800, antes: ['home-pickup-started', 'En marcha'], abrir: 'emails-recogida-domicilio.html' }],
-    ['recogidas', '«Tubo añadido a una recogida · {tubo}»', 'c', 'igual', [['pickup-tube-joined', 'Tubo añadido']]],
+    ['recogidas', '«Tubo añadido a una recogida · tubo {código}»', 'c', 'mod', null, { id: 'unido', emb: 'emails-misma-recogida.html?embed=1', h: 900, antes: ['pickup-tube-joined', 'Tubo añadido'], abrir: 'emails-misma-recogida.html' }],
     ['recogidas', '«Recogida automática atascada · tubo {código}»', 'e', 'igual', [['auto-pickup-stuck-alert', 'Un tubo']]],
     ['recogidas', '«Recogidas automáticas sin reservar ({N})»', 'e', 'igual', [['auto-pickup-stuck-batch-alert', 'Varios tubos']]],
     ['recogidas', '«Recordatorio de recogidas atascadas · {N} tests»', 'e', 'igual', [['auto-pickup-stuck-reminder', 'Resumen diario']]],
@@ -331,7 +331,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-18-32', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-22-33', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
