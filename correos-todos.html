@@ -108,7 +108,7 @@
     ['pedidos', '«Tu pedido PED-00133 está pendiente de pago»', 'c', 'mod', null, { id: 'ped', emb: 'emails-pedidos.html?solo=2&embed=1', h: 1000, antes: ['payment-request', 'Tienes un pedido de BIOTASMART'], abrir: 'emails-pedidos.html',
       guia: ['«Tienes un pedido de BIOTASMART»', 'Asunto que indica que está pendiente de pago, detalle del pedido con el diseño de Pedidos y pagos. Sin fecha límite: solo la transferencia tiene 30 días.'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00131»', 'c', 'mod', null, { id: 'pag', emb: 'emails-pedidos.html?solo=1&embed=1', h: 720, antes: ['payment-received', 'Pago recibido'], abrir: 'emails-pedidos.html',
-      guia: ['«Pago recibido»', 'Asunto nuevo, «Hola» con el nombre de contacto, sin las iniciales del usuario y la factura en «Pedidos y pagos».'] }],
+      guia: ['«Pago recibido»', 'Asunto nuevo, «Hola» con el nombre de contacto, sin las iniciales del usuario. Con tarjeta lleva la factura pagada adjunta en PDF.'] }],
     ['pedidos', '«¡Recibido! Estamos preparando tu pedido PED-00132 · pago por transferencia»', 'c', 'mod', null, { id: 'trf', emb: 'emails-pedidos.html?solo=3&embed=1', h: 1100, antes: ['order-issued-by-transfer', 'Transferencia'], abrir: 'emails-pedidos.html' }],
     ['pedidos', '«Tus enlaces de pago ya se pueden pagar · BIOTASMART»', 'c', 'baja', [['patient-links-activated', 'Enlaces activos']], { id: 'bja', nota: 'En desuso: este correo se va a eliminar. Lo sustituye el correo nuevo «Tu cuenta de Stripe está lista», en Cuentas y acceso.' }],
     ['pedidos', '«Activa tu cuenta de Stripe · enlaces de pago pendientes» y «Enlaces de pago cancelados»', 'c', 'baja', [['patient-link-drafts-reminder', 'Aviso antes de cancelar'], ['patient-link-drafts-cancelled', 'Enlaces cancelados']], { id: 'bja2', nota: 'En desuso: estos dos correos se van a eliminar.' }],
@@ -119,7 +119,7 @@
     ['pedidos', '«Pago de un usuario por revisar», «… fallido», «… devuelto», «… en disputa»', 'c', 'igual', [['patient-link-issue-payment-not-applied', 'Pago sin aplicar'], ['patient-link-issue-paid-without-patient', 'Pagado sin usuario'], ['patient-link-issue-async-payment-failed', 'Pago fallido'], ['patient-link-issue-partial-refund', 'Devolución parcial'], ['patient-link-issue-refunded-before-shipping', 'Devuelto antes del envío'], ['patient-link-issue-refunded-after-shipping', 'Devuelto tras el envío'], ['patient-link-issue-dispute-opened', 'Disputa']]],
 
     ['factura', '«Tu pedido {nº} ha salido»', 'c', 'nuevo', null, { id: 'env', emb: 'emails-pedidos.html?solo=8&embed=1', h: 900, abrir: 'emails-pedidos.html', nota: 'Correo nuevo, separado de la factura: sale cuando se envía el pedido desde nuestro centro y solo avisa de que va en camino.' }],
-    ['factura', '«Factura {nº} · tu pedido ha llegado · pedido {nº}»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html', nota: 'Cambio: la factura ya no va con el aviso de envío; llega cuando el pedido llega a la clínica.' }],
+    ['factura', '«Pedido llegado a la clínica · con factura si es transferencia»', 'c', 'mod', null, { id: 'fac', emb: 'emails-pedidos.html?solo=9&embed=1', h: 1250, antes: ['invoice', 'Tu factura de BIOTASMART'], abrir: 'emails-pedidos.html', nota: 'Transferencia: la factura llega con este correo, cuando el pedido llega a la clínica (asunto «Factura {nº} · tu pedido ha llegado»). Tarjeta: este correo solo avisa de que ya está en la clínica; la factura ya llegó con el pago.' }],
     ['factura', '«Tu factura rectificativa {nº}»', 'c', 'mod', null, { id: 'rct', emb: 'emails-pedidos.html?solo=10&embed=1', h: 1000, antes: ['credit-note', 'Rectificativa'], abrir: 'emails-pedidos.html', nota: 'Mismo texto; cambia el formato, el «Hola» y «Pedidos y pagos».' }],
     ['factura', '«Factura {nº} pendiente de pago | BIOTASMART»', 'c', 'mod', null, { id: 'vnc', emb: 'emails-pedidos.html?solo=11&embed=1', h: 1050, antes: ['invoice-overdue-reminder', 'Factura vencida'], abrir: 'emails-pedidos.html', nota: 'El texto dice que no podrá hacer pedidos nuevos, pero ese bloqueo está apagado en producción.' }],
 
@@ -255,7 +255,7 @@
     ['Pago de un usuario por revisar', 'Stripe avisa de un pago con problema (sin aplicar, fallido, devuelto o en disputa).'],
     ['Tu paquete está de camino', 'Packlink marca el envío del test al usuario como «en tránsito».'],
     ['Tu pedido {nº} ha salido', 'El pedido sale del centro de BIOTASMART hacia la clínica.'],
-    ['Factura {nº} · tu pedido ha llegado', 'El pedido llega a la clínica (entrega confirmada).'],
+    ['Pedido llegado a la clínica', 'El pedido llega a la clínica (entrega confirmada). Con transferencia lleva la factura.'],
     ['factura rectificativa', 'BIOTASMART emite una factura rectificativa.'],
     ['Factura {nº} pendiente', 'Una factura por transferencia pasa de 30 días sin pagarse.'],
     ['borradores', 'Packlink genera borradores de recogida.'],
@@ -331,7 +331,7 @@
 
   // Autoguía: el foco sombrea cada novedad y la explicación se mueve junto a él
   (function () {
-    var VERSION = '2026-12-22-33', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
+    var VERSION = '2026-12-22-34', FECHA = '16 dic', CLAVE = 'guia-correos-todos';
     var H = 'span[title^="Aquí"]';
     var P = [
       ['inv', 'h3 span', '«Bienvenida/o» con el contacto', 'Sale el nombre de contacto, no el de la clínica.'],
@@ -386,7 +386,7 @@
       ['f13', null, 'Propuesta F13', 'Dos emails a nombre de la clínica, 3 opciones.']
     ];
     P.forEach(function (x, j) { x.o = j; }); P.sort(function (a, b) { var ra = E.findIndex(function (e) { return e[5] && e[5].id === a[0]; }), rb = E.findIndex(function (e) { return e[5] && e[5].id === b[0]; }); return (ra - rb) || (a.o - b.o); });
-    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de BIOTASMART', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', env: 'Tu pedido ha salido (nuevo)', fac: 'Factura y pedido llegado', cmp: 'Cuestionario completado', eti: 'Etiqueta para la recogida', dom: 'Recogida a domicilio', lab: 'Muestra en laboratorio', inu: 'Informe al usuario', ri1: 'Informe listo', ri3: 'Resultados disponibles', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
+    var NOMBRE = { inv: 'Invitación de la cuenta', rec: 'Recordatorio de activación', str: 'Recordatorio de Stripe (nuevo)', alt: 'Terminar el alta de Stripe', ped: 'Tienes un pedido de BIOTASMART', pag: 'Pago recibido', sti: 'Stripe activado (nuevo)', bja: 'Tus enlaces de pago ya se pueden pagar', bja2: 'Enlaces de pago pendientes y cancelados', trf: 'Pedido por transferencia', upg: 'El usuario ha pagado', upu: 'Pedido pagado (usuario)', enl: 'Enlace de pago (usuario)', frt: 'Rellena el formulario (usuario)', env: 'Tu pedido ha salido (nuevo)', fac: 'Pedido llegado a la clínica', cmp: 'Cuestionario completado', eti: 'Etiqueta para la recogida', dom: 'Recogida a domicilio', lab: 'Muestra en laboratorio', inu: 'Informe al usuario', ri1: 'Informe listo', ri3: 'Resultados disponibles', env: 'Tests en camino', rct: 'Factura rectificativa', vnc: 'Factura vencida', frm: 'Formulario recibido', ent: 'Entrega de la muestra', f13: 'Propuesta F13' };
     var card2 = document.createElement('div'), pill = document.createElement('button'), spot = document.createElement('div'), obj = null, paso = 0, tmr = 0;
     card2.className = 'gn-card'; card2.hidden = true; pill.className = 'gn-pill'; pill.type = 'button'; pill.hidden = true; spot.className = 'gn-spot'; spot.hidden = true;
     document.body.appendChild(spot); document.body.appendChild(card2); document.body.appendChild(pill);
