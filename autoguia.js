@@ -82,6 +82,14 @@ window.AUTOGUIA = {
     /* Cambio de sede: en toda ficha */
     { pagina: 'aviso-cambio-sede.html', tambien: ['aviso-cambio-sede-ficha.html'], sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
 
+    /* Juntar recogidas (administración) */
+    { pagina: 'recogidas-juntar-admin.html', sel: '#jPar', t: 'Elige la recogida', d: 'A la izquierda está la recogida actual del tubo; a la derecha, las que puedes juntar con ella. Cada tubo muestra su tipo de test, Intestinal o Vaginal.' },
+    { pagina: 'recogidas-juntar-admin.html', sel: '#jAviso', t: 'Cambio de fecha', d: 'Te dice si juntar retrasa la recogida (en ámbar) o la adelanta (en verde), con las dos fechas.' },
+    { pagina: 'recogidas-juntar-admin.html', sel: '#jRes', t: 'Así quedará', d: 'Los tubos que irán en la misma caja y el envío que se queda.' },
+    { pagina: 'recogidas-juntar-admin.html', sel: '#jTarea', t: 'Después, en Packlink', d: 'El borrador que se queda sin tubos hay que eliminarlo en Packlink, sin pagarlo.' },
+    { pagina: 'recogidas-juntar-admin.html', sel: '.jn-chk', t: 'Avisar a la clínica', d: 'Si lo marcas, la clínica recibe un aviso de que el tubo irá en la misma recogida.' },
+    { pagina: 'recogidas-juntar-admin.html', sel: '#jSi', t: 'Juntar recogida', d: 'Confirma la unión de las dos recogidas.' },
+
     /* Estados vacíos */
     { solo: ['presencial', 'hibrido'], pagina: 'vacios/index.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario.' },
     { pagina: 'vacios/index.html', sel: '#accCuest', t: 'Enviar formulario', d: 'Podrás enviar el formulario en cuanto el usuario tenga un test vinculado en su perfil.' },

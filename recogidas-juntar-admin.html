@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup · Juntar con otra recogida (administración)</title>
+<link rel="stylesheet" href="tema.css">
+<style>
+  body{padding:24px}
+  .fondo{max-width:900px;margin:0 auto}
+  .fondo h1{font-size:28px;margin:0 0 4px}
+  .fondo .meta{color:var(--gris);margin:0 0 18px}
+  .fila-r{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:14px 18px;margin-bottom:10px}
+  .fila-r b{font-family:var(--display);font-weight:500}
+  .fila-r small{display:block;color:var(--gris);font-size:12.5px}
+  #mJ{width:min(780px,100% - 32px)}
+  .jn-sub{margin:0 24px 6px;font-size:13.5px;color:var(--gris)}
+  .jn-sub b{color:var(--tinta);font-weight:500}
+  .jn-t{font:500 12px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--gris);margin:16px 0 8px}
+  .jn-par{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+  .jn-flecha{align-self:center;font-size:20px;color:var(--gris)}
+  .rec{border:1px solid var(--linea);border-radius:16px;background:var(--blanco);padding:14px 16px;text-align:left;font:inherit;color:inherit}
+  .rec.actual{background:var(--papel2,#f1f1f1);border-color:transparent}
+  .rec .eti{font:500 11.5px var(--display);letter-spacing:.03em;color:var(--gris);text-transform:uppercase}
+  .rec .fecha{font:500 20px var(--display);margin:4px 0 2px}
+  .rec .cod{font-size:12px;color:var(--gris);margin-bottom:8px;word-break:break-all}
+  .rec .tubo{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;font-size:13.5px;padding:6px 0;border-top:1px solid var(--linea)}
+  .rec .tubo b{font-weight:500}
+  .rec .sin{font-size:12px;color:var(--gris);margin-top:6px}
+  .jn-opc{display:grid;gap:8px}
+  .jn-opc label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1px solid var(--linea);border-radius:16px;background:var(--blanco);padding:14px 16px}
+  .jn-opc label.on{border-color:var(--cobalto);box-shadow:inset 0 0 0 1px var(--cobalto);background:var(--cobalto2,#eef3f6)}
+  .jn-opc input{margin-top:4px}
+  .jn-opc .rec{border:0;padding:0;background:none;flex:1}
+  .jn-av{display:flex !important;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;margin-top:12px}
+  .jn-av.amb{background:#fbf0dc;color:#7a4b00}
+  .jn-av.ver{background:#e3f1ea;color:#1c5a3d}
+  .jn-av.gris{background:var(--papel2,#f1f1f1);color:var(--tinta)}
+  .jn-av b{font-weight:600}
+  .res-caja{border:1px solid var(--linea);border-radius:16px;background:var(--blanco);padding:14px 16px;margin-top:6px}
+  .res-caja .tubo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;padding:6px 0}
+  .res-caja .tubo+.tubo{border-top:1px solid var(--linea)}
+  .jn-chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}
+  .jn-chk small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px}
+  @media (max-width:640px){.jn-par{grid-template-columns:1fr}.jn-flecha{display:none}}
+</style>
+</head>
+<body>
+<div id="demobar"></div>
+<div class="fondo">
+  <h1>Recogidas</h1>
+  <p class="meta">ZZ Prueba · Híbrida (2 sedes) · Sede Madrid</p>
+  <div class="fila-r"><div><b>ES2026PRO0003943200</b><small>Recogida el 24/12/2026 · 1 tubo</small></div><button type="button" class="btn borde chico" id="bAbrir">Juntar con otra recogida</button></div>
+  <div class="fila-r"><div><b>ES2026PRO0003954580</b><small>Recogida el 30/12/2026 · 1 tubo</small></div></div>
+  <div class="fila-r"><div><b>ES2026PRO0003951122</b><small>Recogida el 22/12/2026 · 1 tubo</small></div></div>
+</div>
+
+<div class="velo" id="velo"></div>
+<div class="modal" id="mJ" role="dialog" aria-modal="true" aria-labelledby="jT">
+  <div class="m-cab"><span class="ico ve">⇄</span><div><h2 id="jT">Juntar con otra recogida</h2></div><button type="button" class="cerrar" id="jX" aria-label="Cerrar">×</button></div>
+  <p class="jn-sub">Tubo <b>999926112509</b> · ZZ Prueba · Híbrida (2 sedes) · Sede Madrid</p>
+  <div class="m-cuerpo">
+
+    <div class="jn-t">1 · Elige con qué recogida lo juntas</div>
+    <div class="jn-par" id="jPar">
+      <div class="rec actual" id="jActual"></div>
+      <div class="jn-flecha" aria-hidden="true">→</div>
+      <div class="jn-opc" id="jOpc" role="radiogroup" aria-label="Recogida con la que juntar"></div>
+    </div>
+
+    <div class="jn-t">2 · Así quedará</div>
+    <div id="jAviso"></div>
+    <div class="res-caja" id="jRes"></div>
+    <div class="jn-av gris" id="jTarea"></div>
+
+    <label class="jn-chk"><input type="checkbox" id="jAvisar"><span>Avisar a la clínica de que este tubo irá en la misma recogida<small>Esta recogida aún no tiene etiqueta: cuando se pague, el correo de la etiqueta ya llevará todos los tubos.</small></span></label>
+  </div>
+  <div class="m-pie"><span class="res" id="jPie"></span><div class="bots"><button type="button" class="btn borde" id="jNo">Cancelar</button><button type="button" class="btn negro" id="jSi">Juntar recogida</button></div></div>
+</div>
+
+<script src="tema.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  // El test se ve siempre junto al tubo: Intestinal (azul) o Vaginal (coral)
+  var TUBO_A = { c: '999926112509', t: 'int', n: 'Intestinal · Avanzado' };
+  var ACTUAL = { cod: 'ES2026PRO0003943200', f: '24/12/2026', fd: new Date(2026, 11, 24), tubos: [TUBO_A] };
+  var OPC = [
+    { cod: 'ES2026PRO0003954580', f: '30/12/2026', fd: new Date(2026, 11, 30), tubos: [{ c: '999926112508', t: 'vag', n: 'Vaginal · Avanzado' }] },
+    { cod: 'ES2026PRO0003951122', f: '22/12/2026', fd: new Date(2026, 11, 22), tubos: [{ c: '999926112510', t: 'int', n: 'Intestinal · Avanzado' }] }
+  ];
+  var sel = 0;
+  function tubo(t) { return '<div class="tubo"><b>' + t.c + '</b><span class="ba ' + t.t + '">' + t.n + '</span></div>'; }
+  function tarjeta(r, etiqueta) {
+    return '<div class="eti">' + etiqueta + '</div><div class="fecha">' + r.f + '</div><div class="cod">' + r.cod + ' · Sin pagar</div>' + r.tubos.map(tubo).join('') + '<div class="sin">Sin etiqueta todavía</div>';
+  }
+  function pinta() {
+    $('jActual').innerHTML = tarjeta(ACTUAL, 'Ahora va en');
+    $('jOpc').innerHTML = OPC.map(function (o, i) {
+      return '<label class="' + (i === sel ? 'on' : '') + '"><input type="radio" name="jo" value="' + i + '"' + (i === sel ? ' checked' : '') + '><div class="rec">' + tarjeta(o, 'Juntar con') + '</div></label>';
+    }).join('');
+    var o = OPC[sel], todos = ACTUAL.tubos.concat(o.tubos);
+    var dif = Math.round((o.fd - ACTUAL.fd) / 86400000);
+    $('jAviso').innerHTML = dif > 0
+      ? '<div class="jn-av amb"><span aria-hidden="true">⚠</span><div><b>La recogida se retrasa.</b> El tubo ' + TUBO_A.c + ' se recogerá el ' + o.f + ' en vez del ' + ACTUAL.f + ' (' + dif + ' días después).</div></div>'
+      : '<div class="jn-av ver"><span aria-hidden="true">✓</span><div><b>La recogida se adelanta.</b> El tubo ' + TUBO_A.c + ' se recogerá el ' + o.f + ' en vez del ' + ACTUAL.f + '.</div></div>';
+    $('jRes').innerHTML = '<div class="eti" style="font:500 12px var(--display);color:var(--gris);margin-bottom:4px">Un solo envío · ' + o.cod + ' · ' + o.f + '</div><div style="font-size:13.5px;margin-bottom:4px">' + todos.length + ' tubos en la misma caja:</div>' + todos.map(tubo).join('');
+    $('jTarea').innerHTML = '<span aria-hidden="true">✎</span><div><b>Después, en Packlink:</b> elimina el borrador ' + ACTUAL.cod + ', que se queda sin tubos, sin pagarlo.</div>';
+    $('jPie').textContent = 'Tubo ' + TUBO_A.c + ' → envío ' + o.cod;
+  }
+  $('jOpc').addEventListener('change', function (e) { sel = +e.target.value; pinta(); });
+  function cierra() { $('mJ').hidden = true; $('velo').hidden = true; }
+  $('jX').onclick = $('jNo').onclick = $('velo').onclick = cierra;
+  $('bAbrir').onclick = function () { $('mJ').hidden = false; $('velo').hidden = false; };
+  $('jSi').onclick = function () { cierra(); Tema.toast('Recogida juntada: ' + (TUBO_A.c) + ' pasa al envío ' + OPC[sel].cod + (($('jAvisar').checked) ? ' · clínica avisada' : '')); };
+  Tema.shell({ demo: { title: 'Juntar recogidas', label: 'La otra recogida es:', current: 'later', steps: [['later', 'Posterior (30/12)'], ['earlier', 'Anterior (22/12)']], onStep: function (s) { sel = s === 'later' ? 0 : 1; Tema.setStep(s); pinta(); } } });
+  pinta();
+</script>
+<script src="actualizar.js"></script>
+</body>
+</html>
