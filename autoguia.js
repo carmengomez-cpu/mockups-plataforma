@@ -49,7 +49,8 @@ window.AUTOGUIA = {
 
     /* Nuevo usuario */
     { pagina: 'alta-paciente.html', sel: '#alta', t: 'Nuevo usuario', d: 'El alta solo recoge los datos del usuario. El test se le da después: vinculando un tubo de tu stock o enviándole un enlace de pago.' },
-    { pagina: 'alta-paciente.html', sel: '#gEnf', t: 'Qué incluye el informe', d: 'El informe intestinal va siempre. Marca «+ Mujer» solo si quieres sumar la parte de las hormonas.' },
+    { pagina: 'alta-paciente.html', sel: '#gTest', sipantalla: true, t: 'Tipo de test', d: 'Si tu cuenta trabaja también con el test vaginal, eliges aquí si el usuario es de microbiota intestinal o vaginal. El vaginal no lleva enfoque: al elegirlo desaparece «Qué incluye el informe».' },
+    { pagina: 'alta-paciente.html', sel: '#gEnf', sipantalla: true, t: 'Qué incluye el informe', d: 'El informe intestinal va siempre. Marca «+ Mujer» solo si quieres sumar la parte de las hormonas.' },
     { pagina: 'alta-paciente.html', sel: '.consent', t: 'Consentimiento', d: 'Antes de guardar hay que confirmar el consentimiento. Si falta algo, el aviso sale en rojo y te lleva hasta él.' },
 
     /* Pedidos */

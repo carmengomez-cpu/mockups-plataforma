@@ -69,6 +69,15 @@
             <p class="campo-err" id="eTipo" hidden>Elige si el usuario es online o presencial.</p>
           </div>
 
+          <div id="secTest" hidden>
+            <h2 class="sec-t">Tipo de test <span class="req">*</span></h2>
+            <div class="opc-grid dos" id="gTest" role="radiogroup" aria-label="Tipo de test">
+              <button type="button" class="opc-big" data-test="int" role="radio" aria-checked="false"><span><b><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#396a7f;margin-right:8px"></span>Intestinal</b><small>Microbiota intestinal</small></span><span class="chk"></span></button>
+              <button type="button" class="opc-big" data-test="vag" role="radio" aria-checked="false"><span><b><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c9867f;margin-right:8px"></span>Vaginal</b><small>Microbiota vaginal</small></span><span class="chk"></span></button>
+            </div>
+            <p class="campo-err" id="eTest" hidden>Elige el tipo de test.</p>
+          </div>
+
           <div id="secEnf" style="margin-top:26px">
             <h2 class="sec-t">Qué incluye el informe</h2>
             <div class="opc-grid dos" id="gEnf" role="radiogroup" aria-label="Qué incluye el informe">
@@ -99,8 +108,10 @@
   if (Tema.modo() === 'hibrido') Tema.setModo('presencial');   // en este mockup la cuenta no es híbrida: solo presencial u online
   Tema.shell({ nav: 'usuarios', badges: { usuarios: 2 },
     demo: { title: 'Nuevo usuario', label: 'Tipo de consulta:', current: Tema.modo(), steps: [['presencial', 'Presencial'], ['online', 'Online']],
-      onStep: function (m) { Tema.setModo(m); Tema.setStep(m); aplicarModo(); } } });
-  var tipo = '', enf = '';
+      onStep: function (m) { Tema.setModo(m); Tema.setStep(m); aplicarModo(); }, extra: [{ id: 'vag-toggle', label: '' }] } });
+  var tipo = '', enf = '', test = '';
+  function tieneVag() { try { return sessionStorage.getItem('tema-vag') !== 'no'; } catch (e) { return true; } }
+  function aplicaTest() { var v = tieneVag(); document.getElementById('secTest').hidden = !v; if (!v) { test = ''; marca('gTest', 'test', ''); } document.getElementById('secEnf').hidden = test === 'vag'; var t = document.getElementById('vag-toggle'); if (t) t.textContent = 'Cuenta con test vaginal: ' + (v ? 'Sí' : 'No'); }
   function marca(grupo, attr, val) {
     document.querySelectorAll('#' + grupo + ' [data-' + attr + ']').forEach(function (b) { var on = b.dataset[attr] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   }
@@ -108,6 +119,9 @@
   function aplicarModo() { document.getElementById('secTipo').hidden = Tema.modo() !== 'hibrido'; if (Tema.modo() !== 'hibrido') { tipo = ''; marca('gTipo', 'tipo', ''); document.getElementById('eTipo').hidden = true; } }
   document.querySelectorAll('[data-tipo]').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.tipo; marca('gTipo', 'tipo', tipo); document.getElementById('eTipo').hidden = true; }); });
   document.querySelectorAll('[data-enf]').forEach(function (b) { b.addEventListener('click', function () { enf = b.dataset.enf; marca('gEnf', 'enf', enf); document.getElementById('eEnf').hidden = true; }); });
+  document.querySelectorAll('[data-test]').forEach(function (b) { b.addEventListener('click', function () { test = b.dataset.test; marca('gTest', 'test', test); document.getElementById('eTest').hidden = true; aplicaTest(); }); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#vag-toggle')) return; try { sessionStorage.setItem('tema-vag', tieneVag() ? 'no' : 'si'); } catch (e) {} aplicaTest(); });
+  aplicaTest();
   aplicarModo();
   document.getElementById('cons').addEventListener('change', function () { document.getElementById('eCons').hidden = true; });
   document.getElementById('alta').addEventListener('submit', function (e) {
@@ -119,7 +133,8 @@
       if (!i.value.trim()) { ok = false; var c = i.closest('.campo'); c.classList.add('err'); c.insertAdjacentHTML('beforeend', '<span class="error">Este campo es obligatorio.</span>'); }
     });
     if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
-    if (!enf) { ok = false; document.getElementById('eEnf').hidden = false; }
+    if (tieneVag() && !test) { ok = false; document.getElementById('eTest').hidden = false; }
+    if (test !== 'vag' && !enf) { ok = false; document.getElementById('eEnf').hidden = false; }
     if (!document.getElementById('cons').checked) { ok = false; document.getElementById('eCons').hidden = false; }
     if (!ok) { Tema.toast('Faltan datos por completar'); var pr = document.querySelector('.campo.err, .campo-err:not([hidden])'); if (pr) pr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     if (ok) { try { localStorage.setItem('tema-tipo-usuario', tipo || (Tema.modo() === 'online' ? 'online' : 'presencial')); } catch (e) {} Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
