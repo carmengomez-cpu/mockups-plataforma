@@ -7,6 +7,16 @@
 <title>Mockup · Usuarios</title>
 <link rel="stylesheet" href="tema.css">
 <style>
+  .acciones-st{gap:8px;margin-bottom:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acciones-st .acc-st{padding:9px 14px;gap:10px;border-radius:14px}
+  .acciones-st .acc-st .ico{width:30px;height:30px;font-size:14px}
+  .acciones-st .acc-st b{font-size:14px}
+  .acciones-st .acc-st small{font-size:11.5px}
+  .acciones-st .acc-st[hidden]{display:none}
+  .kpis{gap:10px;margin-bottom:14px}
+  .kpis .kpi{display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px}
+  .kpis .kpi b{font-size:28px}
+  .kpis .kpi span{margin:0;font-size:13px}
   .who{display:flex;gap:12px;align-items:center}
   .who b{font-family:var(--display);font-weight:500;font-size:14.5px;display:block}
   .who small{display:block;font-size:12.5px;color:var(--gris)}
@@ -30,16 +40,28 @@
   <main class="main">
     <span class="cel cel-racimo" aria-hidden="true"></span><span class="cel cel-flor2" aria-hidden="true"></span>
     <div class="cabecera">
-      <div><h1>Usuarios</h1><p class="meta" id="meta"></p></div>
-      <div class="acciones">
-        <a class="btn borde" id="accVincular" href="activar-test.html?abrir=vincular">Vincular test</a>
-        <a class="btn negro" id="accNuevoU" href="alta-paciente.html">Nuevo usuario</a>
-      </div>
+      <div><h1>Usuarios</h1><p class="meta" id="meta">Cada usuario, con su test y su informe.</p></div>
+    </div>
+
+    <div class="acciones-st">
+      <a class="acc-st" id="accNuevoU" href="alta-paciente.html" style="text-decoration:none">
+        <span class="ico ve">＋</span><span><b>Nuevo usuario</b><small>Da de alta a un usuario en tu centro</small></span>
+      </a>
+      <a class="acc-st" id="accVincular" href="activar-test.html?abrir=vincular" style="text-decoration:none">
+        <span class="ico os">⇢</span><span><b>Vincular test</b><small>Le das un test de tu stock</small></span>
+      </a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="kUsu"></b><span>Usuarios</span></div>
+      <div class="kpi"><b id="kListo"></b><span>Informes listos</span></div>
+      <div class="kpi"><b id="kSinF"></b><span>Sin formulario</span></div>
     </div>
 
     <div id="banner" hidden></div>
 
     <div class="card">
+      <div class="card-h"><h2 id="tUsu">Tus usuarios</h2><small id="cnt"></small></div>
       <div class="flt">
         <div class="flt-r">
           <label class="flt-q">
@@ -51,7 +73,7 @@
         <div class="flt-est" id="est" role="group" aria-label="Estado"></div>
       </div>
       <div class="tabla-wrap">
-        <table class="tabla-min tabla-us"><colgroup><col style="width:21%"><col style="width:10%"><col style="width:10%"><col style="width:16%"><col style="width:8%"><col style="width:12%"><col style="width:17%"><col style="width:6%"></colgroup>
+        <table class="tabla-min tabla-us"><colgroup><col style="width:21%"><col style="width:9%"><col style="width:14%"><col style="width:14%"><col style="width:7%"><col style="width:11%"><col style="width:17%"><col style="width:7%"></colgroup>
           <thead><tr><th>Usuario</th><th>Test</th><th>Enfoque</th><th>Estado</th><th>Fecha</th><th>Sede</th><th>Última novedad</th><th>Informe</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
@@ -130,7 +152,7 @@
     return '<button type="button" data-e="' + e[0] + '"' + (e[0] === '' ? ' class="on"' : '') + '>' + e[1] + (e[0] ? ' · ' + c : '') + '</button>';
   }).join(''));
   (function () { var p = new URLSearchParams(location.search).get('estado'); if (p && LABEL[p]) { est = p; $('est').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.e === p); }); } })();
-  $('meta').textContent = D.length + ' usuarios con test en curso o reciente';
+  $('kUsu').textContent = D.length; $('kListo').textContent = D.filter(function (d) { return d[3] === 'listo'; }).length; $('kSinF').textContent = D.filter(function (d) { return d[3] === 'usu'; }).length;
   function enfDe(nombre, tipo) { if (!nombre) return ''; if (tipo === 'vag') return ''; var h = 0; nombre.split('').forEach(function (c) { h += c.charCodeAt(0); }); return h % 2 ? 'Mujer' : 'Nutrición'; }
   function enfTd(nombre, tipo) { var e = enfDe(nombre, tipo); return '<td>' + (e ? '<span class="ba ' + (e === 'Mujer' ? 'vag' : 'int') + '">' + (e === 'Mujer' ? 'Intestinal + Mujer' : 'Solo intestinal') + '</span>' : '<span style="color:var(--gris2)">—</span>') + '</td>'; }
   function badge(t) { return t === 'int' ? '<span class="ba int">Intestinal</span>' : '<span class="ba vag">Vaginal</span>'; }

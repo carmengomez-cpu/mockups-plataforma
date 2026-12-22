@@ -90,14 +90,26 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
 const ESTADOS = ['Informe listo', 'En el laboratorio', 'Cuestionario enviado', 'Pendiente de entrega', 'Muestra en la clínica', 'Recogida solicitada', 'Para repetir'];
 escribe('mockup-pacientes-vacio.html', cabecera('listado-pacientes.html', 'Usuarios vacío') + `    <span class="cel cel-racimo" aria-hidden="true"></span><span class="cel cel-flor2" aria-hidden="true"></span>
     <div class="cabecera">
-      <div><h1>Usuarios</h1><p class="meta">0 usuarios con test en curso o reciente</p></div>
-      <div class="acciones">
-        <button type="button" class="btn borde" id="accVincular" disabled>Vincular test</button>
-        <a class="btn negro" id="accNuevoU" href="../alta-paciente.html">Nuevo usuario</a>
-      </div>
+      <div><h1>Usuarios</h1><p class="meta">Cada usuario, con su test y su informe.</p></div>
+    </div>
+
+    <div class="acciones-st">
+      <a class="acc-st" id="accNuevoU" href="../alta-paciente.html" style="text-decoration:none">
+        <span class="ico ve">＋</span><span><b>Nuevo usuario</b><small>Da de alta a un usuario en tu centro</small></span>
+      </a>
+      <button type="button" class="acc-st" id="accVincular" disabled style="opacity:.55">
+        <span class="ico os">⇢</span><span><b>Vincular test</b><small>Le das un test de tu stock</small></span>
+      </button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>0</b><span>Usuarios</span></div>
+      <div class="kpi"><b>0</b><span>Informes listos</span></div>
+      <div class="kpi"><b>0</b><span>Sin formulario</span></div>
     </div>
 
     <div class="card">
+      <div class="card-h"><h2>Tus usuarios</h2><small>0 de 0</small></div>
       <div class="flt">
         <div class="flt-r">
           <label class="flt-q">${LUPA}<input type="search" placeholder="Busca por nombre, correo o código de tubo" aria-label="Buscar en la tabla" disabled></label>
