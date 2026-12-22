@@ -1,3 +1,4 @@
+try { if (sessionStorage.getItem('tema-vag') === 'no') document.documentElement.classList.add('sin-vag'); } catch (e) {}
 /* Menú lateral y barra de demo compartidos por todos los mockups.
    Uso:  Tema.shell({ nav:'stock', badges:{usuarios:2}, handlers:{inicio:fn}, demo:{...} })  */
 (function () {

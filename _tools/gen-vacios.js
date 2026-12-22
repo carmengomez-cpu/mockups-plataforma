@@ -57,6 +57,7 @@ escribe('index.html', cabecera('inicio.html', 'Inicio vacío') + `    <img class
           <div class="chips-e" role="group" aria-label="Enfoque del test">
             <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Informe intestinal</button>
             <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>+ Mujer</button>
+            <button type="button" class="chip-e solo-vag" data-enf="vag" aria-pressed="false"><i style="background:var(--cobalto)"></i>Test vaginal</button>
           </div>
           <button type="button" class="btn negro grande" disabled>Enviar enlace</button>
         </div>

@@ -15,7 +15,7 @@
   .chip-e{min-height:48px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea2);background:var(--blanco);font-size:14px;display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:500;text-align:center}
   .chip-e i{width:8px;height:8px;border-radius:50%}
   .chip-e[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--cobalto);background:var(--menta2)}
-    .chip-e[data-enf=muj] i{background:var(--coral)!important}
+    .chip-e[data-enf=muj] i,.chip-e[data-enf=vag] i{background:var(--coral)!important}
   .opc-big[data-enf=muj]{background:var(--coral2)}
   .opc-big[data-enf=muj].on{box-shadow:inset 0 0 0 2px var(--coral);background:var(--coral2)}
   .opc-big[data-enf=muj].on .chk{box-shadow:inset 0 0 0 6px var(--coral)}
@@ -115,7 +115,7 @@
           <datalist id="plist"><option value="lucia.martin@ejemplo.com">Lucía Martín</option><option value="pedro.gomez@ejemplo.com">Pedro Gómez</option></datalist>
           <div class="chips-e" role="group" aria-label="Qué incluye el informe">
             <button type="button" class="chip-e" data-enf="nut" aria-pressed="false"><i style="background:var(--cobalto)"></i>Informe intestinal</button>
-            <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>+ Mujer</button>
+            <button type="button" class="chip-e" data-enf="muj" aria-pressed="false"><i style="background:var(--cobalto)"></i>+ Mujer</button><button type="button" class="chip-e solo-vag" data-enf="vag"><i style="background:var(--cobalto)"></i>Test vaginal</button>
           </div>
           <button type="button" class="btn negro grande" id="qSend" disabled>Enviar enlace</button>
         </div>
@@ -152,6 +152,7 @@
       <div class="opc-grid" id="enfs">
         <button type="button" class="opc-big on" data-enf="nut"><span><b>Informe intestinal</b><small>Incluido siempre</small></span><span class="chk"></span></button>
         <button type="button" class="opc-big" data-enf="muj"><span><b>+ Mujer</b><small>Suma la parte de hormonas</small></span><span class="chk"></span></button>
+        <button type="button" class="opc-big solo-vag" data-enf="vag"><span><b>Test vaginal</b><small>Microbiota vaginal, sin enfoque</small></span><span class="chk"></span></button>
       </div>
       <p class="nota" style="margin-top:10px">Cada enlace es para <b>1 test y 1 usuario</b>. Si otra persona también lo necesita, envíale su propio enlace.</p></div></div>
   </div>

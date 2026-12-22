@@ -771,6 +771,7 @@ Tema.modo = function () { var m = _modoClinica(); return (m === 'hibrido' && TIP
   // ===== Vincular test =====
   var STOCK = [['#999001006012', 'Intestinal · Avanzado', 'Caduca 03/2027'], ['#999001006013', 'Intestinal · Avanzado', 'Caduca 03/2027'], ['#999001006027', 'Vaginal · Avanzado', 'Caduca 05/2027'], ['#999001006031', 'Intestinal · Avanzado', 'Caduca 05/2027'], ['#999004000215', 'Vaginal · Avanzado', 'Caduca 08/2027']];
   function drawTubes(qq) {
+    document.getElementById('enfV').closest('.m-paso').hidden = picked !== null && picked !== undefined && /Vaginal/.test(STOCK[picked][1]);   // el test vaginal no tiene enfoque
     qq = (qq || '').toLowerCase().replace('#', '');
     var f = STOCK.map(function (t, i) { return [t, i]; }).filter(function (p) { return (p[0][0] + p[0][1]).toLowerCase().replace('#', '').indexOf(qq) !== -1; });
     $('tlist').innerHTML = f.map(function (p) {

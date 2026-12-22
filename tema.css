@@ -334,3 +334,5 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cobalto)}
 .opc-big[data-e=Nutrición] .chk::before,.opc-big[data-enf=nutricion] .chk::before,.opc-big[data-enf=nut] .chk::before{content:"✓"}
 .opc-big[data-e=Nutrición] .chk,.opc-big[data-enf=nutricion] .chk,.opc-big[data-enf=nut] .chk{font-size:15px}
 .chip-e[data-enf=nut]::after{order:5}.chip-e .info{order:9}
+
+.sin-vag .solo-vag{display:none!important}

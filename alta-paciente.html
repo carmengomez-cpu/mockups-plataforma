@@ -111,7 +111,7 @@
       onStep: function (m) { Tema.setModo(m); Tema.setStep(m); aplicarModo(); }, extra: [{ id: 'vag-toggle', label: '' }] } });
   var tipo = '', enf = '', test = '';
   function tieneVag() { try { return sessionStorage.getItem('tema-vag') !== 'no'; } catch (e) { return true; } }
-  function aplicaTest() { var v = tieneVag(); document.getElementById('secTest').hidden = !v; if (!v) { test = ''; marca('gTest', 'test', ''); } document.getElementById('secEnf').hidden = test === 'vag'; var t = document.getElementById('vag-toggle'); if (t) t.textContent = 'Cuenta con test vaginal: ' + (v ? 'Sí' : 'No'); }
+  function aplicaTest() { var v = tieneVag(); document.getElementById('secTest').hidden = !v; if (!v) { test = ''; marca('gTest', 'test', ''); } document.getElementById('secEnf').hidden = v ? test !== 'int' : false; document.documentElement.classList.toggle('sin-vag', !v); var t = document.getElementById('vag-toggle'); if (t) t.textContent = 'Cuenta con test vaginal: ' + (v ? 'Sí' : 'No'); }
   function marca(grupo, attr, val) {
     document.querySelectorAll('#' + grupo + ' [data-' + attr + ']').forEach(function (b) { var on = b.dataset[attr] === val; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   }
@@ -134,7 +134,7 @@
     });
     if (Tema.modo() === 'hibrido' && !tipo) { ok = false; document.getElementById('eTipo').hidden = false; }
     if (tieneVag() && !test) { ok = false; document.getElementById('eTest').hidden = false; }
-    if (test !== 'vag' && !enf) { ok = false; document.getElementById('eEnf').hidden = false; }
+    if ((!tieneVag() || test === 'int') && !enf) { ok = false; document.getElementById('eEnf').hidden = false; }
     if (!document.getElementById('cons').checked) { ok = false; document.getElementById('eCons').hidden = false; }
     if (!ok) { Tema.toast('Faltan datos por completar'); var pr = document.querySelector('.campo.err, .campo-err:not([hidden])'); if (pr) pr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     if (ok) { try { localStorage.setItem('tema-tipo-usuario', tipo || (Tema.modo() === 'online' ? 'online' : 'presencial')); } catch (e) {} Tema.toast('✓ Usuario creado'); setTimeout(function () { location.href = 'ficha-vincular.html'; }, 1100); }
