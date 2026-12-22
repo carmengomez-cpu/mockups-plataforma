@@ -5,6 +5,7 @@
    modo (presencial|online|hibrido: en qué tipo de consulta se ve, opcional), t (título), d (texto).
    Las novedades de cada tanda ya no van aquí: son para el equipo de desarrollo (novedades.js y el documento del sprint). */
 var GUIA_FICHAS = ['ficha-con-test.html', 'ficha-sin-test.html', 'ficha-informe.html', 'ficha-vincular.html', 'ficha-online.html', 'ficha-cambio-sede.html', 'ficha-formulario.html'];
+function guiaFicha(o) { o.pagina = 'ficha-informe.html'; o.tambien = GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }); return o; }
 var GUIA_SEDE = GUIA_FICHAS.concat(['aviso-cambio-sede.html', 'aviso-cambio-sede-ficha.html']);
 window.AUTOGUIA = {
   version: 'guia-2026-12-21b',
@@ -27,10 +28,24 @@ window.AUTOGUIA = {
     { solo: ['online'], pagina: 'listado-pacientes.html', sel: '#rows', t: 'Usuarios online', d: 'En una cuenta online no se crean usuarios a mano: nacen al enviar el enlace de pago. <b>Aparecen con su correo y el estado «Pendiente de pago»</b>; cuando rellenan sus datos y pagan, verás todos sus datos.' },
 
     /* Ficha del usuario (dentro de Usuarios) */
-    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), t: 'Ficha del usuario', d: 'Aquí está todo lo de un usuario: el pago del test, el formulario, su sede, el informe, los datos de contacto y la recogida de la muestra.' },
-    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#formSt', t: 'Formulario', d: 'Te dice si el usuario ya ha rellenado el cuestionario. Puedes enviárselo por correo o rellenarlo tú con él en consulta.' },
-    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '.dato:has(#enfDato)', t: 'Enfoque del test', d: 'El informe es siempre el intestinal; aquí ves si además lleva «+ Mujer». Si le vinculas otro test, puedes cambiarlo.' },
-    { pagina: 'ficha-informe.html', tambien: GUIA_FICHAS.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#panel', t: 'Informe, microbiota, formulario y notas', d: 'Las pestañas de la derecha: el informe del test (con descarga en PDF), la microbiota, las respuestas del formulario y tus notas.' },
+    guiaFicha({ t: 'Ficha del usuario', d: 'Aquí está todo lo de un usuario. Te explico cada botón, de arriba abajo y de izquierda a derecha.' }),
+    guiaFicha({ sel: '.edit-ic', t: 'Editar usuario', d: 'Abre los datos del usuario (nombre, correo, teléfono y dirección) para corregirlos.' }),
+    guiaFicha({ sel: '#testSel', sipantalla: true, t: 'Elegir test', d: 'Si el usuario tiene varios tests, aquí eliges cuál ves: la ficha, el proceso y el informe cambian con él.' }),
+    guiaFicha({ solo: ['online'], sel: '#bLink', sipantalla: true, t: 'Enviar enlace de pago', d: 'Le mandas al usuario el enlace para que pague el test. Cuando pague, le enviamos el test a casa. No puedes enviar otro hasta que llegue el informe del actual.' }),
+    guiaFicha({ solo: ['presencial', 'hibrido'], sel: '#bLink', sipantalla: true, t: 'Vincular test', d: 'Asocia un test de tu stock a este usuario. <b>Es lo que hace que le llegue el formulario.</b> No puedes vincular otro hasta que llegue el informe del actual.' }),
+    guiaFicha({ sel: '#payOnline .ib:nth-child(2)', sipantalla: true, t: 'Copiar enlace de pago', d: 'Copia el enlace de pago para que lo pegues donde quieras.' }),
+    guiaFicha({ sel: '#payOnline .ib:nth-child(3)', sipantalla: true, t: 'Compartir enlace de pago', d: 'Comparte el enlace de pago con el usuario, por correo o mensaje.' }),
+    guiaFicha({ sel: '#bEnviarL', t: 'Enviar formulario', d: 'Manda al usuario el cuestionario por correo para que lo rellene en casa. Se activa en cuanto tiene un test vinculado y se desactiva cuando ya se lo has enviado.' }),
+    guiaFicha({ sel: '#bRellenarL', t: 'Rellenar en consulta', d: 'Rellenas tú el formulario con el usuario delante. Solo está disponible cuando el usuario tiene el test en la mano.' }),
+    guiaFicha({ sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' }),
+    guiaFicha({ sel: '#proceso', t: 'Proceso del test', d: 'Muestra en qué punto está el test del usuario, desde el pago y el formulario hasta que llega el informe.' }),
+    guiaFicha({ sel: '.tab-f[data-tab=informe]', t: 'Informe', d: 'El informe del test. Es siempre el intestinal; si lleva «+ Mujer», también aparece aquí.' }),
+    guiaFicha({ sel: '.tab-f[data-tab=microbiota]', t: 'Microbiota', d: 'Los resultados de la microbiota del usuario.' }),
+    guiaFicha({ sel: '.tab-f[data-tab=formulario]', t: 'Formulario', d: 'Las respuestas que ha dado el usuario en el cuestionario.' }),
+    guiaFicha({ sel: '.tab-f[data-tab=notas]', t: 'Notas', d: 'Tus apuntes sobre el usuario.' }),
+    guiaFicha({ sel: '#bConsulta', t: 'Modo consulta', d: 'Abre la pantalla pensada para enseñar el informe al usuario durante la consulta.' }),
+    guiaFicha({ sel: '#tools .solo-informe.borde', sipantalla: true, t: 'Descargar PDF', d: 'Descarga el informe en PDF.' }),
+    guiaFicha({ sel: '#tools .solo-informe.negro', sipantalla: true, t: 'Enviarme el PDF por correo', d: 'Te manda el informe en PDF a tu correo, para que lo tengas o se lo reenvíes al usuario.' }),
 
     /* Nuevo usuario */
     { pagina: 'alta-paciente.html', sel: '#alta', t: 'Nuevo usuario', d: 'El alta solo recoge los datos del usuario. El test se le da después: vinculando un tubo de tu stock o enviándole un enlace de pago.' },
@@ -64,7 +79,7 @@ window.AUTOGUIA = {
     { pagina: 'ajustes.html', sel: '#sInf', t: 'Quién recibe el informe', d: 'El informe completo te llega solo a ti. El usuario no recibe nada solo: tú decides qué le entregas desde su ficha.' },
 
     /* Cambio de sede: en toda ficha */
-    { pagina: 'ficha-informe.html', tambien: GUIA_SEDE.filter(function (f) { return f !== 'ficha-informe.html'; }), sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
+    { pagina: 'aviso-cambio-sede.html', tambien: ['aviso-cambio-sede-ficha.html'], sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' },
 
     /* Estados vacíos */
     { solo: ['presencial', 'hibrido'], pagina: 'vacios/index.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Empieza por aquí: da de alta a tu primer usuario.' },

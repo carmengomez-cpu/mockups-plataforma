@@ -14,7 +14,11 @@
   var items = todos;
   function vigentes() {   // «solo»: pasos que únicamente existen en ciertos tipos de consulta (p. ej. online no crea usuarios a mano ni pide stock)
     var m = window.Tema && Tema.modo ? Tema.modo() : 'hibrido';
-    items = todos.filter(function (it) { return !it.solo || it.solo.indexOf(m) >= 0; });
+    items = todos.filter(function (it) {
+      if (it.solo && it.solo.indexOf(m) < 0) return false;
+      if (it.sipantalla) { var e = document.querySelector(it.sel); if (!e || !e.getBoundingClientRect().width) return false; }   // «sipantalla»: solo si ese botón está a la vista
+      return true;
+    });
   }
   vigentes();                      // esta pantalla no tiene novedades: no se muestra nada
   var CLAVE = 'guia-nov-visto:' + lim(location.pathname).replace(/^.*\//, '').replace('_t_', '');
