@@ -11,6 +11,7 @@ window.AUTOGUIA = {
   version: 'guia-2026-12-21b',
   items: [
     /* Inicio */
+    { pagina: 'inicio.html', sel: '#bus', t: 'Buscador', d: 'Escribe cualquier dato: número de test, nombre del usuario, número de pedido o sede. Si el test está en tu stock, lo vinculas desde aquí a un usuario nuevo (solo con su correo) o a uno que ya tengas.' },
     { solo: ['presencial', 'hibrido'], pagina: 'inicio.html', sel: '#accNuevo', t: 'Nuevo usuario', d: 'Da de alta a un usuario nuevo en tu centro.' },
     { pagina: 'inicio.html', sel: '#accCuest', t: 'Mandar cuestionario', d: 'Le envías al usuario el cuestionario general de tu cuenta, por correo o con el enlace.' },
     { solo: ['presencial', 'hibrido'], pagina: 'inicio.html', sel: '#accPedir', t: 'Pedir más tests', d: 'Pides stock de tests para tu clínica; llega en 3-4 días laborables. <b>Cuando llegue a la clínica, debes vincular cada test a un usuario.</b>' },

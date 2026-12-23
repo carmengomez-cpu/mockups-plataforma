@@ -105,6 +105,25 @@
   .enf-op i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--casilla)}.enf-op.on i{box-shadow:inset 0 0 0 6px var(--cobalto)}
   .q-vinc{color:var(--cobalto);font-weight:600;text-decoration:underline;text-underline-offset:2px}
   .vn-list{display:flex;flex-direction:column;gap:8px;max-height:170px;overflow:auto;margin-top:10px}.vn-list .opc-big{align-items:center;padding:10px 14px}
+  .bus{margin:0 0 18px}
+  .bus-in{display:flex;align-items:center;gap:12px;background:var(--blanco);border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea2);padding:0 22px;min-height:58px}
+  .bus-in:focus-within{box-shadow:inset 0 0 0 2px var(--cobalto)}
+  .bus-in span{font-size:18px;color:var(--gris)}
+  .bus-in input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;min-width:0}
+  .bus-ej{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 4px 0;font-size:13px;color:var(--gris)}
+  .bus-ej button{background:var(--papel2);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--tinta)}
+  .bus-res{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .bus-r{background:var(--blanco);border-radius:18px;box-shadow:inset 0 0 0 1px var(--linea2);padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .bus-r .d{flex:1 1 260px;min-width:0}
+  .bus-r .d b{font-family:var(--display);font-weight:500;font-size:16px}
+  .bus-r .d small{display:block;margin-top:3px;font-size:13px;color:var(--gris)}
+  .bus-r .acc{display:flex;gap:8px;flex-wrap:wrap}
+  .bus-r mark{background:var(--ambar2);color:inherit;border-radius:3px}
+  .bus-st{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--papel2);margin-left:6px;font-family:var(--display);font-weight:500;vertical-align:1px}
+  .bus-st.ok{background:var(--verde2);color:var(--verde-tinta)}
+  .bus-vacio{background:var(--blanco);border-radius:18px;padding:18px;color:var(--gris);font-size:14px}
+  .bv-sw{margin:6px 0 14px}.bv-nota{font-size:13px;color:var(--gris);margin:8px 0 0}
+  .bv-em{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:1px solid var(--linea);font:inherit;background:#fff}
 </style>
 </head>
 <body>
@@ -115,6 +134,12 @@
     <img class="celulas" src="assets/img/celulas-inicio.jpeg" alt="">
     <p class="migas">Miércoles, 25 de noviembre · Centro Demo</p>
     <h1 class="titular">Hola, Marta</h1>
+
+    <section class="bus" id="bus" aria-label="Buscador">
+      <label class="bus-in"><span aria-hidden="true">⌕</span><input type="search" id="busQ" placeholder="Busca por número de test, usuario, pedido, sede…" autocomplete="off" aria-label="Buscar"></label>
+      <div class="bus-ej" id="busEj">Prueba con: <button type="button" data-q="999001006012">999001006012</button><button type="button" data-q="Lucía">Lucía</button><button type="button" data-q="PED-00124">PED-00124</button><button type="button" data-q="Valencia">Valencia</button></div>
+      <div class="bus-res" id="busRes"></div>
+    </section>
 
     <div class="acciones-st" id="accRow">
       <a class="acc-st" id="accNuevo" href="alta-paciente.html" style="text-decoration:none">
@@ -185,6 +210,20 @@
       <select id="vnTubo" aria-label="Tubo" style="width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--linea);font:inherit;background:#fff"><option>#999001006012 · Intestinal</option><option>#999001006013 · Intestinal</option><option>#999001006031 · Intestinal</option></select></div></div>
   </div>
   <div class="m-pie"><span class="res" id="vnRes">Elige a quién se lo vinculas.</span><div class="bots"><button type="button" class="btn borde" id="vnNo">Cancelar</button><button type="button" class="btn negro" id="vnSi" disabled>Vincular test</button></div></div>
+</div>
+<div class="modal sm" id="ovBus" hidden role="dialog" aria-modal="true" aria-labelledby="bvT">
+  <div class="m-cab"><span class="ico ve">⇢</span><div><h2 id="bvT">Vincular test</h2><p id="bvP"></p></div><button type="button" class="cerrar" id="bvX" aria-label="Cerrar">×</button></div>
+  <div class="m-cuerpo">
+    <div class="bv-sw"><span class="seg" id="bvSeg"><button type="button" class="on" data-m="nuevo">Usuario nuevo</button><button type="button" data-m="exist">Usuario existente</button></span></div>
+    <div id="bvNuevo"><h4 style="margin:0 0 8px;font-size:14px">Correo del usuario</h4><input class="bv-em" id="bvEm" type="email" placeholder="correo@ejemplo.com" autocomplete="off"><p class="bv-nota">Con el correo basta. Sus datos los rellena él en el formulario, igual que los usuarios online.</p></div>
+    <div id="bvExist" hidden><label class="flt-q" style="display:flex"><input type="search" id="bvQ" placeholder="Busca un usuario por nombre o correo" autocomplete="off"></label><div class="vn-list" id="bvList"></div></div>
+    <div id="bvEnf" style="margin-top:16px"><h4 style="margin:0 0 8px;font-size:14px">Qué incluye el informe</h4>
+      <div class="opc-grid dos" role="radiogroup" aria-label="Qué incluye el informe">
+        <button type="button" class="opc-big on" data-enf="nutricion" role="radio" aria-checked="true"><span><b>Informe intestinal</b></span><span class="chk"></span></button>
+        <button type="button" class="opc-big" data-enf="mujer" role="radio" aria-checked="false"><span><b>+ Mujer</b></span><span class="chk"></span></button>
+      </div></div>
+  </div>
+  <div class="m-pie"><span class="res" id="bvRes">Escribe el correo del usuario.</span><div class="bots"><button type="button" class="btn borde" id="bvNo">Cancelar</button><button type="button" class="btn negro" id="bvSi" disabled>Vincular test</button></div></div>
 </div>
 <div class="modal sm" id="ovCu" hidden role="dialog" aria-modal="true" aria-labelledby="cuT">
   <div class="m-cab"><span class="ico ve">✉</span><div><h2 id="cuT">Mandar cuestionario</h2><p>Elige a quién se lo mandas por correo, o copia el enlace.</p></div><button type="button" class="cerrar" id="cuX" aria-label="Cerrar">×</button></div>
@@ -383,6 +422,70 @@
     $('vnTubo').addEventListener('change', function () { if (pick >= 0) $('vnRes').innerHTML = '<b>' + $('vnTubo').value.split(' ·')[0] + '</b> → ' + VU[pick][0]; });
     $('vnSi').addEventListener('click', function () { var n = VU[pick][0]; cierra(); Tema.toast('Test vinculado a ' + n); });
     $('vnNo').addEventListener('click', cierra); $('vnX').addEventListener('click', cierra); $('velo').addEventListener('click', cierra);
+  })();
+
+  /* Buscador de Inicio: encuentra un test por cualquier dato y lo vincula si está en stock */
+  (function () {
+    var TS = [
+      { c: '999001006012', t: 'int', e: 'stock', p: 'PED-00118', s: 'Madrid' },
+      { c: '999001006013', t: 'int', e: 'stock', p: 'PED-00118', s: 'Madrid' },
+      { c: '999001006031', t: 'int', e: 'stock', p: 'PED-00124', s: 'Valencia' },
+      { c: '999001006045', t: 'vag', e: 'stock', p: 'PED-00124', s: 'Valencia' },
+      { c: '999001002824', t: 'int', e: 'Informe listo', u: 'Lucía Martín', m: 'lucia.martin@ejemplo.com', p: 'PED-00102', s: 'Madrid' },
+      { c: '999001003110', t: 'int', e: 'Muestra en el laboratorio', u: 'Pablo Ruiz', m: 'pablo.ruiz@ejemplo.com', p: 'PED-00109', s: 'Valencia' },
+      { c: '999001003377', t: 'vag', e: 'Formulario pendiente', u: 'Marta Gil', m: 'marta.gil@ejemplo.com', p: 'PED-00109', s: 'Madrid' }
+    ];
+    var VU = [['Lucía Martín', 'lucia.martin@ejemplo.com'], ['Pablo Ruiz', 'pablo.ruiz@ejemplo.com'], ['Marta Gil', 'marta.gil@ejemplo.com'], ['Jorge Sanz', 'jorge.sanz@ejemplo.com']];
+    function $(i) { return document.getElementById(i); }
+    function nz(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/#/g, ''); }
+    function tipo(t) { return t.t === 'vag' ? 'Vaginal' : 'Intestinal'; }
+    function esc(s, q) { return q ? s.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'), '<mark>$1</mark>') : s; }
+    function pinta() {
+      var q = $('busQ').value.trim(), nq = nz(q), online = Tema.modo() === 'online';
+      $('busEj').hidden = !!q;
+      if (!q) { $('busRes').innerHTML = ''; return; }
+      var tokens = nq.split(/\s+/);
+      var r = TS.filter(function (t) { if (online && t.e === 'stock') return false; var h = nz([t.c, tipo(t), t.e === 'stock' ? 'en tu centro stock' : t.e, t.u, t.m, t.p, t.s].join(' ')); return tokens.every(function (k) { return h.indexOf(k) !== -1; }); });
+      if (!r.length) { $('busRes').innerHTML = '<div class="bus-vacio">No hay nada con «' + q.replace(/</g, '&lt;') + '». Prueba con el número del test, el nombre del usuario o el número de pedido.</div>'; return; }
+      $('busRes').innerHTML = r.map(function (t) {
+        var i = TS.indexOf(t), stock = t.e === 'stock';
+        return '<div class="bus-r"><div class="d"><b>' + esc(t.c, nq) + '</b> <span class="ba ' + t.t + '">' + tipo(t) + '</span><span class="bus-st' + (stock ? ' ok' : '') + '">' + (stock ? 'En tu centro' : t.e) + '</span>' +
+          '<small>' + (stock ? 'Sin usuario · ' : esc(t.u, nq) + ' · ') + 'Pedido ' + esc(t.p, nq) + ' · Sede ' + esc(t.s, nq) + '</small></div>' +
+          '<div class="acc">' + (stock ? '<button type="button" class="btn negro chico" data-bv="nuevo" data-i="' + i + '">Vincular a usuario nuevo</button><button type="button" class="btn borde chico" data-bv="exist" data-i="' + i + '">A usuario existente</button>' : '<a class="btn borde chico" href="ficha-informe.html">Ver usuario</a>') + '</div></div>';
+      }).join('');
+    }
+    $('busQ').addEventListener('input', pinta);
+    $('busEj').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (!b) return; $('busQ').value = b.dataset.q; pinta(); });
+    var cur = null, modo = 'nuevo', pick = -1;
+    function estado() {
+      var ok = modo === 'nuevo' ? /^\S+@\S+\.\S+$/.test($('bvEm').value.trim()) : pick >= 0;
+      $('bvSi').disabled = !ok;
+      $('bvRes').innerHTML = ok ? '<b>' + cur.c + '</b> → ' + (modo === 'nuevo' ? $('bvEm').value.trim() : VU[pick][0]) : (modo === 'nuevo' ? 'Escribe el correo del usuario.' : 'Elige a quién se lo vinculas.');
+    }
+    function lista() {
+      var q = nz($('bvQ').value);
+      $('bvList').innerHTML = VU.map(function (u, i) { return [u, i]; }).filter(function (p) { return nz(p[0][0] + p[0][1]).indexOf(q) !== -1; }).map(function (p) {
+        return '<button type="button" class="opc-big' + (pick === p[1] ? ' on' : '') + '" data-i="' + p[1] + '"><span><b>' + p[0][0] + '</b><small>' + p[0][1] + '</small></span><span class="chk"></span></button>';
+      }).join('') || '<p class="nota">No se encontró ningún usuario.</p>';
+    }
+    function modoSet(m) {
+      modo = m; document.querySelectorAll('#bvSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === m); });
+      $('bvNuevo').hidden = m !== 'nuevo'; $('bvExist').hidden = m !== 'exist'; lista(); estado();
+    }
+    function abre(i, m) {
+      cur = TS[i]; pick = -1; $('bvEm').value = ''; $('bvQ').value = '';
+      $('bvP').textContent = 'Test ' + cur.c + ' · ' + tipo(cur);
+      $('bvEnf').hidden = cur.t === 'vag';
+      modoSet(m); $('velo').hidden = false; $('ovBus').hidden = false;
+    }
+    function cierra() { $('velo').hidden = true; $('ovBus').hidden = true; }
+    $('busRes').addEventListener('click', function (e) { var b = e.target.closest('[data-bv]'); if (b) abre(+b.dataset.i, b.dataset.bv); });
+    $('bvSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) modoSet(b.dataset.m); });
+    $('bvEm').addEventListener('input', estado); $('bvQ').addEventListener('input', lista);
+    $('bvList').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (!b) return; pick = +b.dataset.i; lista(); estado(); });
+    $('bvEnf').addEventListener('click', function (e) { var b = e.target.closest('.opc-big'); if (!b) return; document.querySelectorAll('#bvEnf .opc-big').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); });
+    $('bvSi').addEventListener('click', function () { var n = modo === 'nuevo' ? $('bvEm').value.trim() : VU[pick][0]; var c = cur.c; cierra(); Tema.toast('Test ' + c + ' vinculado a ' + n + '. Le llega el formulario por correo.'); });
+    $('bvNo').addEventListener('click', cierra); $('bvX').addEventListener('click', cierra); $('velo').addEventListener('click', function () { if (!$('ovBus').hidden) cierra(); });
   })();
 </script>
 <script src="actualizar.js"></script>
