@@ -6,7 +6,7 @@
   if (q.get('cons') === 'no') sessionStorage.removeItem(K);
   if (q.get('cons') === 'si') sessionStorage.setItem(K, '1');
   var st = document.createElement('style');
-  st.textContent = '.cc-l{display:block;margin-top:2px;font-size:12px;line-height:1.35}' +
+  st.textContent = '.cc-l{display:block;white-space:nowrap;margin-top:2px;font-size:12px;line-height:1.35}' +
     '.cc-no{color:var(--rojo);font-weight:600;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-align:left}' +
     '.cc-no u{text-underline-offset:2px}.cc-no:hover{color:#7d2a20}' +
     '.cc-si{color:var(--verde-tinta)}.cc-ch{display:flex;gap:10px;align-items:flex-start;background:var(--papel2);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;cursor:pointer;margin:0}' +
@@ -20,7 +20,7 @@
   function pinta() {
     var f = sessionStorage.getItem(K);
     if (f) { lin.innerHTML = '<span class="cc-si">✓ Acepta los correos de su test · ' + (f === '1' ? hoy() : f) + '</span>'; }
-    else { lin.innerHTML = '<button type="button" class="cc-no" id="ccAbre">No ha aceptado los correos de su test · <u>Confirmar consentimiento</u></button>'; document.getElementById('ccAbre').onclick = abre; }
+    else { lin.innerHTML = '<button type="button" class="cc-no" id="ccAbre">Correos sin aceptar · <u>Confirmar</u></button>'; document.getElementById('ccAbre').onclick = abre; }
   }
   var velo = document.createElement('div'); velo.className = 'velo'; velo.hidden = true;
   var m = document.createElement('div'); m.className = 'modal sm'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');

@@ -39,7 +39,7 @@ window.AUTOGUIA = {
     guiaFicha({ sel: '#sede', t: 'Sede del usuario', d: 'Si cambias la sede, los tests e informes del usuario pasan a gestionarse desde la nueva. Si tenía una recogida ya solicitada, te pregunta si la pides en la sede nueva o la mantienes donde estaba.' }),
     guiaFicha({ sel: '.dato:has(#enfDato)', t: 'Informe del test', d: 'El informe es siempre el intestinal. Aquí ves si además lleva «+ Mujer».' }),
     guiaFicha({ sel: '#proceso', t: 'Proceso del test', d: 'Muestra en qué punto está el test del usuario, desde el pago y el formulario hasta que llega el informe.' }),
-    guiaFicha({ sel: '.cc-l', sipantalla: true, t: 'Consentimiento de correos', d: 'Si el usuario no ha aceptado recibir los correos de su test, aparece en rojo. Púlsalo para confirmar su consentimiento; después sale en verde con la fecha.' }),
+    guiaFicha({ sel: '.cc-l', sipantalla: true, t: 'Consentimiento de correos', d: 'Si el usuario no ha aceptado recibir los correos de su test, aparece en rojo («Correos sin aceptar»). Púlsalo para confirmar su consentimiento; después sale en verde con la fecha.' }),
     guiaFicha({ sel: '.tab-f[data-tab=informe]', t: 'Informe', d: 'El informe del test. Es siempre el intestinal; si lleva «+ Mujer», también aparece aquí.' }),
     guiaFicha({ sel: '.tab-f[data-tab=microbiota]', t: 'Microbiota', d: 'Los resultados de la microbiota del usuario.' }),
     guiaFicha({ sel: '.tab-f[data-tab=formulario]', t: 'Formulario', d: 'Las respuestas que ha dado el usuario en el cuestionario.' }),
